@@ -2031,6 +2031,75 @@
     color: var(--muted);
   }
 
+  /* 공지 카드 — 기본 펼침(전체보기), '요약보기'로 접기 */
+  .notice-card { border-bottom: 1px solid var(--line); }
+  .notice-card:last-child { border-bottom: 0; }
+  .notice-head {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 14px 6px;
+    cursor: pointer;
+    transition: background .14s ease;
+  }
+  .notice-head:hover { background: var(--surface-2); }
+  .notice-main { flex: 1 1 auto; min-width: 0; }
+  .notice-sum {
+    display: none;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .notice-card.collapsed .notice-sum { display: -webkit-box; }
+  .notice-card.collapsed .notice-body { display: none; }
+  .notice-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px 11px;
+  }
+  .notice-tools .tp-bio-toggle { margin: 0; }
+  .notice-src {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--blue-deep);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .14s ease, border-color .14s ease;
+  }
+  .notice-src:hover { background: var(--blue-tint); border-color: var(--blue-soft); }
+  .notice-body { padding: 0 14px 15px; }
+  .notice-imgs { display: grid; gap: 8px; margin: 2px 0 12px; }
+  .notice-imgs img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .notice-text {
+    font-size: 13.5px;
+    line-height: 1.74;
+    color: #2b2d33;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .notice-empty { font-size: 12.5px; color: var(--muted); padding: 2px 0 4px; }
+  .notice-empty a { color: var(--blue-deep); font-weight: 700; }
+
   /* Search input */
   .search-input {
     width: 100%;
@@ -3474,26 +3543,66 @@ function openTab(tab) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/* 공지 본문 전체보기 / 요약보기 — 기본값은 펼침(전체보기) */
+function isNoticeBodyOpen(id) {
+  try {
+    const v = sessionStorage.getItem("klba_notice_open_" + id);
+    return v === null ? true : v === "1";
+  } catch (e) { return true; }
+}
+function toggleNoticeBody(id) {
+  const card = document.querySelector('.notice-card[data-nid="' + id + '"]');
+  if (!card) return;
+  const nextOpen = card.classList.contains("collapsed");
+  card.classList.toggle("collapsed", !nextOpen);
+  const btn = card.querySelector(".notice-toggle");
+  if (btn) {
+    btn.textContent = nextOpen ? "요약보기" : "전체보기";
+    btn.classList.toggle("open", nextOpen);
+    btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+  }
+  try { sessionStorage.setItem("klba_notice_open_" + id, nextOpen ? "1" : "0"); } catch (e) {}
+}
+
 function renderNotices(q = "") {
   const box = document.getElementById("notice-list");
   const list = DATA.org.notices
     .map((n, i) => ({ ...n, _idx: i }))
     .filter(n => !q || (n.title + " " + (n.summary || "") + " " + (n.full_body || "")).toLowerCase().includes(q.toLowerCase()));
   window._noticeFiltered = list;
-  box.innerHTML = list.map((n, i) => `
-    <div class="notice-row" style="cursor:pointer;" onclick="openPost('notices', ${i})">
-      ${(n.images && n.images[0]) ? `<img class="notice-thumb" src="${n.images[0]}" alt="" loading="lazy">` : ""}
-      <div style="flex:1; min-width:0;">
-        <div class="notice-title">${n.title}</div>
-        <div class="notice-sub">${n.summary || (n.full_body || "").replace(/\n/g, " ").slice(0, 90)}</div>
+  box.innerHTML = list.map((n, i) => {
+    const open = isNoticeBodyOpen(n.id);
+    const body = String(n.full_body || "").trim();
+    const sum = String(n.summary || "").trim() || body.replace(/\s+/g, " ").slice(0, 110);
+    const imgs = n.images || [];
+    const url = n.url || "https://klba.co.kr";
+    return `
+    <article class="notice-card${open ? "" : " collapsed"}" data-nid="${esc(n.id)}">
+      <div class="notice-head" onclick="openPost('notices', ${i})">
+        ${imgs.length ? `<img class="notice-thumb" src="${esc(imgs[0])}" alt="" loading="lazy">` : ""}
+        <div class="notice-main">
+          <div class="notice-title">${esc(n.title)}</div>
+          <div class="notice-sum">${esc(sum || "본문 요약이 없어. 원문보기에서 확인해 줘.")}</div>
+        </div>
+        <div class="notice-date">${esc(n.date)}</div>
       </div>
-      <div class="notice-date" style="flex:0 0 auto;">${n.date}</div>
-    </div>
-  `).join("") || '<div style="padding:16px; color:var(--muted); font-size:13px;">검색 결과가 없어.</div>';
+      <div class="notice-tools">
+        <button type="button" class="tp-bio-toggle notice-toggle${open ? " open" : ""}" aria-expanded="${open ? "true" : "false"}" aria-controls="notice-body-${esc(n.id)}" onclick="event.stopPropagation(); toggleNoticeBody('${esc(n.id)}')">${open ? "요약보기" : "전체보기"}</button>
+        <a class="notice-src" href="${esc(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">원문보기 ↗</a>
+      </div>
+      <div class="notice-body" id="notice-body-${esc(n.id)}">
+        ${imgs.length ? `<div class="notice-imgs">${imgs.map((src, k) => `<img src="${esc(src)}" alt="${esc(n.title)} 이미지 ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
+        ${body
+          ? `<div class="notice-text">${esc(body)}</div>`
+          : `<div class="notice-empty">본문 미리보기가 없어. <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">원문보기 ↗</a>에서 확인해 줘.</div>`}
+      </div>
+    </article>
+  `;
+  }).join("") || '<div style="padding:16px; color:var(--muted); font-size:13px;">검색 결과가 없어.</div>';
 
   if (DATA.org.notices.length) {
     const top = DATA.org.notices[0];
-    document.getElementById("footer-notice").innerHTML = `<strong>NOTICE</strong> ${top.date} · ${top.title}`;
+    document.getElementById("footer-notice").innerHTML = `<strong>NOTICE</strong> ${top.date} · ${esc(top.title)}`;
   }
 }
 
