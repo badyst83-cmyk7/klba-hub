@@ -2099,6 +2099,18 @@
   }
   .notice-empty { font-size: 12.5px; color: var(--muted); padding: 2px 0 4px; }
   .notice-empty a { color: var(--blue-deep); font-weight: 700; }
+  /* 해시태그만 있는 공지 본문 — 한 줄씩 쏟아지지 않게 칩으로 */
+  .notice-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .notice-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--blue-deep);
+    background: var(--blue-tint);
+    border: 1px solid #dbe6f7;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
 
   /* Search input */
   .search-input {
@@ -3576,6 +3588,10 @@ function renderNotices(q = "") {
     const sum = String(n.summary || "").trim() || body.replace(/\s+/g, " ").slice(0, 110);
     const imgs = n.images || [];
     const url = n.url || "https://klba.co.kr";
+    /* 본문이 해시태그만 있는 공지는 한 줄씩 쌓이지 않게 칩으로 묶어 보여 준다 */
+    const lines = body.split("\n").map(s => s.trim()).filter(Boolean);
+    const tagWall = lines.length > 0 && lines.every(s => s.charAt(0) === "#");
+    const tags = tagWall ? body.split(/\s+/).filter(Boolean) : [];
     return `
     <article class="notice-card${open ? "" : " collapsed"}" data-nid="${esc(n.id)}">
       <div class="notice-head" onclick="openPost('notices', ${i})">
@@ -3593,7 +3609,9 @@ function renderNotices(q = "") {
       <div class="notice-body" id="notice-body-${esc(n.id)}">
         ${imgs.length ? `<div class="notice-imgs">${imgs.map((src, k) => `<img src="${esc(src)}" alt="${esc(n.title)} 이미지 ${k + 1}" loading="lazy">`).join("")}</div>` : ""}
         ${body
-          ? `<div class="notice-text">${esc(body)}</div>`
+          ? (tagWall
+            ? `<div class="notice-tags">${tags.map(t => `<span class="notice-tag">${esc(t)}</span>`).join("")}</div>`
+            : `<div class="notice-text">${esc(body)}</div>`)
           : `<div class="notice-empty">본문 미리보기가 없어. <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">원문보기 ↗</a>에서 확인해 줘.</div>`}
       </div>
     </article>
