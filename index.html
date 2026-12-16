@@ -6989,8 +6989,11 @@ function fcOnTab(tab) {
 /* 로그인/로그아웃 직후 상태를 맞춘다 */
 function fcAfterAuth() {
   fcRender();
-  if (fcSession()) { fcRefreshMe(); fcLoad(false); fcStartPoll(); }
-  else fcStopPoll();
+  const onTab = !!document.querySelector("#panel-fanchat.active");
+  if (fcSession()) {
+    fcRefreshMe();
+    if (onTab) { fcLoad(false); fcStartPoll(); } else fcStopPoll();
+  } else fcStopPoll();
 }
 
 /* 카카오 콜백(#klba_token=…) 처리 */
