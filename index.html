@@ -6893,10 +6893,31 @@ function fcChatHtml() {
     </form>`;
 }
 
+/* 🎁 팬채팅 상·하단 랜덤 굿즈 뽑기 배너 — fcRender()는 #fc-root 안만 다시 그리므로
+   상·하단 슬롯(패널의 직계 자식)은 그대로 남는다. 혹시 패널이 통째로 다시 그려져
+   슬롯이 빠졌을 때도 잠금/로그인 화면과 관계없이 여기서 다시 붙인다. */
+function fcEnsureGoods() {
+  const p = document.getElementById("panel-fanchat");
+  if (!p || typeof goodsBannerHtml !== "function") return;
+  if (!p.querySelector(":scope > .goods-slot.is-top")) {
+    const top = document.createElement("div");
+    top.className = "goods-slot is-top";
+    top.innerHTML = goodsBannerHtml("top");
+    p.insertBefore(top, p.firstChild);
+  }
+  if (!p.querySelector(":scope > .goods-slot.is-bottom")) {
+    const bot = document.createElement("div");
+    bot.className = "goods-slot is-bottom";
+    bot.innerHTML = goodsBannerHtml("bottom");
+    p.appendChild(bot);
+  }
+}
+
 /* 입력 중인 글자·커서·스크롤을 잃지 않게 그리고, 필요할 때만 맨 아래로 내린다 */
 function fcRender(opts) {
   const root = document.getElementById("fc-root");
   if (!root) return;
+  fcEnsureGoods();
   const oldInput = document.getElementById("fc-input");
   const oldList = document.getElementById("fc-list");
   const keep = oldInput ? {
@@ -7071,6 +7092,7 @@ function fcStopPoll() {
 /* 탭을 옮길 때: 팬채팅이 보일 때만 불러오고 폴링한다 */
 function fcOnTab(tab) {
   if (tab === "fanchat") {
+    fcEnsureGoods();
     fcRender();
     if (fcSession()) { fcLoad(false); fcStartPoll(); }
   } else {
