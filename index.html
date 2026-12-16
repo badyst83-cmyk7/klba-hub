@@ -7866,9 +7866,12 @@ function adminSave(uid) {
         try { fcRender(); } catch (e) {}
       }
       _adminMsg = nick + " 님을 " + newRole + (savedTeam ? " · " + fcTeamLabel(savedTeam) : "") + "(으)로 바꿨어요." + (self ? " 내 정보가 바로 바뀌었어요." : "");
-      adminLoad();
       if (self && !adminIsRole(_adminActorRole)) {
+        /* 본인이 관리자 등급에서 내려오면 목록을 다시 부르면 403 이 되므로 안내만 보여 주고 닫는다 */
+        adminRender();
         setTimeout(function () { adminClose(); }, 1700);
+      } else {
+        adminLoad();
       }
       return;
     }
