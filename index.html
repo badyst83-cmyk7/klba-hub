@@ -3093,10 +3093,10 @@
     border: 1px solid var(--line);
     border-radius: 16px;
     background:
-      radial-gradient(140% 170% at 100% 0%, #e6faf5 0%, rgba(255, 255, 255, 0) 58%),
-      radial-gradient(120% 150% at 0% 100%, #eef4fd 0%, rgba(255, 255, 255, 0) 60%),
+      radial-gradient(140% 170% at 100% 0%, #fdeeee 0%, rgba(255, 255, 255, 0) 58%),
+      radial-gradient(120% 150% at 0% 100%, #eef7f4 0%, rgba(255, 255, 255, 0) 60%),
       #ffffff;
-    box-shadow: 0 16px 36px -30px rgba(37, 99, 235, 0.6);
+    box-shadow: 0 16px 36px -30px rgba(185, 28, 28, 0.55);
     overflow: hidden;
   }
   .sb-top {
@@ -3110,7 +3110,7 @@
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 4px;
-    background: linear-gradient(180deg, #2563eb 0%, #0d9488 55%, #ec4899 100%);
+    background: linear-gradient(180deg, #dc2626 0%, #b91c1c 46%, #0f766e 100%);
   }
   .sb-badge {
     display: inline-flex;
@@ -3159,6 +3159,61 @@
     transition: border-color .16s ease, background .16s ease;
   }
   .sb-cta:hover { border-color: var(--blue); background: var(--blue-tint); }
+  /* 🎄 공연 홍보용 스폰서 자리 — 예매 링크가 CTA 로 들어간다 */
+  a.sb-cta {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    border-color: #f0c6c6;
+    background: linear-gradient(135deg, #fff4f4 0%, #ffffff 100%);
+    color: #b91c1c;
+  }
+  a.sb-cta:hover { border-color: #dc2626; background: #fef2f2; }
+  .sb-foot { margin-top: 11px; }
+  .sb-poster-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    text-decoration: none;
+    padding: 7px 9px 7px 7px;
+    border: 1px solid #f2dede;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #fff8f8 0%, #ffffff 70%);
+  }
+  .sb-poster-link:active { transform: scale(0.996); }
+  .sb-poster {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ecd5d5;
+    box-shadow: 0 8px 16px -10px rgba(185, 28, 28, 0.7);
+  }
+  .sb-poster-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .sb-poster-txt b { font-size: 12px; font-weight: 900; color: #b91c1c; letter-spacing: -0.02em; }
+  .sb-poster-txt span {
+    font-size: 10.5px; font-weight: 700; color: #8b6b6b;
+    letter-spacing: -0.01em; word-break: keep-all;
+  }
+  .sb-poster-when { color: #a18686 !important; }
+  .sb-foot-end { margin-top: 7px; display: flex; justify-content: flex-end; }
+  .sb-inquiry {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border: 1px solid #e2e8f2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #5b6b83;
+    font-size: 10.5px;
+    font-weight: 800;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sb-inquiry:active { background: #f1f5fb; }
   @media (max-width: 420px) {
     .sponsor-banner { padding: 13px 14px 14px 17px; }
     .sb-top { flex-wrap: wrap; gap: 6px 8px; }
@@ -3456,53 +3511,28 @@
     background: linear-gradient(90deg, #2563eb 0%, #0d9488 55%, #ec4899 100%);
     transition: width .24s linear;
   }
+  /* 🎄 공연 포스터 무대 — 포스터 원본 비율(640×905) 그대로, 잘리지 않게 크게 */
   .ad60-stage {
     position: relative;
     margin-top: 12px;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 640 / 905;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid #16233a;
     background:
-      radial-gradient(90% 120% at 22% 12%, rgba(37, 99, 235, 0.42) 0%, rgba(10, 16, 28, 0) 60%),
-      radial-gradient(90% 120% at 82% 88%, rgba(13, 148, 136, 0.40) 0%, rgba(10, 16, 28, 0) 62%),
-      radial-gradient(70% 90% at 60% 40%, rgba(236, 72, 153, 0.20) 0%, rgba(10, 16, 28, 0) 66%),
+      radial-gradient(95% 62% at 50% 0%, rgba(185, 28, 28, 0.46) 0%, rgba(10, 16, 28, 0) 62%),
+      radial-gradient(95% 62% at 50% 100%, rgba(6, 78, 59, 0.50) 0%, rgba(10, 16, 28, 0) 64%),
       #070c16;
-  }
-  .ad60-stage::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(7, 12, 22, 0.12) 0%, rgba(7, 12, 22, 0) 36%, rgba(7, 12, 22, 0.82) 100%);
-    pointer-events: none;
-  }
-  .ad60-stage::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(255, 255, 255, 0) 1px 3px);
-    pointer-events: none;
+    box-shadow: 0 20px 44px -26px rgba(9, 14, 24, 0.95);
   }
   .ad60-art {
     position: absolute;
-    left: 50%; top: 50%;
-    width: 48%;
-    max-height: 44%;
-    transform: translate(-50%, -74%);
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    mix-blend-mode: screen;
-    opacity: 0.92;
-  }
-  .ad60-stage-top {
-    position: absolute;
-    left: 10px; top: 9px; right: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #cfe0f8;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-    z-index: 2;
+    object-position: center;
   }
   .ad60-chip {
     padding: 2px 6px;
@@ -3514,42 +3544,58 @@
     letter-spacing: 0.1em;
     flex: 0 0 auto;
   }
-  .ad60-wave {
-    position: absolute;
-    left: 0; right: 0; bottom: 58px;
-    height: 14px;
+  /* 포스터 아래 제목·일시 — 사진을 가리지 않고 아래에 쓴다 */
+  .ad60-cap-row { margin-top: 10px; }
+  .ad60-cap-title {
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 2.5px;
-    opacity: 0.32;
-    z-index: 2;
-  }
-  .ad60-wave i {
-    display: block;
-    width: 3px;
-    height: 30%;
-    border-radius: 2px;
-    background: linear-gradient(180deg, #7fe3d3 0%, #2563eb 100%);
-    animation: ad60wave 820ms ease-in-out infinite alternate;
-  }
-  @keyframes ad60wave { from { height: 14%; } to { height: 100%; } }
-  .ad60-stage-bot {
-    position: absolute;
-    left: 10px; right: 10px; bottom: 9px;
-    text-align: center;
-    color: #ffffff;
-    z-index: 2;
-  }
-  .ad60-sp-track { font-size: 9.5px; font-weight: 800; color: #9fc6ff; letter-spacing: -0.01em; word-break: keep-all; }
-  .ad60-sp-name {
-    margin-top: 2px;
+    align-items: center;
+    gap: 6px;
     font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    word-break: keep-all;
   }
-  .ad60-sp-sub { margin-top: 1px; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: #7fe3d3; }
+  .ad60-cap-sub {
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #7b8aa3;
+    word-break: keep-all;
+  }
+  .ad60-cap-track {
+    margin-top: 3px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #2563eb;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  .ad60-cap-track:empty { display: none; }
+  /* 노트북·태블릿처럼 세로가 짧은 넓은 창에서는 포스터 높이를 묶어 예매 버튼이 바로 보이게 */
+  @media (min-width: 520px) {
+    .ad60-stage { max-height: 54vh; }
+  }
+  /* 🎟️ 예매 바로가기 — 60초가 흐르는 동안에도 언제든 누를 수 있다 */
+  .ad60-ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    margin-top: 10px;
+    padding: 11px 12px 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 54%, #9f1239 100%);
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 16px 30px -16px rgba(185, 28, 28, 0.95);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ad60-ticket:active { transform: scale(0.994); }
+  .ad60-ticket-main { font-size: 14.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .ad60-ticket-meta { font-size: 10px; font-weight: 800; color: #ffd9d9; letter-spacing: -0.01em; }
   .ad60-acct {
     margin-top: 12px;
     padding: 12px 12px 11px;
@@ -4545,11 +4591,24 @@
   <div id="home-sponsor-slot">
     <section class="sponsor-banner" id="sponsor-banner" role="complementary" aria-label="스폰서 배너">
       <div class="sb-top">
-        <div class="sb-badge">SPONSORED</div>
-        <button class="sb-cta" type="button" id="sponsor-cta" onclick="adInquiryOpen()">광고 문의 · 단가 보기 →</button>
+        <div class="sb-badge">🎄 KLBA 공식 공연</div>
+        <a class="sb-cta" id="sponsor-cta" href="https://klba.co.kr/classes/9943" target="_blank" rel="noopener noreferrer">🎟️ 예매하기</a>
       </div>
-      <h2 class="sb-title">대구 로컬 합주실 · 악기점 · 공연장 스폰서 자리</h2>
-      <p class="sb-sub">월 스폰서 입점 및 광고 문의 · 홈 첫 화면에서 브랜드를 먼저 보여 주세요.</p>
+      <h2 class="sb-title">2026 KLBA RED CHRISTMAS — 12.20(일) 17:00 라이브홀 락왕</h2>
+      <p class="sb-sub">뮤움·써플러스·어드레스·갓진동·하즈·룬·레미디 7팀 연합 라이브 · 예매 20,000원</p>
+      <div class="sb-foot">
+        <a class="sb-poster-link" href="https://klba.co.kr/classes/9943" target="_blank" rel="noopener noreferrer">
+          <img class="sb-poster" src="media/n2053_0.jpg" alt="2026 KLBA RED CHRISTMAS 공연 포스터 — 2026년 12월 20일 일요일 17시 대구 라이브홀 락왕, 7팀 연합 라이브" loading="lazy">
+          <span class="sb-poster-txt">
+            <b>🎟️ 예매 바로가기 →</b>
+            <span>예매 20,000원 · 현매 30,000원</span>
+            <span class="sb-poster-when">12.20(일) 17:00 · 라이브홀 락왕</span>
+          </span>
+        </a>
+      </div>
+      <div class="sb-foot-end">
+        <button class="sb-inquiry" type="button" onclick="adInquiryOpen()">광고·후원 문의 →</button>
+      </div>
     </section>
   </div>
 
@@ -5162,15 +5221,18 @@
     </div>
 
     <div class="ad60-stage">
-      <div class="ad60-stage-top"><span class="ad60-chip">AD</span> <span id="ad60-stage-txt">KLBA 공식 스폰서 영상 · 룬 라이브 하이라이트</span></div>
-      <img class="ad60-art" src="media/team-01-rune.jpg" alt="RUNE 공연 하이라이트">
-      <div class="ad60-wave" aria-hidden="true"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.07s"></i><i style="animation-delay:-0.14s"></i><i style="animation-delay:-0.21s"></i><i style="animation-delay:-0.28s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.42s"></i><i style="animation-delay:-0.49s"></i><i style="animation-delay:-0.56s"></i><i style="animation-delay:-0.63s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-0.77s"></i><i style="animation-delay:-0.84s"></i><i style="animation-delay:-0.91s"></i><i style="animation-delay:-0.98s"></i><i style="animation-delay:-1.05s"></i><i style="animation-delay:-1.12s"></i><i style="animation-delay:-1.19s"></i></div>
-      <div class="ad60-stage-bot">
-        <div class="ad60-sp-track" id="ad60-track"></div>
-        <div class="ad60-sp-name">대구 로컬 뮤직 스폰서</div>
-        <div class="ad60-sp-sub">합주실 · 악기점 · 공연장 · DEMO · SPONSORED</div>
-      </div>
+      <img class="ad60-art" src="media/n2053_0.jpg" alt="2026 KLBA RED CHRISTMAS 공연 포스터 — 2026년 12월 20일 일요일 17시 대구 라이브홀 락왕, 7팀 연합 라이브">
     </div>
+    <div class="ad60-cap-row">
+      <div class="ad60-cap-title"><span class="ad60-chip">AD</span> <span id="ad60-stage-txt">2026 KLBA RED CHRISTMAS</span></div>
+      <div class="ad60-cap-sub">2026.12.20(일) 17:00 · 대구 라이브홀 락왕 · 7팀 연합 라이브</div>
+      <div class="ad60-cap-track" id="ad60-track"></div>
+    </div>
+    <!-- 🎟️ 예매 바로가기 — 카운트다운 중에도 언제든 예매 페이지로 나갈 수 있다 -->
+    <a class="ad60-ticket" href="https://klba.co.kr/classes/9943" target="_blank" rel="noopener noreferrer" aria-label="2026 KLBA RED CHRISTMAS 예매 페이지 열기">
+      <span class="ad60-ticket-main">🎟️ 예매 바로가기 →</span>
+      <span class="ad60-ticket-meta">예매 20,000원 · 현매 30,000원</span>
+    </a>
     
 
     <div class="ad60-acct">
@@ -8820,6 +8882,8 @@ function _freeSongsLabel() {
    · 위쪽에 60 → 0초 카운트다운과 60초 동안 차오르는 게이지 (모드별 문구는 AD60_MODES)
    · 60초 전에는 버튼이 비활성(스킵 불가) / 끝나면 파란 [🎉 60초 완료] 버튼 → ad60Finish()
    · 타이머는 남은 시간을 Date.now() 기준으로 계산해서 탭이 느려져도 60초가 정확하다
+   · 무대 그림은 2026 KLBA RED CHRISTMAS 공식 포스터(media/n2053_0.jpg, build_hub.py RED_CHRISTMAS)
+     아래 [🎟️ 예매 바로가기] 는 카운트다운과 상관없이 늘 살아 있는 <a> 링크다(외부 브라우저)
    ══════════════════════════════════════════════════════════════════════ */
 const AD_60S_SECONDS = 60;          // 유료 광고 길이(초)
 const AD_60S_TICK_MS = 250;         // 남은 시간·게이지 갱신 주기
@@ -8837,7 +8901,7 @@ const AD60_MODES = {
     badge: "로컬 밴드를 위한 60초 이야기",
     cap: "다음 곡부터는 무제한으로…",
     leftCap: "재생까지",
-    stage: "KLBA 공식 스폰서 영상 · 룬 라이브 하이라이트",
+    stage: "2026 KLBA RED CHRISTMAS",
     counting: (left) => "대구 로컬 밴드들이 계속 노래할 수 있도록 60초만 귀 기울여 주세요 (" + left + "초)",
     done: "🎉 60초 완료! 이제 제한 없이 계속 들려 드릴게요 🎵",
     note: "60초를 한 번만 함께해 주시면 이번 감상 동안은 곡 수 제한 없이 이어집니다 · 창을 닫으면 노래는 잠시 쉬어 갑니다",
@@ -8848,7 +8912,7 @@ const AD60_MODES = {
     badge: "🎁 랜덤 굿즈 뽑기 · 60초",
     cap: "행운의 뽑기까지…",
     leftCap: "결과까지",
-    stage: "KLBA 공식 스폰서 · 이어서 랜덤 굿즈 뽑기가 열립니다",
+    stage: "2026 KLBA RED CHRISTMAS",
     counting: (left) => "60초 광고가 끝나면 랜덤 굿즈 뽑기 결과가 바로 공개됩니다 (" + left + "초)",
     done: "🎉 60초 완료! 지금 바로 뽑기를 시작합니다…",
     note: "60초 광고가 끝나면 랜덤 굿즈 뽑기 결과가 바로 공개됩니다 · 창을 닫으면 뽑기는 열리지 않습니다",
