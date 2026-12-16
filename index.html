@@ -7449,8 +7449,10 @@ function authSubmit(e) {
     authSay("아이디는 영문 소문자·숫자로 3자 이상 입력해 주세요."); return;
   }
   const role = AUTH_ROLES.indexOf(_authRole) >= 0 ? _authRole : "일반";
-  const team = _authMode === "signup" ? authFieldValue("auth-team") : "";
-  const venue = _authMode === "signup" ? authFieldValue("auth-venue") : "";
+  const needTeam = _authMode === "signup" && authRoleNeedsTeam(role);
+  /* 팀 선택이 필요한 등급이 아니면 숨어 있는 셀렉트의 예전 값이 실리지 않게 빈 값으로 보낸다 */
+  const team = needTeam ? authFieldValue("auth-team") : "";
+  const venue = _authMode === "signup" && role === "공연장" ? authFieldValue("auth-venue") : "";
   const isSignup = _authMode === "signup";
   if (isSignup && authRoleNeedsTeam(role) && !team) {
     authSay(role + " 등급은 소속 팀을 골라 주세요. (KLBA 15팀 중 1팀)"); return;
