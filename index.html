@@ -6594,7 +6594,7 @@ const FC_API = "https://vn-studio-api.vercel.app";
 const FC_KEY = "klba_klba_account";
 let fcState = {
   messages: [], mineId: null, loaded: false, timer: null, flash: "", flashWarn: false,
-  error: "", offline: false, kakao: null, me: null, sending: false, booted: false
+  error: "", offline: false, netBlocked: false, kakao: null, me: null, sending: false, booted: false
 };
 
 function fcSession() {
@@ -6719,7 +6719,7 @@ function fcMine(m) {
 }
 
 function fcLockHtml() {
-  const embed = fcEmbedded();
+  const embed = fcEmbedded() || fcState.netBlocked;
   const kakaoNote = fcState.kakao === false
     ? "카카오 로그인은 지금 준비 중이에요 (디벨로퍼스 앱 키 등록 후 열립니다)"
     : (embed ? "피클 앱 안에서는 카카오 로그인 창이 열리지 않아요" : "카카오톡 계정으로 바로 시작할 수 있어요");
@@ -6794,7 +6794,7 @@ function fcChatHtml() {
       <div class="fc-head-main">
         <div class="fc-kicker">KLBA FAN CHAT<span class="fc-dot"></span></div>
         <h3 class="fc-title">💬 팬채팅</h3>
-        <p class="fc-sub">${fcEsc(myName ? myName + " · " + myRole + " 로 참여 중" : "15팀 팬과 함께하는 공용 채팅방")}</p>
+        <p class="fc-sub">${fcEsc(myName ? myName + " · " + myRole : "15팀 팬과 함께하는 공용 채팅방")}</p>
       </div>
       <button type="button" class="fc-out" onclick="fcLogout()">로그아웃</button>
     </div>
@@ -7024,7 +7024,7 @@ function fcInit() {
       if (note) note.textContent = r.data.kakao ? "카카오톡 계정으로 바로 시작" : "카카오 로그인은 디벨로퍼스 앱 키 등록 후 열립니다";
       if (!fcSession()) fcRender();
     }
-  }).catch(function () {});
+  }).catch(function () { fcState.netBlocked = true; if (!fcSession()) fcRender(); });
   if (fcSession()) { fcRefreshMe(); fcLoad(false); }
   if (viaKakao) setTimeout(function () { openTab("fanchat"); }, 60);
 }
