@@ -1113,6 +1113,7 @@
     body.is-logged-in .auth-nick { max-width: 46vw; }
     body.is-logged-in .auth-role { flex: 0 0 auto; padding: 2px 7px; }
     body.is-logged-in .auth-approve-btn { flex: 0 0 auto; padding: 4px 8px; }
+    body.is-logged-in .auth-admin-btn { flex: 0 0 auto; padding: 4px 8px; }
     body.is-logged-in .auth-out { flex: 0 0 auto; margin-left: auto; padding: 4px 9px; }
   }
   @media (max-width: 430px) {
@@ -4241,6 +4242,35 @@
   .auth-or::before, .auth-or::after {
     content: ""; flex: 1 1 auto; height: 1px; background: var(--line);
   }
+
+  /* ── 이사장·부이사장 전용 관리자 페이지 ── */
+  .auth-admin-btn {
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid #1d4ed8;
+    background: #eff6ff;
+    color: #1e40af;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .auth-admin-btn:hover { background: #bfdbfe; }
+  .ad-row { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .ad-sel {
+    flex: 1 1 110px; min-width: 0;
+    padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: var(--surface);
+    font-family: inherit; font-size: 12.5px; color: var(--ink);
+  }
+  .ad-self {
+    font-size: 9.5px; font-weight: 800; color: #1d4ed8;
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    border-radius: 999px; padding: 1px 6px;
+  }
+  .ad-note { margin-top: 8px; font-size: 11px; line-height: 1.5; color: #9a3412; }
+  .ap-role.ad-pres { color: #92400e; background: #fef3c7; border-color: #fde68a; }
 </style>
 </head>
 <body>
@@ -4850,7 +4880,7 @@
         <input id="auth-pass" type="password" placeholder="간단한 비밀번호" autocomplete="current-password">
       </label>
       <div class="auth-field" id="auth-role-field" style="display:none;">
-        <span>가입 등급 <em>이사장 승인 후 이용</em></span>
+        <span>가입 등급 <em>등급은 관리자가 바꿀 수 있어요</em></span>
         <div class="auth-role-pick" id="auth-role-pick"></div>
         <div class="auth-role-note" id="auth-role-note"></div>
       </div>
@@ -4867,8 +4897,8 @@
     </form>
     <div class="auth-or">또는</div>
     <button type="button" class="auth-kakao" onclick="fcKakao()">🟡 카카오로 1초 로그인</button>
-    <div class="auth-kakao-note" id="auth-kakao-note">카카오 로그인은 디벨로퍼스 앱 키 등록 후 열립니다</div>
-    <div class="auth-note">🔒 아이디·비밀번호는 KLBA 공용 서버(Supabase)에 저장돼 다른 기기에서도 이어져요. 연결이 막힌 피클 앱 안에서는 이 기기 저장소로 대신 동작합니다. 임원·부이사장·이사장 등급은 협회 사무국에서 발급해요.</div>
+    <div class="auth-kakao-note" id="auth-kakao-note">카카오톡 계정으로 바로 시작</div>
+    <div class="auth-note">🔒 아이디·비밀번호는 KLBA 공용 서버(Supabase)에 저장돼 다른 기기에서도 이어져요. 연결이 막힌 피클 앱 안에서는 이 기기 저장소로 대신 동작합니다. 이사장·부이사장은 각 1명만 가입할 수 있고, 이미 가입돼 있으면 등급 목록에서 사라져요.</div>
   </div>
 </div>
 
@@ -4948,6 +4978,21 @@
     </div>
     <div id="ap-msg" class="auth-msg"></div>
     <div id="ap-list"></div>
+  </div>
+</div>
+
+<div id="admin-modal" style="display:none; position:fixed; inset:0; z-index:138; background:rgba(17,17,21,0.34); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:18px;" onclick="if(event.target===this)adminClose()">
+  <div style="width:100%; max-width:440px; max-height:88vh; overflow-y:auto; background:var(--surface); border:1px solid #d6dde8; border-radius:20px; padding:22px 20px 18px; box-shadow:0 26px 70px rgba(17,17,21,0.22);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px;">
+      <div>
+        <div style="font-size:10px; font-weight:800; letter-spacing:0.22em; text-transform:uppercase; color:#1d4ed8;">ADMIN · 이사장 · 부이사장</div>
+        <div style="font-size:17px; font-weight:800; letter-spacing:-0.02em; color:#1b2432; margin-top:6px;">🛡️ 관리자 페이지</div>
+        <div style="font-size:11.5px; color:#6b7280; margin-top:4px; line-height:1.5;">전체 회원 목록을 보고 등급을 바꿀 수 있어요. 이사장·부이사장은 각 1명만 있을 수 있어요.</div>
+      </div>
+      <button type="button" onclick="adminClose()" aria-label="닫기" style="border:1px solid #c3cddd; background:var(--surface); color:#1b2432; width:30px; height:30px; border-radius:50%; font-size:13px; cursor:pointer; line-height:1;">✕</button>
+    </div>
+    <div id="admin-msg" class="auth-msg"></div>
+    <div id="admin-list"></div>
   </div>
 </div>
 
@@ -6594,8 +6639,24 @@ const FC_API = "https://vn-studio-api.vercel.app";
 const FC_KEY = "klba_klba_account";
 let fcState = {
   messages: [], mineId: null, loaded: false, timer: null, flash: "", flashWarn: false,
-  error: "", offline: false, netBlocked: false, kakao: null, me: null, sending: false, booted: false
+  error: "", offline: false, netBlocked: false, kakao: null, me: null, sending: false, booted: false,
+  signupRoles: null, takenRoles: null
 };
+
+/* 서버 설정(/api/klba/config): 카카오 로그인 가능 여부와 지금 가입할 수 있는 등급 */
+function fcConfig() {
+  return fcHttp("/api/klba/config", { auth: false, timeout: 5000 }).then(function (r) {
+    if (r.status !== 200 || !r.data || !r.data.ok) return null;
+    const d = r.data;
+    if (typeof d.kakao !== "undefined") fcState.kakao = !!d.kakao;
+    if (Array.isArray(d.taken_roles)) fcState.takenRoles = d.taken_roles;
+    if (Array.isArray(d.available_signup_roles)) fcState.signupRoles = d.available_signup_roles;
+    const note = document.getElementById("auth-kakao-note");
+    if (note) note.textContent = d.kakao ? "카카오톡 계정으로 바로 시작" : "지금은 카카오 로그인을 사용할 수 없어요. 아이디로 로그인해 주세요.";
+    if (!fcSession()) fcRender();
+    return d;
+  });
+}
 
 function fcSession() {
   try {
@@ -6687,13 +6748,13 @@ function fcInitial(name) {
 function fcRoleText(role, team) {
   if (role === "이사장") return "협회장";
   if (role === "부이사장") return "부이사장";
-  if (role === "임원") return "운영진";
+  if (role === "임원" || role === "사외이사" || role === "고문") return "운영진";
   if (role === "팀리더") return team ? team + " 리더" : "팀리더";
   if (role === "공연장") return team || "공연장";
   return team ? team + " 팬" : "팬";
 }
 function fcRoleClass(role) {
-  if (role === "이사장" || role === "부이사장" || role === "임원") return "pres";
+  if (role === "이사장" || role === "부이사장" || role === "임원" || role === "사외이사" || role === "고문") return "pres";
   if (role === "팀리더" || role === "공연장") return "team";
   return "";
 }
@@ -6720,9 +6781,9 @@ function fcMine(m) {
 
 function fcLockHtml() {
   const embed = fcEmbedded() || fcState.netBlocked;
-  const kakaoNote = fcState.kakao === false
-    ? "카카오 로그인은 지금 준비 중이에요 (디벨로퍼스 앱 키 등록 후 열립니다)"
-    : (embed ? "피클 앱 안에서는 카카오 로그인 창이 열리지 않아요" : "카카오톡 계정으로 바로 시작할 수 있어요");
+  const kakaoNote = embed
+    ? "피클 앱 안에서는 카카오 로그인 창이 열리지 않아요"
+    : (fcState.kakao === false ? "지금은 카카오 로그인을 사용할 수 없어요. 아이디로 로그인해 주세요." : "카카오톡 계정으로 바로 시작할 수 있어요");
   const footNote = embed
     ? "지금은 피클 앱(미니앱) 안이라 공용 서버에 연결할 수 없어요. 채팅은 크롬에서 <b>is.gd/klbahub</b> 로 열면 참여할 수 있어요."
     : "아이디·비밀번호는 KLBA 공용 서버에 안전하게 저장되고, 다른 기기에서도 같은 계정으로 이어집니다.";
@@ -6891,10 +6952,19 @@ function fcRefreshMe() {
   const s = fcSession();
   if (!s) return Promise.resolve();
   return fcHttp("/api/klba/auth/me").then(function (r) {
-    if (r.status === 401) { fcSetSession(null); fcRender(); return; }
+    if (r.status === 401) {
+      fcSetSession(null);
+      try { if (typeof authSetUser === "function") authSetUser(null); } catch (e) {}
+      try { if (typeof renderAuthBar === "function") renderAuthBar(); } catch (e) {}
+      fcRender();
+      return;
+    }
     if (r.status === 200 && r.data.user) {
       fcState.me = r.data.user;
       fcSetSession(s.token, r.data.user);
+      /* 서버에서 바뀐 등급을 이 기기 계정과 상단 바에 바로 반영한다 */
+      try { if (typeof authServerSync === "function") authServerSync(r.data.user); } catch (e) {}
+      try { if (typeof renderAuthBar === "function") renderAuthBar(); } catch (e) {}
       fcRender();
     }
   }).catch(function () {});
@@ -6959,10 +7029,10 @@ function fcKakao() {
     fcFlash("피클 앱 안에서는 카카오 로그인 창이 열리지 않아요. 크롬에서 is.gd/klbahub 로 열면 카카오 1초 로그인이 됩니다.", true);
     return;
   }
-  fcHttp("/api/klba/config", { auth: false, timeout: 5000 }).then(function (r) {
-    if (r.data && r.data.kakao) { location.href = FC_API + "/api/klba/kakao/start"; return; }
+  fcConfig().then(function (d) {
+    if (d && d.kakao) { location.href = FC_API + "/api/klba/kakao/start"; return; }
     fcState.kakao = false;
-    fcFlash("카카오 로그인은 지금 준비 중이에요. 아이디로 로그인하거나 회원가입해 주세요.", true);
+    fcFlash("지금은 카카오 로그인을 사용할 수 없어요. 아이디로 로그인하거나 회원가입해 주세요.", true);
   }).catch(function () {
     fcFlash("서버에 연결할 수 없어 카카오 로그인을 시작하지 못했어요.", true);
   });
@@ -7020,14 +7090,7 @@ function fcHandleHash() {
 function fcInit() {
   const viaKakao = fcHandleHash();
   fcRender();
-  fcHttp("/api/klba/config", { auth: false, timeout: 5000 }).then(function (r) {
-    if (r.data && typeof r.data.kakao !== "undefined") {
-      fcState.kakao = !!r.data.kakao;
-      const note = document.getElementById("auth-kakao-note");
-      if (note) note.textContent = r.data.kakao ? "카카오톡 계정으로 바로 시작" : "카카오 로그인은 디벨로퍼스 앱 키 등록 후 열립니다";
-      if (!fcSession()) fcRender();
-    }
-  }).catch(function () { fcState.netBlocked = true; if (!fcSession()) fcRender(); });
+  fcConfig().catch(function () { fcState.netBlocked = true; if (!fcSession()) fcRender(); });
   if (fcSession()) { fcRefreshMe(); fcLoad(false); }
   if (viaKakao) setTimeout(function () { openTab("fanchat"); }, 60);
 }
@@ -7035,14 +7098,19 @@ function fcInit() {
 /* ── 회원가입 · 로그인 (localStorage) · 등급별 승인 · 회원/비회원 댓글 ── */
 const AUTH_SESSION_KEY = "klba_auth_user";
 const AUTH_USERS_PREFIX = "klba_users_";
-const AUTH_ROLES = ["일반", "임원", "팀리더", "공연장", "부이사장", "이사장"];
+const AUTH_ROLES = ["일반", "팀리더", "공연장", "임원", "사외이사", "고문", "부이사장", "이사장"];
+const AUTH_SIGNUP_BASE = ["일반", "팀리더", "공연장", "임원", "사외이사", "고문"];
+const AUTH_ONE_SEAT_ROLES = ["부이사장", "이사장"];
+const AUTH_ADMIN_ROLES = ["이사장", "부이사장"];
 const AUTH_ROLE_DESC = {
   "일반": "가입 즉시 승인돼요. 바로 로그인할 수 있어요.",
-  "임원": "가입 후 이사장 승인이 필요해요. 승인되면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
-  "팀리더": "소속 팀을 고르면 이사장 승인 후 그 팀 홍보만 작성·수정할 수 있어요.",
-  "공연장": "공연장을 고르면 이사장 승인 후 그 공연장 홍보 자리만 작성·수정할 수 있어요.",
-  "부이사장": "가입 후 이사장 승인이 필요해요. 승인되면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
-  "이사장": "협회 이사장 전용 계정이에요. 승인 관리 권한이 열리고, 최초 1계정만 가입할 수 있어요."
+  "임원": "가입 즉시 이용할 수 있어요. 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "팀리더": "소속 팀을 고르면 그 팀 홍보만 작성·수정할 수 있어요.",
+  "공연장": "공연장을 고르면 그 공연장 홍보 자리만 작성·수정할 수 있어요.",
+  "사외이사": "임원과 같은 권한이에요. 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "고문": "임원과 같은 권한이에요. 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "부이사장": "부이사장 전용 계정이에요. 관리자 페이지에서 회원 등급을 바꿀 수 있고, 1명만 가입할 수 있어요.",
+  "이사장": "협회 이사장 전용 계정이에요. 관리자 페이지에서 회원 등급을 바꿀 수 있고, 1명만 가입할 수 있어요."
 };
 let _authMode = "login";
 let _authRole = "일반";
@@ -7112,9 +7180,9 @@ function authPendingUsers() {
 }
 function authPendingCount() { return authPendingUsers().length; }
 function authIsPresident(acct) { return !!acct && authRoleOf(acct) === "이사장"; }
+function authIsAdmin(acct) { return !!acct && AUTH_ADMIN_ROLES.indexOf(authRoleOf(acct)) >= 0; }
 
 /* 이사장·부이사장은 각 1명 정원 — 거절된 계정은 자리를 비운 것으로 본다 */
-const AUTH_ONE_SEAT_ROLES = ["부이사장", "이사장"];
 function authRoleTaken(role) {
   if (AUTH_ONE_SEAT_ROLES.indexOf(role) < 0) return false;
   return authAllAccounts().some(function (a) {
@@ -7156,6 +7224,9 @@ function renderAuthBar() {
       const vname = me.venueName || ((DATA.venues || []).find(function (x) { return x.slug === me.venue; }) || {}).name || "";
       if (vname) html += `<span class="auth-venue" title="소속 공연장 · ${esc(vname)}">${esc(vname)}</span>`;
     }
+    if (role === "이사장" || role === "부이사장") {
+      html += `<button class="auth-admin-btn" type="button" onclick="adminOpen()" title="관리자 페이지 · 회원 등급 관리">🛡️<span class="ad-label"> 관리자</span></button>`;
+    }
     if (role === "이사장") {
       html += `<button class="auth-approve-btn" type="button" onclick="approveOpen()" title="가입 승인 관리${pend ? " · 대기 " + pend + "명" : ""}">👑<span class="ap-label"> 승인관리</span>${pend ? "(" + pend + ")" : ""}</button>`;
     }
@@ -7191,17 +7262,37 @@ function authSetRole(role) {
   if (venueField) venueField.classList.toggle("on", _authMode === "signup" && _authRole === "공연장");
 }
 
-/* 정원이 찬 등급은 목록에서 감춥니다. 열 때마다 다시 그려 승인 상황 변화를 반영합니다. */
+/* 서버가 알려 준 가입 가능 등급(기본 6개 + 자리가 빈 단일 정원 등급)을 돌려준다.
+   서버 설정을 아직 못 받았을 때는 기본 등급과 이 기기 기준 빈 단일 등급만 보여 준다. */
+function authSignupRoles() {
+  const base = (typeof AUTH_SIGNUP_BASE !== "undefined") ? AUTH_SIGNUP_BASE.slice() : AUTH_ROLES.slice();
+  try {
+    if (typeof fcState !== "undefined" && fcState && Array.isArray(fcState.signupRoles)) {
+      return fcState.signupRoles.slice();
+    }
+  } catch (e) {}
+  return base.concat(AUTH_ONE_SEAT_ROLES.filter(function (r) { return !authRoleTaken(r); }));
+}
+
+/* 정원이 찬 등급은 목록에서 감춥니다. 열 때마다 서버의 최신 설정으로 다시 그려 점유 변화를 반영합니다. */
 function authBuildRolePicker() {
   const box = document.getElementById("auth-role-pick");
   if (!box) return;
-  const open = AUTH_ROLES.filter(function (r) { return !authRoleTaken(r); });
+  const allowed = typeof AUTH_ROLES !== "undefined" ? AUTH_ROLES : null;
+  const open = authSignupRoles().filter(function (r) { return !allowed || allowed.indexOf(r) >= 0; });
   if (open.indexOf(_authRole) < 0) _authRole = "일반";
   box.innerHTML = open.map(function (r) {
     return `<button type="button" data-role="${r}" onclick="authSetRole('${r}')">${r}</button>`;
   }).join("");
   box.dataset.built = "1";
   authSetRole(_authRole);
+}
+
+function authRefreshSignupRoles() {
+  if (typeof fcConfig !== "function") return;
+  try {
+    fcConfig().then(function () { authBuildRolePicker(); }, function () {});
+  } catch (e) {}
 }
 
 function authBuildTeams() {
@@ -7246,7 +7337,7 @@ function authMode(mode) {
   if (teamField) teamField.classList.toggle("on", isSignup && _authRole === "팀리더");
   const venueField = document.getElementById("auth-venue-field");
   if (venueField) venueField.classList.toggle("on", isSignup && _authRole === "공연장");
-  if (isSignup) authBuildRolePicker();
+  if (isSignup) { authBuildRolePicker(); authRefreshSignupRoles(); }
   authSay("", false);
 }
 
@@ -7346,6 +7437,17 @@ function authSubmit(e) {
       return;
     }
     if (r.status === 409) {
+      if (r.data && r.data.role_taken) {
+        authSay((r.data && r.data.error) || "이미 등록된 등급이에요.", false);
+        try {
+          if (r.data && Array.isArray(r.data.taken_roles) && typeof fcState !== "undefined") {
+            fcState.takenRoles = r.data.taken_roles;
+            fcState.signupRoles = null;   /* 서버 설정을 다시 받아 정확히 그린다 */
+          }
+        } catch (e) {}
+        authRefreshSignupRoles();
+        return;
+      }
       authSay((r.data && r.data.error) || "이미 사용 중인 아이디예요. 로그인해 주세요.");
       authMode("login");
       return;
@@ -7557,6 +7659,171 @@ function approveAct(id, ok) {
   }
 }
 
+/* ── 이사장·부이사장 전용: 관리자 페이지(회원 목록 · 등급 수정) ─────────── */
+let _adminUsers = [];
+let _adminActorRole = "";
+let _adminMeId = null;
+let _adminMsg = "";
+let _adminBusy = false;
+
+function adminIsRole(role) { return AUTH_ADMIN_ROLES.indexOf(role) >= 0; }
+function adminRoleTakenBy(role, uid) {
+  return _adminUsers.some(function (x) {
+    return String(x.id) !== String(uid) && (x.role || "일반") === role;
+  });
+}
+
+function adminOpen() {
+  const me = authMe();
+  if (!adminIsRole(authRoleOf(me))) return;
+  _adminMsg = "";
+  _adminUsers = [];
+  _adminBusy = false;
+  _adminActorRole = authRoleOf(me);
+  _adminMeId = me.klbaUid || null;
+  const m = document.getElementById("admin-modal");
+  if (m) m.style.display = "flex";
+  adminLoad();
+}
+
+function adminClose() {
+  const m = document.getElementById("admin-modal");
+  if (m) m.style.display = "none";
+  _adminMsg = "";
+}
+
+function adminLoad() {
+  _adminBusy = true;
+  adminRender();
+  fcHttp("/api/klba/admin/users").then(function (r) {
+    _adminBusy = false;
+    if (r.status === 401 || r.status === 403) {
+      _adminMsg = (r.data && r.data.error) || "관리자 권한이 없어요.";
+      _adminUsers = [];
+      adminRender();
+      setTimeout(adminClose, 1500);
+      return;
+    }
+    if (r.status !== 200 || !r.data || !r.data.ok) {
+      _adminMsg = (r.data && r.data.error) || "회원 목록을 불러오지 못했어요.";
+      adminRender();
+      return;
+    }
+    _adminUsers = r.data.users || [];
+    _adminMeId = r.data.me;
+    _adminActorRole = r.data.actor_role || _adminActorRole;
+    adminRender();
+  }).catch(function () {
+    _adminBusy = false;
+    _adminMsg = "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.";
+    adminRender();
+  });
+}
+
+/* 서버 규칙과 같은 등급 선택지를 만든다(서버가 최종 검증한다) */
+function adminOptionsFor(u) {
+  const actor = _adminActorRole;
+  const targetRole = u.role || "일반";
+  const isSelf = String(u.id) === String(_adminMeId);
+  const lower = AUTH_SIGNUP_BASE.slice();
+  if (actor === "이사장") {
+    if (targetRole === "이사장" && !isSelf) return null;
+    return lower.concat(["부이사장"]);
+  }
+  if (actor === "부이사장") {
+    if (isSelf) return lower.slice();
+    if (targetRole === "이사장" || targetRole === "부이사장") return null;
+    return lower.slice();
+  }
+  return null;
+}
+
+function adminRender() {
+  const box = document.getElementById("admin-list");
+  const msg = document.getElementById("admin-msg");
+  if (msg) {
+    msg.textContent = _adminMsg || "";
+    msg.classList.toggle("ok", _adminMsg.indexOf("바꿨어요") >= 0);
+  }
+  if (!box) return;
+  if (_adminBusy && !_adminUsers.length) { box.innerHTML = `<div class="ap-empty">회원 목록을 불러오는 중…</div>`; return; }
+  if (!_adminUsers.length) { box.innerHTML = `<div class="ap-empty">표시할 회원이 없어요.</div>`; return; }
+  const meId = String(_adminMeId);
+  box.innerHTML = _adminUsers.map(function (u) {
+    const role = u.role || "일반";
+    const isSelf = String(u.id) === meId;
+    const opts = adminOptionsFor(u);
+    const bits = [];
+    if (u.login_id) bits.push("@" + fcEsc(u.login_id));
+    if (u.provider && u.provider !== "local") bits.push(fcEsc(u.provider));
+    if (u.team) bits.push("팀 " + fcEsc(u.team));
+    if (u.venue) bits.push("공연장 " + fcEsc(u.venue));
+    if (u.created_at) bits.push(fcEsc(String(u.created_at).slice(0, 10)) + " 가입");
+    let control = "";
+    if (!opts) {
+      control = `<div class="ad-note">부이사장은 이사장·부이사장의 등급을 바꿀 수 없어요.</div>`;
+    } else {
+      const list = opts.filter(function (r) {
+        return !(r === "부이사장" && role !== "부이사장" && adminRoleTakenBy("부이사장", u.id));
+      });
+      if (list.indexOf(role) < 0) list.unshift(role);
+      control = `<div class="ad-row">
+          <select id="ad-sel-${Number(u.id)}" class="ad-sel" aria-label="${fcEsc(u.nickname || "회원")} 등급 선택"${_adminBusy ? " disabled" : ""}>
+            ${list.map(function (r) { return `<option value="${fcEsc(r)}"${r === role ? " selected" : ""}>${fcEsc(r)}</option>`; }).join("")}
+          </select>
+          <button class="tp-btn primary" type="button" onclick="adminSave(${Number(u.id)})"${_adminBusy ? " disabled" : ""}>등급 변경</button>
+        </div>`;
+    }
+    return `<div class="ap-item">
+        <div class="ap-who">${fcEsc(u.nickname || u.login_id || "회원")}<span class="ap-role${role === "이사장" ? " ad-pres" : ""}">${fcEsc(role)}</span>${isSelf ? '<span class="ad-self">나</span>' : ""}</div>
+        <div class="ap-meta">${bits.join(" · ")}</div>
+        ${control}
+      </div>`;
+  }).join("");
+}
+
+function adminSave(uid) {
+  const sel = document.getElementById("ad-sel-" + uid);
+  if (!sel) return;
+  const newRole = sel.value;
+  const target = _adminUsers.find(function (u) { return String(u.id) === String(uid); });
+  if (!target) return;
+  if (newRole === (target.role || "일반")) { _adminMsg = "이미 같은 등급이에요."; adminRender(); return; }
+  _adminMsg = "";
+  _adminBusy = true;
+  adminRender();
+  fcHttp("/api/klba/admin/users/role", { method: "POST", body: { user_id: Number(uid), role: newRole } }).then(function (r) {
+    _adminBusy = false;
+    if (r.status === 200 && r.data && r.data.ok) {
+      const self = String(uid) === String(_adminMeId);
+      const nick = (r.data.user && r.data.user.nickname) || target.nickname || "회원";
+      if (self && r.data.token && r.data.user) {
+        /* 본인 등급 변경 → 새 토큰으로 세션을 바꾸고 상단 바·팬채팅을 바로 갱신 */
+        fcSetSession(r.data.token, r.data.user);
+        fcState.me = r.data.user;
+        try { authServerSync(r.data.user); } catch (e) {}
+        _adminActorRole = r.data.user.role || newRole;
+        _adminMeId = r.data.user.id;
+        try { renderAuthBar(); } catch (e) {}
+        try { fcRender(); } catch (e) {}
+      }
+      _adminMsg = nick + " 님 등급을 " + newRole + "(으)로 바꿨어요." + (self ? " 내 등급이 바로 바뀌었어요." : "");
+      adminLoad();
+      if (self && !adminIsRole(_adminActorRole)) {
+        setTimeout(function () { adminClose(); }, 1700);
+      }
+      return;
+    }
+    if (r.status === 401) _adminMsg = "세션이 끝났어요. 다시 로그인해 주세요.";
+    else _adminMsg = (r.data && r.data.error) || "등급을 바꾸지 못했어요.";
+    adminRender();
+  }).catch(function () {
+    _adminBusy = false;
+    _adminMsg = "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.";
+    adminRender();
+  });
+}
+
 /* ── 15팀 게시판: 팀 고정 홍보 (사진 · 영상 · 글 · 등급별 권한) ───────── */
 const TEAM_PROMO_PREFIX = "klba_team_promo_";
 const TEAM_PROMO_COLLAPSE_KEY = "klba_promo_collapsed";
@@ -7586,7 +7853,7 @@ function promoCanEdit(teamName) {
   const me = authMe();
   if (!me || !authIsApproved(me)) return false;
   const role = authRoleOf(me);
-  if (role === "임원" || role === "부이사장" || role === "이사장") return true;
+  if (role === "임원" || role === "사외이사" || role === "고문" || role === "부이사장" || role === "이사장") return true;
   if (role === "팀리더") return !!me.team && me.team === teamName;
   return false;
 }
@@ -7660,7 +7927,7 @@ function renderTeamPromo() {
     if (!me) hint += " 로그인하면 등급에 따라 이 자리에 팀 홍보를 올릴 수 있어요.";
     else if (canEdit) hint += " [✏️ 팀 홍보 작성]으로 사진·영상·글을 올려 보세요.";
     else if (authRoleOf(me) === "팀리더") hint += " 이 팀의 팀리더만 작성할 수 있어요.";
-    else hint += " 팀리더·임원·부이사장·이사장만 작성할 수 있어요.";
+    else hint += " 팀리더·임원·사외이사·고문·부이사장·이사장만 작성할 수 있어요.";
     body += `<div class="tp-empty">${esc(hint)}</div>`;
   }
 
@@ -7984,7 +8251,7 @@ function venuePromoCanEdit(slug) {
   const me = authMe();
   if (!me || !authIsApproved(me)) return false;
   const role = authRoleOf(me);
-  if (role === "임원" || role === "부이사장" || role === "이사장") return true;
+  if (role === "임원" || role === "사외이사" || role === "고문" || role === "부이사장" || role === "이사장") return true;
   if (role === "공연장") return !!(me.venue && me.venue === slug);
   return false;
 }
@@ -8026,7 +8293,7 @@ function renderVenuePromo() {
     if (!me) hint += " 로그인하면 이 자리에 공연장 소식을 올릴 수 있어요.";
     else if (canEdit) hint += " [✏️ 공연장 홍보 작성]으로 사진·영상·글을 올려 보세요.";
     else if (authRoleOf(me) === "공연장") hint += " 이 공연장 계정만 작성할 수 있어요.";
-    else hint += " 공연장 계정·임원·부이사장·이사장만 작성할 수 있어요.";
+    else hint += " 공연장 계정·임원·사외이사·고문·부이사장·이사장만 작성할 수 있어요.";
     body += `<div class="tp-empty">${esc(hint)}</div>`;
   }
   box.innerHTML = `
