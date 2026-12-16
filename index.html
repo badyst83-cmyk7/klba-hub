@@ -7358,6 +7358,13 @@ function authSubmit(e) {
     authBusy(false);
     authSay("공용 서버에 연결할 수 없어 이 기기 계정으로 진행했어요. 팬채팅은 크롬(is.gd/klbahub)에서 참여할 수 있어요.", true);
     authSubmitLocal(e);
+    /* 팬채팅 잠금 화면에도 같은 이유를 남긴다(미니앱 안에서 가입한 경우) */
+    try {
+      fcState.netBlocked = true;
+      fcState.flash = "이 기기 계정으로 가입·로그인했어요. 공용 팬채팅은 크롬에서 is.gd/klbahub 로 열어 회원가입·로그인하면 참여할 수 있어요.";
+      fcState.flashWarn = true;
+      if (typeof fcRender === "function") fcRender();
+    } catch (er) {}
   });
 }
 
