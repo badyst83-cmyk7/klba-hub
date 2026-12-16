@@ -1112,6 +1112,7 @@
     }
     body.is-logged-in .auth-nick { max-width: 46vw; }
     body.is-logged-in .auth-role { flex: 0 0 auto; padding: 2px 7px; }
+    body.is-logged-in .auth-team { flex: 0 0 auto; padding: 2px 7px; max-width: 96px; }
     body.is-logged-in .auth-approve-btn { flex: 0 0 auto; padding: 4px 8px; }
     body.is-logged-in .auth-admin-btn { flex: 0 0 auto; padding: 4px 8px; }
     body.is-logged-in .auth-out { flex: 0 0 auto; margin-left: auto; padding: 4px 9px; }
@@ -4271,6 +4272,19 @@
   }
   .ad-note { margin-top: 8px; font-size: 11px; line-height: 1.5; color: #9a3412; }
   .ap-role.ad-pres { color: #92400e; background: #fef3c7; border-color: #fde68a; }
+  .auth-team {
+    font-size: 9.5px; font-weight: 800; color: #0f766e;
+    background: #ecf8f4; border: 1px solid #cfe9e1;
+    border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+    max-width: 140px; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fc-team {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.01em;
+    border-radius: 999px; padding: 2px 7px;
+    background: #ecf8f4; color: #0f766e; border: 1px solid #cfe9e1;
+    max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .ad-team-sel { flex: 1 1 120px; }
 </style>
 </head>
 <body>
@@ -4885,7 +4899,7 @@
         <div class="auth-role-note" id="auth-role-note"></div>
       </div>
       <label class="auth-field" id="auth-team-field">
-        <span>소속 팀 <em>팀리더 필수</em></span>
+        <span>소속 팀 <em>15팀 중 1팀 선택 (필수)</em></span>
         <select id="auth-team"></select>
       </label>
       <label class="auth-field" id="auth-venue-field">
@@ -6745,13 +6759,25 @@ function fcInitial(name) {
   const s = String(name || "?").trim();
   return s ? s.charAt(0) : "?";
 }
+/* 소속 팀 이름을 보기 좋게: 룬(RUNE), 하즈(HASE), 매드킨(MADKEEN) … */
+function fcTeamLabel(name) {
+  const s = String(name || "");
+  if (!s) return "";
+  let t = null;
+  try { t = (DATA.teams || []).find(function (x) { return x.name === s; }); } catch (e) {}
+  if (!t) return s;
+  const ko = String(t.name_ko || "");
+  if (!ko || ko === s) return s;
+  if (ko.toLowerCase().indexOf(s.toLowerCase()) >= 0) return ko;
+  return ko + "(" + s + ")";
+}
 function fcRoleText(role, team) {
   if (role === "이사장") return "협회장";
   if (role === "부이사장") return "부이사장";
   if (role === "임원" || role === "사외이사" || role === "고문") return "운영진";
-  if (role === "팀리더") return team ? team + " 리더" : "팀리더";
-  if (role === "공연장") return team || "공연장";
-  return team ? team + " 팬" : "팬";
+  if (role === "팀리더") return "팀리더";
+  if (role === "공연장") return "공연장";
+  return "팬";
 }
 function fcRoleClass(role) {
   if (role === "이사장" || role === "부이사장" || role === "임원" || role === "사외이사" || role === "고문") return "pres";
@@ -6808,46 +6834,42 @@ function fcChatHtml() {
   const s = fcSession();
   const me = fcState.me || (s && s.user) || null;
   const myName = (me && me.nickname) || "";
-  const myRole = fcRoleText((me && me.role) || "일반", (me && me.team) || "");
+  const myTeamRaw = (me && me.team) || "";
+  const myTeam = myTeamRaw ? fcTeamLabel(myTeamRaw) : "";
+  const myRole = fcRoleText((me && me.role) || "일반", myTeamRaw);
+  const mySubParts = [];
+  if (myName) mySubParts.push(myName);
+  if (myTeam) mySubParts.push(myTeam);
+  if (myName || myTeam) mySubParts.push(myRole);
+  const mySub = mySubParts.length ? mySubParts.join(" · ") : "15팀 팬과 함께하는 공용 채팅방";
   let rows = "";
   let lastDay = "";
-  let prev = null;
   (fcState.messages || []).forEach(function (m) {
     const day = fcDayLabel(m.created_at);
     if (day && day !== lastDay) {
       rows += `<div class="fc-day">${fcEsc(day)}</div>`;
       lastDay = day;
-      prev = null;
     }
     const isMine = fcMine(m);
-    let grouped = false;
-    if (prev) {
-      const a = fcDate(m.created_at), b = fcDate(prev.created_at);
-      grouped = prev.nickname === m.nickname && String(prev.user_id) === String(m.user_id) &&
-        a && b && Math.abs(a.getTime() - b.getTime()) < 180000;
-    }
     const role = fcRoleText(m.role_name || "일반", m.team || "");
     const pillCls = "fc-pill " + fcRoleClass(m.role_name || "일반");
-    const avHtml = isMine
-      ? ""
-      : (grouped ? '<div class="fc-av ghost"></div>'
-                 : `<div class="fc-av" style="background:${fcAvStyle(m.nickname)}">${fcEsc(fcInitial(m.nickname))}</div>`);
-    const metaHtml = isMine
-      ? `<div class="fc-meta"><span class="fc-time">${fcEsc(fcTime(m.created_at))}</span></div>`
-      : (grouped ? "" : `<div class="fc-meta">
-              <span class="fc-name">${fcEsc(m.nickname || "팬")}</span>
-              <span class="${pillCls}">${fcEsc(role)}</span>
-              <span class="fc-time">${fcEsc(fcTime(m.created_at))}</span>
-            </div>`);
+    const teamChip = m.team ? `<span class="fc-team" title="소속 팀 · ${fcEsc(m.team)}">${fcEsc(fcTeamLabel(m.team))}</span>` : "";
+    /* 내 글(우측)도 남의 글(좌측)처럼 아바타 · 닉네임 · 팀 · 등급 배지를 모두 보여 준다 */
+    const avHtml = `<div class="fc-av" style="background:${fcAvStyle(m.nickname)}">${fcEsc(fcInitial(m.nickname))}</div>`;
+    const metaHtml = `<div class="fc-meta">
+            <span class="fc-name">${fcEsc(m.nickname || "팬")}</span>
+            ${teamChip}
+            <span class="${pillCls}">${fcEsc(role)}</span>
+            <span class="fc-time">${fcEsc(fcTime(m.created_at))}</span>
+          </div>`;
     rows += `
-      <div class="fc-row${isMine ? " mine" : ""}${grouped ? " group" : ""}">
+      <div class="fc-row${isMine ? " mine" : ""}">
         ${avHtml}
         <div class="fc-col">
           ${metaHtml}
           <div class="fc-bubble">${fcEsc(m.body)}</div>
         </div>
       </div>`;
-    prev = m;
   });
   const empty = `<div class="fc-empty"><strong>아직 대화가 없어요</strong>첫 메시지를 남겨 팬채팅을 열어 보세요 🎸</div>`;
   return `
@@ -6855,7 +6877,7 @@ function fcChatHtml() {
       <div class="fc-head-main">
         <div class="fc-kicker">KLBA FAN CHAT<span class="fc-dot"></span></div>
         <h3 class="fc-title">💬 팬채팅</h3>
-        <p class="fc-sub">${fcEsc(myName ? myName + " · " + myRole : "15팀 팬과 함께하는 공용 채팅방")}</p>
+        <p class="fc-sub">${fcEsc(mySub)}</p>
       </div>
       <button type="button" class="fc-out" onclick="fcLogout()">로그아웃</button>
     </div>
@@ -7102,15 +7124,22 @@ const AUTH_ROLES = ["일반", "팀리더", "공연장", "임원", "사외이사"
 const AUTH_SIGNUP_BASE = ["일반", "팀리더", "공연장", "임원", "사외이사", "고문"];
 const AUTH_ONE_SEAT_ROLES = ["부이사장", "이사장"];
 const AUTH_ADMIN_ROLES = ["이사장", "부이사장"];
+/* 이 등급들은 가입·수정 때 KLBA 15팀 중 소속 팀 1팀을 꼭 고른다 (사외이사는 외부 직책이라 제외) */
+const AUTH_TEAM_REQUIRED_ROLES = ["팀리더", "임원", "고문", "이사장", "부이사장"];
+function authRoleNeedsTeam(role) { return AUTH_TEAM_REQUIRED_ROLES.indexOf(role) >= 0; }
+function authTeamLabel(name) {
+  if (typeof fcTeamLabel === "function") return fcTeamLabel(name);
+  return String(name || "");
+}
 const AUTH_ROLE_DESC = {
   "일반": "가입 즉시 승인돼요. 바로 로그인할 수 있어요.",
-  "임원": "가입 즉시 이용할 수 있어요. 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "임원": "가입 즉시 이용할 수 있어요. 소속 팀을 고르면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
   "팀리더": "소속 팀을 고르면 그 팀 홍보만 작성·수정할 수 있어요.",
   "공연장": "공연장을 고르면 그 공연장 홍보 자리만 작성·수정할 수 있어요.",
-  "사외이사": "임원과 같은 권한이에요. 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
-  "고문": "임원과 같은 권한이에요. 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
-  "부이사장": "부이사장 전용 계정이에요. 관리자 페이지에서 회원 등급을 바꿀 수 있고, 1명만 가입할 수 있어요.",
-  "이사장": "협회 이사장 전용 계정이에요. 관리자 페이지에서 회원 등급을 바꿀 수 있고, 1명만 가입할 수 있어요."
+  "사외이사": "임원과 같은 권한이에요(소속 팀 선택 없음). 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "고문": "임원과 같은 권한이에요. 소속 팀을 고르면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "부이사장": "부이사장 전용 계정이에요. 소속 팀을 고르고, 관리자 페이지에서 회원 등급을 바꿀 수 있어요(1명만 가입).",
+  "이사장": "협회 이사장 전용 계정이에요. 소속 팀을 고르고, 관리자 페이지에서 회원 등급을 바꿀 수 있어요(1명만 가입)."
 };
 let _authMode = "login";
 let _authRole = "일반";
@@ -7219,6 +7248,7 @@ function renderAuthBar() {
     const role = authRoleOf(me);
     const pend = authPendingCount();
     html += `<span class="auth-nick" title="${esc(me.nick)} · ${esc(role)}">${esc(me.nick)}</span>`;
+    if (me.team) html += `<span class="auth-team" title="소속 팀 · ${esc(me.team)}">${esc(authTeamLabel(me.team))}</span>`;
     html += `<span class="auth-role${role === "이사장" ? " role-president" : ""}" title="${esc(role)}">${esc(role)}</span>`;
     if (role === "공연장") {
       const vname = me.venueName || ((DATA.venues || []).find(function (x) { return x.slug === me.venue; }) || {}).name || "";
@@ -7257,7 +7287,7 @@ function authSetRole(role) {
   const note = document.getElementById("auth-role-note");
   if (note) note.textContent = AUTH_ROLE_DESC[_authRole] || "";
   const teamField = document.getElementById("auth-team-field");
-  if (teamField) teamField.classList.toggle("on", _authMode === "signup" && _authRole === "팀리더");
+  if (teamField) teamField.classList.toggle("on", _authMode === "signup" && authRoleNeedsTeam(_authRole));
   const venueField = document.getElementById("auth-venue-field");
   if (venueField) venueField.classList.toggle("on", _authMode === "signup" && _authRole === "공연장");
 }
@@ -7298,9 +7328,10 @@ function authRefreshSignupRoles() {
 function authBuildTeams() {
   const sel = document.getElementById("auth-team");
   if (!sel) return;
-  const teams = (DATA.teams || []).map(function (t) { return t.name; });
-  sel.innerHTML = `<option value="">소속 팀 선택</option>` + teams.map(function (n) {
-    return `<option value="${esc(n)}">${esc(n)}</option>`;
+  const teams = (DATA.teams || []);
+  sel.innerHTML = `<option value="">소속 팀 선택 (KLBA 15팀 중 1팀)</option>` + teams.map(function (t) {
+    const label = authTeamLabel(t.name);
+    return `<option value="${esc(t.name)}">${esc(label)}</option>`;
   }).join("");
 }
 
@@ -7334,7 +7365,7 @@ function authMode(mode) {
   const nickInput = document.getElementById("auth-nick");
   if (nickInput) nickInput.placeholder = isSignup ? "활동명 또는 닉네임" : "아이디(또는 닉네임)";
   const teamField = document.getElementById("auth-team-field");
-  if (teamField) teamField.classList.toggle("on", isSignup && _authRole === "팀리더");
+  if (teamField) teamField.classList.toggle("on", isSignup && authRoleNeedsTeam(_authRole));
   const venueField = document.getElementById("auth-venue-field");
   if (venueField) venueField.classList.toggle("on", isSignup && _authRole === "공연장");
   if (isSignup) { authBuildRolePicker(); authRefreshSignupRoles(); }
@@ -7393,7 +7424,7 @@ function authServerSync(u, pw) {
     nick: u.nickname || old.nick || id,
     pass: old.pass || (pw ? authHash(u.nickname || id, pw) : ""),
     role: AUTH_ROLES.indexOf(u.role) >= 0 ? u.role : (old.role || "일반"),
-    team: u.team || old.team || "",
+    team: (typeof u.team === "string" ? u.team : (old.team || "")),
     teamId: old.teamId || "",
     venue: u.venue || old.venue || "",
     venueId: old.venueId || "",
@@ -7421,6 +7452,12 @@ function authSubmit(e) {
   const team = _authMode === "signup" ? authFieldValue("auth-team") : "";
   const venue = _authMode === "signup" ? authFieldValue("auth-venue") : "";
   const isSignup = _authMode === "signup";
+  if (isSignup && authRoleNeedsTeam(role) && !team) {
+    authSay(role + " 등급은 소속 팀을 골라 주세요. (KLBA 15팀 중 1팀)"); return;
+  }
+  if (isSignup && role === "공연장" && !venue) {
+    authSay("공연장 계정은 소속 공연장을 꼭 골라 주세요."); return;
+  }
   const path = isSignup ? "/api/klba/auth/register" : "/api/klba/auth/login";
   const payload = isSignup
     ? { login_id: loginId.toLowerCase(), nickname: n, password: pass, role: role, team: team, venue: venue }
@@ -7494,10 +7531,10 @@ function authSubmitLocal(e) {
     let venue = "";
     let venueId = "";
     let venueName = "";
-    if (role === "팀리더") {
+    if (authRoleNeedsTeam(role)) {
       const sel = document.getElementById("auth-team");
       team = String(sel ? sel.value : "").trim();
-      if (!team) { authSay("팀리더는 소속 팀을 골라 주세요."); return; }
+      if (!team) { authSay(role + " 등급은 소속 팀을 골라 주세요."); return; }
       const t = (DATA.teams || []).find(function (x) { return x.name === team; });
       teamId = t ? t.id : "";
     }
@@ -7749,6 +7786,12 @@ function adminRender() {
   if (_adminBusy && !_adminUsers.length) { box.innerHTML = `<div class="ap-empty">회원 목록을 불러오는 중…</div>`; return; }
   if (!_adminUsers.length) { box.innerHTML = `<div class="ap-empty">표시할 회원이 없어요.</div>`; return; }
   const meId = String(_adminMeId);
+  const teamOptsHtml = function (cur) {
+    const curTeam = cur || "";
+    return `<option value=""${curTeam ? "" : " selected"}>팀 없음</option>` + (DATA.teams || []).map(function (t) {
+      return `<option value="${fcEsc(t.name)}"${t.name === curTeam ? " selected" : ""}>${fcEsc(fcTeamLabel(t.name))}</option>`;
+    }).join("");
+  };
   box.innerHTML = _adminUsers.map(function (u) {
     const role = u.role || "일반";
     const isSelf = String(u.id) === meId;
@@ -7756,9 +7799,9 @@ function adminRender() {
     const bits = [];
     if (u.login_id) bits.push("@" + fcEsc(u.login_id));
     if (u.provider && u.provider !== "local") bits.push(fcEsc(u.provider));
-    if (u.team) bits.push("팀 " + fcEsc(u.team));
     if (u.venue) bits.push("공연장 " + fcEsc(u.venue));
     if (u.created_at) bits.push(fcEsc(String(u.created_at).slice(0, 10)) + " 가입");
+    const teamChip = u.team ? `<span class="fc-team" title="소속 팀 · ${fcEsc(u.team)}">${fcEsc(fcTeamLabel(u.team))}</span>` : "";
     let control = "";
     if (!opts) {
       control = `<div class="ad-note">부이사장은 이사장·부이사장의 등급을 바꿀 수 없어요.</div>`;
@@ -7771,11 +7814,14 @@ function adminRender() {
           <select id="ad-sel-${Number(u.id)}" class="ad-sel" aria-label="${fcEsc(u.nickname || "회원")} 등급 선택"${_adminBusy ? " disabled" : ""}>
             ${list.map(function (r) { return `<option value="${fcEsc(r)}"${r === role ? " selected" : ""}>${fcEsc(r)}</option>`; }).join("")}
           </select>
-          <button class="tp-btn primary" type="button" onclick="adminSave(${Number(u.id)})"${_adminBusy ? " disabled" : ""}>등급 변경</button>
+          <select id="ad-team-${Number(u.id)}" class="ad-sel ad-team-sel" aria-label="${fcEsc(u.nickname || "회원")} 소속 팀 선택"${_adminBusy ? " disabled" : ""}>
+            ${teamOptsHtml(u.team)}
+          </select>
+          <button class="tp-btn primary" type="button" onclick="adminSave(${Number(u.id)})"${_adminBusy ? " disabled" : ""}>변경 저장</button>
         </div>`;
     }
     return `<div class="ap-item">
-        <div class="ap-who">${fcEsc(u.nickname || u.login_id || "회원")}<span class="ap-role${role === "이사장" ? " ad-pres" : ""}">${fcEsc(role)}</span>${isSelf ? '<span class="ad-self">나</span>' : ""}</div>
+        <div class="ap-who">${fcEsc(u.nickname || u.login_id || "회원")}<span class="ap-role${role === "이사장" ? " ad-pres" : ""}">${fcEsc(role)}</span>${teamChip}${isSelf ? '<span class="ad-self">나</span>' : ""}</div>
         <div class="ap-meta">${bits.join(" · ")}</div>
         ${control}
       </div>`;
@@ -7784,19 +7830,31 @@ function adminRender() {
 
 function adminSave(uid) {
   const sel = document.getElementById("ad-sel-" + uid);
+  const teamSel = document.getElementById("ad-team-" + uid);
   if (!sel) return;
   const newRole = sel.value;
+  const newTeam = teamSel ? teamSel.value : undefined;
   const target = _adminUsers.find(function (u) { return String(u.id) === String(uid); });
   if (!target) return;
-  if (newRole === (target.role || "일반")) { _adminMsg = "이미 같은 등급이에요."; adminRender(); return; }
+  const curRole = target.role || "일반";
+  const curTeam = target.team || "";
+  if (newRole === curRole && (newTeam === undefined || newTeam === curTeam)) {
+    _adminMsg = "이미 같은 등급·팀이에요."; adminRender(); return;
+  }
+  if (authRoleNeedsTeam(newRole) && !newTeam) {
+    _adminMsg = newRole + " 등급은 소속 팀을 골라 주세요. (KLBA 15팀 중 1팀)"; adminRender(); return;
+  }
   _adminMsg = "";
   _adminBusy = true;
   adminRender();
-  fcHttp("/api/klba/admin/users/role", { method: "POST", body: { user_id: Number(uid), role: newRole } }).then(function (r) {
+  const payload = { user_id: Number(uid), role: newRole };
+  if (newTeam !== undefined) payload.team = newTeam;
+  fcHttp("/api/klba/admin/users/role", { method: "POST", body: payload }).then(function (r) {
     _adminBusy = false;
     if (r.status === 200 && r.data && r.data.ok) {
       const self = String(uid) === String(_adminMeId);
       const nick = (r.data.user && r.data.user.nickname) || target.nickname || "회원";
+      const savedTeam = (r.data.user && r.data.user.team) || curTeam || "";
       if (self && r.data.token && r.data.user) {
         /* 본인 등급 변경 → 새 토큰으로 세션을 바꾸고 상단 바·팬채팅을 바로 갱신 */
         fcSetSession(r.data.token, r.data.user);
@@ -7807,7 +7865,7 @@ function adminSave(uid) {
         try { renderAuthBar(); } catch (e) {}
         try { fcRender(); } catch (e) {}
       }
-      _adminMsg = nick + " 님 등급을 " + newRole + "(으)로 바꿨어요." + (self ? " 내 등급이 바로 바뀌었어요." : "");
+      _adminMsg = nick + " 님을 " + newRole + (savedTeam ? " · " + fcTeamLabel(savedTeam) : "") + "(으)로 바꿨어요." + (self ? " 내 정보가 바로 바뀌었어요." : "");
       adminLoad();
       if (self && !adminIsRole(_adminActorRole)) {
         setTimeout(function () { adminClose(); }, 1700);
