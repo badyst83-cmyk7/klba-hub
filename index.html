@@ -4854,15 +4854,24 @@
   .xh-cta {
     display: block;
     margin-top: 10px;
-    padding: 11px 12px;
+    padding: 9px 12px;
     border-radius: 12px;
     background: linear-gradient(180deg, #F3D27C 0%, #D9A83E 100%);
     color: #4A070E !important;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 900;
     letter-spacing: -0.01em;
+    line-height: 1.25;
     text-decoration: none;
     box-shadow: 0 3px 0 #8E6216, 0 12px 24px -14px rgba(0, 0, 0, 0.85);
+  }
+  .xh-cta-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #6B0E18;
+    letter-spacing: -0.02em;
   }
   .xh-cta:active { transform: translateY(1px); box-shadow: 0 2px 0 #8E6216; }
   /* 2~5번 배너(팀 소식)일 때 — 아치 안에 팀 이름과 소식 */
@@ -6639,7 +6648,7 @@ function renderHero() {
     box.innerHTML = `
       <h1 class="xh-title">크리스마스의 밤,<br>일곱 팀이 무대에 오른다</h1>
       <p class="xh-when">12.20 (일) 17:00 · 라이브홀 락왕</p>
-      <a class="xh-cta" href="${esc(s.url)}" target="_blank" rel="noopener">VIP 초대권 보기 →</a>
+      <a class="xh-cta" href="${esc(s.url)}" target="_blank" rel="noopener">티켓예매이동 →<span class="xh-cta-sub">(8282! 금요일까지 예매가 적용!)</span></a>
     `;
   } else {
     box.innerHTML = `
