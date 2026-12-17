@@ -7239,29 +7239,84 @@ function closePost() {
 }
 
 /* Mobile back-button guard: detail view closes first, and back on home shows stay/exit modal */
+var _klbaBaseHistoryLen = 0;   /* KLBA가 상태를 쌓기 전 탭의 히스토리 길이 (이 문서 포함) */
+var _klbaExitTimer = null;
+
 function pushKlbaState(state) {
   try { history.pushState(state, "", location.href); } catch (e) {}
+}
+
+/* 이 문서 위에 KLBA가 쌓아 둔 히스토리 단계 수 */
+function _klbaHistoryDepth() {
+  return Math.max(0, (history.length || 1) - _klbaBaseHistoryLen);
+}
+
+/* 화면 아래 짧은 안내 — 광고 창이 쓰는 #aa-toast 자리를 함께 쓴다 */
+function showToast(msg) {
+  if (typeof _adToast === "function") { _adToast(msg); return; }
+  const el = document.getElementById("aa-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 function stayInKlba() {
   const m = document.getElementById("exit-guard-modal");
   if (m) m.style.display = "none";
+  window.__klbaExiting = false;
   pushKlbaState({ klbaRoot: true, armed: true });
 }
 
+/* [앱 종료] — 창/앱이 실제로 내려가게 한다
+   1) 새 창·PWA standalone이면 window.close()로 즉시 닫기
+   2) KLBA가 쌓은 히스토리 단계를 한 번에 빠져나가 앞 페이지(피클 미니앱 웹뷰·브라우저 이전 화면)로 이동
+   3) 300ms 뒤에도 이 화면이 살아 있으면 back()을 한 단계씩 더 시도,
+      정말 나갈 곳이 없는 첫 탭이면 창을 닫는 방법을 안내한다 (무반응처럼 보이지 않게)
+   ※ 종료 중에는 window.__klbaExiting 플래그로 popstate가 모달을 다시 띄우지 않는다 */
 function confirmKlbaExit() {
   const m = document.getElementById("exit-guard-modal");
   if (m) m.style.display = "none";
-  try { history.back(); } catch (e) {}
+  window.__klbaExiting = true;
+  window.__klbaExitHops = 0;
+  clearTimeout(_klbaExitTimer);
+
+  try { window.close(); } catch (e) {}
+  if (window.closed) return;
+
+  const steps = _klbaHistoryDepth() + 1;   /* +1 = KLBA 문서 자체도 빠져나간다 */
+  try { if (steps > 0) history.go(-steps); } catch (e) {}
+
+  _klbaExitTimer = setTimeout(_klbaExitCheck, 300);
+}
+
+function _klbaExitCheck() {
+  if (window.closed) return;
+  if (window.__klbaPageHiding || document.visibilityState === "hidden") return;   /* 이미 다른 화면으로 넘어가는 중 */
+  if ((window.__klbaExitHops || 0) < 3) {
+    window.__klbaExitHops = (window.__klbaExitHops || 0) + 1;
+    try { history.back(); } catch (e) {}
+    _klbaExitTimer = setTimeout(_klbaExitCheck, 300);
+    return;
+  }
+  /* 브라우저가 창 닫기와 히스토리 이동을 모두 막은 경우 (첫 탭에서 바로 연 경우) */
+  window.__klbaExiting = false;
+  pushKlbaState({ klbaRoot: true, armed: true });   /* 뒤로가기 가드 다시 무장 */
+  showToast("브라우저 탭은 뒤로가기나 창 닫기(✕)로 닫을 수 있어요");
 }
 
 function initKlbaHistoryGuard() {
+  window.__klbaExiting = false;
+  window.__klbaExitHops = 0;
+  _klbaBaseHistoryLen = history.length || 1;   /* 이 위로 쌓이는 단계는 모두 KLBA가 만든 것 */
+  window.addEventListener("pagehide", () => { window.__klbaPageHiding = true; });
   if (!history.state || !history.state.klbaRoot) pushKlbaState({ klbaRoot: true });
   /* Re-arm on first real user gesture so Chrome/WebView Back Button Intervention recognizes the state */
   document.addEventListener("pointerup", () => {
     if (!history.state || !history.state.armed) pushKlbaState({ klbaRoot: true, armed: true });
   }, { once: true });
   window.addEventListener("popstate", () => {
+    if (window.__klbaExiting) return;   /* [앱 종료] 진행 중 — 모달을 다시 띄우지 않는다 */
     const modal = document.getElementById("exit-guard-modal");
     if (modal && modal.style.display === "flex") {
       stayInKlba();
