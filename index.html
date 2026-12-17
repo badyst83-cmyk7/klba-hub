@@ -5291,18 +5291,23 @@
   .ad60-gauge-wrap { background: rgba(122, 52, 22, 0.18); }
   .ad60-gauge { background: linear-gradient(90deg, #8C0F1B 0%, #B3121F 48%, #E9C15A 100%); }
   .ad60-x { border-color: var(--line-strong); color: var(--ink); }
-  .ad60-ticket, .entry-ad-ticket {
+  .ad60-ticket, .entry-ad-ticket, .entry-ad-cta {
     background: linear-gradient(180deg, #C1152A 0%, #9E1425 100%);
     border-color: #9E1425;
     color: #FFF3DC;
   }
-  .ad60-ticket.is-gig {
+  .ad60-ticket.is-gig, .entry-ad-cta.is-gig {
     background: linear-gradient(180deg, #F3D27C 0%, #D9A83E 100%);
     color: #4A070E;
     box-shadow: 0 3px 0 #8E6216, 0 14px 26px -18px #000;
   }
-  .ad60-ticket.is-gig .ad60-ticket-meta { color: #6B4405; }
-  .ad60-ticket-meta { color: #F6D9C9; }
+  .ad60-ticket.is-gig .ad60-ticket-meta, .entry-ad-cta.is-gig .entry-ad-cta-meta { color: #6B4405; }
+  .ad60-ticket-meta, .entry-ad-cta-meta { color: #F6D9C9; }
+  .entry-ad-sub { color: var(--muted); }
+  .entry-ad-foot button { background: var(--surface); border-color: var(--line-strong); color: var(--muted); }
+  .entry-ad-foot button.entry-ad-today { border-color: rgba(169, 116, 26, 0.45); color: var(--gold); }
+  .entry-ad-foot button:active { background: var(--surface-2); }
+  .entry-ad-badge { color: var(--gold); }
   .ad60-link, .entry-ad-link {
     background: rgba(122, 16, 32, 0.08);
     border-color: rgba(122, 16, 32, 0.32);
