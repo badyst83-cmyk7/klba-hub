@@ -3740,13 +3740,19 @@
     border: 1px solid #c3cddd; background: var(--surface); color: #1b2432;
     font-size: 13px; line-height: 1; cursor: pointer;
   }
-  .adm-tabs { display: flex; gap: 6px; padding: 0 18px; }
+  .adm-tabs { display: flex; gap: 4px; padding: 0 14px; }
   .adm-tab {
-    flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 10px 6px; border: 1px solid #dbe3ee; border-radius: 12px 12px 0 0;
+    flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 10px 4px; border: 1px solid #dbe3ee; border-radius: 12px 12px 0 0;
     background: #f4f7fb; color: #5b6b83;
-    font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -0.01em;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em;
     cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* 탭 3개(회원 관리 · 연도별 활동 통계 · 활동 증명서)가 좁은 폭에서도 한 줄에 */
+  @media (max-width: 430px) {
+    .adm-tabs { gap: 3px; padding: 0 10px; }
+    .adm-tab { padding: 10px 2px; font-size: 10.2px; letter-spacing: -0.04em; gap: 2px; }
+    .adm-tab b { font-size: 9.6px; }
   }
   .adm-tab b { font-size: 10.5px; color: #93a3b8; font-weight: 800; }
   .adm-tab.on { background: var(--surface); color: #1d4ed8; border-color: #c9d7ee; border-bottom-color: var(--surface); box-shadow: 0 -2px 0 #1d4ed8 inset; }
@@ -3841,6 +3847,50 @@
   .adm-preview[hidden] { display: none; }
   .adm-preview img { display: block; width: 100%; border: 1px solid #dbe3ee; border-radius: 10px; box-shadow: 0 10px 24px -18px rgba(17, 17, 21, 0.6); }
   .adm-preview figcaption { margin-top: 5px; font-size: 9.8px; color: #93a3b8; text-align: center; }
+
+  /* 📜 활동 증명서 — 입력 폼 · 년도 선택 · A4 미리보기 */
+  .adm-cert { display: grid; gap: 9px; }
+  .adm-cf { display: grid; gap: 3px; min-width: 0; }
+  .adm-cf > label { font-size: 9.8px; font-weight: 800; letter-spacing: 0.04em; color: #7b8aa3; }
+  .adm-cf input[type="text"], .adm-cf input[type="date"] {
+    width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #d5deea; border-radius: 9px;
+    font-family: inherit; font-size: 12px; color: #1b2432; background: #fff;
+    -webkit-appearance: none; appearance: none;
+  }
+  .adm-cf input[type="date"] { font-family: inherit; }
+  .adm-cf input:focus { outline: none; border-color: #9dbcf0; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); }
+  .adm-cert-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 8px; align-items: end; }
+  .adm-cy-wrap { display: flex; gap: 5px; }
+  .adm-cy { position: relative; flex: 1 1 0; min-width: 0; display: block; cursor: pointer; }
+  .adm-cy input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .adm-cy > span {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 9px 4px; border: 1px solid #dbe3ee; border-radius: 9px; background: #fff;
+    font-size: 11.5px; font-weight: 800; color: #5b6b83; white-space: nowrap;
+  }
+  .adm-cy > span i { font-style: normal; font-size: 9.6px; font-weight: 800; color: #9aa7ba; }
+  .adm-cy input:checked + span { background: #11233c; border-color: #11233c; color: #f4efe2; }
+  .adm-cy input:checked + span i { color: #c9a24a; }
+  .adm-cy input:focus-visible + span { box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16); }
+  .adm-cert-sum { font-size: 10.6px; line-height: 1.55; color: #5b6b83; word-break: keep-all; }
+  .adm-cert-sum b { color: #11233c; font-weight: 900; }
+  .adm-cert-sum span { color: #93a3b8; }
+  .adm-cert-note { font-size: 10px; line-height: 1.55; color: #93a3b8; word-break: keep-all; }
+  .adm-team-wrap { display: flex; gap: 5px; align-items: stretch; }
+  .adm-team-wrap input { flex: 1 1 auto; }
+  .cert-req-head { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; }
+  .cert-req-title { flex: 1 1 auto; font-size: 12px; font-weight: 900; color: #1b2432; letter-spacing: -0.01em; }
+  .cert-req-sum { flex: 0 0 auto; font-size: 10.4px; font-weight: 800; color: #8794a8; }
+  .cert-req-sum.hot { color: #b45309; }
+  .cert-req-row .adm-nick { font-size: 12px; line-height: 1.45; }
+  .cert-req-admin { margin-bottom: 13px; padding-bottom: 12px; border-bottom: 1px dashed #e2e9f3; }
+  #adm-cert-req-list, #cr-list { margin-top: 2px; }
+  .adm-btn.is-locked { opacity: .55; }
+  .adm-team-fix {
+    flex: 0 0 auto; display: flex; align-items: center; padding: 0 10px;
+    border: 1px solid #e2e9f3; border-radius: 9px; background: #f4f7fb;
+    font-size: 11.5px; font-weight: 800; color: #1b2432; white-space: nowrap;
+  }
 
   /* ── 🚪 입장 팝업 #6 · 락클럽 네온 마퀴 간판 (#entry-gig-modal) ─────────────
      시안: screenshots/klba-entry-popup-10/06_marquee_neon_sign.png
@@ -6229,7 +6279,7 @@
     <div class="auth-or">또는</div>
     <button type="button" class="auth-kakao" onclick="fcKakao()">🟡 카카오로 1초 로그인</button>
     <div class="auth-kakao-note" id="auth-kakao-note">카카오톡 계정으로 바로 시작</div>
-    <div class="auth-note">🔒 아이디·비밀번호는 KLBA 공용 서버(Supabase)에 저장돼 다른 기기에서도 이어져요. 연결이 막힌 피클 앱 안에서는 이 기기 저장소로 대신 동작합니다. 이사장·부이사장은 각 1명만 가입할 수 있고, 이미 가입돼 있으면 등급 목록에서 사라져요. 임원·사외이사·고문·부이사장·이사장 신청은 관리자(이사장·부이사장) 승인 뒤에 로그인할 수 있어요.</div>
+    <div class="auth-note">🔒 아이디·비밀번호는 KLBA 공용 서버(Supabase)에 저장돼 다른 기기에서도 이어져요. 연결이 막힌 피클 앱 안에서는 이 기기 저장소로 대신 동작합니다. 이사장·부이사장은 각 1명만 가입할 수 있고, 이미 가입돼 있으면 등급 목록에서 사라져요. 이사·사외이사·고문·부이사장·이사장 신청은 관리자(이사장·부이사장) 승인 뒤에 로그인할 수 있어요.</div>
   </div>
 </div>
 
@@ -6303,7 +6353,7 @@
       <div>
         <div style="font-size:10px; font-weight:800; letter-spacing:0.22em; text-transform:uppercase; color:#b45309;">PRESIDENT ONLY</div>
         <div style="font-size:17px; font-weight:800; letter-spacing:-0.02em; color:#1b2432; margin-top:6px;">👑 가입 승인 관리</div>
-        <div style="font-size:11.5px; color:#6b7280; margin-top:4px; line-height:1.5;">임원·팀리더·부이사장 가입 신청을 승인하거나 거절할 수 있어요.</div>
+        <div style="font-size:11.5px; color:#6b7280; margin-top:4px; line-height:1.5;">이사·팀리더·부이사장 가입 신청을 승인하거나 거절할 수 있어요.</div>
       </div>
       <button type="button" onclick="approveClose()" aria-label="닫기" style="border:1px solid #c3cddd; background:var(--surface); color:#1b2432; width:30px; height:30px; border-radius:50%; font-size:13px; cursor:pointer; line-height:1;">✕</button>
     </div>
@@ -6318,13 +6368,14 @@
       <div>
         <div class="adm-kicker">ADMIN · 이사장 · 부이사장</div>
         <div class="adm-title">🛡️ 관리자 페이지</div>
-        <div class="adm-sub">가입 승인·등급·소속팀 관리와 연도별 활동 통계를 한 곳에서. 이사장·부이사장은 각 1명만 있을 수 있어요.</div>
+        <div class="adm-sub">가입 승인·등급·소속팀 관리, 연도별 활동 통계, 기획 프로젝트 참여 활동 증명서까지 한 곳에서. 이사장·부이사장은 각 1명만 있을 수 있어요.</div>
       </div>
       <button class="adm-close" type="button" onclick="adminClose()" aria-label="닫기">✕</button>
     </div>
     <div class="adm-tabs" role="tablist">
       <button class="adm-tab on" type="button" data-adm-tab="members" onclick="admTab('members')">👥 회원 관리 <b id="adm-tab-members">0</b></button>
       <button class="adm-tab" type="button" data-adm-tab="stats" onclick="admTab('stats')">📊 연도별 활동 통계</button>
+      <button class="adm-tab" type="button" data-adm-tab="cert" onclick="admTab('cert')">📜 활동 증명서</button>
     </div>
     <div class="adm-body">
       <div id="admin-msg" class="auth-msg adm-msg"></div>
@@ -6333,7 +6384,7 @@
         <div class="adm-filters" id="adm-filters"></div>
         <div class="adm-kpis" id="adm-kpis"></div>
         <div id="admin-list"></div>
-        <div class="adm-hint">가입 승인 — 관리자 등급(임원·사외이사·고문·부이사장·이사장) 신청은 <strong>승인 대기</strong>로 접수되고, 승인해야 로그인할 수 있어요. 일반·팀리더·공연장은 예전처럼 바로 가입됩니다. 이사장·부이사장 자리는 각 1명이며, 내 계정의 승인 상태는 스스로 바꿀 수 없어요.<br>피클 앱 안에서는 외부 서버 연결이 막혀 회원 목록이 열리지 않아요 — 크롬에서 <strong>is.gd/klbahub</strong> 로 열어 주세요. 연도별 활동 통계는 앱 안에서도 그대로 보입니다.</div>
+        <div class="adm-hint">가입 승인 — 관리자 등급(이사·사외이사·고문·부이사장·이사장) 신청은 <strong>승인 대기</strong>로 접수되고, 승인해야 로그인할 수 있어요. 일반·팀리더·공연장은 예전처럼 바로 가입됩니다. 이사장·부이사장 자리는 각 1명이며, 내 계정의 승인 상태는 스스로 바꿀 수 없어요.<br>피클 앱 안에서는 외부 서버 연결이 막혀 회원 목록이 열리지 않아요 — 크롬에서 <strong>is.gd/klbahub</strong> 로 열어 주세요. 연도별 활동 통계는 앱 안에서도 그대로 보입니다.</div>
       </section>
       <section class="adm-panel" id="adm-panel-stats" hidden>
         <div class="adm-stat-kpis" id="adm-stat-kpis"></div>
@@ -6349,8 +6400,130 @@
           <figcaption>방금 만든 보고서 미리보기 · 실제 저장 파일은 1240×1754px</figcaption>
         </figure>
       </section>
+      <section class="adm-panel" id="adm-panel-cert" hidden>
+        <div class="adm-cert">
+          <div class="cert-req-admin">
+            <div class="cert-req-head">
+              <span class="cert-req-title">📥 이사 증명서 발급 요청</span>
+              <span class="cert-req-sum" id="adm-cert-req-sum">요청 0건</span>
+              <button class="adm-btn" type="button" onclick="certReqAdminLoad()">새로고침</button>
+            </div>
+            <div class="adm-filters" id="adm-cert-req-filters"></div>
+            <div id="adm-cert-req-list"></div>
+          </div>
+          <div class="adm-cert-pair">
+            <div class="adm-cf">
+              <label for="adm-cert-name">수신자 이름</label>
+              <input id="adm-cert-name" type="text" value="유안나" maxlength="20" autocomplete="off" placeholder="유안나" oninput="admCertRefresh()">
+            </div>
+            <div class="adm-cf">
+              <label for="adm-cert-team">소속 팀</label>
+              <div class="adm-team-wrap">
+                <input id="adm-cert-team" type="text" value="기획팀" maxlength="16" autocomplete="off" placeholder="기획팀" oninput="admCertTeam(this)">
+                <span class="adm-team-fix">이사</span>
+              </div>
+            </div>
+          </div>
+          <div class="adm-cf">
+            <label for="adm-cert-title">직책 · 소속 (수신자)</label>
+            <input id="adm-cert-title" type="text" value="대한로컬밴드협회협동조합 이사 · 대한로컬밴드협회(KLBA) 기획팀 이사" maxlength="90" autocomplete="off" oninput="admCertRefresh()">
+          </div>
+          <div class="adm-cert-pair">
+            <div class="adm-cf">
+              <label for="adm-cert-date">발급일자</label>
+              <input id="adm-cert-date" type="date" onchange="admCertRefresh()" oninput="admCertRefresh()">
+            </div>
+            <div class="adm-cf">
+              <label>년도 (중복 선택)</label>
+              <div class="adm-cy-wrap">
+                <label class="adm-cy"><input type="checkbox" id="adm-cert-y2025" checked onchange="admCertYear(this)"><span>2025년<i>7건</i></span></label>
+                <label class="adm-cy"><input type="checkbox" id="adm-cert-y2026" checked onchange="admCertYear(this)"><span>2026년<i>6건</i></span></label>
+              </div>
+            </div>
+          </div>
+          <div class="adm-cert-sum" id="adm-cert-sum"></div>
+          <div class="adm-a4bar">
+            <button class="adm-btn primary" type="button" onclick="admCertSave()">🖼️ 증명서 이미지 저장 (A4)</button>
+            <span class="adm-a4note">A4 세로 1240×1754px(210:297) 한 장으로 그립니다. 누르면 아래 미리보기가 갱신되고 PNG로 저장되거나 공유 시트가 열려요.</span>
+          </div>
+          <figure class="adm-preview" id="adm-cert-preview">
+            <img id="adm-cert-preview-img" alt="기획 프로젝트 참여 활동 증명서 미리보기">
+            <figcaption>미리보기 · 실제 저장 파일은 1240×1754px (A4 210:297)</figcaption>
+          </figure>
+          <div class="adm-cert-note">직인 2종(협동조합 이사장 사각인 · 협회장 원형인)은 이미지에 직접 그려 넣어요. 여기서 고친 수신자·날짜·년도는 증명서에만 쓰이고 따로 저장되지 않습니다.</div>
+        </div>
+      </section>
     </div>
     <canvas id="adm-a4" width="1240" height="1754" style="display:none"></canvas>
+    <canvas id="adm-cert-cv" width="1240" height="1754" style="display:none"></canvas>
+  </div>
+</div>
+
+<div id="cert-req-modal" class="adm-overlay" onclick="if(event.target===this)certReqClose()">
+  <div class="adm-card">
+    <div class="adm-head">
+      <div>
+        <div class="adm-kicker">CERTIFICATE · 이사</div>
+        <div class="adm-title">📜 활동 증명서 발급 요청</div>
+        <div class="adm-sub">양식을 채워 요청하면 이사장·부이사장 승인 뒤에 A4 증명서로 발급할 수 있어요.</div>
+      </div>
+      <button class="adm-close" type="button" onclick="certReqClose()" aria-label="닫기">✕</button>
+    </div>
+    <div class="adm-body">
+      <div id="cr-msg" class="auth-msg adm-msg"></div>
+      <div class="adm-cert">
+        <div class="adm-cert-pair">
+          <div class="adm-cf">
+            <label for="cr-name">수신자 이름</label>
+            <input id="cr-name" type="text" value="유안나" maxlength="20" autocomplete="off" placeholder="유안나" oninput="admCertRefresh(false, 'req')">
+          </div>
+          <div class="adm-cf">
+            <label for="cr-team">소속 팀</label>
+            <div class="adm-team-wrap">
+              <input id="cr-team" type="text" value="기획팀" maxlength="16" autocomplete="off" placeholder="기획팀" oninput="admCertTeam(this, 'req')">
+              <span class="adm-team-fix">이사</span>
+            </div>
+          </div>
+        </div>
+        <div class="adm-cf">
+          <label for="cr-title">직책 · 소속 (수신자)</label>
+          <input id="cr-title" type="text" value="대한로컬밴드협회협동조합 이사 · 대한로컬밴드협회(KLBA) 기획팀 이사" maxlength="90" autocomplete="off" oninput="admCertRefresh(false, 'req')">
+        </div>
+        <div class="adm-cert-pair">
+          <div class="adm-cf">
+            <label for="cr-date">발급일자</label>
+            <input id="cr-date" type="date" onchange="admCertRefresh(false, 'req')" oninput="admCertRefresh(false, 'req')">
+          </div>
+          <div class="adm-cf">
+            <label>년도 (중복 선택)</label>
+            <div class="adm-cy-wrap">
+              <label class="adm-cy"><input type="checkbox" id="cr-y2025" checked onchange="admCertYear(this, 'req')"><span>2025년<i>7건</i></span></label>
+              <label class="adm-cy"><input type="checkbox" id="cr-y2026" checked onchange="admCertYear(this, 'req')"><span>2026년<i>6건</i></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="adm-cert-sum" id="cr-sum"></div>
+        <div class="adm-a4bar">
+          <button class="adm-btn primary" type="button" id="cr-submit" onclick="certReqSubmit()">📝 발급 요청하기</button>
+          <span class="adm-a4note">요청을 올리면 아래 목록에 <b>승인 대기</b>로 표시됩니다.</span>
+        </div>
+        <div class="adm-a4bar">
+          <button class="adm-btn primary" type="button" id="cr-save" onclick="admCertSave('req')" disabled>🖼️ A4 이미지 저장(발급)</button>
+          <span class="adm-a4note" id="cr-gate">🔒 이사장·부이사장 승인 뒤에 발급(저장)할 수 있어요.</span>
+        </div>
+        <figure class="adm-preview" id="cr-preview">
+          <img id="cr-preview-img" alt="활동 증명서 미리보기">
+          <figcaption>미리보기 · 실제 저장 파일은 1240×1754px (A4 210:297)</figcaption>
+        </figure>
+        <div class="cert-req-head">
+          <span class="cert-req-title">📄 내 발급 요청</span>
+          <button class="adm-btn" type="button" onclick="certReqLoad()">새로고침</button>
+        </div>
+        <div class="adm-filters" id="cr-filters"></div>
+        <div id="cr-list"></div>
+        <div class="adm-cert-note">승인 전에는 A4 저장 버튼이 잠겨 있어요. 승인되면 이 창에서 바로 발급할 수 있고, 같은 양식으로 다시 요청할 필요가 없습니다.</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -8320,13 +8493,13 @@ function fcTeamLabel(name) {
 function fcRoleText(role, team) {
   if (role === "이사장") return "협회장";
   if (role === "부이사장") return "부이사장";
-  if (role === "임원" || role === "사외이사" || role === "고문") return "운영진";
+  if (role === "이사" || role === "사외이사" || role === "고문") return "운영진";
   if (role === "팀리더") return "팀리더";
   if (role === "공연장") return "공연장";
   return "팬";
 }
 function fcRoleClass(role) {
-  if (role === "이사장" || role === "부이사장" || role === "임원" || role === "사외이사" || role === "고문") return "pres";
+  if (role === "이사장" || role === "부이사장" || role === "이사" || role === "사외이사" || role === "고문") return "pres";
   if (role === "팀리더" || role === "공연장") return "team";
   return "";
 }
@@ -8739,12 +8912,14 @@ function fcInit() {
 /* ── 회원가입 · 로그인 (localStorage) · 등급별 승인 · 회원/비회원 댓글 ── */
 const AUTH_SESSION_KEY = "klba_auth_user";
 const AUTH_USERS_PREFIX = "klba_users_";
-const AUTH_ROLES = ["일반", "팀리더", "공연장", "임원", "사외이사", "고문", "부이사장", "이사장"];
-const AUTH_SIGNUP_BASE = ["일반", "팀리더", "공연장", "임원", "사외이사", "고문"];
+const AUTH_ROLES = ["일반", "팀리더", "공연장", "이사", "사외이사", "고문", "부이사장", "이사장"];
+/* 예전에 저장된 이름(임원)은 화면에서만 조용히 지금 이름(이사)으로 읽는다 */
+const AUTH_LEGACY_ROLE = { "임원": "이사" };
+const AUTH_SIGNUP_BASE = ["일반", "팀리더", "공연장", "이사", "사외이사", "고문"];
 const AUTH_ONE_SEAT_ROLES = ["부이사장", "이사장"];
 const AUTH_ADMIN_ROLES = ["이사장", "부이사장"];
 /* 이 등급들은 가입·수정 때 KLBA 15팀 중 소속 팀 1팀을 꼭 고른다 (사외이사는 외부 직책이라 제외) */
-const AUTH_TEAM_REQUIRED_ROLES = ["팀리더", "임원", "고문", "이사장", "부이사장"];
+const AUTH_TEAM_REQUIRED_ROLES = ["팀리더", "이사", "고문", "이사장", "부이사장"];
 function authRoleNeedsTeam(role) { return AUTH_TEAM_REQUIRED_ROLES.indexOf(role) >= 0; }
 function authTeamLabel(name) {
   if (typeof fcTeamLabel === "function") return fcTeamLabel(name);
@@ -8752,11 +8927,11 @@ function authTeamLabel(name) {
 }
 const AUTH_ROLE_DESC = {
   "일반": "가입 즉시 승인돼요. 바로 로그인할 수 있어요.",
-  "임원": "가입 즉시 이용할 수 있어요. 소속 팀을 고르면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "이사": "가입 즉시 이용할 수 있어요. 소속 팀을 고르면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
   "팀리더": "소속 팀을 고르면 그 팀 홍보만 작성·수정할 수 있어요.",
   "공연장": "공연장을 고르면 그 공연장 홍보 자리만 작성·수정할 수 있어요.",
-  "사외이사": "임원과 같은 권한이에요(소속 팀 선택 없음). 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
-  "고문": "임원과 같은 권한이에요. 소속 팀을 고르면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "사외이사": "이사와 같은 권한이에요(소속 팀 선택 없음). 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
+  "고문": "이사와 같은 권한이에요. 소속 팀을 고르면 15개 팀·4개 공연장 홍보를 모두 관리할 수 있어요.",
   "부이사장": "부이사장 전용 계정이에요. 소속 팀을 고르고, 관리자 페이지에서 회원 등급을 바꿀 수 있어요(1명만 가입).",
   "이사장": "협회 이사장 전용 계정이에요. 소속 팀을 고르고, 관리자 페이지에서 회원 등급을 바꿀 수 있어요(1명만 가입)."
 };
@@ -8800,7 +8975,8 @@ function authMe() {
   return u ? authAcct(u.id) : null;
 }
 function authRoleOf(acct) {
-  const r = acct && acct.role;
+  let r = acct && acct.role;
+  if (AUTH_LEGACY_ROLE[r]) r = AUTH_LEGACY_ROLE[r];
   return AUTH_ROLES.indexOf(r) >= 0 ? r : "일반";
 }
 function authIsApproved(acct) {
@@ -8887,6 +9063,9 @@ function renderAuthBar() {
     }
     if (role === "이사장" || role === "부이사장") {
       html += `<button class="auth-admin-btn" type="button" onclick="adminOpen()" title="관리자 페이지 · 회원 등급 관리">🛡️<span class="ad-label"> 관리자</span></button>`;
+    }
+    if ((role === "이사" || role === "사외이사" || role === "고문") && CERT_REQUEST_ROLES.indexOf(role) >= 0) {
+      html += `<button class="auth-admin-btn" type="button" onclick="certReqOpen()" title="활동 증명서 발급 요청 · 이사장 승인 뒤 발급">📜<span class="ad-label"> 증명서</span></button>`;
     }
     if (role === "이사장") {
       html += `<button class="auth-approve-btn" type="button" onclick="approveOpen()" title="가입 승인 관리${pend ? " · 대기 " + pend + "명" : ""}">👑<span class="ap-label"> 승인관리</span>${pend ? "(" + pend + ")" : ""}</button>`;
@@ -9275,7 +9454,7 @@ function renderApprovals() {
   if (!box) return;
   const list = authPendingUsers();
   if (!list.length) {
-    box.innerHTML = `<div class="ap-empty">지금은 승인 대기 중인 신청이 없어요.<br>임원 · 팀리더 · 공연장 · 부이사장 가입 신청이 들어오면 여기에 표시됩니다.</div>`;
+    box.innerHTML = `<div class="ap-empty">지금은 승인 대기 중인 신청이 없어요.<br>이사 · 팀리더 · 공연장 · 부이사장 가입 신청이 들어오면 여기에 표시됩니다.</div>`;
     return;
   }
   box.innerHTML = list.map(function (a) {
@@ -9446,16 +9625,19 @@ function adminOptionsFor(u) {
 }
 
 function admTab(name) {
-  _admTab = name === "stats" ? "stats" : "members";
+  _admTab = (name === "stats" || name === "cert") ? name : "members";
   const tabs = document.querySelectorAll("#admin-modal .adm-tab");
   for (let i = 0; i < tabs.length; i++) {
     tabs[i].classList.toggle("on", tabs[i].getAttribute("data-adm-tab") === _admTab);
   }
   const pm = document.getElementById("adm-panel-members");
   const ps = document.getElementById("adm-panel-stats");
+  const pc = document.getElementById("adm-panel-cert");
   if (pm) pm.hidden = _admTab !== "members";
   if (ps) ps.hidden = _admTab !== "stats";
+  if (pc) pc.hidden = _admTab !== "cert";
   if (_admTab === "stats") renderStats();
+  if (_admTab === "cert") { admCertOpen(); certReqAdminLoad(); }
 }
 
 function admSearch(v) { _admQuery = String(v || "").trim().toLowerCase(); renderMembers(); }
@@ -9464,9 +9646,10 @@ function admEdit(id) { _admEditId = String(id); renderMembers(); }
 function admCancelEdit() { _admEditId = null; renderMembers(); }
 
 function adminRender() {
-  admMsg(_adminMsg, _adminMsg.indexOf("바꿨") >= 0 || _adminMsg.indexOf("승인했") >= 0 || _adminMsg.indexOf("저장") >= 0);
+  admMsg(_adminMsg, _adminMsg.indexOf("바꿨") >= 0 || _adminMsg.indexOf("승인했") >= 0 || _adminMsg.indexOf("저장") >= 0 || _adminMsg.indexOf("만들었") >= 0);
   renderMembers();
   if (_admTab === "stats") renderStats();
+  if (_admTab === "cert") admCertOpen();
 }
 
 function renderMembers() {
@@ -9985,6 +10168,1337 @@ function admSaveA4() {
   admMsg("A4 보고서(" + cv.width + "×" + cv.height + "px)를 만들었어요 · 저장하거나 공유 시트에서 PNG로 저장하세요", true);
 }
 
+/* ═════════════════════════════════════════════════════════════════
+   📜 활동 증명서 — 기획 프로젝트 참여 활동 증명서 (이사장·부이사장)
+   ────────────────────────────────────────────────────────────────
+   · 수신자·직책·발급일·년도를 고르면 표와 문구가 그에 맞춰 바뀐다
+   · [🖼️ 증명서 이미지 저장 (A4)] 을 누르면 HTML Canvas A4 세로
+     (1240×1754px, 210:297)에 서식 그대로 — 네이비 이중 테두리,
+     골드 내곽선·모서리 장식, 엠블럼, 표, 증명 문구, 발급인 2명,
+     직인 2종(협동조합 이사장 사각인 · 협회장 원형인), 푸터 — 를
+     그려 PNG 로 저장한다
+   · 직인은 외부 이미지·SVG 파일을 쓰지 않고 Canvas 도형과 글자로만
+     그린다. 미니앱 웹뷰는 외부 네트워크가 막혀 있어도 늘 그대로 나온다
+   ═════════════════════════════════════════════════════════════════ */
+const CERT_SENDER = "대한로컬밴드협회협동조합 법인 이사장 · 대한로컬밴드협회(KLBA) 협회장";
+const CERT_SENDER_NAME = "김수완";
+const CERT_NAME_DEFAULT = "유안나";
+const CERT_TEAM_DEFAULT = "기획팀";
+const CERT_TITLE_DEFAULT = "대한로컬밴드협회협동조합 이사 · 대한로컬밴드협회(KLBA) 기획팀 이사";
+/* 2025년 7건 + 2026년 6건 — downloads/KLBA-유안나이사-기획프로젝트-참여활동증명서.html 과 같은 목록 */
+const CERT_PROJECTS = [
+  { year: 2025, sm: 8,  em: 8,  name: "제1회 자유를 노래하는 815 희망콘서트", date: "2025.08.15.", prep: "약 4개월", work: "공연, 마케팅 전략 기획 및 현장 지휘", note: "없음" },
+  { year: 2025, sm: 8,  em: 8,  name: "제1회 KLBA 썸머락캉스", date: "2025.08.29.~30.", prep: "약 3개월", work: "페스티벌 기획·출연진 섭외·마케팅 및 현장 운영", note: "락왕·레드제플린 · 16팀 (전석 초대)" },
+  { year: 2025, sm: 9,  em: 9,  name: "KLBA × 소닉붐 'Indie Bridge' 공동공연", date: "2025.09.27.", prep: "약 3개월", work: "공동 기획·출연진 교류·홍보 및 공연 운영", note: "동성로 타락 · 대구·대전 5팀" },
+  { year: 2025, sm: 10, em: 10, name: "2025 KLBA FEAST & FEST Vol.3 'DUSK'", date: "2025.10.25.", prep: "약 2개월", work: "정기공연 기획·출연팀 섭외·무대 연출 및 현장 지휘", note: "라이브홀 락왕 · 2025 정기공연 피날레" },
+  { year: 2025, sm: 10, em: 11, name: "KLBA HALLOWEEN", date: "2025.10.31.~11.01.", prep: "약 2개월", work: "할로윈 콘셉트 기획·출연진 섭외·현장 운영", note: "레드제플린·타락 · 8팀" },
+  { year: 2025, sm: 11, em: 11, name: "KLBA 2025 워크샵", date: "2025.11.08.~09.", prep: "약 1개월", work: "2026 사업 기획·운영 개선 토론·소속팀 네트워킹", note: "1박 2일 · 소속 16팀" },
+  { year: 2025, sm: 12, em: 12, name: "2025 KLBA RED CHRISTMAS", date: "2025.12.20.~21.", prep: "약 3개월", work: "연말 페스티벌 기획·12팀 섭외·드레스코드 캠페인·현장 총괄", note: "라이브홀 락왕 · 12팀 · 드레스코드 RED" },
+  { year: 2026, sm: 5,  em: 5,  name: "KLBA Compilation 2026 1st 앨범 발매", date: "2026.05.25.", prep: "약 4개월", work: "컴필레이션 앨범 기획·11팀 참여 조율·발매 및 홍보", note: "11팀 참여 · 한정 50장" },
+  { year: 2026, sm: 8,  em: 8,  name: "제2회 자유를 노래하는 815 희망콘서트", date: "2026.08.15.~16.", prep: "약 4개월", work: "공연, 마케팅 전략 기획 및 현장 지휘", note: "라이브펍 타락 · 광복 81주년 · 12팀" },
+  { year: 2026, sm: 8,  em: 8,  name: "제2회 썸머락캉스 (2026 썸머락캉스)", date: "2026.08.29.~30.", prep: "약 3개월", work: "페스티벌 기획·16팀 섭외·3개 공연장 이동 동선 운영", note: "대명동 3개 공연장 · 16팀" },
+  { year: 2026, sm: 10, em: 10, name: "KLBA Compilation 2026 앨범 발매기념 쇼케이스", date: "2026.10.03.~31.", prep: "약 2개월", work: "3개 공연장 릴레이 쇼케이스 기획·9팀 섭외·현장 운영", note: "타락·레드제플린·락왕 · 3회" },
+  { year: 2026, sm: 11, em: 11, name: "2026 KLBA FEAST & FEST 'Reminisce.txt'", date: "2026.11.28.", prep: "약 2개월", work: "앨범 발매 쇼케이스 기획·게스트 섭외·현장 총괄", note: "라이브홀 락왕 · 어드레스×룬 · 게스트 씽쿠잉" },
+  { year: 2026, sm: 12, em: 12, name: "2026 KLBA RED CHRISTMAS", date: "2026.12.20.", prep: "약 3개월", work: "연말 페스티벌 기획·7팀 섭외·드레스코드 RED 캠페인·현장 총괄", note: "라이브홀 락왕 · 7팀 · 드레스코드 RED" }
+];
+
+
+/* 팀명별 '주요 업무' — 프로젝트 순서(CERT_PROJECTS)와 같다. 기획팀은 CERT_PROJECTS 의 work 그대로. */
+const CERT_TEAM_WORK = {
+  promo: [
+    "공연 홍보 전략 수립·보도자료 배포·SNS 캠페인 운영",
+    "페스티벌 홍보 캠페인 기획·언론 홍보·SNS 콘텐츠 운영",
+    "공동공연 홍보물 제작·양 지역 홍보 채널 운영",
+    "정기공연 홍보 전략·예매 안내·SNS 캠페인 운영",
+    "할로윈 콘셉트 홍보·드레스코드 캠페인·SNS 확산 운영",
+    "워크샵 안내·참가 접수·결과 공유 콘텐츠 제작",
+    "연말 페스티벌 홍보·드레스코드 RED 캠페인 운영",
+    "앨범 발매 홍보·언론 보도·SNS 캠페인 및 음원 홍보",
+    "공연 홍보 전략·광복 81주년 캠페인·SNS 운영",
+    "3개 공연장 통합 홍보·예매 안내·SNS 캠페인 운영",
+    "쇼케이스 홍보·앨범 발매 캠페인·SNS 콘텐츠 운영",
+    "공연 홍보·게스트 공개 캠페인·SNS 콘텐츠 운영",
+    "연말 페스티벌 홍보·드레스코드 RED 캠페인 운영"
+  ],
+  cast: [
+    "출연팀 섭외·유관기관 협의·내빈 초청 및 의전",
+    "16팀 출연진 섭외·공연장 2곳 라인업 조율",
+    "소닉붐 협의·대구·대전 5팀 섭외 및 교류 조율",
+    "출연팀 섭외·게스트 초청 및 라인업 조율",
+    "8팀 출연진 섭외·공연장 2곳 라인업 조율",
+    "16팀 참가 섭외·숙소·식사 등 제반 협의",
+    "12팀 출연진 섭외·게스트 초청 및 라인업 조율",
+    "11팀 참여 섭외·음원 수급 및 참여팀 소통",
+    "12팀 섭외·유관기관 협의·내빈 초청 및 의전",
+    "16팀 섭외·3개 공연장 라인업 배치 조율",
+    "9팀 섭외·3개 공연장 릴레이 라인업 조율",
+    "게스트 씽쿠잉 섭외·어드레스×룬 협의 및 라인업 조율",
+    "7팀 출연진 섭외·게스트 초청 및 라인업 조율"
+  ],
+  ops: [
+    "공연장 운영 총괄·스태프 배치·관객 안전 관리",
+    "2일간 페스티벌 현장 운영·스태프·관객 동선 관리",
+    "공연 운영·타 지역 팀 이동·숙박 동선 관리",
+    "정기공연 현장 총괄·스태프 운영·관객 맞이",
+    "할로윈 콘셉트 현장 운영·관객 동선 및 안전 관리",
+    "1박 2일 워크샵 진행·프로그램 운영 및 안전 관리",
+    "연말 페스티벌 현장 총괄·스태프·관객 안전 관리",
+    "앨범 제작 일정 관리·한정판 50장 제작·발송 운영",
+    "공연장 운영 총괄·스태프 배치·관객 안전 관리",
+    "3개 공연장 이동 동선 운영·스태프 및 관객 안내",
+    "3회 릴레이 쇼케이스 현장 운영·관객 동선 관리",
+    "공연 현장 총괄·스태프 운영·관객 안전 관리",
+    "연말 페스티벌 현장 총괄·스태프·관객 안전 관리"
+  ],
+  tech: [
+    "음향·조명 사전 점검·리허설 진행 및 현장 기술 지원",
+    "2개 공연장 음향·조명 세팅·장비 이동 및 기술 지원",
+    "공연장 음향·조명 협의·장비 반입 및 기술 지원",
+    "무대 연출 협의·음향·조명 큐시트 작성 및 운영",
+    "콘셉트 조명·특수 효과 장비 준비 및 현장 기술 지원",
+    "워크샵 음향·영상 장비 준비 및 현장 지원",
+    "연말 무대 음향·조명·영상 장비 세팅 및 기술 지원",
+    "음원 믹싱·마스터링 검수·음반 사양 및 품질 확인",
+    "음향·조명 사전 점검·리허설 및 현장 기술 지원",
+    "3개 공연장 음향·조명 세팅·장비 이동 및 기술 지원",
+    "공연장별 음향·조명 세팅·릴레이 장비 이동 지원",
+    "무대 음향·조명 큐시트 작성·운영 및 기술 지원",
+    "연말 무대 음향·조명·영상 장비 세팅 및 기술 지원"
+  ],
+  admin: [
+    "예산 편성·지출 집행 관리·정산 및 행정 서류 처리",
+    "페스티벌 예산 관리·협찬 정산·참여팀 지원금 집행",
+    "공동공연 예산 분담·정산 및 협약 서류 처리",
+    "공연 예산 관리·티켓 정산·협회 회계 처리",
+    "행사 예산 집행·참여팀 정산 및 서류 처리",
+    "워크샵 예산 편성·참가비 정산 및 행정 처리",
+    "연말 행사 예산 관리·티켓 정산 및 회계 처리",
+    "앨범 제작 예산·저작권·정산 및 계약 서류 처리",
+    "예산 편성·집행 관리·정산 및 행정 서류 처리",
+    "페스티벌 예산 관리·공연장별 정산 및 서류 처리",
+    "쇼케이스 예산 집행·공연장 정산 및 서류 처리",
+    "공연 예산 관리·정산 및 협회 회계 처리",
+    "연말 행사 예산 관리·티켓 정산 및 회계 처리"
+  ],
+  design: [
+    "포스터·현수막 등 홍보물 디자인·현장 촬영 및 기록 영상 제작",
+    "페스티벌 포스터·티켓 디자인·현장 촬영 및 영상 기록",
+    "공동공연 포스터·굿즈 디자인·현장 기록 촬영",
+    "정기공연 포스터·무대 그래픽·현장 촬영 및 영상 제작",
+    "할로윈 포스터·현장 데코 디자인·촬영 및 영상 기록",
+    "워크샵 자료·명찰·기념물 디자인·촬영 기록",
+    "RED CHRISTMAS 포스터·무대 그래픽·촬영 및 영상 제작",
+    "앨범 커버·재킷 디자인·뮤직비디오 및 홍보 영상 제작",
+    "포스터·현수막 디자인·현장 촬영 및 기록 영상 제작",
+    "페스티벌 포스터·공연장 안내물 디자인·촬영 및 영상 기록",
+    "쇼케이스 포스터·앨범 홍보물 디자인·촬영 및 영상 제작",
+    "공연 포스터·무대 그래픽·촬영 및 영상 제작",
+    "RED CHRISTMAS 포스터·무대 그래픽·촬영 및 영상 제작"
+  ],
+  /* 그 외 임의의 팀명 — 입력한 팀명을 문구에 녹인다 */
+  etc: [
+    "{team} 업무 협의·815 희망콘서트 준비 지원 및 현장 대응",
+    "{team} 업무 협의·썸머락캉스 준비 및 현장 지원",
+    "{team} 업무 협의·Indie Bridge 공동공연 준비 지원",
+    "{team} 업무 협의·정기공연 FEAST & FEST 준비 지원",
+    "{team} 업무 협의·할로윈 행사 준비 및 현장 지원",
+    "{team} 업무 협의·2025 워크샵 프로그램 준비 지원",
+    "{team} 업무 협의·연말 RED CHRISTMAS 준비 지원",
+    "{team} 업무 협의·컴필레이션 앨범 발매 준비 지원",
+    "{team} 업무 협의·815 희망콘서트 준비 및 현장 지원",
+    "{team} 업무 협의·3개 공연장 썸머락캉스 운영 지원",
+    "{team} 업무 협의·앨범 쇼케이스 릴레이 공연 준비 지원",
+    "{team} 업무 협의·FEAST & FEST 공연 준비 및 현장 지원",
+    "{team} 업무 협의·연말 RED CHRISTMAS 준비 지원"
+  ]
+};
+
+let _certTimer = null;
+let _certDrawing = false;
+let _certTeamPrev = CERT_TEAM_DEFAULT;
+
+/* 팀명 → 업무 문구 갈래 (기획/홍보/섭외/운영/음향·무대/회계·총무/디자인·영상/그 외) */
+function certTeamKey(team) {
+  const t = String(team || "").trim();
+  if (!t) return "plan";
+  if (/기획/.test(t)) return "plan";
+  if (/홍보|마케팅|브랜드|콘텐츠|컨텐츠|SNS/.test(t)) return "promo";
+  if (/섭외|대외|협력|제휴|파트너/.test(t)) return "cast";
+  if (/운영|현장|진행|무대감독/.test(t)) return "ops";
+  if (/음향|음악|기술|조명|무대|장비|악기/.test(t)) return "tech";
+  if (/회계|재무|총무|행정|경영|사무|예산/.test(t)) return "admin";
+  if (/디자인|영상|제작|아트|미디어|편집|사진/.test(t)) return "design";
+  return "etc";
+}
+
+/* 표·문구에 쓰는 팀 이름 — '기획팀' → '기획' (문장이 자연스럽게) */
+function certTeamWord(team) {
+  const t = String(team || "").trim() || CERT_TEAM_DEFAULT;
+  return t.replace(/팀$/, "") || t;
+}
+
+function certTeamWork(idx, p, team, key) {
+  if (key === "plan") return p.work;
+  const list = CERT_TEAM_WORK[key] || CERT_TEAM_WORK.etc;
+  const line = list[idx];
+  if (!line) return p.work;
+  const t = String(team || "").trim() || CERT_TEAM_DEFAULT;
+  return String(line).replace(/\{team\}/g, t);
+}
+
+function certPad2(n) { return (n < 10 ? "0" : "") + n; }
+
+function admCertTodayIso() {
+  const d = new Date();
+  return d.getFullYear() + "-" + certPad2(d.getMonth() + 1) + "-" + certPad2(d.getDate());
+}
+
+function admCertDateParts(iso) {
+  const p = String(iso || "").split("-");
+  let y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  if (!(y > 1900 && y < 2200) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) {
+    const n = new Date(); y = n.getFullYear(); m = n.getMonth() + 1; d = n.getDate();
+  }
+  return {
+    y: y, m: m, d: d,
+    dot: y + ". " + m + ". " + d + ".",
+    doc: "증명KLBA-제" + y + "-" + certPad2(m) + certPad2(d) + "-003",
+    ko: y + "년 " + m + "월 " + d + "일"
+  };
+}
+
+/* 화면 두 곳(관리자 탭 = adm / 이사 증명서 요청 = req)이 같은 양식을 쓴다 */
+function certEl(scope, key) {
+  return document.getElementById((scope === "req" ? "cr-" : "adm-cert-") + key);
+}
+
+function admCertYearsOn(scope) {
+  const out = [];
+  [2025, 2026].forEach(function (y) {
+    const el = certEl(scope, "y" + y);
+    if (el && el.checked) out.push(y);
+  });
+  return out;
+}
+
+function admCertPeriod(rows) {
+  if (!rows.length) return "2025년 8월부터 2026년 12월까지";
+  let a = rows[0], b = rows[0];
+  rows.forEach(function (p) {
+    if (p.year < a.year || (p.year === a.year && p.sm < a.sm)) a = p;
+    if (p.year > b.year || (p.year === b.year && p.em > b.em)) b = p;
+  });
+  return a.year + "년 " + a.sm + "월부터 " + b.year + "년 " + b.em + "월까지";
+}
+
+function admCertState(scope) {
+  const nameEl = certEl(scope, "name");
+  const teamEl = certEl(scope, "team");
+  const titleEl = certEl(scope, "title");
+  const dateEl = certEl(scope, "date");
+  const name = String((nameEl && nameEl.value) || "").trim() || CERT_NAME_DEFAULT;
+  const team = String((teamEl && teamEl.value) || "").trim() || CERT_TEAM_DEFAULT;
+  const teamKey = certTeamKey(team);
+  const teamWord = certTeamWord(team);
+  const title = String((titleEl && titleEl.value) || "").trim() || CERT_TITLE_DEFAULT;
+  const iso = (dateEl && dateEl.value) || admCertTodayIso();
+  let years = admCertYearsOn(scope);
+  if (!years.length) years = [2025, 2026];
+  const rows = [];
+  CERT_PROJECTS.forEach(function (p, i) {
+    if (years.indexOf(p.year) < 0) return;
+    rows.push({
+      year: p.year, sm: p.sm, em: p.em, name: p.name, date: p.date,
+      prep: p.prep, note: p.note,
+      work: certTeamWork(i, p, team, teamKey)
+    });
+  });
+  return {
+    name: name,
+    team: team,
+    teamWord: teamWord,
+    teamKey: teamKey,
+    title: title,
+    iso: iso,
+    years: years,
+    rows: rows,
+    period: admCertPeriod(rows),
+    date: admCertDateParts(iso)
+  };
+}
+
+/* 소속 팀 입력 — 직책·소속 문구의 팀 이름도 같이 바뀐다 */
+function admCertTeam(input, scope) {
+  const team = String((input && input.value) || "").trim() || CERT_TEAM_DEFAULT;
+  const titleEl = certEl(scope, "title");
+  if (titleEl) {
+    const t = String(titleEl.value || "");
+    const needle = _certTeamPrev + " 이사";
+    if (t.indexOf(needle) >= 0) {
+      titleEl.value = t.replace(needle, team + " 이사");
+    } else if (t.indexOf(_certTeamPrev) >= 0) {
+      titleEl.value = t.replace(_certTeamPrev, team);
+    } else if (t.indexOf(CERT_TEAM_DEFAULT) >= 0) {
+      titleEl.value = t.replace(CERT_TEAM_DEFAULT, team);
+    } else {
+      titleEl.value = "대한로컬밴드협회협동조합 이사 · 대한로컬밴드협회(KLBA) " + team + " 이사";
+    }
+  }
+  _certTeamPrev = team;
+  admCertRefresh(false, scope);
+}
+
+function admCertYear(input, scope) {
+  if (!admCertYearsOn(scope).length) {
+    if (input) input.checked = true;
+    certSay(scope, "년도는 2025년·2026년 중 하나 이상 골라 주세요.");
+    return;
+  }
+  certSay(scope, "");
+  admCertRefresh(false, scope);
+}
+
+/* 화면별 안내 문구 (관리자 탭 · 이사 요청 창) */
+function certSay(scope, text, ok) {
+  if (scope === "req") { certReqMsg(text, ok); return; }
+  admMsg(text, ok);
+}
+
+function admCertOpen(scope) {
+  const dateEl = certEl(scope, "date");
+  if (dateEl && !dateEl.value) dateEl.value = admCertTodayIso();
+  const nameEl = certEl(scope, "name");
+  if (nameEl && !String(nameEl.value || "").trim()) nameEl.value = CERT_NAME_DEFAULT;
+  const teamEl = certEl(scope, "team");
+  if (teamEl) {
+    if (!String(teamEl.value || "").trim()) teamEl.value = CERT_TEAM_DEFAULT;
+    _certTeamPrev = String(teamEl.value || "").trim() || CERT_TEAM_DEFAULT;
+  }
+  const titleEl = certEl(scope, "title");
+  if (titleEl && !String(titleEl.value || "").trim()) titleEl.value = CERT_TITLE_DEFAULT;
+  admCertRefresh(true, scope);
+}
+
+function admCertRefresh(now, scope) {
+  const sum = document.getElementById(scope === "req" ? "cr-sum" : "adm-cert-sum");
+  if (sum) {
+    const st = admCertState(scope);
+    sum.innerHTML = "<b>" + st.rows.length + "건</b> · " + fcEsc(st.team + " 이사") + " · " + st.years.join(" · ") +
+      "년 · " + fcEsc(st.period) +
+      '<br><span>발급일 ' + fcEsc(st.date.ko) + " · " + fcEsc(st.date.doc) + "</span>";
+  }
+  if (_certTimer) { clearTimeout(_certTimer); _certTimer = null; }
+  if (scope === "req") { certReqSyncGate(); }
+  if (now) { admCertPreview(scope); return; }
+  _certTimer = setTimeout(function () { _certTimer = null; admCertPreview(scope); }, 200);
+}
+
+function admCertPreview(scope) {
+  const cv = document.getElementById("adm-cert-cv");
+  const img = document.getElementById(scope === "req" ? "cr-preview-img" : "adm-cert-preview-img");
+  if (!cv || !cv.getContext) return;
+  if (_certDrawing) return;
+  _certDrawing = true;
+  try {
+    admCertDraw(cv.getContext("2d"), admCertState(scope));
+    if (img) {
+      try { img.src = cv.toDataURL("image/png"); } catch (e) {}
+    }
+  } catch (e) {
+    certSay(scope, "미리보기를 그리지 못했어요.");
+  }
+  _certDrawing = false;
+}
+
+function admCertSave(scope) {
+  const cv = document.getElementById("adm-cert-cv");
+  if (!cv || !cv.getContext) { certSay(scope, "이 브라우저에서는 이미지 저장을 지원하지 않아요."); return; }
+  const st = admCertState(scope);
+  if (!st.rows.length) { certSay(scope, "프로젝트가 있는 년도를 하나 이상 골라 주세요."); return; }
+  if (scope === "req" && !certReqApprovedFor(st)) {
+    certReqMsg("이사장·부이사장 승인 전에는 발급할 수 없어요. 승인되면 이 창에서 바로 A4 이미지로 저장할 수 있어요.");
+    return;
+  }
+  let url = "";
+  try {
+    admCertDraw(cv.getContext("2d"), st);
+    url = cv.toDataURL("image/png");
+  } catch (e) { certSay(scope, "이미지를 만들지 못했어요."); return; }
+  const img = document.getElementById(scope === "req" ? "cr-preview-img" : "adm-cert-preview-img");
+  if (img) img.src = url;
+  const safe = String(st.name).replace(/[^가-힣a-zA-Z0-9]/g, "") || "수신자";
+  const a = document.createElement("a");
+  a.href = url;
+  const teamSafe = String(st.teamWord).replace(/[^가-힣a-zA-Z0-9]/g, "") || "기획";
+  a.download = "KLBA-" + teamSafe + "-프로젝트-참여활동증명서-" + safe + "-" + st.iso + ".png";
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { try { a.parentNode.removeChild(a); } catch (e) {} }, 1200);
+  certSay(scope, "증명서(" + cv.width + "×" + cv.height + "px · A4)를 만들었어요 · 저장하거나 공유 시트에서 PNG로 저장하세요", true);
+  /* 이사장·부이사장이 직접 발급하면 요청 이력에 '자동 승인'으로 남긴다 */
+  if (scope !== "req" && typeof certReqLogSelfIssue === "function") certReqLogSelfIssue(st);
+}
+
+/* ── Canvas 그리기 도구 ───────────────────────────────────────────── */
+function certRR(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+
+/* 글자 사이를 띄워 쓰는 자간(letter-spacing) — Canvas 어디서나 같은 결과 */
+function certSpace(ctx, text, x, y, ls, align) {
+  const prevAlign = ctx.textAlign;
+  if (!ls) {
+    ctx.textAlign = align || "left";
+    ctx.fillText(text, x, y);
+    ctx.textAlign = prevAlign;
+    return ctx.measureText(text).width;
+  }
+  const chars = String(text).split("");
+  let total = 0;
+  const ws = [];
+  for (let i = 0; i < chars.length; i++) {
+    const w = ctx.measureText(chars[i]).width;
+    ws.push(w);
+    total += w + ls;
+  }
+  total = Math.max(0, total - ls);
+  let cx = x - (align === "center" ? total / 2 : align === "right" ? total : 0);
+  ctx.textAlign = "left";
+  for (let i = 0; i < chars.length; i++) {
+    ctx.fillText(chars[i], cx, y);
+    cx += ws[i] + ls;
+  }
+  ctx.textAlign = prevAlign;
+  return total;
+}
+
+/* 줄바꿈 — 띄어쓰기와 '·×~/,' 뒤에서 끊고, 긴 덩어리는 글자 단위로 쪼갠다 */
+function certWrap(ctx, text, maxW) {
+  const segs = [];
+  String(text || "").split(" ").forEach(function (word, wi) {
+    if (wi) segs.push(" ");
+    const parts = String(word).match(/[^·×~/,]+[·×~/,]?/g);
+    if (parts) parts.forEach(function (pt) { segs.push(pt); });
+    else if (word) segs.push(word);
+  });
+  const lines = [];
+  let line = "";
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    if (seg === " " && !line) continue;
+    if (ctx.measureText(line + seg).width <= maxW) { line += seg; continue; }
+    if (line) { lines.push(line); line = ""; }
+    if (seg === " ") continue;
+    if (ctx.measureText(seg).width <= maxW) { line = seg; continue; }
+    const chars = seg.split("");
+    let part = "";
+    for (let j = 0; j < chars.length; j++) {
+      if (part && ctx.measureText(part + chars[j]).width > maxW) { lines.push(part); part = chars[j]; }
+      else part += chars[j];
+    }
+    line = part;
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+}
+
+/* 원호를 따라 쓰는 글자 (원형 직인) */
+function certArcText(ctx, text, r, mid, dir, ls) {
+  const chars = String(text).split("");
+  let total = 0;
+  const ws = [];
+  for (let i = 0; i < chars.length; i++) {
+    const w = ctx.measureText(chars[i]).width;
+    ws.push(w);
+    total += w + ls;
+  }
+  total = Math.max(0, total - ls);
+  let a = mid - dir * (total / r) / 2;
+  const prevAlign = ctx.textAlign;
+  ctx.textAlign = "center";
+  for (let i = 0; i < chars.length; i++) {
+    const step = ws[i] / r;
+    const midA = dir > 0 ? a + step / 2 : a - step / 2;
+    ctx.save();
+    ctx.translate(Math.cos(midA) * r, Math.sin(midA) * r);
+    ctx.rotate(dir > 0 ? midA + Math.PI / 2 : midA - Math.PI / 2);
+    ctx.fillText(chars[i], 0, 0);
+    ctx.restore();
+    a += dir * (step + ls / r);
+  }
+  ctx.textAlign = prevAlign;
+}
+
+/* 모서리 장식 (네이비·골드 L자 + 금색 마름모) */
+function certCorner(ctx, left, top, size, fx, fy) {
+  const u = size / 40;
+  ctx.save();
+  ctx.translate(left + (fx ? size : 0), top + (fy ? size : 0));
+  ctx.scale(fx ? -1 : 1, fy ? -1 : 1);
+  ctx.strokeStyle = "#b08a3e";
+  ctx.lineWidth = 2.4 * u;
+  ctx.lineCap = "butt";
+  ctx.beginPath();
+  ctx.moveTo(2 * u, 16 * u); ctx.lineTo(2 * u, 2 * u); ctx.lineTo(16 * u, 2 * u);
+  ctx.stroke();
+  ctx.strokeStyle = "#11233c";
+  ctx.lineWidth = 1 * u;
+  ctx.beginPath();
+  ctx.moveTo(7 * u, 24 * u); ctx.lineTo(7 * u, 7 * u); ctx.lineTo(24 * u, 7 * u);
+  ctx.stroke();
+  ctx.fillStyle = "#b08a3e";
+  ctx.beginPath();
+  ctx.moveTo(12.2 * u, 9.4 * u);
+  ctx.lineTo(15 * u, 12.2 * u);
+  ctx.lineTo(12.2 * u, 15 * u);
+  ctx.lineTo(9.4 * u, 12.2 * u);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+/* 좌상단 KLBA 엠블럼 */
+function certEmblem(ctx, x, y, s, serifSans) {
+  const u = s / 64;
+  ctx.fillStyle = "#11233c";
+  certRR(ctx, x, y, s, s, 9 * u);
+  ctx.fill();
+  ctx.strokeStyle = "#b08a3e";
+  ctx.lineWidth = 1.1 * u;
+  certRR(ctx, x + 4.4 * u, y + 4.4 * u, 55.2 * u, 55.2 * u, 6.5 * u);
+  ctx.stroke();
+  ctx.fillStyle = "#e9cb8a";
+  ctx.font = "700 " + (18.5 * u) + "px " + serifSans;
+  certSpace(ctx, "KLBA", x + 32 * u, y + 34.5 * u, 0.6 * u, "center");
+  ctx.strokeStyle = "#b08a3e";
+  ctx.lineWidth = 0.9 * u;
+  ctx.beginPath();
+  ctx.moveTo(x + 15 * u, y + 41.5 * u);
+  ctx.lineTo(x + 49 * u, y + 41.5 * u);
+  ctx.stroke();
+  ctx.fillStyle = "#d8c59a";
+  ctx.font = "500 " + (4.6 * u) + "px " + serifSans;
+  certSpace(ctx, "SINCE 2025", x + 32 * u, y + 50 * u, 1.1 * u, "center");
+}
+
+/* 4×4 한자 사각 인장 — 대한로컬밴드협회협동조합 이사장 */
+function certSealSquare(ctx, cx, cy, size, serif) {
+  const u = size / 120;
+  ctx.save();
+  ctx.translate(cx - size / 2, cy - size / 2);
+  ctx.strokeStyle = "#a51c16";
+  ctx.fillStyle = "#a51c16";
+  ctx.globalAlpha = 0.95;
+  ctx.lineWidth = 5.4 * u;
+  certRR(ctx, 4.5 * u, 4.5 * u, 111 * u, 111 * u, 3.2 * u);
+  ctx.stroke();
+  ctx.lineWidth = 1.5 * u;
+  certRR(ctx, 13 * u, 13 * u, 94 * u, 94 * u, 1.5 * u);
+  ctx.stroke();
+  const grid = ["大韓地域", "樂團協會", "協同組合", "理事長印"];
+  const xs = [24.5, 48.3, 72.1, 95.9];
+  const ys = [31.5, 55.5, 79.5, 103.5];
+  ctx.font = "700 " + (17.8 * u) + "px " + serif;
+  ctx.textAlign = "center";
+  ctx.lineWidth = 0.45 * u;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const ch = grid[r].charAt(c);
+      ctx.fillText(ch, xs[c] * u, ys[r] * u);
+      ctx.strokeText(ch, xs[c] * u, ys[r] * u);
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* 원형 인장 — 대한로컬밴드협회 협회장 */
+function certSealCircle(ctx, cx, cy, size, rot, serif, sans) {
+  const u = size / 140;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((rot || 0) * Math.PI / 180);
+  ctx.strokeStyle = "#a51c16";
+  ctx.fillStyle = "#a51c16";
+  ctx.globalAlpha = 0.95;
+  ctx.lineWidth = 3.8 * u;
+  ctx.beginPath();
+  ctx.arc(0, 0, 64 * u, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 1.4 * u;
+  ctx.beginPath();
+  ctx.arc(0, 0, 55 * u, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.font = "700 " + (11.8 * u) + "px " + serif;
+  certArcText(ctx, "대한로컬밴드협회", 41.5 * u, -Math.PI / 2, 1, 1.75 * u);
+  ctx.font = "700 " + (6.1 * u) + "px " + sans;
+  certArcText(ctx, "KOREA LOCAL BAND ASSOCIATION", 51.5 * u, Math.PI / 2, -1, 0.2 * u);
+  ctx.font = "700 " + (20.5 * u) + "px " + serif;
+  ctx.textAlign = "center";
+  const chars = ["협", "회", "장", "인"];
+  const cxs = [-12.5, 14.5];
+  const cys = [-1.5, 23.5];
+  ctx.lineWidth = 0.5 * u;
+  for (let i = 0; i < 4; i++) {
+    ctx.fillText(chars[i], cxs[i % 2] * u, cys[Math.floor(i / 2)] * u);
+    ctx.strokeText(chars[i], cxs[i % 2] * u, cys[Math.floor(i / 2)] * u);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* ── A4 증명서 한 장 (1240×1754 · 210:297) ─────────────────────────── */
+function admCertDraw(ctx, st) {
+  const W = 1240, H = 1754;
+  const K = W / 210;
+  const mm = function (v) { return v * K; };
+  const pt = function (v) { return v * 0.352778 * K; };
+  const SERIF = "'Hahmlet','Noto Serif KR','Nanum Myeongjo',serif";
+  const SANS = "'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  const NAVY = "#11233c", GOLD = "#b08a3e", INK = "#1a2330";
+  const lineH = function (fs, mult) { return fs * (mult || 1.25); };
+  const baseIn = function (top, fs, mult) { const lh = lineH(fs, mult); return top + (lh - fs) / 2 + fs * 0.84; };
+
+  const padL = mm(16), padR = W - mm(16), innerW = padR - padL;
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fffefa";
+  ctx.fillRect(0, 0, W, H);
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+  ctx.lineJoin = "miter";
+
+  /* ① 이중 외곽 테두리 + 네 모서리 장식 */
+  const fo = mm(6.5);
+  ctx.strokeStyle = NAVY;
+  ctx.lineWidth = mm(1.15);
+  ctx.strokeRect(fo, fo, W - fo * 2, H - fo * 2);
+  const fi = mm(9.4);
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = mm(0.28);
+  ctx.strokeRect(fi, fi, W - fi * 2, H - fi * 2);
+
+  const cs = mm(9);
+  certCorner(ctx, mm(10.8), mm(10.8), cs, false, false);
+  certCorner(ctx, W - mm(10.8) - cs, mm(10.8), cs, true, false);
+  certCorner(ctx, mm(10.8), H - mm(10.8) - cs, cs, false, true);
+  certCorner(ctx, W - mm(10.8) - cs, H - mm(10.8) - cs, cs, true, true);
+
+  /* ② 머리글 — 엠블럼 · 기관명 · 발급일 · 문서번호 */
+  const embS = mm(15.5);
+  const headTop = mm(15.5);
+  certEmblem(ctx, padL, headTop, embS, SANS);
+
+  const metaFs = pt(7.8), metaLbFs = pt(7), metaLbW = mm(14);
+  const metaLines = [["발급일", st.date.dot], ["문서번호", st.date.doc]];
+  let metaMax = 0;
+  ctx.font = "500 " + metaFs + "px " + SANS;
+  metaLines.forEach(function (ln) {
+    metaMax = Math.max(metaMax, metaLbW + ctx.measureText(ln[1]).width);
+  });
+  const metaLH = lineH(metaFs, 1.65);
+  const metaTop = headTop + (embS - metaLH * 2) / 2;
+  metaLines.forEach(function (ln, i) {
+    const by = baseIn(metaTop + metaLH * i, metaFs, 1.65);
+    ctx.font = "500 " + metaFs + "px " + SANS;
+    const vw = ctx.measureText(ln[1]).width;
+    ctx.fillStyle = "#8b929c";
+    ctx.font = "400 " + metaLbFs + "px " + SANS;
+    certSpace(ctx, ln[0], padR - metaLbW - vw, by, pt(1), "left");
+    ctx.fillStyle = NAVY;
+    ctx.font = "700 " + metaFs + "px " + SANS;
+    ctx.fillText(ln[1], padR - vw, by);
+  });
+
+  /* 기관명 두 줄 */
+  const bx = padL + embS + mm(3);
+  const brandMax = padR - metaMax - mm(6) - bx;
+  const brandW = function (f) {
+    ctx.font = "700 " + f + "px " + SERIF;
+    return ctx.measureText("대한로컬밴드협회협동조합").width + mm(1.2) + ctx.measureText("·").width +
+      ctx.measureText("대한로컬밴드협회(KLBA)").width;
+  };
+  let fsB = pt(11.8);
+  while (brandW(fsB) > brandMax && fsB > pt(9.2)) fsB -= 0.4;
+  const enFs = pt(5.9);
+  const brandTop = headTop + (embS - (lineH(fsB, 1.25) + mm(0.9) + lineH(enFs, 1.3))) / 2;
+  let by = baseIn(brandTop, fsB, 1.25);
+  ctx.fillStyle = NAVY;
+  ctx.font = "700 " + fsB + "px " + SERIF;
+  ctx.fillText("대한로컬밴드협회협동조합", bx, by);
+  let cx = bx + ctx.measureText("대한로컬밴드협회협동조합").width + mm(0.6);
+  ctx.fillStyle = GOLD;
+  ctx.fillText("·", cx, by);
+  cx += ctx.measureText("·").width + mm(0.6);
+  ctx.fillStyle = NAVY;
+  ctx.fillText("대한로컬밴드협회(KLBA)", cx, by);
+  ctx.fillStyle = "#8a744a";
+  ctx.font = "500 " + enFs + "px " + SANS;
+  certSpace(ctx, "KOREA LOCAL BAND ASSOCIATION", bx, baseIn(brandTop + lineH(fsB, 1.25) + mm(0.9), enFs, 1.3), pt(1.9), "left");
+
+  /* ③ 굵은 선 + 가는 선 */
+  let y = headTop + embS + mm(3.2);
+  ctx.fillStyle = NAVY;
+  ctx.fillRect(padL, y, innerW, mm(0.95));
+  y += mm(0.95) + mm(0.55);
+  ctx.fillRect(padL, y, innerW, mm(0.2));
+  y += mm(0.2);
+
+  /* ④ 제목 */
+  y += mm(4.6);
+  const ornY = y + mm(0.95);
+  const dmS = mm(1.9);
+  ctx.strokeStyle = "#c2a15c";
+  ctx.lineWidth = mm(0.22);
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - dmS / 2 - mm(2.4) - mm(26), ornY);
+  ctx.lineTo(W / 2 - dmS / 2 - mm(2.4), ornY);
+  ctx.moveTo(W / 2 + dmS / 2 + mm(2.4), ornY);
+  ctx.lineTo(W / 2 + dmS / 2 + mm(2.4) + mm(26), ornY);
+  ctx.stroke();
+  ctx.fillStyle = GOLD;
+  ctx.save();
+  ctx.translate(W / 2, ornY);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillRect(-dmS / 2, -dmS / 2, dmS, dmS);
+  ctx.restore();
+  y += mm(1.9) + mm(2.8);
+
+  const titleFs = pt(22);
+  ctx.fillStyle = "#0e1e35";
+  ctx.font = "700 " + titleFs + "px " + SERIF;
+  certSpace(ctx, st.teamWord + " 프로젝트 참여 활동 증명서", W / 2, baseIn(y, titleFs, 1.25), mm(0.85), "center");
+  y += lineH(titleFs, 1.25) + mm(2.1);
+  const titleEnFs = pt(6.6);
+  ctx.fillStyle = "#9a8354";
+  ctx.font = "500 " + titleEnFs + "px " + SANS;
+  certSpace(ctx, "CERTIFICATE OF PARTICIPATION IN PLANNING PROJECTS", W / 2, baseIn(y, titleEnFs, 1.3), mm(0.81), "center");
+  y += lineH(titleEnFs, 1.3);
+
+  /* ⑤ 발신 · 수신 */
+  y += mm(4.4);
+  const pFs = pt(9.4), pPadV = mm(0.55), pPadH = mm(4.2), pLbW = mm(15);
+  const pRowH = lineH(pFs, 1.25) + pPadV * 2;
+  const pBoxH = mm(1.8) + pRowH * 2 + mm(1.7);
+  ctx.fillStyle = "#faf7ef";
+  ctx.fillRect(padL, y, innerW, pBoxH);
+  ctx.strokeStyle = "#c8a865";
+  ctx.lineWidth = mm(0.28);
+  ctx.beginPath();
+  ctx.moveTo(padL, y); ctx.lineTo(padR, y);
+  ctx.moveTo(padL, y + pBoxH); ctx.lineTo(padR, y + pBoxH);
+  ctx.stroke();
+
+  const pRows = [["발  신", CERT_SENDER, CERT_SENDER_NAME], ["수  신", st.title, st.name]];
+  const pMax = innerW - pPadH * 2 - pLbW;
+  pRows.forEach(function (row, i) {
+    const top = y + mm(1.8) + pRowH * i + pPadV;
+    const base = baseIn(top, pFs, 1.25);
+    ctx.fillStyle = "#907c53";
+    ctx.font = "500 " + pt(7.4) + "px " + SANS;
+    certSpace(ctx, row[0], padL + pPadH, base, pt(1.6), "left");
+    /* 본문 + 굵은 이름 (넘치면 글자를 줄인다) */
+    let f = pFs;
+    const bodyW = function (size) {
+      ctx.font = "400 " + size + "px " + SERIF;
+      const a = ctx.measureText(row[1]).width;
+      ctx.font = "700 " + size + "px " + SERIF;
+      return a + size * 0.9 + ctx.measureText(row[2]).width;
+    };
+    while (bodyW(f) > pMax && f > pFs * 0.74) f -= 0.35;
+    let tx = padL + pPadH + pLbW;
+    ctx.fillStyle = INK;
+    ctx.font = "400 " + f + "px " + SERIF;
+    ctx.fillText(row[1], tx, base);
+    tx += ctx.measureText(row[1]).width + f * 0.9;
+    ctx.fillStyle = "#0e1e35";
+    ctx.font = "700 " + f + "px " + SERIF;
+    ctx.fillText(row[2], tx, base);
+  });
+  y += pBoxH;
+
+  /* ⑥ 안내 문구 (선택한 년도에 맞춰 기간이 바뀐다) */
+  y += mm(2.4);
+  const introFs = pt(9.1);
+  const intro = "아래는 " + st.name + " 이사가 " + st.period + " KLBA가 주최·주관·기획한 프로젝트에 " +
+    (st.teamKey === "plan" ? "" : st.team + "으로 ") + "참여한 활동 내역입니다.";
+  ctx.fillStyle = "#2b3440";
+  let iFs = introFs;
+  ctx.font = "400 " + iFs + "px " + SERIF;
+  while (ctx.measureText(intro).width > innerW && iFs > introFs * 0.78) {
+    iFs -= 0.2;
+    ctx.font = "400 " + iFs + "px " + SERIF;
+  }
+  if (ctx.measureText(intro).width <= innerW) {
+    ctx.fillText(intro, W / 2 - ctx.measureText(intro).width / 2, baseIn(y, iFs, 1.3));
+    y += lineH(iFs, 1.3);
+  } else {
+    const lines = certWrap(ctx, intro, innerW);
+    lines.forEach(function (ln, i) {
+      const w = ctx.measureText(ln).width;
+      ctx.fillText(ln, W / 2 - w / 2, baseIn(y + lineH(iFs, 1.3) * i, iFs, 1.3));
+    });
+    y += lineH(iFs, 1.3) * lines.length;
+  }
+  y += mm(1.8);
+
+  /* ⑦ 프로젝트 표 */
+  const colW = [mm(8.6), mm(47.5), mm(27.5), mm(14.6), mm(47.4), mm(32.4)];
+  const colX = [padL];
+  for (let i = 0; i < colW.length; i++) colX.push(colX[i] + colW[i]);
+
+  const headFs = pt(7.9);
+  const headH = mm(1.35) * 2 + lineH(headFs, 1.45);
+  ctx.fillStyle = NAVY;
+  ctx.fillRect(padL, y, innerW, headH);
+  const heads = ["번호", "프로젝트명", "일시", "준비기간", "주요 업무", "비고"];
+  ctx.fillStyle = "#f4efe2";
+  ctx.font = "700 " + headFs + "px " + SANS;
+  heads.forEach(function (h, i) {
+    const mid = colX[i] + colW[i] / 2;
+    certSpace(ctx, h, mid, baseIn(y + mm(1.35), headFs, 1.45), pt(0.9), "center");
+  });
+  ctx.strokeStyle = "#43536b";
+  ctx.lineWidth = mm(0.22);
+  for (let i = 1; i < 6; i++) {
+    ctx.beginPath();
+    ctx.moveTo(colX[i], y + mm(0.3));
+    ctx.lineTo(colX[i], y + headH - mm(0.3));
+    ctx.stroke();
+  }
+  let ty = y + headH;
+
+  const cellFs = {
+    no: pt(7.6), name: pt(7.55), date: pt(7.1), prep: pt(7.3), work: pt(7.2), note: pt(6.9)
+  };
+  const cellPadX = mm(1.45);
+  const cellPadY = mm(0.74);
+  const rowLH = 1.36;
+
+  st.rows.forEach(function (p, idx) {
+    const texts = [
+      String(idx + 1),
+      p.name, p.date, p.prep, p.work, p.note
+    ];
+    const fonts = [
+      "700 " + cellFs.no + "px " + SANS,
+      "700 " + cellFs.name + "px " + SERIF,
+      "500 " + cellFs.date + "px " + SANS,
+      "500 " + cellFs.prep + "px " + SANS,
+      "400 " + cellFs.work + "px " + SANS,
+      "400 " + cellFs.note + "px " + SANS
+    ];
+    const padX = [0, cellPadX, cellPadX, cellPadX, cellPadX, cellPadX];
+    const wrapped = [];
+    let maxLines = 1;
+    for (let c = 0; c < 6; c++) {
+      ctx.font = fonts[c];
+      const avail = colW[c] - padX[c] * 2 - (c === 0 ? 0 : mm(0.2));
+      const noWrap = (c === 2 || c === 3);
+      let lines = noWrap ? [texts[c]] : certWrap(ctx, texts[c], avail);
+      if (noWrap && ctx.measureText(texts[c]).width > avail) {
+        /* 일시·준비기간은 한 줄 유지 — 살짝 줄여 넣는다 */
+        let f = parseFloat(fonts[c].split(" ")[1]);
+        while (ctx.measureText(texts[c]).width > avail && f > 5) {
+          f -= 0.2;
+          fonts[c] = (c === 2 ? "500 " : "500 ") + f + "px " + SANS;
+          ctx.font = fonts[c];
+        }
+        lines = [texts[c]];
+      }
+      wrapped.push(lines);
+      maxLines = Math.max(maxLines, lines.length);
+    }
+    const rowH = cellPadY * 2 + lineH(cellFs.work, rowLH) * maxLines;
+
+    if (idx % 2 === 1) {
+      ctx.fillStyle = "#f5f7fa";
+      ctx.fillRect(padL, ty, innerW, rowH);
+    }
+    for (let c = 0; c < 6; c++) {
+      ctx.font = fonts[c];
+      const cfs = parseFloat(fonts[c].split(" ")[1]);
+      const lh = lineH(cfs, rowLH);
+      const blockH = lh * wrapped[c].length;
+      const startTop = ty + (rowH - blockH) / 2;
+      let fill, align;
+      if (c === 0) { fill = NAVY; align = "center"; }
+      else if (c === 1) { fill = "#0e1e35"; align = "left"; }
+      else if (c === 2) { fill = "#1f2935"; align = "center"; }
+      else if (c === 3) { fill = "#1f2935"; align = "center"; }
+      else if (c === 4) { fill = "#1f2935"; align = "left"; }
+      else { fill = "#46505d"; align = "left"; }
+      ctx.fillStyle = fill;
+      wrapped[c].forEach(function (ln, li) {
+        const byy = startTop + lh * li + (lh - cfs) / 2 + cfs * 0.84;
+        if (align === "center") {
+          ctx.textAlign = "center";
+          ctx.fillText(ln, colX[c] + colW[c] / 2, byy);
+        } else {
+          ctx.textAlign = "left";
+          ctx.fillText(ln, colX[c] + padX[c], byy);
+        }
+      });
+      ctx.textAlign = "left";
+    }
+    ty += rowH;
+    /* 칸 구분선 */
+    ctx.strokeStyle = "#cdd2d9";
+    ctx.lineWidth = mm(0.22);
+    ctx.beginPath();
+    ctx.moveTo(padL, ty);
+    ctx.lineTo(padR, ty);
+    ctx.stroke();
+    for (let i = 1; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(colX[i], ty - rowH);
+      ctx.lineTo(colX[i], ty);
+      ctx.stroke();
+    }
+  });
+  /* 표 바깥 테두리 */
+  ctx.strokeStyle = "#cdd2d9";
+  ctx.lineWidth = mm(0.22);
+  ctx.strokeRect(padL, y, innerW, ty - y);
+  /* 마지막 줄 아래는 굵게 */
+  ctx.fillStyle = NAVY;
+  ctx.fillRect(padL, ty - mm(0.42), innerW, mm(0.42));
+
+  /* ⑧ 증명 문구 · 발급일 · 발급인 — 페이지 아래에 붙여 균형을 잡는다 */
+  const stFs = pt(13.4), stLH = 1.38;
+  const dateFs = pt(11.2);
+  const blockH = mm(2.8) + mm(1.5) + mm(2.4) + lineH(stFs, stLH) + mm(1.9) + lineH(dateFs, 1.3) +
+    mm(2.4) + mm(25);
+  const anchorBottom = H - mm(34.5);
+  let sy = ty + mm(2.8);
+  if (sy + blockH < anchorBottom) sy = anchorBottom - blockH;
+
+  /* 마름모 장식 */
+  sy += mm(2.8);
+  const orn2 = sy + mm(0.75);
+  const dm2 = mm(1.5);
+  ctx.strokeStyle = "#cbb07a";
+  ctx.lineWidth = mm(0.2);
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - dm2 / 2 - mm(2.2) - mm(52), orn2);
+  ctx.lineTo(W / 2 - dm2 / 2 - mm(2.2), orn2);
+  ctx.moveTo(W / 2 + dm2 / 2 + mm(2.2), orn2);
+  ctx.lineTo(W / 2 + dm2 / 2 + mm(2.2) + mm(52), orn2);
+  ctx.stroke();
+  ctx.fillStyle = GOLD;
+  ctx.save();
+  ctx.translate(W / 2, orn2);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillRect(-dm2 / 2, -dm2 / 2, dm2, dm2);
+  ctx.restore();
+  sy += mm(1.5) + mm(2.4);
+
+  /* 증명 문구 — "KLBA {이름} 이사의 … 증명합니다." */
+  const stmtHead = "KLBA ", stmtMid = " 이사의 " + st.teamWord + " 프로젝트 참여 활동을 증명합니다.";
+  let sfs = stFs;
+  const stmtW = function (f) {
+    ctx.font = "700 " + f + "px " + SERIF;
+    return ctx.measureText(stmtHead).width + ctx.measureText(st.name).width +
+      ctx.measureText(stmtMid).width;
+  };
+  while (stmtW(sfs) > innerW && sfs > stFs * 0.8) sfs -= 0.4;
+  ctx.fillStyle = "#0e1e35";
+  ctx.font = "700 " + sfs + "px " + SERIF;
+  const stmtBase = baseIn(sy, sfs, stLH);
+  let sx2 = W / 2 - stmtW(sfs) / 2;
+  ctx.textAlign = "left";
+  ctx.fillText(stmtHead, sx2, stmtBase);
+  sx2 += ctx.measureText(stmtHead).width;
+  ctx.fillText(st.name, sx2, stmtBase);
+  sx2 += ctx.measureText(st.name).width;
+  ctx.fillText(stmtMid, sx2, stmtBase);
+  sy += lineH(sfs, stLH) + mm(1.9);
+
+  /* 발급일 */
+  ctx.fillStyle = "#253041";
+  ctx.font = "400 " + dateFs + "px " + SERIF;
+  certSpace(ctx, st.date.ko, W / 2, baseIn(sy, dateFs, 1.3), pt(1.4), "center");
+  sy += lineH(dateFs, 1.3) + mm(2.4);
+
+  /* 발급인 2명 + 직인 2종 */
+  const halfW = innerW / 2;
+  const issH = mm(25);
+  const sealS = mm(25);
+  const issuers = [
+    { left: padL, role: "대한로컬밴드협회협동조합 이사장", name: CERT_SENDER_NAME, kind: "sq" },
+    { left: padL + halfW, role: "대한로컬밴드협회(KLBA) 협회장", name: CERT_SENDER_NAME, kind: "ci" }
+  ];
+  issuers.forEach(function (it) {
+    const right = it.left + halfW;
+    const midY = sy + issH / 2;
+    const roleFs = pt(9.8), nameFs = pt(14);
+    const txtRight = right - mm(29.5);
+    const txtH = lineH(roleFs, 1.3) + mm(0.6) + lineH(nameFs, 1.25);
+    const txtTop = midY - txtH / 2;
+    ctx.textAlign = "right";
+    ctx.fillStyle = INK;
+    let rf = roleFs;
+    ctx.font = "400 " + rf + "px " + SERIF;
+    while (ctx.measureText(it.role).width > mm(56) && rf > roleFs * 0.78) {
+      rf -= 0.3;
+      ctx.font = "400 " + rf + "px " + SERIF;
+    }
+    ctx.fillText(it.role, txtRight, baseIn(txtTop, rf, 1.3));
+    ctx.fillStyle = "#0e1e35";
+    ctx.font = "700 " + nameFs + "px " + SERIF;
+    certSpace(ctx, it.name, txtRight, baseIn(txtTop + lineH(rf, 1.3) + mm(0.6), nameFs, 1.25), pt(2.5), "right");
+    ctx.textAlign = "left";
+    const scx = right - mm(3.2) - sealS / 2;
+    if (it.kind === "sq") certSealSquare(ctx, scx, midY, sealS, SERIF);
+    else certSealCircle(ctx, scx, midY, sealS, 5, SERIF, SANS);
+  });
+
+  /* ⑨ 푸터 */
+  const footFs = pt(6.35);
+  const footLH = lineH(footFs, 1.35);
+  const footBottom = H - mm(11.2);
+  const footLineY = footBottom - mm(1.6) - footLH;
+  ctx.strokeStyle = "#cfd4da";
+  ctx.lineWidth = mm(0.22);
+  ctx.beginPath();
+  ctx.moveTo(padL, footLineY);
+  ctx.lineTo(padR, footLineY);
+  ctx.stroke();
+  const footBase = baseIn(footLineY + mm(1.6), footFs, 1.35);
+  const fL = "대한로컬밴드협회협동조합 · 대한로컬밴드협회(KLBA)";
+  const fR = "   |   대구광역시 남구 중앙대로22길 125 지하1층   |   010-8777-6512   |   klba.co.kr";
+  ctx.font = "700 " + footFs + "px " + SANS;
+  const fLW = ctx.measureText(fL).width;
+  ctx.font = "400 " + footFs + "px " + SANS;
+  const fRW = ctx.measureText(fR).width;
+  let fy = W / 2 - (fLW + fRW) / 2;
+  ctx.textAlign = "left";
+  ctx.fillStyle = NAVY;
+  ctx.font = "700 " + footFs + "px " + SANS;
+  ctx.fillText(fL, fy, footBase);
+  fy += fLW;
+  ctx.fillStyle = "#6c7580";
+  ctx.font = "400 " + footFs + "px " + SANS;
+  ctx.fillText(fR, fy, footBase);
+
+  ctx.textAlign = "left";
+  ctx.globalAlpha = 1;
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   📜 활동 증명서 발급 요청 · 승인
+   ────────────────────────────────────────────────────────────────
+   · 이사·사외이사·고문(이사급)이 양식을 채워 「발급 요청하기」를 누르면
+     서버(klba_cert_requests)에 '승인 대기'로 접수된다
+   · 이사장·부이사장이 관리자 페이지에서 「승인」해야 그 요청의
+     A4 증명서를 발급(저장)할 수 있다 — 승인 전에는 버튼이 잠긴다
+   · 이사장·부이사장이 직접 발급하면 요청 이력에 곧바로 '승인 완료'로 남는다
+   · 피클 미니앱처럼 외부 서버가 막힌 곳에서도 증명서 그리기·미리보기는
+     그대로 되고, 요청·승인만 안내 문구와 함께 잠긴다
+   ═════════════════════════════════════════════════════════════════ */
+const CERT_REQUEST_ROLES = ["이사", "사외이사", "고문", "부이사장", "이사장"];
+const CERT_REQ_STATUS = { pending: "승인 대기", approved: "승인 완료", rejected: "반려" };
+const CERT_REQ_FILTERS = [["all", "전체"], ["pending", "승인 대기"], ["approved", "승인 완료"], ["rejected", "반려"]];
+let _certReqList = [];
+let _certReqBusy = false;
+let _certReqFilter = "all";
+let _certReqAdminFilter = "pending";
+let _certReqAdminList = [];
+let _certReqTimer = null;
+let _certReqSelfLog = "";
+
+function certReqCanUse() {
+  const me = authMe();
+  return !!me && authIsApproved(me) && CERT_REQUEST_ROLES.indexOf(authRoleOf(me)) >= 0;
+}
+
+function certReqMsg(text, ok) {
+  const el = document.getElementById("cr-msg");
+  if (el) { el.textContent = text || ""; el.classList.toggle("ok", !!ok); }
+}
+
+function certReqOpen() {
+  const me = authMe();
+  if (!me) { showToast("로그인하면 증명서를 요청할 수 있어요"); return; }
+  if (!certReqCanUse()) { showToast("증명서 발급 요청은 이사·사외이사·고문 이상만 할 수 있어요"); return; }
+  const m = document.getElementById("cert-req-modal");
+  if (m) m.style.display = "flex";
+  certReqMsg("");
+  admCertOpen("req");
+  certReqLoad();
+  if (_certReqTimer) clearInterval(_certReqTimer);
+  _certReqTimer = setInterval(function () {
+    const box = document.getElementById("cert-req-modal");
+    if (!box || box.style.display !== "flex") { clearInterval(_certReqTimer); _certReqTimer = null; return; }
+    certReqLoad(true);
+  }, 15000);
+}
+
+function certReqClose() {
+  const m = document.getElementById("cert-req-modal");
+  if (m) m.style.display = "none";
+  if (_certReqTimer) { clearInterval(_certReqTimer); _certReqTimer = null; }
+}
+
+/* 내 요청 목록 — 서버가 막힌 곳(피클 앱)에서는 안내만 남긴다 */
+function certReqLoad(quiet) {
+  if (!authMe()) return;
+  _certReqBusy = true;
+  if (!quiet) certReqRender();
+  fcHttp("/api/klba/cert/list").then(function (r) {
+    _certReqBusy = false;
+    if (r.status === 200 && r.data && r.data.ok) {
+      _certReqList = r.data.requests || [];
+      certReqRender();
+      certReqSyncGate();
+      return;
+    }
+    if (r.status === 401) certReqMsg("로그인이 끝났어요. 다시 로그인해 주세요.");
+    else if (r.status === 403) certReqMsg((r.data && r.data.error) || "증명서 발급은 이사급만 요청할 수 있어요.");
+    else certReqMsg((r.data && r.data.error) || "요청 목록을 불러오지 못했어요.");
+    certReqRender();
+  }).catch(function () {
+    _certReqBusy = false;
+    certReqMsg("서버에 연결하지 못했어요. 피클 앱 안에서는 외부 서버가 막혀 요청·승인을 쓸 수 없어요 — 크롬에서 is.gd/klbahub 로 열어 주세요. 증명서 미리보기는 그대로 됩니다.");
+    certReqRender();
+  });
+}
+
+function certReqYearsText(list) {
+  return (list || []).join("·") + "년";
+}
+
+function certReqRowHtml(req, admin) {
+  const st = CERT_REQ_STATUS[req.status] ? req.status : "pending";
+  const me = authMe();
+  const mine = String(req.requester_id) === String(me && me.klbaUid);
+  const bits = [];
+  bits.push(fcEsc(req.team_name || "기획팀") + " 이사 · " + fcEsc(req.recipient_name || ""));
+  bits.push(fcEsc(String(req.issue_date || "").replace(/-/g, ". ").replace(/\.$/, "") + "."));
+  bits.push(fcEsc(certReqYearsText(req.year_list)));
+  const acts = [];
+  if (st === "approved" && mine) {
+    acts.push('<button class="adm-btn primary" type="button" onclick="certReqIssue(' + Number(req.id) + ')">🖼️ A4 이미지 저장(발급)</button>');
+  }
+  if (admin && st === "pending") {
+    acts.push('<button class="adm-btn ok" type="button" onclick="certReqApprove(' + Number(req.id) + ')">승인</button>');
+    acts.push('<button class="adm-btn danger" type="button" onclick="certReqReject(' + Number(req.id) + ')">반려</button>');
+  }
+  const who = admin
+    ? fcEsc(req.requester_nick || "회원") + " " + fcEsc(req.requester_role || "") +
+      (req.status !== "pending" && req.approved_by_nick ? " · " + (st === "approved" ? "승인 " : "반려 ") + fcEsc(req.approved_by_nick) : "")
+    : (mine ? "내 요청" : fcEsc(req.requester_nick || ""));
+  return '<div class="adm-row cert-req-row">' +
+    '<div class="adm-row-top">' +
+      '<div class="adm-nick">' + bits.join(" · ") +
+        '<span class="adm-st ' + (st === "approved" ? "approved" : st === "rejected" ? "blocked" : "pending") + '">' +
+          CERT_REQ_STATUS[st] + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="adm-meta">' + who +
+      (req.reject_reason ? " · 반려 사유: " + fcEsc(req.reject_reason) : "") + '</div>' +
+    (acts.length ? '<div class="adm-acts">' + acts.join("") + '</div>' : "") +
+    '</div>';
+}
+
+function certReqRender() {
+  const box = document.getElementById("cr-list");
+  const filters = document.getElementById("cr-filters");
+  if (!box) return;
+  const list = _certReqList.filter(function (r) { return _certReqFilter === "all" || r.status === _certReqFilter; });
+  if (filters) {
+    const counts = { all: _certReqList.length, pending: 0, approved: 0, rejected: 0 };
+    _certReqList.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+    filters.innerHTML = CERT_REQ_FILTERS.map(function (f) {
+      return '<button type="button" class="' + (_certReqFilter === f[0] ? "on" : "") +
+        '" onclick="certReqFilterSet(\'' + f[0] + '\')">' + fcEsc(f[1]) + '<i>' + (counts[f[0]] || 0) + '</i></button>';
+    }).join("");
+  }
+  if (_certReqBusy && !_certReqList.length) { box.innerHTML = '<div class="ap-empty">요청 목록을 불러오는 중…</div>'; return; }
+  if (!list.length) {
+    box.innerHTML = '<div class="ap-empty">' + (_certReqList.length ? "조건에 맞는 요청이 없어요." : "아직 발급 요청이 없어요. 위 양식을 채워 요청해 보세요.") + "</div>";
+    return;
+  }
+  box.innerHTML = list.map(function (r) { return certReqRowHtml(r, false); }).join("");
+}
+
+function certReqFilterSet(f) { _certReqFilter = f || "all"; certReqRender(); }
+
+/* 지금 양식과 똑같은 '승인 완료' 요청이 있는지 */
+function certReqApprovedFor(st) {
+  if (!st) return null;
+  const years = st.years.slice().sort().join(",");
+  for (let i = 0; i < _certReqList.length; i++) {
+    const r = _certReqList[i];
+    if (r.status !== "approved") continue;
+    const ry = (r.year_list || []).slice().sort().join(",");
+    if (String(r.recipient_name || "") === String(st.name) &&
+        String(r.team_name || "") === String(st.team) &&
+        String(r.issue_date || "") === String(st.iso) &&
+        ry === years) return r;
+  }
+  return null;
+}
+
+/* 발급(저장) 버튼 잠금 — 이사는 승인된 요청이 있어야 열린다 */
+function certReqSyncGate() {
+  const btn = document.getElementById("cr-save");
+  const note = document.getElementById("cr-gate");
+  if (!btn) return;
+  const st = admCertState("req");
+  const ok = !!certReqApprovedFor(st);
+  btn.disabled = !ok;
+  btn.classList.toggle("is-locked", !ok);
+  if (note) {
+    note.textContent = ok
+      ? "승인된 요청이에요 — A4 증명서로 저장할 수 있어요."
+      : "🔒 이사장·부이사장 승인 뒤에 발급(저장)할 수 있어요. 양식을 채워 발급을 요청해 주세요.";
+    note.classList.toggle("ok", ok);
+  }
+}
+
+function certReqSubmit() {
+  if (_certReqBusy) return;
+  const st = admCertState("req");
+  _certReqBusy = true;
+  certReqMsg("발급을 요청하는 중…");
+  fcHttp("/api/klba/cert/request", { method: "POST", body: {
+    recipient_name: st.name, team_name: st.team, issue_date: st.iso, years: st.years.join(",")
+  } }).then(function (r) {
+    _certReqBusy = false;
+    if (r.status === 201 && r.data && r.data.ok) {
+      certReqMsg("발급 요청을 올렸어요. 이사장·부이사장이 승인하면 A4 이미지로 저장할 수 있어요.", true);
+      certReqLoad();
+      return;
+    }
+    certReqMsg((r.data && r.data.error) || "발급 요청을 올리지 못했어요.");
+  }).catch(function () {
+    _certReqBusy = false;
+    certReqMsg("서버에 연결하지 못했어요. 크롬에서 is.gd/klbahub 로 열어 요청해 주세요.");
+  });
+}
+
+/* 승인된 요청을 양식에 채우고 바로 A4 저장 */
+function certReqIssue(id) {
+  const req = _certReqList.filter(function (r) { return String(r.id) === String(id); })[0];
+  if (!req) return;
+  if (req.status !== "approved") { certReqMsg("아직 승인되지 않은 요청이에요."); return; }
+  const nameEl = certEl("req", "name"), teamEl = certEl("req", "team");
+  const dateEl = certEl("req", "date");
+  if (nameEl) nameEl.value = req.recipient_name || nameEl.value;
+  if (teamEl && String(teamEl.value || "").trim() !== String(req.team_name || "")) {
+    teamEl.value = req.team_name || teamEl.value;
+    admCertTeam(teamEl, "req");
+  }
+  if (dateEl && req.issue_date) dateEl.value = req.issue_date;
+  [2025, 2026].forEach(function (y) {
+    const el = certEl("req", "y" + y);
+    if (el) el.checked = (req.year_list || []).indexOf(y) >= 0;
+  });
+  admCertRefresh(true, "req");
+  admCertSave("req");
+}
+
+/* 이사장·부이사장이 직접 발급할 때 — 요청 이력에 자동 승인으로 남긴다 */
+function certReqLogSelfIssue(st) {
+  const me = authMe();
+  if (!me || !st) return;
+  const key = st.name + "|" + st.team + "|" + st.iso + "|" + st.years.join(",");
+  if (_certReqSelfLog === key) return;      /* 같은 양식으로 두 번 눌러도 한 번만 */
+  _certReqSelfLog = key;
+  fcHttp("/api/klba/cert/request", { method: "POST", body: {
+    recipient_name: st.name, team_name: st.team, issue_date: st.iso, years: st.years.join(",")
+  } }).then(function (r) {
+    if (r.status === 201) {
+      certReqAdminLoad(true);
+      return;
+    }
+    _certReqSelfLog = "";
+  }).catch(function () { _certReqSelfLog = ""; });
+}
+
+/* ── 이사장·부이사장: 관리자 페이지의 요청 목록 ─────────────────── */
+function certReqAdminLoad(quiet) {
+  const box = document.getElementById("adm-cert-req-list");
+  if (!box) return;
+  if (!quiet) box.innerHTML = '<div class="ap-empty">요청 목록을 불러오는 중…</div>';
+  fcHttp("/api/klba/cert/list?scope=all").then(function (r) {
+    if (r.status === 200 && r.data && r.data.ok) {
+      _certReqAdminList = r.data.requests || [];
+      certReqAdminRender();
+      return;
+    }
+    box.innerHTML = '<div class="ap-empty">' + fcEsc((r.data && r.data.error) || "요청 목록을 불러오지 못했어요. 크롬에서 is.kr/klbahub 로 열어 주세요.") + "</div>";
+  }).catch(function () {
+    box.innerHTML = '<div class="ap-empty">서버에 연결하지 못했어요. 피클 앱 안에서는 요청 목록이 열리지 않아요 — 크롬에서 is.gd/klbahub 로 열어 주세요. 증명서 그리기·저장은 그대로 됩니다.</div>';
+  });
+}
+
+function certReqAdminRender() {
+  const box = document.getElementById("adm-cert-req-list");
+  const filters = document.getElementById("adm-cert-req-filters");
+  const sum = document.getElementById("adm-cert-req-sum");
+  if (!box) return;
+  if (sum) {
+    const pend = _certReqAdminList.filter(function (r) { return r.status === "pending"; }).length;
+    sum.textContent = "요청 " + _certReqAdminList.length + "건 · 승인 대기 " + pend + "건";
+    sum.classList.toggle("hot", pend > 0);
+  }
+  if (filters) {
+    const counts = { all: _certReqAdminList.length, pending: 0, approved: 0, rejected: 0 };
+    _certReqAdminList.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+    filters.innerHTML = CERT_REQ_FILTERS.map(function (f) {
+      return '<button type="button" class="' + (_certReqAdminFilter === f[0] ? "on" : "") +
+        '" onclick="certReqAdminFilterSet(\'' + f[0] + '\')">' + fcEsc(f[1]) + '<i>' + (counts[f[0]] || 0) + '</i></button>';
+    }).join("");
+  }
+  const list = _certReqAdminList.filter(function (r) {
+    return _certReqAdminFilter === "all" || r.status === _certReqAdminFilter;
+  });
+  if (!list.length) {
+    box.innerHTML = '<div class="ap-empty">' + (_certReqAdminList.length ? "조건에 맞는 요청이 없어요." : "아직 올라온 발급 요청이 없어요.") + "</div>";
+    return;
+  }
+  box.innerHTML = list.map(function (r) { return certReqRowHtml(r, true); }).join("");
+}
+
+function certReqAdminFilterSet(f) { _certReqAdminFilter = f || "all"; certReqAdminRender(); }
+
+function certReqApprove(id) {
+  certReqDecide(id, "approve");
+}
+function certReqReject(id) {
+  certReqDecide(id, "reject");
+}
+function certReqDecide(id, kind) {
+  fcHttp("/api/klba/cert/" + (kind === "reject" ? "reject" : "approve"), {
+    method: "POST", body: { id: Number(id) }
+  }).then(function (r) {
+    if (r.status === 200 && r.data && r.data.ok) {
+      admMsg(kind === "reject" ? "요청을 반려했어요." : "요청을 승인했어요. 이제 신청한 이사가 A4로 발급할 수 있어요.", true);
+      certReqAdminLoad(true);
+      return;
+    }
+    admMsg((r.data && r.data.error) || "처리하지 못했어요.");
+  }).catch(function () {
+    admMsg("서버에 연결하지 못했어요. 크롬에서 is.gd/klbahub 로 열어 주세요.");
+  });
+}
+
 
 /* ── 15팀 게시판: 팀 고정 홍보 (사진 · 영상 · 글 · 등급별 권한) ───────── */
 const TEAM_PROMO_PREFIX = "klba_team_promo_";
@@ -10015,7 +11529,7 @@ function promoCanEdit(teamName) {
   const me = authMe();
   if (!me || !authIsApproved(me)) return false;
   const role = authRoleOf(me);
-  if (role === "임원" || role === "사외이사" || role === "고문" || role === "부이사장" || role === "이사장") return true;
+  if (role === "이사" || role === "사외이사" || role === "고문" || role === "부이사장" || role === "이사장") return true;
   if (role === "팀리더") return !!me.team && me.team === teamName;
   return false;
 }
@@ -10089,7 +11603,7 @@ function renderTeamPromo() {
     if (!me) hint += " 로그인하면 등급에 따라 이 자리에 팀 홍보를 올릴 수 있어요.";
     else if (canEdit) hint += " [✏️ 팀 홍보 작성]으로 사진·영상·글을 올려 보세요.";
     else if (authRoleOf(me) === "팀리더") hint += " 이 팀의 팀리더만 작성할 수 있어요.";
-    else hint += " 팀리더·임원·사외이사·고문·부이사장·이사장만 작성할 수 있어요.";
+    else hint += " 팀리더·이사·사외이사·고문·부이사장·이사장만 작성할 수 있어요.";
     body += `<div class="tp-empty">${esc(hint)}</div>`;
   }
 
@@ -10401,7 +11915,7 @@ function renderVenueIntro() {
     </div>`;
 }
 
-/* ── 공연장 홍보 자리 (공연장 계정 · 임원/부이사장/이사장만 작성) ─────── */
+/* ── 공연장 홍보 자리 (공연장 계정 · 이사/부이사장/이사장만 작성) ─────── */
 function venuePromoKey(slug) { return VENUE_PROMO_PREFIX + slug; }
 function venuePromoGet(slug) {
   try {
@@ -10413,7 +11927,7 @@ function venuePromoCanEdit(slug) {
   const me = authMe();
   if (!me || !authIsApproved(me)) return false;
   const role = authRoleOf(me);
-  if (role === "임원" || role === "사외이사" || role === "고문" || role === "부이사장" || role === "이사장") return true;
+  if (role === "이사" || role === "사외이사" || role === "고문" || role === "부이사장" || role === "이사장") return true;
   if (role === "공연장") return !!(me.venue && me.venue === slug);
   return false;
 }
@@ -10455,7 +11969,7 @@ function renderVenuePromo() {
     if (!me) hint += " 로그인하면 이 자리에 공연장 소식을 올릴 수 있어요.";
     else if (canEdit) hint += " [✏️ 공연장 홍보 작성]으로 사진·영상·글을 올려 보세요.";
     else if (authRoleOf(me) === "공연장") hint += " 이 공연장 계정만 작성할 수 있어요.";
-    else hint += " 공연장 계정·임원·사외이사·고문·부이사장·이사장만 작성할 수 있어요.";
+    else hint += " 공연장 계정·이사·사외이사·고문·부이사장·이사장만 작성할 수 있어요.";
     body += `<div class="tp-empty">${esc(hint)}</div>`;
   }
   box.innerHTML = `
