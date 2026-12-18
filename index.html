@@ -6332,7 +6332,7 @@
         <div class="adm-filters" id="adm-filters"></div>
         <div class="adm-kpis" id="adm-kpis"></div>
         <div id="admin-list"></div>
-        <div class="adm-hint">가입 승인 — 관리자 등급(임원·사외이사·고문·부이사장·이사장) 신청은 <strong>승인 대기</strong>로 접수되고, 승인해야 로그인할 수 있어요. 일반·팀리더·공연장은 예전처럼 바로 가입됩니다. 이사장·부이사장 자리는 각 1명이며, 내 계정의 승인 상태는 스스로 바꿀 수 없어요.</div>
+        <div class="adm-hint">가입 승인 — 관리자 등급(임원·사외이사·고문·부이사장·이사장) 신청은 <strong>승인 대기</strong>로 접수되고, 승인해야 로그인할 수 있어요. 일반·팀리더·공연장은 예전처럼 바로 가입됩니다. 이사장·부이사장 자리는 각 1명이며, 내 계정의 승인 상태는 스스로 바꿀 수 없어요.<br>피클 앱 안에서는 외부 서버 연결이 막혀 회원 목록이 열리지 않아요 — 크롬에서 <strong>is.gd/klbahub</strong> 로 열어 주세요. 연도별 활동 통계는 앱 안에서도 그대로 보입니다.</div>
       </section>
       <section class="adm-panel" id="adm-panel-stats" hidden>
         <div class="adm-stat-kpis" id="adm-stat-kpis"></div>
@@ -9656,8 +9656,8 @@ function renderStats() {
       html += '<td class="' + (v === null ? "none" : (v === 0 ? "zero" : "")) + '">' + admNum(v) + '</td>';
     });
     html += '<td><b>' + (tm.albums_total || 0) + '</b></td></tr>';
-    html += '<tr class="meta"><td colspan="7">협업 ' + (tm.collab || 0) + '건 · 협회 공지에 ' + (tm.notice_mentions || 0) +
-      '회 · 최근 활동 ' + fcEsc(tm.last_activity || "–") + '</td></tr>';
+    html += '<tr class="meta"><td colspan="7">협업 ' + (tm.collab || 0) + '건 · 협회 공지 노출 ' + (tm.notice_mentions || 0) +
+      '건 · 최근 활동 ' + fcEsc(tm.last_activity || "–") + '</td></tr>';
   });
   const by = t.shows_by_year || {};
   const ab = t.albums_by_year || {};
