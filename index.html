@@ -9650,12 +9650,12 @@ function renderStats() {
       const v = (tm.shows || {})[String(y)];
       html += '<td class="' + (v === null ? "none" : (v === 0 ? "zero" : "")) + '">' + admNum(v) + '</td>';
     });
-    html += '<td><b>' + (tm.shows_total || 0) + '</b></td>';
+    html += '<td>' + (tm.has_data === false ? "–" : '<b>' + (tm.shows_total || 0) + '</b>') + '</td>';
     ys.forEach(function (y) {
       const v = (tm.albums || {})[String(y)];
       html += '<td class="' + (v === null ? "none" : (v === 0 ? "zero" : "")) + '">' + admNum(v) + '</td>';
     });
-    html += '<td><b>' + (tm.albums_total || 0) + '</b></td></tr>';
+    html += '<td>' + (tm.has_data === false ? "–" : '<b>' + (tm.albums_total || 0) + '</b>') + '</td></tr>';
     html += '<tr class="meta"><td colspan="7">협업 ' + (tm.collab || 0) + '건 · 협회 공지 노출 ' + (tm.notice_mentions || 0) +
       '건 · 최근 활동 ' + fcEsc(tm.last_activity || "–") + '</td></tr>';
   });
