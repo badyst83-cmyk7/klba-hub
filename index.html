@@ -8340,12 +8340,34 @@ function fcFlash(text, warn) {
     }, 6500);
   }
 }
+function fcLocalMe() {
+  const a = (typeof authMe === "function") ? authMe() : null;
+  if (!a) return null;
+  return {
+    id: "local:" + a.id,
+    nickname: a.nick || a.name || a.id,
+    role: (typeof authRoleOf === "function") ? authRoleOf(a) : (a.role || "일반"),
+    team: a.team || "",
+    localOnly: true
+  };
+}
+function fcLoadLocalMsgs() {
+  try {
+    const arr = JSON.parse(localStorage.getItem("klba_fc_local_msgs_v1") || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function fcSaveLocalMsgs(arr) {
+  try { localStorage.setItem("klba_fc_local_msgs_v1", JSON.stringify((arr || []).slice(-100))); } catch (e) {}
+}
 function fcMyUser() {
   const s = fcSession();
-  return (s && s.user) ? s.user : null;
+  return (s && s.user) ? s.user : fcLocalMe();
 }
 function fcMine(m) {
   if (fcState.mineId != null && m.user_id != null) return String(m.user_id) === String(fcState.mineId);
+  const lm = fcLocalMe();
+  if (lm && m.user_id != null && String(m.user_id) === String(lm.id)) return true;
   const me = fcMyUser();
   return !!(me && me.nickname && m.nickname === me.nickname);
 }
@@ -8377,7 +8399,10 @@ function fcLockHtml() {
 
 function fcChatHtml() {
   const s = fcSession();
-  const me = fcState.me || (s && s.user) || null;
+  const lm = fcLocalMe();
+  const me = fcState.me || (s && s.user) || lm || null;
+  const localOnly = !s && !!lm;
+  const listSource = localOnly ? (fcState.messages && fcState.messages.length ? fcState.messages : fcLoadLocalMsgs()) : (fcState.messages || []);
   const myName = (me && me.nickname) || "";
   const myTeamRaw = (me && me.team) || "";
   const myTeam = myTeamRaw ? fcTeamLabel(myTeamRaw) : "";
@@ -8389,7 +8414,7 @@ function fcChatHtml() {
   const mySub = mySubParts.length ? mySubParts.join(" · ") : "15팀 팬과 함께하는 공용 채팅방";
   let rows = "";
   let lastDay = "";
-  (fcState.messages || []).forEach(function (m) {
+  listSource.forEach(function (m) {
     const day = fcDayLabel(m.created_at);
     if (day && day !== lastDay) {
       rows += `<div class="fc-day">${fcEsc(day)}</div>`;
@@ -8472,11 +8497,15 @@ function fcRender(opts) {
   } : null;
   const atBottom = oldList ? (oldList.scrollHeight - oldList.scrollTop - oldList.clientHeight) < 40 : true;
   const s = fcSession();
-  if (!s) {
+  const lm = fcLocalMe();
+  if (!s && !lm) {
     root.innerHTML = `<div class="fc-shell">${fcState.flash ? `<div class="fc-flash${fcState.flashWarn ? " warn" : ""}">${fcEsc(fcState.flash)}</div>` : ""}${fcLockHtml()}</div>`;
     return;
   }
-  root.innerHTML = `<div class="fc-shell">${fcChatHtml()}</div>`;
+  const localNotice = (!s && lm)
+    ? `<div class="fc-flash warn">현재 ${fcEmbedded() || fcState.netBlocked ? "앱 안(기기) 로그인" : "로컬 로그인"} 상태라 이 기기 전용 채팅으로 열렸어요. 전체 회원 실시간 채팅 동기화는 <a href="https://is.gd/klbahub" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">is.gd/klbahub</a>에서 로그인하거나 다시 로그인하면 이어집니다.</div>`
+    : "";
+  root.innerHTML = `<div class="fc-shell">${localNotice}${fcChatHtml()}</div>`;
   const ni = document.getElementById("fc-input");
   if (keep && ni) {
     ni.value = keep.v;
@@ -8564,7 +8593,29 @@ function fcSend(e) {
   if (!input || fcState.sending) return;
   const text = String(input.value || "").trim();
   if (!text) return;
-  if (!fcSession()) { fcRender(); return; }
+  if (!fcSession()) {
+    const lm = fcLocalMe();
+    if (!lm) { fcRender(); return; }
+    const msgs = fcLoadLocalMsgs();
+    const msg = {
+      id: "local-" + Date.now(),
+      user_id: lm.id,
+      nickname: lm.nickname,
+      role_name: lm.role,
+      team: lm.team || "",
+      body: text,
+      created_at: new Date().toISOString()
+    };
+    msgs.push(msg);
+    fcSaveLocalMsgs(msgs);
+    fcState.messages = msgs;
+    const box = document.getElementById("fc-input");
+    if (box) box.value = "";
+    fcRender({ scroll: true });
+    const again = document.getElementById("fc-input");
+    if (again) { try { again.focus({ preventScroll: true }); } catch (er) { try { again.focus(); } catch (ee) {} } }
+    return;
+  }
   fcState.sending = true;
   fcSyncSend();
   fcHttp("/api/klba/chat/send", { method: "POST", body: { text: text } }).then(function (r) {
