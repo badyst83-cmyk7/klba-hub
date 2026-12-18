@@ -4857,6 +4857,31 @@
     border-top: 1px solid rgba(214, 221, 232, 0.72);
     background: #fbfcfe;
   }
+  /* ── 키보드 등장(입력 대기) 시 카카오톡처럼 상단 고정 풀스크린 채팅 모드 ── */
+  .fc-kb-close {
+    display: none; border: 1px solid var(--line-strong); background: #fff;
+    color: var(--ink); font-size: 11.5px; font-weight: 700;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+  }
+  body.fc-kb-open { overflow: hidden; }
+  body.fc-kb-open .fc-shell {
+    position: fixed; left: 0; right: 0;
+    top: var(--fc-vv-top, 0px);
+    height: var(--fc-vv-h, 100dvh);
+    z-index: 9500; border-radius: 0; border: 0;
+    display: flex; flex-direction: column;
+    box-shadow: none;
+  }
+  body.fc-kb-open .fc-head { flex: 0 0 auto; padding: 10px 14px; }
+  body.fc-kb-open .fc-kicker { display: none; }
+  body.fc-kb-open .fc-title { margin: 0; font-size: 15.5px; }
+  body.fc-kb-open .fc-sub { margin-top: 1px; font-size: 11px; }
+  body.fc-kb-open .fc-kb-close { display: inline-flex; align-items: center; }
+  body.fc-kb-open .fc-out { display: none; }
+  body.fc-kb-open .fc-list { flex: 1 1 auto; min-height: 0; max-height: none; padding: 10px 12px 6px; }
+  body.fc-kb-open .fc-form { flex: 0 0 auto; padding: 8px 10px 8px; }
+  body.fc-kb-open #bg-player,
+  body.fc-kb-open #bg-player-fold { display: none !important; }
   .fc-me-bar b { color: var(--ink); font-weight: 800; }
 
   /* ── 회원 모달: 아이디 · 카카오 버튼 ── */
@@ -8774,6 +8799,7 @@ function fcChatHtml() {
         <h3 class="fc-title">💬 팬채팅</h3>
         <p class="fc-sub">${fcEsc(mySub)}</p>
       </div>
+      <button type="button" class="fc-kb-close" onmousedown="event.preventDefault()" onclick="fcBlurInput()">닫기 ▾</button>
       <button type="button" class="fc-out" onclick="fcLogout()">로그아웃</button>
     </div>
     ${fcState.flash ? `<div class="fc-flash${fcState.flashWarn ? " warn" : ""}">${fcEsc(fcState.flash)}</div>` : ""}
@@ -8832,6 +8858,10 @@ function fcRender(opts) {
     : "";
   root.innerHTML = `<div class="fc-shell">${localNotice}${fcChatHtml()}</div>`;
   const ni = document.getElementById("fc-input");
+  if (ni) {
+    ni.addEventListener("focus", fcOnInputFocus);
+    ni.addEventListener("blur", fcOnInputBlur);
+  }
   if (keep && ni) {
     ni.value = keep.v;
     if (keep.focused) {
@@ -8839,10 +8869,48 @@ function fcRender(opts) {
       if (keep.pos != null) { try { ni.setSelectionRange(keep.pos, keep.pos); } catch (e) {} }
     }
   }
+  const sb = document.getElementById("fc-send");
+  if (sb) { sb.onmousedown = function (ev) { ev.preventDefault(); }; }
   const list = document.getElementById("fc-list");
   if (list && (atBottom || (opts && opts.scroll))) list.scrollTop = list.scrollHeight;
   fcSyncSend();
 }
+function fcSyncKbViewport() {
+  const vv = window.visualViewport;
+  const h = vv ? Math.round(vv.height) : window.innerHeight;
+  const top = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
+  document.documentElement.style.setProperty("--fc-vv-h", h + "px");
+  document.documentElement.style.setProperty("--fc-vv-top", top + "px");
+}
+function fcOnInputFocus() {
+  fcSyncKbViewport();
+  document.body.classList.add("fc-kb-open");
+  setTimeout(function () { fcSyncKbViewport(); fcScrollBottom(); }, 60);
+  setTimeout(function () { fcSyncKbViewport(); fcScrollBottom(); }, 250);
+}
+function fcOnInputBlur() {
+  setTimeout(function () {
+    const el = document.getElementById("fc-input");
+    if (el && document.activeElement === el) return;
+    document.body.classList.remove("fc-kb-open");
+  }, 120);
+}
+function fcBlurInput() {
+  const el = document.getElementById("fc-input");
+  if (el) el.blur();
+  document.body.classList.remove("fc-kb-open");
+}
+(function () {
+  if (window.__klbaVvBound || !window.visualViewport) return;
+  window.__klbaVvBound = true;
+  const onVv = function () {
+    if (!document.body.classList.contains("fc-kb-open")) return;
+    fcSyncKbViewport();
+    fcScrollBottom();
+  };
+  window.visualViewport.addEventListener("resize", onVv);
+  window.visualViewport.addEventListener("scroll", onVv);
+})();
 function fcScrollBottom() {
   const list = document.getElementById("fc-list");
   if (list) list.scrollTop = list.scrollHeight;
