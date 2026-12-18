@@ -9908,6 +9908,7 @@ function admTab(name) {
   if (pc) pc.hidden = _admTab !== "cert";
   if (dw) dw.hidden = true;
   if (dh) dh.hidden = true;
+  if (_certReqTimer) { clearInterval(_certReqTimer); _certReqTimer = null; }
   if (_admTab !== "vote" && _certVoteTimer) { clearInterval(_certVoteTimer); _certVoteTimer = null; }
   if (_admTab === "stats") renderStats();
   if (_admTab === "vote") certVoteOpen();
@@ -9931,7 +9932,18 @@ function dirTab(name) {
   if (dw) dw.hidden = _dirTab !== "write";
   if (dh) dh.hidden = _dirTab !== "history";
   if (_certVoteTimer) { clearInterval(_certVoteTimer); _certVoteTimer = null; }
-  if (_dirTab === "write") { admCertOpen("req"); certReqLoad(); }
+  if (_certReqTimer) { clearInterval(_certReqTimer); _certReqTimer = null; }
+  if (_dirTab === "write") {
+    admCertOpen("req");
+    certReqLoad();
+    /* 3단계 결재선 상태를 실시간으로 — 6초마다 내 결재 문서를 조용히 새로고침 */
+    _certReqTimer = setInterval(function () {
+      if (_klbaView !== "admin" || _dirTab !== "write") { clearInterval(_certReqTimer); _certReqTimer = null; return; }
+      const wp = document.getElementById("dir-panel-write");
+      if (!wp || wp.hidden) return;
+      certReqLoad(true);
+    }, 6000);
+  }
   if (_dirTab === "history") certHistoryLoad();
 }
 
