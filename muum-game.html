@@ -319,6 +319,39 @@
   #kakaoBtn { background: #fee500; color: #3a1d1d; }
   #retryBtn { background: linear-gradient(180deg, #ffe08a, #ffb52e); color: #2a1503; }
   #closeHallBtn { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  /* ---------- 컨티뉴 ---------- */
+  #continueOverlay {
+    position: absolute; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center;
+    background: rgba(6,6,26,.82); padding: 16px;
+    padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  #continueOverlay.on { display: flex; }
+  .continueCard {
+    width: min(520px, 100%); border-radius: 26px; padding: 30px 24px 24px; text-align: center;
+    background: linear-gradient(180deg, #2b2b63, #141433);
+    border: 2px solid rgba(255,209,102,.65); box-shadow: 0 24px 60px rgba(0,0,0,.65);
+    animation: continueIn .35s cubic-bezier(.2,.9,.25,1);
+  }
+  @keyframes continueIn { from { opacity: 0; transform: scale(.92) translateY(14px); } to { opacity: 1; transform: none; } }
+  .continueCard h2 {
+    margin: 0; font-size: clamp(40px, 11vw, 58px); font-weight: 900; letter-spacing: .02em; line-height: 1.05;
+    color: #ffd166; text-shadow: 0 4px 0 rgba(0,0,0,.4), 0 0 34px rgba(255,209,102,.45);
+  }
+  #continueInfo { margin: 14px 0 4px; font-size: 16px; font-weight: 800; color: #e8eaf6; }
+  #continueLeft { margin: 6px 0 22px; font-size: 15px; font-weight: 900; color: #ff9ecb; letter-spacing: .06em; }
+  .continueBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .continueBtns button {
+    height: 68px; border: 0; border-radius: 18px; font-size: 26px; font-weight: 900; letter-spacing: .04em;
+    transition: transform .12s;
+  }
+  .continueBtns button:active { transform: scale(.96); }
+  #continueYesBtn {
+    color: #fff; background: linear-gradient(135deg, #ff6a5c, #ff2e7a 55%, #8b3dff);
+    box-shadow: 0 14px 34px rgba(255,46,122,.45), inset 0 2px 0 rgba(255,255,255,.4);
+    text-shadow: 0 2px 8px rgba(80,0,40,.45);
+  }
+  #continueNoBtn { color: #cfd2ff; background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.35); }
+  @media (prefers-reduced-motion: reduce) { .continueCard { animation: none; } }
   #toast {
     position: absolute; left: 50%; bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     transform: translateX(-50%) translateY(20px); z-index: 40; max-width: 92%;
@@ -457,6 +490,19 @@
   </div>
 </section>
 
+<!-- 컨티뉴 (최대 3회) -->
+<div id="continueOverlay" role="dialog" aria-label="컨티뉴">
+  <div class="continueCard">
+    <h2>CONTINUE?</h2>
+    <div id="continueInfo"></div>
+    <div id="continueLeft"></div>
+    <div class="continueBtns">
+      <button id="continueYesBtn">YES</button>
+      <button id="continueNoBtn">NO</button>
+    </div>
+  </div>
+</div>
+
 <!-- 명예의 전당 -->
 <div id="hallOverlay" role="dialog" aria-label="명예의 전당">
   <div class="hallCard">
@@ -471,7 +517,7 @@
     <div class="hallBtns">
       <button id="pngBtn">🖼 이미지 저장</button>
       <button id="kakaoBtn">💬 카카오톡 공유</button>
-      <button id="retryBtn">다시하기 (1부터)</button>
+      <button id="retryBtn">재시작 (1부터)</button>
       <button id="closeHallBtn">닫기</button>
     </div>
   </div>
@@ -570,7 +616,7 @@ function newGameState(charIdx){
     boss: null, phase: "wave",          // wave | bossWarn | boss | clear | over
     toSpawn: 0, spawned: 0, spawnT: 0, phaseT: 0,
     scroll: 0, shake: 0, time: 0, paused: false,
-    bonusAwarded: {}, dragging: null, fireHeld: false,
+    bonusAwarded: {}, dragging: null, fireHeld: false, continuesUsed: 0,
     bass: null, column: null, spawnBag: []
   };
 }
@@ -939,6 +985,7 @@ function startRun(charIdx){
   $("gameScreen").classList.add("on");
   document.body.classList.add("playing");
   closeHall();
+  hideContinue();
   resize();
   requestAnimationFrame(resize);
   G.player.x = Math.min(120, W * 0.22); G.player.y = H / 2;
@@ -973,15 +1020,49 @@ function exitToSelect(){
   rafId = null; G = null;
   document.body.classList.remove("playing");
   closeHall();
+  hideContinue();
   $("gameScreen").classList.remove("on");
   $("selectScreen").classList.add("on");
   buildSelect();
 }
-function gameOver(cleared){
+var MAX_CONTINUES = 3;
+function continuesLeft(){ return G ? Math.max(0, MAX_CONTINUES - G.continuesUsed) : MAX_CONTINUES; }
+function hideContinue(){ $("continueOverlay").classList.remove("on"); }
+function showContinue(){
+  if (!G || G.phase !== "continue") return;
+  var left = continuesLeft();
+  var dots = "";
+  for (var i = 0; i < MAX_CONTINUES; i++) dots += i < left ? "●" : "○";
+  $("continueInfo").textContent = "목숨을 다 썼어요! STAGE " + G.stage + "부터 점수 " +
+    G.score.toLocaleString() + "점을 유지하고 이어서 할까요?";
+  $("continueLeft").textContent = "남은 컨티뉴 " + dots + " " + left + " / " + MAX_CONTINUES + "회";
+  $("continueOverlay").classList.add("on");
+  $("continueYesBtn").focus();
+}
+function acceptContinue(){
+  if (!G || G.phase !== "continue" || continuesLeft() <= 0) return;
+  G.continuesUsed++;
+  hideContinue();
+  ensureAudio(); sfx.bonus();
+  G.lives = 3; G.hp = 3;
+  G.player.x = Math.min(120, W * 0.22); G.player.y = H / 2;
+  G.dragging = null; G.fireHeld = false;
+  startStage(G.stage);
+  banner("CONTINUE!", "목숨 ♥♥♥ 회복 · 남은 컨티뉴 " + continuesLeft() + "회", 1900);
+  updateHud();
+}
+function declineContinue(){
+  if (!G || G.phase !== "continue") return;
+  hideContinue();
+  banner("GAME OVER", "명예의 전당에 기록을 남겨보세요", 2200);
+  gameOver(false, 1500);
+}
+function gameOver(cleared, delayMs){
   G.phase = "over";
+  hideContinue();
   $("bossBarWrap").classList.remove("on");
   var result = { score: G.score, stage: G.stage, charName: G.char.name, cleared: !!cleared };
-  setTimeout(function(){ openHall(result); }, cleared ? 900 : 700);
+  setTimeout(function(){ openHall(result); }, delayMs || (cleared ? 900 : 700));
 }
 function playerDie(){
   G.lives--;
@@ -993,14 +1074,19 @@ function playerDie(){
     var st = G.stage;
     setTimeout(function(){ if (G && G.phase !== "over") startStage(st); }, 900);
     G.phase = "dying"; G.phaseT = 0;
+  } else if (continuesLeft() > 0){
+    G.phase = "continue"; G.phaseT = 0;
+    G.dragging = null; G.fireHeld = false;
+    banner("격추!", "목숨을 다 썼어요…", 1100);
+    setTimeout(showContinue, 850);
   } else {
-    banner("게임 오버", "명예의 전당에 기록을 남겨보세요", 2000);
-    gameOver(false);
+    banner("GAME OVER", "컨티뉴 3회를 모두 사용했어요", 2400);
+    gameOver(false, 1600);
   }
   updateHud();
 }
 function hurtPlayer(){
-  if (!G || G.player.inv > 0 || G.phase === "over" || G.phase === "dying") return;
+  if (!G || G.player.inv > 0 || G.phase === "over" || G.phase === "dying" || G.phase === "continue") return;
   G.hp--; G.player.inv = 1.6; G.shake = Math.max(G.shake, 8);
   sfx.hurt();
   burst(G.player.x, G.player.y, "#ff5c7a", 18);
@@ -1114,7 +1200,7 @@ function bossDown(){
 
 /* ---------- 필살기 ---------- */
 function useSpecial(){
-  if (!G || G.paused || G.phase === "over" || G.phase === "dying") return;
+  if (!G || G.paused || G.phase === "over" || G.phase === "dying" || G.phase === "continue") return;
   if (G.gauge < G.char.gaugeNeed){
     toast("필살기 게이지가 아직 부족해요 (" + Math.floor(G.gauge / G.char.gaugeNeed * 100) + "%)");
     return;
@@ -1471,7 +1557,7 @@ function drawFace(cx, cy, r, char){
 }
 function drawPlayer(){
   var p = G.player;
-  if (G.phase === "dying" || G.phase === "over") return;
+  if (G.phase === "dying" || G.phase === "over" || G.phase === "continue") return;
   if (p.inv > 0 && Math.floor(G.time * 14) % 2 === 0) ctx.globalAlpha = 0.35;
   ctx.save();
   ctx.translate(p.x, p.y + Math.sin(G.time * 5) * 2.5);
@@ -2067,7 +2153,7 @@ function loop(ts){
   if (!G) return;
   var dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
   lastTs = ts;
-  if (!G.paused && G.phase !== "over") update(dt);
+  if (!G.paused && G.phase !== "over" && G.phase !== "continue") update(dt);
   else if (G.phase === "over"){ G.time += dt; G.scroll += dt * 40; }
   draw();
 }
@@ -2077,6 +2163,11 @@ window.addEventListener("keydown", function(e){
   if (["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
   if (e.repeat) return;
   keys[e.code] = true;
+  if (G && G.phase === "continue" && $("continueOverlay").classList.contains("on")){
+    if (e.code === "KeyY" || e.code === "Enter") acceptContinue();
+    else if (e.code === "KeyN" || e.code === "Escape") declineContinue();
+    return;
+  }
   if (!G){
     if ($("hallOverlay").classList.contains("on")) return;
     if ($("posterScreen").classList.contains("on")){
@@ -2101,7 +2192,7 @@ function canvasPos(e){
   return { x: e.clientX - r.left, y: e.clientY - r.top };
 }
 canvas.addEventListener("pointerdown", function(e){
-  if (!G || G.paused) return;
+  if (!G || G.paused || G.phase === "continue" || G.phase === "over") return;
   ensureAudio();
   var pos = canvasPos(e);
   G.dragging = { x: G.player.x + (pos.x - G.player.x), y: pos.y - 56,
@@ -2135,7 +2226,7 @@ bindHold("fireBtn", function(){ if (G) G.fireHeld = true; }, function(){ if (G) 
 $("specialBtn").addEventListener("pointerdown", function(e){ e.preventDefault(); ensureAudio(); useSpecial(); });
 
 function togglePause(){
-  if (!G || G.phase === "over") return;
+  if (!G || G.phase === "over" || G.phase === "continue") return;
   G.paused = !G.paused;
   $("pauseBtn").textContent = G.paused ? "▶" : "⏸";
 }
@@ -2156,7 +2247,7 @@ document.addEventListener("gesturestart", function(e){
 });
 document.addEventListener("visibilitychange", function(){
   if (document.hidden){
-    if (G && !G.paused && G.phase !== "over") togglePause();
+    if (G && !G.paused && G.phase !== "over" && G.phase !== "continue") togglePause();
     if (bgmStarted && !bgmAudio.paused){ bgmAutoPaused = true; bgmAudio.pause(); }
   } else if (bgmAutoPaused){
     bgmAutoPaused = false;
@@ -2173,6 +2264,8 @@ function showSelectFromPoster(){
   buildSelect();
 }
 $("posterStartBtn").addEventListener("click", showSelectFromPoster);
+$("continueYesBtn").addEventListener("click", acceptContinue);
+$("continueNoBtn").addEventListener("click", declineContinue);
 $("startBtn").addEventListener("click", function(){ startRun(selected); });
 $("hallBtn").addEventListener("click", function(){ openHall(null); });
 $("saveBtn").addEventListener("click", saveRecord);
