@@ -374,7 +374,8 @@ const BGM = { el:null, idx:-1, on:true, rate:1, wantPlay:false, vol:0.9 };
 function bgmEl(){
   if(!BGM.el){
     const a = new Audio(); a.preload = 'auto'; a.loop = true; a.volume = BGM.vol;
-    a.addEventListener('ended', ()=>{});
+    a.addEventListener('loadedmetadata', ()=>{ try{ a.defaultPlaybackRate = BGM.rate; a.playbackRate = BGM.rate; }catch(e){} });
+    a.addEventListener('play', ()=>{ try{ a.defaultPlaybackRate = BGM.rate; a.playbackRate = BGM.rate; }catch(e){} });
     BGM.el = a;
   }
   return BGM.el;
@@ -382,13 +383,14 @@ function bgmEl(){
 function bgmPlay(idx, rate, offsetSec, vol){
   const a = bgmEl(); const tr = BGM_TRACKS[idx]; if(!tr) return;
   BGM.idx = idx; BGM.rate = rate || 1; if(vol != null) BGM.vol = vol;
-  a.volume = BGM.vol; a.playbackRate = BGM.rate;
-  if(a.dataset.track !== String(idx)){ a.src = tr.src; a.dataset.track = String(idx); a.load(); }
+  a.volume = BGM.vol;
+  if(a.dataset.track !== String(idx)){ a.src = tr.src; a.dataset.track = String(idx); try{ a.defaultPlaybackRate = BGM.rate; }catch(e){} a.load(); }
+  try{ a.defaultPlaybackRate = BGM.rate; a.playbackRate = BGM.rate; }catch(e){}
   try{ a.currentTime = Math.max(0, offsetSec || 0); }catch(e){}
   BGM.wantPlay = true;
   if(BGM.on){
     const pr = a.play();
-    if(pr && pr.then) pr.then(()=>{ BGM.wantPlay = false; }).catch(()=>{});
+    if(pr && pr.then) pr.then(()=>{ BGM.wantPlay = false; try{ a.defaultPlaybackRate = BGM.rate; a.playbackRate = BGM.rate; }catch(e){} }).catch(()=>{});
   }
   updateBgmBtn();
 }
