@@ -14526,6 +14526,9 @@ fcInit();
     } else if (msg && msg.type === "game-started") {
       /* 백그라운드 동결 등으로 시작 신호를 놓쳤다면 여기서 멈춘다 — 사용자가 직접 조작했으면 존중 */
       if (!userOverride && hubPlaying()) pauseHubForGame();
+      /* 미니앱 WebView 처럼 게임 페이지(다른 origin)가 신호를 돌려보낼 수 없는 경우:
+         허브가 클릭 때 적어 둔 신호(from:"hub") 그대로라면 게임 페이지가 보고하지 못한 것이므로 복귀 시 이어서 재생한다. */
+      else if (msg.from === "hub" && pausedByGame && !userOverride) tryPlayResume();
     }
     if (resumePending && !userOverride && !hubPlaying()) tryPlayResume();
   }
