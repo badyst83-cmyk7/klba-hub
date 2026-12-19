@@ -4772,6 +4772,7 @@
 
   /* ── 💬 팬채팅 (회원 전용) — 아이돌 밴드 팬채팅 톤: 여백·타이포로 정돈 ── */
   .fc-shell {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 22px;
@@ -4844,23 +4845,46 @@
     color: var(--muted);
   }
 
-  /* ── 대화 목록 ── */
+  /* ── 대화 목록 ──
+     목록 높이(--fc-list-h)는 fcFitChat()이 화면에 맞춰 계산한다.
+     그래서 목록과 입력창이 한 화면 안에 들어오고, 하단 노래줄에 가리지 않는다. */
+  .fc-list-wrap {
+    position: relative;
+    display: flex; flex-direction: column;
+    flex: 0 0 auto; min-height: 0;
+  }
   .fc-list {
+    width: 100%;
     padding: 12px 14px 8px;
-    min-height: min(56vh, 460px);
-    max-height: min(74vh, 760px);
+    height: var(--fc-list-h, min(56vh, 460px));
+    min-height: 0;
+    max-height: none;
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     display: flex; flex-direction: column;
     background: var(--surface);
   }
+  .fc-jump {
+    position: absolute; right: 12px; bottom: 12px; z-index: 6;
+    display: none; align-items: center; gap: 4px;
+    border: 1px solid var(--line-strong); border-radius: 999px;
+    background: rgba(255, 244, 225, 0.96); color: var(--ink);
+    font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 7px 12px; cursor: pointer;
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.45);
+  }
+  .fc-jump.on { display: inline-flex; }
+  .fc-jump:active { transform: translateY(1px); }
   .fc-day {
+    flex: 0 0 auto;
     align-self: center; margin: 8px 0 14px;
     font-size: 10.5px; font-weight: 700; color: var(--muted);
     background: var(--surface-2); border-radius: 999px; padding: 4px 12px;
   }
-  .fc-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; }
+  .fc-row { flex: 0 0 auto; display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; }
   .fc-row.mine { flex-direction: row-reverse; }
   .fc-row.group { margin-top: 3px; }
   .fc-av {
@@ -4895,6 +4919,7 @@
     box-shadow: 0 10px 20px -14px rgba(236, 72, 153, 0.75);
   }
   .fc-empty {
+    flex: 0 0 auto;
     padding: 30px 18px 36px; text-align: center;
     font-size: 12.5px; line-height: 1.7; color: var(--muted);
   }
@@ -4959,7 +4984,9 @@
   body.fc-kb-open .fc-sub { margin-top: 1px; font-size: 11px; }
   body.fc-kb-open .fc-kb-close { display: inline-flex; align-items: center; }
   body.fc-kb-open .fc-out { display: none; }
-  body.fc-kb-open .fc-list { flex: 1 1 auto; min-height: 0; max-height: none; padding: 10px 12px 6px; }
+  body.fc-kb-open .fc-local-notice { display: none; }
+  body.fc-kb-open .fc-list-wrap { flex: 1 1 auto; min-height: 0; }
+  body.fc-kb-open .fc-list { flex: 1 1 auto; min-height: 0; height: auto; max-height: none; padding: 10px 12px 6px; }
   body.fc-kb-open .fc-form { flex: 0 0 auto; padding: 8px 10px 8px; }
   body.fc-kb-open #bg-player,
   body.fc-kb-open #bg-player-fold { display: none !important; }
@@ -9033,7 +9060,10 @@ function fcChatHtml() {
     ${fcState.flash ? `<div class="fc-flash${fcState.flashWarn ? " warn" : ""}">${fcEsc(fcState.flash)}</div>` : ""}
     ${fcState.offline ? `<div class="fc-notice">이 환경(피클 앱 미니앱)에서는 공용 채팅 서버에 연결할 수 없어요. 크롬에서 <b>is.gd/klbahub</b> 로 열면 그대로 이어집니다.</div>` : ""}
     ${fcState.error ? `<div class="fc-flash warn">${fcEsc(fcState.error)}</div>` : ""}
-    <div class="fc-list" id="fc-list">${rows || empty}</div>
+    <div class="fc-list-wrap">
+      <div class="fc-list" id="fc-list">${rows || empty}</div>
+      <button type="button" class="fc-jump" id="fc-jump" onmousedown="event.preventDefault()" onclick="fcJumpBottom()" aria-label="맨 아래로 이동">⬇️ 맨 아래</button>
+    </div>
     <form class="fc-form" id="fc-form" onsubmit="fcSend(event)">
       <textarea class="fc-input" id="fc-input" rows="1" maxlength="400"
         placeholder="메시지를 남겨 보세요"
@@ -9074,7 +9104,12 @@ function fcRender(opts) {
     focused: document.activeElement === oldInput,
     pos: (function () { try { return oldInput.selectionStart; } catch (e) { return null; } })()
   } : null;
-  const atBottom = oldList ? (oldList.scrollHeight - oldList.scrollTop - oldList.clientHeight) < 40 : true;
+  /* 숨겨진 탭(display:none)에서 그린 목록은 높이가 0이라 "맨 아래"로 본다 —
+     탭에 들어가는 순간 예전처럼 맨 위(옛 메시지)에 머무르지 않고 최신 대화로 내려가게. */
+  const hadList = !!oldList;
+  const hiddenList = !hadList || oldList.clientHeight === 0;
+  const oldTop = oldList ? oldList.scrollTop : 0;
+  const atBottom = hiddenList || (oldList.scrollHeight - oldList.scrollTop - oldList.clientHeight) < 40;
   const s = fcSession();
   const lm = fcLocalMe();
   if (!s && !lm) {
@@ -9082,7 +9117,7 @@ function fcRender(opts) {
     return;
   }
   const localNotice = (!s && lm)
-    ? `<div class="fc-flash warn">현재 ${fcEmbedded() || fcState.netBlocked ? "앱 안(기기) 로그인" : "로컬 로그인"} 상태라 이 기기 전용 채팅으로 열렸어요. 전체 회원 실시간 채팅 동기화는 <a href="https://is.gd/klbahub" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">is.gd/klbahub</a>에서 로그인하거나 다시 로그인하면 이어집니다.</div>`
+    ? `<div class="fc-flash warn fc-local-notice">현재 ${fcEmbedded() || fcState.netBlocked ? "앱 안(기기) 로그인" : "로컬 로그인"} 상태라 이 기기 전용 채팅으로 열렸어요. 전체 회원 실시간 채팅 동기화는 <a href="https://is.gd/klbahub" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">is.gd/klbahub</a>에서 로그인하거나 다시 로그인하면 이어집니다.</div>`
     : "";
   root.innerHTML = `<div class="fc-shell">${localNotice}${fcChatHtml()}</div>`;
   const ni = document.getElementById("fc-input");
@@ -9100,8 +9135,19 @@ function fcRender(opts) {
   const sb = document.getElementById("fc-send");
   if (sb) { sb.onmousedown = function (ev) { ev.preventDefault(); }; }
   const list = document.getElementById("fc-list");
-  if (list && (atBottom || (opts && opts.scroll))) list.scrollTop = list.scrollHeight;
+  if (list) {
+    list.addEventListener("scroll", fcOnListScroll, { passive: true });
+    if (atBottom || (opts && opts.scroll)) {
+      fcScrollBottom();
+    } else {
+      /* 위로 올려 옛 대화를 읽는 중이면 그 자리를 지킨다 */
+      list.dataset.fcBottom = "0";
+      list.scrollTop = oldTop;
+      fcSyncJump();
+    }
+  }
   fcSyncSend();
+  fcFitChat();
 }
 function fcSyncKbViewport() {
   const vv = window.visualViewport;
@@ -9115,33 +9161,151 @@ function fcOnInputFocus() {
   document.body.classList.add("fc-kb-open");
   setTimeout(function () { fcSyncKbViewport(); fcScrollBottom(); }, 60);
   setTimeout(function () { fcSyncKbViewport(); fcScrollBottom(); }, 250);
+  setTimeout(function () { fcSyncKbViewport(); fcScrollBottom(); }, 450);
 }
 function fcOnInputBlur() {
   setTimeout(function () {
     const el = document.getElementById("fc-input");
     if (el && document.activeElement === el) return;
+    if (!document.body.classList.contains("fc-kb-open")) return;
     document.body.classList.remove("fc-kb-open");
+    fcFitChat();
+    fcPinBottom();
   }, 120);
 }
 function fcBlurInput() {
   const el = document.getElementById("fc-input");
   if (el) el.blur();
   document.body.classList.remove("fc-kb-open");
+  fcFitChat();
+  fcPinBottom();
 }
 (function () {
-  if (window.__klbaVvBound || !window.visualViewport) return;
+  if (window.__klbaVvBound) return;
   window.__klbaVvBound = true;
-  const onVv = function () {
-    if (!document.body.classList.contains("fc-kb-open")) return;
-    fcSyncKbViewport();
-    fcScrollBottom();
+  if (window.visualViewport) {
+    const onVv = function () {
+      if (!document.body.classList.contains("fc-kb-open")) return;
+      fcSyncKbViewport();
+      fcScrollBottom();
+    };
+    window.visualViewport.addEventListener("resize", onVv);
+    window.visualViewport.addEventListener("scroll", onVv);
+  }
+  /* 화면 크기·회전이 바뀌면 목록 높이를 다시 맞춘다 */
+  const refit = function () {
+    if (document.body.classList.contains("fc-kb-open")) return;
+    fcFitChat();
   };
-  window.visualViewport.addEventListener("resize", onVv);
-  window.visualViewport.addEventListener("scroll", onVv);
+  window.addEventListener("resize", refit);
+  window.addEventListener("orientationchange", function () {
+    setTimeout(refit, 220);
+    setTimeout(refit, 500);
+  });
 })();
+
+/* ── 목록 스크롤 상태: 바닥에 있으면 "1", 위로 올렸으면 "0" ── */
+function fcListAtBottom(l) {
+  return !!l && (l.scrollHeight - l.scrollTop - l.clientHeight) < 24;
+}
+function fcSyncJump() {
+  const l = document.getElementById("fc-list");
+  const b = document.getElementById("fc-jump");
+  if (!l) return;
+  const at = fcListAtBottom(l);
+  if (b) b.classList.toggle("on", !at && (l.scrollHeight - l.clientHeight) > 48);
+}
+function fcOnListScroll() {
+  const l = document.getElementById("fc-list");
+  if (!l) return;
+  l.dataset.fcBottom = fcListAtBottom(l) ? "1" : "0";
+  fcSyncJump();
+}
+function fcJumpBottom() {
+  const l = document.getElementById("fc-list");
+  if (!l) return;
+  l.dataset.fcBottom = "1";
+  l.scrollTop = l.scrollHeight;
+  fcSyncJump();
+}
+/* 맨 아래로 고정 — 사용자가 위로 올려 읽는 중(fcBottom=0)이면 건드리지 않는다 */
+function fcPinBottom() {
+  const pin = function () {
+    const l = document.getElementById("fc-list");
+    if (!l || l.dataset.fcBottom === "0") return;
+    l.dataset.fcBottom = "1";
+    l.scrollTop = l.scrollHeight;
+    fcSyncJump();
+  };
+  pin();
+  if (window.requestAnimationFrame) requestAnimationFrame(pin);
+  setTimeout(pin, 90);
+  setTimeout(pin, 280);
+}
+/* 강제로 맨 아래로 — 탭 진입 · 내가 보낸 직후 · 키보드 열림 · ⬇️ 맨 아래 버튼 */
 function fcScrollBottom() {
+  const l = document.getElementById("fc-list");
+  if (!l) return;
+  l.dataset.fcBottom = "1";
+  l.scrollTop = l.scrollHeight;
+  fcSyncJump();
+  if (window.requestAnimationFrame) requestAnimationFrame(function () {
+    const x = document.getElementById("fc-list");
+    if (x && x.dataset.fcBottom !== "0") { x.scrollTop = x.scrollHeight; fcSyncJump(); }
+  });
+  setTimeout(function () {
+    const x = document.getElementById("fc-list");
+    if (x && x.dataset.fcBottom !== "0") { x.scrollTop = x.scrollHeight; fcSyncJump(); }
+  }, 90);
+  setTimeout(function () {
+    const x = document.getElementById("fc-list");
+    if (x && x.dataset.fcBottom !== "0") { x.scrollTop = x.scrollHeight; fcSyncJump(); }
+  }, 300);
+}
+/* 일반 모드: 목록 높이를 화면에 맞춰 목록과 입력창이 한 화면에 다 들어오게 한다 */
+function fcStickyTopPx() {
+  let tb = 0;
+  try { tb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 0; } catch (e) {}
+  if (!tb) { const t = document.querySelector(".topbar"); if (t) tb = t.getBoundingClientRect().height || 0; }
+  const nav = document.getElementById("main-nav");
+  const navH = nav ? Math.ceil(nav.getBoundingClientRect().height || 0) : 0;
+  return tb + navH;
+}
+function fcBottomBarPx() {
+  if (document.body.classList.contains("player-folded")) return 0;
+  const bar = document.getElementById("player-bar");
+  if (!bar) return 0;
+  try { if (getComputedStyle(bar).display === "none") return 0; } catch (e) {}
+  return Math.ceil(bar.getBoundingClientRect().height || 0);
+}
+function fcFitChat() {
+  const panel = document.getElementById("panel-fanchat");
   const list = document.getElementById("fc-list");
-  if (list) list.scrollTop = list.scrollHeight;
+  const rootEl = document.documentElement;
+  if (!panel || !list || !rootEl || !panel.classList.contains("active")) return;
+  if (document.body.classList.contains("fc-kb-open")) {
+    rootEl.style.removeProperty("--fc-list-h");
+    return;
+  }
+  const shell = list.closest ? list.closest(".fc-shell") : null;
+  if (!shell) return;
+  const wrap = list.parentNode;
+  let others = 0;
+  Array.prototype.forEach.call(shell.children, function (c) {
+    if (c === list || c === wrap) return;
+    others += (c.getBoundingClientRect().height || 0);
+  });
+  const rect = shell.getBoundingClientRect();
+  const docTop = rect.top + (window.scrollY || window.pageYOffset || 0);
+  const topInView = Math.max(docTop, fcStickyTopPx() + 4);
+  const vh = window.innerHeight || 0;
+  let avail = Math.floor(vh - topInView - others - fcBottomBarPx() - 12);
+  avail = Math.max(200, Math.min(avail, 760));
+  const wasBottom = list.dataset.fcBottom !== "0";
+  rootEl.style.setProperty("--fc-list-h", avail + "px");
+  /* 높이가 바뀌어도 맨 아래를 보고 있었으면 그대로 맨 아래 유지 */
+  if (wasBottom) { list.scrollTop = list.scrollHeight; list.dataset.fcBottom = "1"; }
+  fcSyncJump();
 }
 function fcSyncSend() {
   const i = document.getElementById("fc-input");
@@ -9175,10 +9339,17 @@ function fcLoad(silent) {
       return;
     }
     fcState.error = "";
-    fcState.messages = r.data.messages || [];
+    const incoming = r.data.messages || [];
+    const prev = fcState.messages || [];
+    const lastId = function (a) { return a.length ? String(a[a.length - 1].id) : ""; };
+    const unchanged = fcState.loaded && incoming.length === prev.length && lastId(incoming) === lastId(prev);
+    const firstLoad = !fcState.loaded;
+    fcState.messages = incoming;
     if (r.data.me != null) fcState.mineId = r.data.me;
     fcState.loaded = true;
-    fcRender({ scroll: true });
+    /* 5초 폴링에서 새 메시지가 없으면 다시 그리지 않는다 — 읽던 스크롤 위치를 뺏지 않게 */
+    if (silent && unchanged) return;
+    fcRender({ scroll: firstLoad || !silent });
   }).catch(function () {
     fcState.offline = true;
     fcState.error = "";
@@ -9310,7 +9481,11 @@ function fcStopPoll() {
 function fcOnTab(tab) {
   if (tab === "fanchat") {
     fcEnsureGoods();
-    fcRender();
+    fcRender({ scroll: true });
+    fcFitChat();
+    requestAnimationFrame(function () { fcFitChat(); fcPinBottom(); });
+    setTimeout(function () { fcFitChat(); fcPinBottom(); }, 90);
+    setTimeout(function () { fcFitChat(); fcPinBottom(); }, 320);
     if (fcSession()) { fcLoad(false); fcStartPoll(); }
   } else {
     fcStopPoll();
@@ -9493,6 +9668,8 @@ function syncBottomBars() {
   var ph = folded ? 0 : Math.ceil(bar.getBoundingClientRect().height || 0);
   root.style.setProperty("--player-h", ph + "px");
   document.body.style.paddingBottom = (ph ? ph + 14 : 10) + "px";
+  /* 노래줄을 접거나 펼치면 팬채팅 목록 높이도 함께 맞춘다 */
+  if (typeof fcFitChat === "function") { try { fcFitChat(); } catch (e) {} }
 }
 
 /* 🎵 노래줄 접어두기 / 펼치기 — 상태는 localStorage 에 저장, 노래는 접어도 계속 재생된다 */
