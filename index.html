@@ -2415,7 +2415,7 @@
   .mg-head-sub { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
   .mg-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px; margin-bottom: 12px; align-items: start;
+    gap: 11px; margin-bottom: 12px; align-items: stretch;
   }
   @media (min-width: 640px) {
     .mg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -2440,11 +2440,12 @@
   .mg-cover img {
     width: 100%; height: auto; display: block; object-fit: contain;
   }
-  .mg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 2px 2px; }
+  .mg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 2px 2px; flex: 1; }
+  .mg-body .btn-row { margin-top: auto; }
   .mg-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; color: #8a6a2f; }
-  .mg-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+  .mg-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
   .mg-desc {
-    margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;
+    margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; word-break: keep-all;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .mg-play {
