@@ -2955,6 +2955,13 @@
     line-height: 1.65;
     color: var(--muted);
   }
+  #auth-pass2-field { display: none; }
+  #auth-pass2-field.on { display: flex; }
+  .auth-find-row { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+  .auth-find-row button { border: 0; background: none; padding: 4px 2px; color: var(--accent-ink); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .auth-recover-note { margin: 0 0 10px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+  #auth-find-team-field, #auth-find-venue-field, #auth-reset-team-field, #auth-reset-venue-field { display: none; }
+  #auth-find-team-field.on, #auth-find-venue-field.on, #auth-reset-team-field.on, #auth-reset-venue-field.on { display: flex; }
   .cmt-member {
     display: inline-flex;
     align-items: center;
@@ -3915,6 +3922,11 @@
   }
   .adm-edit-acts { display: flex; gap: 6px; margin-top: 2px; }
   .adm-hint { margin-top: 9px; font-size: 10.2px; line-height: 1.55; color: #8794a8; word-break: keep-all; }
+  .adm-notice { margin: 6px 0 10px; padding: 15px 15px; border: 1px solid #d5deea; border-radius: 14px; background: #f8fafd; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.6; color: #40506a; word-break: keep-all; }
+  .adm-notice b { font-size: 13px; font-weight: 800; color: #1b2432; }
+  .adm-notice.warn { border-color: #f0d39c; background: #fffaf0; }
+  .adm-notice-acts { margin-top: 4px; display: flex; gap: 6px; }
+  .adm-notice-acts .adm-btn { padding: 9px 14px; border-radius: 10px; font-size: 12px; }
 
   /* 연도별 활동 통계 */
   .adm-stat-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
@@ -6367,13 +6379,16 @@
     </div>
     <form id="auth-form" onsubmit="authSubmit(event)">
       <label class="auth-field" id="auth-id-field" style="display:none;"><span>아이디 <em>영문·숫자 3자 이상</em></span>
-        <input id="auth-id" type="text" placeholder="예: rune_fan01" autocomplete="username" autocapitalize="off" spellcheck="false">
+        <input id="auth-id" type="text" placeholder="예: music_day24" autocomplete="username" autocapitalize="off" spellcheck="false">
       </label>
       <label class="auth-field"><span id="auth-nick-label">닉네임</span>
         <input id="auth-nick" type="text" placeholder="활동명 또는 닉네임" autocomplete="username" autocapitalize="off">
       </label>
       <label class="auth-field"><span>비밀번호 <em>4자 이상</em></span>
         <input id="auth-pass" type="password" placeholder="간단한 비밀번호" autocomplete="current-password">
+      </label>
+      <label class="auth-field" id="auth-pass2-field"><span>비밀번호 확인 <em>한 번 더 입력</em></span>
+        <input id="auth-pass2" type="password" placeholder="비밀번호를 한 번 더 입력" autocomplete="new-password">
       </label>
       <div class="auth-field" id="auth-role-field" style="display:none;">
         <span>가입 등급 <em>등급은 관리자가 바꿀 수 있어요</em></span>
@@ -6390,11 +6405,61 @@
       </label>
       <div id="auth-msg" class="auth-msg"></div>
       <button id="auth-submit" class="auth-submit" type="submit">로그인</button>
+      <div class="auth-find-row" id="auth-find-row">
+        <button type="button" onclick="authMode('findid')">아이디 찾기</button>
+        <span>·</span>
+        <button type="button" onclick="authMode('resetpw')">비밀번호 찾기</button>
+      </div>
     </form>
-    <div class="auth-or">또는</div>
-    <button type="button" class="auth-kakao" onclick="fcKakao()">🟡 카카오로 1초 로그인</button>
+    <form id="auth-find-form" style="display:none" onsubmit="authFindId(event)">
+      <div class="auth-recover-note">가입할 때 적은 닉네임·등급·소속이 모두 맞아야 아이디를 알려 드려요.</div>
+      <label class="auth-field"><span>닉네임(활동명)</span>
+        <input id="auth-find-nick" type="text" placeholder="가입할 때 쓴 닉네임·활동명" autocomplete="off" autocapitalize="off">
+      </label>
+      <div class="auth-field"><span>가입 등급 <em>가입할 때 고른 등급</em></span>
+        <select id="auth-find-role" onchange="authRecoverSync('find')"></select>
+      </div>
+      <label class="auth-field" id="auth-find-team-field"><span>소속 팀 <em>15팀 중 1팀</em></span>
+        <select id="auth-find-team"></select>
+      </label>
+      <label class="auth-field" id="auth-find-venue-field"><span>소속 공연장</span>
+        <select id="auth-find-venue"></select>
+      </label>
+      <div id="auth-find-msg" class="auth-msg"></div>
+      <button id="auth-find-submit" class="auth-submit" type="submit">아이디 찾기</button>
+      <div class="auth-find-row"><button type="button" onclick="authMode('login')">← 로그인으로</button></div>
+    </form>
+    <form id="auth-reset-form" style="display:none" onsubmit="authResetPassword(event)">
+      <div class="auth-recover-note">아이디·닉네임·등급·소속이 모두 맞으면 새 비밀번호로 바꿔 드려요.</div>
+      <label class="auth-field"><span>아이디 <em>가입할 때 정한 아이디</em></span>
+        <input id="auth-reset-id" type="text" placeholder="아이디" autocomplete="username" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="auth-field"><span>닉네임(활동명)</span>
+        <input id="auth-reset-nick" type="text" placeholder="가입할 때 쓴 닉네임·활동명" autocomplete="off" autocapitalize="off">
+      </label>
+      <div class="auth-field"><span>가입 등급 <em>가입할 때 고른 등급</em></span>
+        <select id="auth-reset-role" onchange="authRecoverSync('reset')"></select>
+      </div>
+      <label class="auth-field" id="auth-reset-team-field"><span>소속 팀 <em>15팀 중 1팀</em></span>
+        <select id="auth-reset-team"></select>
+      </label>
+      <label class="auth-field" id="auth-reset-venue-field"><span>소속 공연장</span>
+        <select id="auth-reset-venue"></select>
+      </label>
+      <label class="auth-field"><span>새 비밀번호 <em>4자 이상</em></span>
+        <input id="auth-reset-pass" type="password" placeholder="새 비밀번호" autocomplete="new-password">
+      </label>
+      <label class="auth-field"><span>새 비밀번호 확인 <em>한 번 더 입력</em></span>
+        <input id="auth-reset-pass2" type="password" placeholder="새 비밀번호를 한 번 더 입력" autocomplete="new-password">
+      </label>
+      <div id="auth-reset-msg" class="auth-msg"></div>
+      <button id="auth-reset-submit" class="auth-submit" type="submit">비밀번호 재설정</button>
+      <div class="auth-find-row"><button type="button" onclick="authMode('login')">← 로그인으로</button></div>
+    </form>
+    <div class="auth-or" id="auth-or-row">또는</div>
+    <button type="button" class="auth-kakao" id="auth-kakao-btn" onclick="fcKakao()">🟡 카카오로 1초 로그인</button>
     <div class="auth-kakao-note" id="auth-kakao-note">카카오톡 계정으로 바로 시작</div>
-    <div class="auth-note">🔒 아이디·비밀번호는 KLBA 공용 서버(Supabase)에 저장돼 다른 기기에서도 이어져요. 연결이 막힌 피클 앱 안에서는 이 기기 저장소로 대신 동작합니다. 이사장·부이사장은 각 1명만 가입할 수 있고, 이미 가입돼 있으면 등급 목록에서 사라져요. 이사·사외이사·고문·부이사장·이사장 신청은 관리자(이사장·부이사장) 승인 뒤에 로그인할 수 있어요.</div>
+    <div class="auth-note" id="auth-note">🔒 아이디·비밀번호는 KLBA 공용 서버(Supabase)에 저장돼 다른 기기에서도 이어져요. 연결이 막힌 피클 앱 안에서는 이 기기 저장소로 대신 동작합니다. 이사장·부이사장은 각 1명만 가입할 수 있고, 이미 가입돼 있으면 등급 목록에서 사라져요. 이사·사외이사·고문·부이사장·이사장 신청은 관리자(이사장·부이사장) 승인 뒤에 로그인할 수 있어요. 아이디·비밀번호를 잊었으면 로그인 화면의 「아이디 찾기 · 비밀번호 찾기」를 이용해 주세요.</div>
   </div>
 </div>
 
@@ -9196,6 +9261,12 @@ const AUTH_ROLE_DESC = {
 };
 let _authMode = "login";
 let _authRole = "일반";
+const AUTH_LOGGED_IN_SIGNUP_MSG = "이미 로그인되어 있어요. 새 계정으로 가입하려면 먼저 로그아웃해 주세요.";
+function authIsLoggedIn() {
+  try { if (authUser()) return true; } catch (e) {}
+  try { if (typeof fcSession === "function" && fcSession()) return true; } catch (e) {}
+  return false;
+}
 
 function authHash(nick, pass) {
   const s = "klba::" + String(nick).trim().toLowerCase() + "::" + String(pass);
@@ -9377,14 +9448,23 @@ function authSetRole(role) {
 
 /* 서버가 알려 준 가입 가능 등급(기본 6개 + 자리가 빈 단일 정원 등급)을 돌려준다.
    서버 설정을 아직 못 받았을 때는 기본 등급과 이 기기 기준 빈 단일 등급만 보여 준다. */
+function authKnownTakenRoles() {
+  try {
+    if (typeof fcState !== "undefined" && fcState && Array.isArray(fcState.takenRoles)) return fcState.takenRoles.slice();
+  } catch (e) {}
+  return [];
+}
 function authSignupRoles() {
   const base = (typeof AUTH_SIGNUP_BASE !== "undefined") ? AUTH_SIGNUP_BASE.slice() : AUTH_ROLES.slice();
   try {
     if (typeof fcState !== "undefined" && fcState && Array.isArray(fcState.signupRoles)) {
-      return fcState.signupRoles.slice();
+      const taken = authKnownTakenRoles();
+      return fcState.signupRoles.filter(function (r) { return taken.indexOf(r) < 0; });
     }
   } catch (e) {}
-  return base.concat(AUTH_ONE_SEAT_ROLES.filter(function (r) { return !authRoleTaken(r); }));
+  /* 서버가 알려 준 가입 가능 등급(available_signup_roles)을 아직 못 받았으면 이사장·부이사장은 열지 않는다.
+     다른 기기·다른 사람이 이미 가입했는지 서버로 확인된 뒤에만 열어 '전체 1명' 규칙을 지킨다. */
+  return base;
 }
 
 /* 정원이 찬 등급은 목록에서 감춥니다. 열 때마다 서버의 최신 설정으로 다시 그려 점유 변화를 반영합니다. */
@@ -9428,17 +9508,32 @@ function authBuildVenues() {
 }
 
 function authMode(mode) {
-  _authMode = mode === "signup" ? "signup" : "login";
+  _authMode = (mode === "signup" || mode === "findid" || mode === "resetpw") ? mode : "login";
   const isSignup = _authMode === "signup";
+  const isRecover = _authMode === "findid" || _authMode === "resetpw";
   document.querySelectorAll("#auth-modal .auth-tab").forEach(function (b) {
-    b.classList.toggle("active", b.dataset.atab === _authMode);
+    b.classList.toggle("active", b.dataset.atab === (isSignup ? "signup" : "login"));
   });
   const t = document.getElementById("auth-title");
-  if (t) t.textContent = isSignup ? "회원가입" : "로그인";
+  if (t) t.textContent = isSignup ? "회원가입" : (_authMode === "findid" ? "아이디 찾기" : (_authMode === "resetpw" ? "비밀번호 찾기" : "로그인"));
   const btn = document.getElementById("auth-submit");
   if (btn) btn.textContent = isSignup ? "가입하고 시작하기" : "로그인";
   const pass = document.getElementById("auth-pass");
   if (pass) pass.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+  const pass2Field = document.getElementById("auth-pass2-field");
+  if (pass2Field) pass2Field.classList.toggle("on", isSignup);
+  const form = document.getElementById("auth-form");
+  if (form) form.style.display = isRecover ? "none" : "";
+  const findForm = document.getElementById("auth-find-form");
+  if (findForm) findForm.style.display = _authMode === "findid" ? "" : "none";
+  const resetForm = document.getElementById("auth-reset-form");
+  if (resetForm) resetForm.style.display = _authMode === "resetpw" ? "" : "none";
+  ["auth-or-row", "auth-kakao-btn", "auth-kakao-note", "auth-note"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = isRecover ? "none" : "";
+  });
+  const findRow = document.getElementById("auth-find-row");
+  if (findRow) findRow.style.display = _authMode === "login" ? "" : "none";
   const roleField = document.getElementById("auth-role-field");
   if (roleField) roleField.style.display = isSignup ? "flex" : "none";
   const idField = document.getElementById("auth-id-field");
@@ -9452,7 +9547,9 @@ function authMode(mode) {
   const venueField = document.getElementById("auth-venue-field");
   if (venueField) venueField.classList.toggle("on", isSignup && _authRole === "공연장");
   if (isSignup) { authBuildRolePicker(); authRefreshSignupRoles(); }
+  if (isRecover) { authBuildRecoverForms(); authRecoverSay(_authMode === "findid" ? "find" : "reset", "", false); }
   authSay("", false);
+  if (isSignup && authIsLoggedIn()) authSay(AUTH_LOGGED_IN_SIGNUP_MSG, false);
 }
 
 function authOpen(mode) {
@@ -9460,6 +9557,11 @@ function authOpen(mode) {
   if (!m) return;
   _authRole = "일반";
   authBuildRolePicker();
+  authBuildRecoverForms();
+  const p1 = document.getElementById("auth-pass");
+  if (p1) p1.value = "";
+  const p2 = document.getElementById("auth-pass2");
+  if (p2) p2.value = "";
   m.style.display = "flex";
   authMode(mode || "login");
   const nick = document.getElementById("auth-nick");
@@ -9472,8 +9574,203 @@ function authClose() {
   const m = document.getElementById("auth-modal");
   if (m) m.style.display = "none";
   authSay("", false);
-  const pass = document.getElementById("auth-pass");
-  if (pass) pass.value = "";
+  ["auth-pass", "auth-pass2", "auth-find-nick", "auth-find-role", "auth-find-team", "auth-find-venue",
+   "auth-reset-id", "auth-reset-nick", "auth-reset-role", "auth-reset-team", "auth-reset-venue",
+   "auth-reset-pass", "auth-reset-pass2"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  authRecoverSay("find", "", false);
+  authRecoverSay("reset", "", false);
+  try { authRecoverSync("find"); authRecoverSync("reset"); } catch (e) {}
+}
+
+/* ── 아이디 찾기 · 비밀번호 찾기(재설정) — 공용 서버 + 이 기기 로컬 폴백 ── */
+function authRecoverSay(kind, msg, ok) {
+  const el = document.getElementById(kind === "find" ? "auth-find-msg" : "auth-reset-msg");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("ok", !!ok);
+}
+
+function authBuildRecoverForms() {
+  ["find", "reset"].forEach(function (p) {
+    const roleSel = document.getElementById("auth-" + p + "-role");
+    if (roleSel && !roleSel.dataset.built) {
+      roleSel.innerHTML = '<option value="">가입 등급 선택</option>' + AUTH_ROLES.map(function (r) {
+        return '<option value="' + esc(r) + '">' + esc(r) + '</option>';
+      }).join("");
+      roleSel.dataset.built = "1";
+    }
+    const teamSel = document.getElementById("auth-" + p + "-team");
+    if (teamSel && !teamSel.dataset.built) {
+      teamSel.innerHTML = '<option value="">소속 팀 선택 (KLBA 15팀 중 1팀)</option>' + (DATA.teams || []).map(function (t) {
+        return '<option value="' + esc(t.name) + '">' + esc(authTeamLabel(t.name)) + '</option>';
+      }).join("");
+      teamSel.dataset.built = "1";
+    }
+    const venueSel = document.getElementById("auth-" + p + "-venue");
+    if (venueSel && !venueSel.dataset.built) {
+      venueSel.innerHTML = '<option value="">소속 공연장 선택</option>' + (DATA.venues || []).map(function (v) {
+        return '<option value="' + esc(v.slug) + '">' + esc(v.name) + '</option>';
+      }).join("");
+      venueSel.dataset.built = "1";
+    }
+  });
+  authRecoverSync("find");
+  authRecoverSync("reset");
+}
+
+function authRecoverSync(kind) {
+  const p = kind === "find" ? "find" : "reset";
+  const roleSel = document.getElementById("auth-" + p + "-role");
+  const role = roleSel ? String(roleSel.value || "") : "";
+  const teamField = document.getElementById("auth-" + p + "-team-field");
+  if (teamField) teamField.classList.toggle("on", authRoleNeedsTeam(role));
+  const venueField = document.getElementById("auth-" + p + "-venue-field");
+  if (venueField) venueField.classList.toggle("on", role === "공연장");
+}
+
+function authRecoverValues(kind) {
+  const p = kind === "find" ? "find" : "reset";
+  const v = function (id) { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+  const role = v("auth-" + p + "-role");
+  const team = authRoleNeedsTeam(role) ? v("auth-" + p + "-team") : "";
+  const venue = role === "공연장" ? v("auth-" + p + "-venue") : "";
+  return { nickname: v("auth-" + p + "-nick"), role: role, team: team, venue: venue };
+}
+
+function authLocalAccountsByNick(nickname) {
+  const want = authNorm(nickname);
+  return authAllAccounts().filter(function (a) {
+    return authNorm(a.nick) === want || String(a.loginId || "").toLowerCase() === want;
+  });
+}
+function authFindIdLocal(nickname, role, team, venue) {
+  const hits = authLocalAccountsByNick(nickname).filter(function (a) {
+    if (authRoleOf(a) !== role) return false;
+    if (authRoleNeedsTeam(role) && String(a.team || "") !== team) return false;
+    if (role === "공연장" && String(a.venue || "") !== venue) return false;
+    return true;
+  });
+  return hits[0] || null;
+}
+function authResetPasswordLocal(loginId, nickname, role, team, venue, newPass) {
+  const lid = authNorm(loginId);
+  const want = authNorm(nickname);
+  const hit = authAllAccounts().find(function (a) {
+    const aid = String(a.loginId || a.id || "").toLowerCase();
+    if (!(aid === lid || authNorm(a.nick) === lid)) return false;
+    if (authNorm(a.nick) !== want) return false;
+    if (authRoleOf(a) !== role) return false;
+    if (authRoleNeedsTeam(role) && String(a.team || "") !== team) return false;
+    if (role === "공연장" && String(a.venue || "") !== venue) return false;
+    return true;
+  });
+  if (!hit) return false;
+  hit.pass = authHash(hit.nick, newPass);
+  hit.loginId = String(hit.loginId || loginId).toLowerCase();
+  return authSaveAcct(hit);
+}
+
+function authPrefillReset(loginId, f) {
+  try {
+    const idEl = document.getElementById("auth-reset-id");
+    if (idEl) idEl.value = loginId || "";
+    const nickEl = document.getElementById("auth-reset-nick");
+    if (nickEl) nickEl.value = f.nickname || "";
+    const roleEl = document.getElementById("auth-reset-role");
+    if (roleEl) roleEl.value = f.role || "";
+    const teamEl = document.getElementById("auth-reset-team");
+    if (teamEl) teamEl.value = f.team || "";
+    const venueEl = document.getElementById("auth-reset-venue");
+    if (venueEl) venueEl.value = f.venue || "";
+    authRecoverSync("reset");
+  } catch (e) {}
+}
+
+function authFindId(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const f = authRecoverValues("find");
+  if (f.nickname.length < 2) { authRecoverSay("find", "닉네임(활동명)을 2자 이상 입력해 주세요."); return; }
+  if (!f.role) { authRecoverSay("find", "가입할 때 고른 등급을 선택해 주세요."); return; }
+  if (authRoleNeedsTeam(f.role) && !f.team) { authRecoverSay("find", f.role + " 등급은 소속 팀을 골라 주세요."); return; }
+  if (f.role === "공연장" && !f.venue) { authRecoverSay("find", "공연장 등급은 소속 공연장을 골라 주세요."); return; }
+  const btn = document.getElementById("auth-find-submit");
+  if (btn) { btn.disabled = true; btn.textContent = "찾는 중…"; }
+  const done = function () { if (btn) { btn.disabled = false; btn.textContent = "아이디 찾기"; } };
+  const showLocal = function () {
+    const hit = authFindIdLocal(f.nickname, f.role, f.team, f.venue);
+    if (!hit) return false;
+    const lid = String(hit.loginId || hit.id || hit.nick || "");
+    authRecoverSay("find", "이 기기에 저장된 계정의 아이디는 '" + lid + "'예요. 이 아이디로 로그인해 주세요.", true);
+    authPrefillReset(lid, f);
+    return true;
+  };
+  const payload = { nickname: f.nickname, role: f.role, team: f.team, venue: f.venue };
+  fcHttp("/api/klba/auth/find-id", { method: "POST", auth: false, body: payload }).then(function (r) {
+    done();
+    if (r.status === 200 && r.data && r.data.ok) {
+      if (r.data.kakao) { authRecoverSay("find", r.data.message || "카카오 계정으로 가입되어 있어요. 카카오로 1초 로그인을 눌러 주세요.", true); return; }
+      const lid = String(r.data.login_id || "");
+      authRecoverSay("find", "가입하신 아이디는 '" + lid + "'예요. 이 아이디로 로그인해 주세요.", true);
+      authPrefillReset(lid, f);
+      return;
+    }
+    if ((r.status === 404 || r.status === 400) && showLocal()) return;
+    authRecoverSay("find", (r.data && r.data.error) || "일치하는 계정을 찾지 못했어요. 다시 확인해 주세요.");
+  }).catch(function () {
+    done();
+    if (showLocal()) return;
+    authRecoverSay("find", "공용 서버에 연결할 수 없고, 이 기기에서도 일치하는 계정을 찾지 못했어요.");
+  });
+}
+
+function authResetPassword(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const f = authRecoverValues("reset");
+  const idEl = document.getElementById("auth-reset-id");
+  const loginId = String(idEl ? idEl.value : "").trim().toLowerCase();
+  const p1El = document.getElementById("auth-reset-pass");
+  const p2El = document.getElementById("auth-reset-pass2");
+  const p1 = String(p1El ? p1El.value : "");
+  const p2 = String(p2El ? p2El.value : "");
+  if (!loginId) { authRecoverSay("reset", "아이디를 입력해 주세요."); return; }
+  if (f.nickname.length < 2) { authRecoverSay("reset", "닉네임(활동명)을 2자 이상 입력해 주세요."); return; }
+  if (!f.role) { authRecoverSay("reset", "가입할 때 고른 등급을 선택해 주세요."); return; }
+  if (authRoleNeedsTeam(f.role) && !f.team) { authRecoverSay("reset", f.role + " 등급은 소속 팀을 골라 주세요."); return; }
+  if (f.role === "공연장" && !f.venue) { authRecoverSay("reset", "공연장 등급은 소속 공연장을 골라 주세요."); return; }
+  if (p1.length < 4) { authRecoverSay("reset", "새 비밀번호를 4자 이상 입력해 주세요."); return; }
+  if (p1 !== p2) { authRecoverSay("reset", "새 비밀번호가 서로 맞지 않아요. 다시 확인해 주세요."); return; }
+  const btn = document.getElementById("auth-reset-submit");
+  if (btn) { btn.disabled = true; btn.textContent = "바꾸는 중…"; }
+  const done = function () { if (btn) { btn.disabled = false; btn.textContent = "비밀번호 재설정"; } };
+  const finish = function (msg) {
+    authMode("login");
+    const nick = document.getElementById("auth-nick");
+    if (nick) nick.value = loginId;
+    const pass = document.getElementById("auth-pass");
+    if (pass) pass.value = "";
+    authSay(msg || "비밀번호를 새로 바꿨어요. 새 비밀번호로 로그인해 주세요.", true);
+  };
+  const tryLocal = function () {
+    if (!authResetPasswordLocal(loginId, f.nickname, f.role, f.team, f.venue, p1)) return false;
+    finish("이 기기에 저장된 계정의 비밀번호를 새로 바꿨어요. 새 비밀번호로 로그인해 주세요.");
+    return true;
+  };
+  fcHttp("/api/klba/auth/reset-password", {
+    method: "POST", auth: false,
+    body: { login_id: loginId, nickname: f.nickname, role: f.role, team: f.team, venue: f.venue, new_password: p1 }
+  }).then(function (r) {
+    done();
+    if (r.status === 200 && r.data && r.data.ok) { finish(); return; }
+    if ((r.status === 404 || r.status === 400) && tryLocal()) return;
+    authRecoverSay("reset", (r.data && r.data.error) || "비밀번호를 바꾸지 못했어요. 다시 확인해 주세요.");
+  }).catch(function () {
+    done();
+    if (tryLocal()) return;
+    authRecoverSay("reset", "공용 서버에 연결할 수 없고, 이 기기에서도 일치하는 계정을 찾지 못했어요.");
+  });
 }
 
 function finishAuth(msg) {
@@ -9504,6 +9801,7 @@ function authServerSync(u, pw) {
   const old = authAcct(id) || {};
   const rec = {
     id: id,
+    loginId: String(u.login_id || old.loginId || id).toLowerCase(),
     nick: u.nickname || old.nick || id,
     pass: old.pass || (pw ? authHash(u.nickname || id, pw) : ""),
     role: AUTH_ROLES.indexOf(u.role) >= 0 ? u.role : (old.role || "일반"),
@@ -9522,12 +9820,19 @@ function authServerSync(u, pw) {
 
 function authSubmit(e) {
   e.preventDefault();
+  if (_authMode === "signup" && authIsLoggedIn()) { authSay(AUTH_LOGGED_IN_SIGNUP_MSG, false); return; }
   const n = authFieldValue("auth-nick");
   const passEl = document.getElementById("auth-pass");
   const pass = String(passEl ? passEl.value : "");
   const loginId = authFieldValue("auth-id");
   if (n.length < 2) { authSay(_authMode === "signup" ? "닉네임을 2자 이상 입력해 주세요." : "아이디(또는 닉네임)를 2자 이상 입력해 주세요."); return; }
   if (pass.length < 4) { authSay("비밀번호를 4자 이상 입력해 주세요."); return; }
+  if (_authMode === "signup") {
+    const pass2El = document.getElementById("auth-pass2");
+    const pass2 = String(pass2El ? pass2El.value : "");
+    if (pass2.length < 4) { authSay("비밀번호 확인을 한 번 더 입력해 주세요."); return; }
+    if (pass !== pass2) { authSay("비밀번호가 서로 맞지 않아요. 다시 확인해 주세요."); return; }
+  }
   if (_authMode === "signup" && loginId.replace(/[^a-z0-9._\-]/g, "").length < 3) {
     authSay("아이디는 영문 소문자·숫자로 3자 이상 입력해 주세요."); return;
   }
@@ -9554,6 +9859,11 @@ function authSubmit(e) {
     if (r.status === 200 || r.status === 201) {
       fcSetSession(r.data.token, r.data.user);
       authServerSync(r.data.user, pass);
+      if (isSignup) {
+        /* 방금 가입으로 이사장·부이사장 자리가 찼을 수 있다 — 서버 설정을 다시 받아 등급 목록을 갱신 */
+        try { if (typeof fcState !== "undefined" && fcState) { fcState.signupRoles = null; fcState.takenRoles = null; } } catch (e) {}
+        if (typeof fcConfig === "function") fcConfig().then(function () { try { authBuildRolePicker(); } catch (e) {} }, function () {});
+      }
       const nick = (r.data.user && r.data.user.nickname) || n;
       finishAuth(nick + " 님, " + (isSignup ? role + " 가입 완료! 팬채팅에 바로 참여할 수 있어요." : "로그인 완료!"));
       return;
@@ -9587,9 +9897,11 @@ function authSubmit(e) {
       authSay((r.data && r.data.error) || "입력한 내용을 다시 확인해 주세요.");
       return;
     }
-    if (r.status === 401) { authSubmitLocal(e); return; }
-    authSay((r.data && r.data.error) || "공용 서버에 연결하지 못했어요. 이 기기 계정으로 진행할게요.", true);
-    authSubmitLocal(e);
+    /* 서버가 직접 답한 실패(401·5xx 등)는 기기 계정으로 몰래 넘어가지 않는다 —
+       401 에서 로컬 계정으로 들어가면 공용 서버 세션(fcSession) 없이 로그인된 것처럼 보여
+       관리자 회원목록이 비는 어긋남이 생긴다. 연결 자체가 안 될 때(아래 catch·피클 앱)만 이 기기 계정으로 간다. */
+    if (r.status === 401) { authSay((r.data && r.data.error) || "아이디 또는 비밀번호가 맞지 않아요."); return; }
+    authSay((r.data && r.data.error) || "공용 서버에서 처리하지 못했어요. 잠시 후 다시 시도해 주세요.");
   }).catch(function () {
     authBusy(false);
     authSay("공용 서버에 연결할 수 없어 이 기기 계정으로 진행했어요. 팬채팅은 크롬(is.gd/klbahub)에서 참여할 수 있어요.", true);
@@ -9606,12 +9918,19 @@ function authSubmit(e) {
 
 function authSubmitLocal(e) {
   e.preventDefault();
+  if (_authMode === "signup" && authIsLoggedIn()) { authSay(AUTH_LOGGED_IN_SIGNUP_MSG, false); return; }
   const nickEl = document.getElementById("auth-nick");
   const passEl = document.getElementById("auth-pass");
   const n = String(nickEl ? nickEl.value : "").trim();
   const pass = String(passEl ? passEl.value : "");
   if (n.length < 2) { authSay("닉네임을 2자 이상 입력해 주세요."); return; }
   if (pass.length < 4) { authSay("비밀번호를 4자 이상 입력해 주세요."); return; }
+  if (_authMode === "signup") {
+    const pass2El = document.getElementById("auth-pass2");
+    const pass2 = String(pass2El ? pass2El.value : "");
+    if (pass2.length < 4) { authSay("비밀번호 확인을 한 번 더 입력해 주세요."); return; }
+    if (pass !== pass2) { authSay("비밀번호가 서로 맞지 않아요. 다시 확인해 주세요."); return; }
+  }
 
   const id = authNorm(n);
   const key = AUTH_USERS_PREFIX + id;
@@ -9640,14 +9959,17 @@ function authSubmitLocal(e) {
       venueId = vv.id;
       venueName = vv.name;
     }
-    if (authRoleTaken(role)) {
-      authSay(authSeatFullMsg(role));
-      authBuildRolePicker();
+    /* 이사장·부이사장은 전체 1명 — 서버(klba_users)로 확인해야 하는 자리라
+       서버에 닿지 않는 이 기기(로컬) 가입으로는 만들지 않는다. 이미 있으면 정원 안내. */
+    if (AUTH_ONE_SEAT_ROLES.indexOf(role) >= 0) {
+      if (authRoleTaken(role) || authKnownTakenRoles().indexOf(role) >= 0) { authSay(authSeatFullMsg(role)); authBuildRolePicker(); return; }
+      authSay(role + " 가입은 공용 서버로 확인해야 하는 등급이에요. 크롬(is.gd/klbahub)에서 로그인해 가입해 주세요.");
       return;
     }
     const autoOk = (role === "일반" || role === "이사장");
     const rec = {
       id: id,
+      loginId: (authFieldValue("auth-id") || id).toLowerCase(),
       nick: n,
       pass: authHash(n, pass),
       role: role,
@@ -9673,8 +9995,14 @@ function authSubmitLocal(e) {
     return;
   }
 
-  if (!acct) { authSay("등록된 닉네임이 없어요. 회원가입으로 진행해 주세요."); authMode("signup"); return; }
-  if (acct.pass !== authHash(n, pass)) { authSay("비밀번호가 맞지 않아요."); return; }
+  if (!acct) {
+    /* 아이디(loginId)로도 로그인할 수 있게 한 번 더 찾는다 */
+    acct = authAllAccounts().find(function (a) {
+      return String(a.loginId || "").toLowerCase() === id || authNorm(a.nick) === id;
+    }) || null;
+  }
+  if (!acct) { authSay("등록된 계정이 없어요. 회원가입으로 진행해 주세요."); authMode("signup"); return; }
+  if (acct.pass !== authHash(acct.nick, pass) && acct.pass !== authHash(n, pass)) { authSay("비밀번호가 맞지 않아요."); return; }
   if (acct.rejected) { authSay("가입 신청이 거절됐어요. 협회 사무국에 문의해 주세요."); return; }
   if (acct.approved === false) { authSay("이사장 승인 대기 중입니다. 이사장 계정에서 최종 승인 후 이용할 수 있어요."); return; }
   authSetUser(acct);
@@ -9808,6 +10136,7 @@ let _adminActorRole = "";
 let _adminMeId = null;
 let _adminMsg = "";
 let _adminBusy = false;
+let _adminNotice = "";
 let _admTab = "members";
 let _admFilter = "all";
 let _admQuery = "";
@@ -9950,16 +10279,60 @@ window.addEventListener("popstate", function () {
   }
 });
 
+function adminIsEmbeddedNet() {
+  try { return (typeof fcEmbedded === "function" && fcEmbedded()); } catch (e) { return false; }
+}
+function adminNoticeHtml() {
+  if (_adminNotice === "pickle") {
+    return '<div class="adm-notice" id="adm-notice-pickle"><b>공용 회원목록은 크롬(is.gd/klbahub)에서 로그인하면 볼 수 있어요.</b>' +
+      '<span>지금은 피클 앱 안이라 공용 서버에 연결할 수 없어요. 크롬에서 <b>is.gd/klbahub</b> 를 열어 로그인하면 전체 회원 목록이 보이고 승인·등급 수정도 할 수 있어요. 통계·증명서는 이 화면에서도 그대로 쓸 수 있어요.</span></div>';
+  }
+  if (_adminNotice === "relogin") {
+    return '<div class="adm-notice warn" id="adm-notice-relogin"><b>서버 로그인이 필요해요.</b>' +
+      '<span>지금 로그인은 이 기기에만 저장된 계정이거나 세션이 끝나서 공용 회원목록을 불러올 수 없어요. 「다시 로그인」을 눌러 공용 서버 계정으로 로그인해 주세요.</span>' +
+      '<div class="adm-notice-acts"><button type="button" class="adm-btn primary" onclick="admRelogin()">다시 로그인</button></div></div>';
+  }
+  if (_adminNotice === "forbidden") {
+    return '<div class="adm-notice warn" id="adm-notice-forbidden"><b>관리자 권한이 없어요.</b>' +
+      '<span>회원목록은 이사장·부이사장만 볼 수 있어요.</span></div>';
+  }
+  return "";
+}
+function admRelogin() {
+  try { if (typeof fcSetSession === "function") fcSetSession(null); } catch (e) {}
+  try { authSetUser(null); } catch (e) {}
+  try { renderAuthBar(); } catch (e) {}
+  try { adminSiteShow(false); } catch (e) {}
+  try { if (history.state && history.state.klbaView === "admin") history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  try { authOpen("login"); } catch (e) {}
+}
 function adminLoad() {
   _adminBusy = true;
+  _adminNotice = "";
   adminRender();
+  if (typeof fcSession === "function" && !fcSession()) {
+    /* 공용 서버 세션 토큰이 없는 상태 — 보내 봐야 401 이라 빈 목록 대신 까닭과 할 일을 보여 준다 */
+    _adminBusy = false;
+    _adminUsers = [];
+    _adminNotice = adminIsEmbeddedNet() ? "pickle" : "relogin";
+    adminRender();
+    return;
+  }
   fcHttp("/api/klba/admin/users").then(function (r) {
     _adminBusy = false;
-    if (r.status === 401 || r.status === 403) {
-      admMsg((r.data && r.data.error) || "관리자 권한이 없어요.");
+    if (r.status === 401) {
+      try { if (typeof fcSetSession === "function") fcSetSession(null); } catch (e) {}
       _adminUsers = [];
+      _adminNotice = adminIsEmbeddedNet() ? "pickle" : "relogin";
+      admMsg((r.data && r.data.error) || "로그인이 필요해요. 다시 로그인해 주세요.");
       adminRender();
-      setTimeout(adminClose, 1500);
+      return;
+    }
+    if (r.status === 403) {
+      _adminUsers = [];
+      _adminNotice = "forbidden";
+      admMsg((r.data && r.data.error) || "관리자 권한이 없어요.");
+      adminRender();
       return;
     }
     if (r.status !== 200 || !r.data || !r.data.ok) {
@@ -9967,13 +10340,17 @@ function adminLoad() {
       adminRender();
       return;
     }
+    _adminNotice = "";
     _adminUsers = r.data.users || [];
     _adminMeId = r.data.me;
     _adminActorRole = r.data.actor_role || _adminActorRole;
+    admMsg("");
     adminRender();
   }).catch(function () {
     _adminBusy = false;
-    admMsg("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    _adminUsers = [];
+    _adminNotice = adminIsEmbeddedNet() ? "pickle" : "";
+    if (_adminNotice !== "pickle") admMsg("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
     adminRender();
   });
 }
@@ -10078,6 +10455,12 @@ function renderMembers() {
   renderAdmHeroStats();
   if (_adminBusy && !_adminUsers.length) {
     box.innerHTML = '<div class="ap-empty">회원 목록을 불러오는 중…</div>';
+    if (filters) filters.innerHTML = "";
+    if (kpis) kpis.innerHTML = "";
+    return;
+  }
+  if (_adminNotice && !_adminUsers.length) {
+    box.innerHTML = adminNoticeHtml();
     if (filters) filters.innerHTML = "";
     if (kpis) kpis.innerHTML = "";
     return;
