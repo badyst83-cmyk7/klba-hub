@@ -2344,5 +2344,43 @@
   window.__heroGame = S;
 })();
 </script>
+<script>
+/* ── KLBA 허브 BGM 연동 브릿지 (2026-12-19) ────────────────────────────────
+   게임 페이지가 열리면(포스터 화면) · 게임이 시작되면 허브 노래를 일시정지하라고 알리고,
+   종료 버튼을 누르거나 창을 닫으면(game-page 종료) 허브 노래를 다시 재생하라고 알린다.
+   같은 origin(badyst83-cmyk7.github.io)의 허브가 BroadcastChannel + localStorage 로 받는다. */
+(function () {
+  var CH = "klba_hub_bgm", KEY = "klba_hub_bgm_state";
+  var bc = null;
+  try { if (window.BroadcastChannel) bc = new BroadcastChannel(CH); } catch (e) {}
+  function send(type) {
+    var msg = { type: type, ts: Date.now(), game: "leo-game" };
+    try { if (bc) bc.postMessage(msg); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(msg)); } catch (e) {}
+  }
+  function isActive() {
+    try { return !!(window.__leoGame && window.__leoGame.started); } catch (e) { return false; }
+  }
+  /* 포스터 화면에 들어오는 순간 허브 노래를 멈춘다 */
+  send("game-started");
+  var sb = document.getElementById("startBtn");
+  if (sb) sb.addEventListener("click", function () { wasActive = true; send("game-started"); });
+  ["exitBtn", "hofExitBtn"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function () { wasActive = false; send("game-ended"); });
+  });
+  /* 버튼이 아닌 경로로 시작/종료돼도 상태 변화로 잡는다 */
+  var wasActive = isActive();
+  setInterval(function () {
+    var a = isActive();
+    if (a && !wasActive) send("game-started");
+    else if (!a && wasActive) send("game-ended");
+    wasActive = a;
+  }, 250);
+  window.addEventListener("pagehide", function () { send("game-ended"); });
+  window.addEventListener("beforeunload", function () { send("game-ended"); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) send("game-started"); });
+})();
+</script>
 </body>
 </html>
