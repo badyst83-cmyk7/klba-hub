@@ -2409,24 +2409,30 @@
     border-radius: 12px; padding: 10px 14px;
   }
   .tcal-empty { grid-column: 1 / -1; font-size: 13px; color: var(--muted); line-height: 1.6; }
-  /* 🎮 미니게임 게시판 */
+  /* 🎮 미니게임 게시판 — 앨범식 그리드 (게임을 나란히 계속 추가) */
   .mg-head { padding: 16px 18px; }
   .mg-head-t { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--blue-deep); }
   .mg-head-sub { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
   .mg-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 12px; margin-bottom: 12px; align-items: start;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px; margin-bottom: 12px; align-items: start;
+  }
+  @media (min-width: 640px) {
+    .mg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (min-width: 1000px) {
+    .mg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .mg-card {
     background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
     box-shadow: 0 4px 16px -14px rgba(37, 99, 235, 0.45);
     transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
   }
   .mg-card:hover { border-color: #b9cde9; box-shadow: 0 14px 26px -18px rgba(37, 99, 235, 0.55); transform: translateY(-1px); }
   /* 세로형 포스터(9:16)가 위아래로 잘리지 않도록 비율 고정 없이 원본 비율 그대로 보여 준다 */
   .mg-cover {
-    display: block; width: 100%; border-radius: 12px; overflow: hidden;
+    display: block; width: 100%; border-radius: 10px; overflow: hidden;
     background: #120b2e; border: 1px solid var(--line); line-height: 0;
   }
   a.mg-cover { cursor: pointer; }
@@ -2434,11 +2440,21 @@
   .mg-cover img {
     width: 100%; height: auto; display: block; object-fit: contain;
   }
-  .mg-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .mg-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #8a6a2f; }
-  .mg-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.35; }
-  .mg-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
-  .mg-play { display: inline-flex; align-items: center; gap: 4px; }
+  .mg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 2px 2px; }
+  .mg-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; color: #8a6a2f; }
+  .mg-title { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+  .mg-desc {
+    margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mg-play {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    width: 100%; box-sizing: border-box; margin-top: 2px; padding: 8px 6px; font-size: 12px;
+  }
+  .mg-empty {
+    grid-column: 1 / -1; text-align: center; font-size: 12.5px; color: var(--muted);
+    background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 20px 14px;
+  }
   .mg-foot { text-align: center; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; }
 
   /* Comments */
@@ -6184,24 +6200,11 @@
   <section class="panel" id="panel-minigame">
     <div class="section-box mg-head">
       <div class="mg-head-t">🎮 미니게임</div>
-      <p class="mg-head-sub">KLBA에서 즐기는 작은 게임들 · 카드를 누르면 새 창에서 열려요.</p>
+      <p class="mg-head-sub">KLBA에서 즐기는 작은 게임들 · 포스터나 ▶ 게임하기를 누르면 새 창에서 열려요.</p>
     </div>
-    <div class="mg-grid" id="mg-grid">
-      <article class="mg-card">
-        <a class="mg-cover" href="https://muse.ai/s/bidio-geim-kxv6yx0e2dxtrc/lvwiB8ceJhVz8szanEQWTL9DnIAm6dKfUXHIwC97ZPE" target="_blank" rel="noopener" aria-label="레오 키우기 게임 새 창에서 열기">
-          <img src="media/leo-game-poster.jpg" alt="레오 키우기 게임 — 크리스마스 무대 반전 등장! 명예의 전당에 이름을 올려보세요" width="720" height="1280" decoding="async">
-        </a>
-        <div class="mg-body">
-          <div class="mg-kicker">MINI GAME · 01</div>
-          <h3 class="mg-title">레오 키우기 게임</h3>
-          <p class="mg-desc">밴드 룬의 기타리스트 레오를 키우는 미니게임. 포스터나 버튼을 누르면 새 창에서 게임이 열립니다.</p>
-          <div class="btn-row">
-            <a class="btn-sm primary mg-play" href="https://muse.ai/s/bidio-geim-kxv6yx0e2dxtrc/lvwiB8ceJhVz8szanEQWTL9DnIAm6dKfUXHIwC97ZPE" target="_blank" rel="noopener">🎮 레오 키우기 게임 하러가기</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="mg-foot">다른 미니게임도 곧 추가될 예정이에요.</div>
+    <!-- 미니게임 앨범식 그리드 — 게임 목록은 스크립트의 MINIGAMES 배열 하나만 고치면 된다 -->
+    <div class="mg-grid" id="mg-grid"></div>
+    <div class="mg-foot">새로운 미니게임도 계속 추가될 예정이에요.</div>
   </section>
 
   <!-- 4-1. 공연장소식 (4개 공연장 · 인스타 자동 수집) -->
@@ -13516,6 +13519,57 @@ function initVenues() {
   renderVenueFeed();
 }
 
+/* ── 🎮 미니게임 게시판 — 앨범식 그리드 (게임 추가는 MINIGAMES 배열에 한 줄만 넣으면 된다) ── */
+var MINIGAMES = [
+  {
+    kicker: "MINI GAME · 01",
+    title: "레오 키우기 게임",
+    desc: "음표를 모아 밴드 룬의 레오를 키워요",
+    poster: "media/leo-game-poster.jpg",
+    alt: "레오 키우기 게임 — 크리스마스 무대 반전 등장! 명예의 전당에 이름을 올려보세요",
+    /* 미니앱 폴더는 html 파일을 싣지 못해(허용: css·gif·jpg·js·m4a·mp3·png·svg·ttf·webp·woff)
+       게임 실행 파일은 GitHub Pages 에 배포한 leo-game.html 을 연다. */
+    href: "https://badyst83-cmyk7.github.io/klba-hub/leo-game.html",
+    cta: "▶ 게임하기"
+  }
+];
+
+function mgSafeUrl(u) {
+  var s = String(u || "").trim();
+  /* 상대 경로(leo-game.html 등)와 https 링크만 허용 */
+  if (/^https:\/\//i.test(s)) return s;
+  if (/^[a-z0-9_.\-\/]+\.html([?#].*)?$/i.test(s)) return s;
+  return "#";
+}
+
+function renderMinigames() {
+  var grid = document.getElementById("mg-grid");
+  if (!grid) return;
+  var list = (window.MINIGAMES || []).filter(function (g) { return g && g.title && g.href; });
+  if (!list.length) {
+    grid.innerHTML = "<div class=\"mg-empty\">아직 등록된 미니게임이 없어요.</div>";
+    return;
+  }
+  grid.innerHTML = list.map(function (g, i) {
+    var no = (i + 1 < 10 ? "0" : "") + (i + 1);
+    var href = mgSafeUrl(g.href);
+    var poster = g.poster || "";
+    var alt = g.alt || g.title;
+    var kicker = g.kicker || ("MINI GAME · " + no);
+    return '<article class="mg-card">' +
+      '<a class="mg-cover" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + esc(g.title) + ' 새 창에서 열기">' +
+        (poster ? '<img src="' + esc(poster) + '" alt="' + esc(alt) + '" width="720" height="1280" loading="lazy" decoding="async">' : '') +
+      '</a>' +
+      '<div class="mg-body">' +
+        '<div class="mg-kicker">' + esc(kicker) + '</div>' +
+        '<h3 class="mg-title">' + esc(g.title) + '</h3>' +
+        (g.desc ? '<p class="mg-desc">' + esc(g.desc) + '</p>' : '') +
+        '<div class="btn-row"><a class="btn-sm primary mg-play" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(g.cta || "▶ 게임하기") + '</a></div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
 /* ── 💰 스폰서 배너 · 광고 문의 모달 · 3곡 완주 후 추가곡 게이트 · 🎁 랜덤 굿즈 뽑기 ── */
 var FREE_SONGS = 3;                     // 광고 없이 끝까지 들을 수 있는 곡 수
 var _freeSongsLeft = FREE_SONGS;        // 남은 무료 완곡 수 (0이 되면 다음 곡은 60초 광고 후)
@@ -14339,6 +14393,7 @@ setTimeout(syncBottomBars, 400);
 renderWeeklySpotlight();
 renderDailyPromos();
 renderNotices();
+renderMinigames();
 document.querySelectorAll("#sp-grid .sp-card").forEach((card) => {
   card.style.cursor = "pointer";
   card.addEventListener("click", (e) => {
