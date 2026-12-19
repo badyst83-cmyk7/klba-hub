@@ -355,8 +355,10 @@ const LANE_SUB   = ['GUITAR','','DRUM','','VOCAL'];
 const LANE_KEY   = ['A / 1','W / 2','S / 3','E / 4','D / 5'];
 const LANE_IS_BLACK = [false,true,false,true,false];
 const KEY_TO_LANE = { 'a':0, '1':0, 'w':1, '2':1, 's':2, '3':2, 'e':3, '4':3, 'd':4, '5':4 };
-const GAUGE_START = 25, GAIN_PERFECT = 4, GAIN_GOOD = 1.5, LOSS_MISS = 8;
-const HIT_PERFECT_SEC = 0.080, HIT_GOOD_SEC = 0.165;
+const GAUGE_START = 35, GAUGE_START_BOSS = 30;
+const GAIN_PERFECT = 7.5, GAIN_GOOD = 4.0, LOSS_MISS = 3.5;
+const GAIN_PERFECT_BOSS = 5.5, GAIN_GOOD_BOSS = 3.0, LOSS_MISS_BOSS = 4.5;
+const HIT_PERFECT_SEC = 0.100, HIT_GOOD_SEC = 0.200;
 
 /* ── utils ── */
 const $  = (s,r=document)=> r.querySelector(s);
@@ -781,7 +783,7 @@ function laneAtX(x, W, H){
   return best;
 }
 
-/* ── 스테이지별 리듬 설정: 곡 번갈아 + 멤버별 playbackRate + 난이도 곡선 ── */
+/* ── 스테이지별 리듬 설정: 곡 번갈아 + 멤버별 playbackRate + 완만한 난이도 곡선 ── */
 function stageConfig(g){
   const lv = (g.no - 1) / 29;
   const boss = !!g.boss, final = !!g.final;
@@ -795,107 +797,230 @@ function stageConfig(g){
   if(final) rate += 0.015;
   const bpm = BGM_TRACKS[trackIdx].bpm * rate;
   const beat = 60 / bpm;
-  const fall = Math.max(0.38, lerp(1.10, 0.56, lv) * (boss ? 0.90 : 1));
+  // 낙하 속도: ST1 2.05s → ST10 1.55s → ST20 1.20s → ST30 0.92s (lv^0.7 완만한 곡선)
+  const fall = Math.max(0.5, lerp(2.05, 0.92, Math.pow(lv, 0.7)));
   const timeLimit = boss ? 50 : 42;
-  return { lv, boss, final, trackIdx, rate, bpm, beat, fall, timeLimit };
+  // 게이지: 시작 35% (보스 30%) · 판정 보상/감점
+  const gaugeStart  = boss ? GAUGE_START_BOSS  : GAUGE_START;
+  const gainPerfect = boss ? GAIN_PERFECT_BOSS : GAIN_PERFECT;
+  const gainGood    = boss ? GAIN_GOOD_BOSS    : GAIN_GOOD;
+  const lossMiss    = boss ? LOSS_MISS_BOSS    : LOSS_MISS;
+  return { lv, boss, final, trackIdx, rate, bpm, beat, fall, timeLimit, gaugeStart, gainPerfect, gainGood, lossMiss };
 }
 
-/* ── 채보 생성: 16분음표 격자 위에 멤버·난이도별 패턴(계단·화음·엇박·연타·보스 맹공·역재) ── */
+/* ── 겹침 방지 최종 점검: 0.28초 이내의 노트(동시타 포함)는 인접 레인(|Δ|=1) 금지 ──
+   · 동시타는 0+2 · 0+4 · 2+4 · 1+3 (두 칸 이상 떨어진 조합)만 남는다
+   · 규칙에 걸리는 레인은 같은 색(흰/검)의 안전한 레인으로 옮기고, 자리가 없으면 노트를 버린다 */
+function sanitizeChart(ev, nearSec){
+  nearSec = nearSec || 0.28;
+  const out = [];
+  for(const e of ev){
+    const recent = [];
+    for(let i = out.length - 1; i >= 0; i--){ if(e.t - out[i].t <= nearSec + 1e-6) recent.push(out[i]); else break; }
+    const banned = [false, false, false, false, false];
+    for(const o of recent) for(const l of o.lanes){ if(l - 1 >= 0) banned[l - 1] = true; if(l + 1 <= 4) banned[l + 1] = true; }
+    const src = Array.from(new Set(e.lanes));
+    let lanes = src.filter(l => !banned[l]);
+    if(!lanes.length){
+      for(const l of src){
+        const same = LANE_IS_BLACK[l] ? [1, 3] : [0, 2, 4];
+        const alt = same.find(x => !banned[x]);
+        if(alt !== undefined){ lanes = [alt]; break; }
+      }
+    }
+    if(!lanes.length) continue;
+    const kept = [];
+    for(const l of lanes){ if(kept.every(k => Math.abs(k - l) >= 2)) kept.push(l); }
+    if(kept.length) out.push({ t: e.t, lanes: kept });
+  }
+  return out;
+}
+
+/* ── 채보 생성: 단계별 완만한 난이도 + 흰/검 인접 겹침 방지 ──
+   · ST1~5  : 4분음표 중심 입문 (한 마디 2~4개 · 42초 동안 약 50~85노트)
+   · ST6~15 : 8분음표 물결 · 가벼운 검은 건반 교차 · 간헐적 동시타 · 짧은 16분 계단 시작
+   · ST16~30: 16분음표 아르페지오 계단 · 싱코페이션 · 버스트 · 롤러 · 보스 맹공·역재 */
 function genChart(g, st){
   const rng = mulberry32(g.no * 104729 + 31);
   const ev = [];
   const six = st.beat / 4, measure = st.beat * 4;
-  const lv = st.lv, boss = st.boss, mem = g.member;
-  const white = [0, 2, 4];
-  const CH_PAIRS = [[0,2],[2,4],[0,4],[0,1],[3,4],[1,3],[0,3],[1,4],[2,3],[1,2]];
+  const lv = st.lv, boss = st.boss, mem = g.member, no = g.no;
+  const WHITE = [0, 2, 4], ALL = [0, 1, 2, 3, 4];
+  const NEAR_SEC = 0.28;
+  const nearK = Math.max(1, Math.floor(NEAR_SEC / six + 1e-9));   // 이 슬롯 차이 이내면 인접 레인 금지
+  const ramp = (a, b) => clamp((lv - a) / (b - a || 1), 0, 1);
   const startT = 0.9 + st.fall;
   const endT = startT + st.timeLimit - 0.8;
-  let m = 0;
-  for(let base = startT; base < endT; base += measure, m++){
-    const slots = new Array(16).fill(null);
-    const put = (s, lanes) => { if(s >= 0 && s < 16 && !slots[s]) slots[s] = lanes; };
-    const W = [];
-    const add = (n, w) => { if(w > 0) W.push([n, w]); };
-    add('walk8', 1.0);
-    add('stair16', lv >= 0.08 ? lerp(0.50, 1.30, lv) * (mem === 'want' ? 1.4 : mem === 'all' ? 1.3 : 0.8) : 0);
-    add('chord', lv >= 0.12 ? lerp(0.28, 1.10, lv) * (mem === 'hoya' ? 1.45 : mem === 'all' ? 1.35 : 0.9) : 0);
-    add('sync16', lv >= 0.18 ? lerp(0.30, 1.10, lv) * (mem === 'showme' ? 1.4 : mem === 'all' ? 1.25 : 0.9) : 0);
-    add('burst', lv >= 0.20 ? lerp(0.30, 1.05, lv) : 0);
-    add('roller', lv >= 0.38 ? lerp(0.30, 1.10, lv) : 0);
-    if(boss) add('assault', lerp(0.60, 1.75, lv));
-    if(boss && m >= 3) add('reverse', lerp(0.45, 1.25, lv));
-    let tot = 0; for(const [, w] of W) tot += w;
-    let pick = rng() * tot, kind = 'walk8';
-    for(const [n, w] of W){ pick -= w; if(pick <= 0){ kind = n; break; } }
+  const PAIRS = [[0, 2], [2, 4], [0, 4], [1, 3]];
+  const nMeas = Math.max(1, Math.ceil((endT - startT - 1e-9) / measure));
 
-    if(kind === 'walk8'){
-      const dir = (m % 2 === 0) ? 1 : -1;
-      let seq;
-      if(mem === 'hoya') seq = dir > 0 ? [0,2,4,2,3,2,4,2] : [4,2,0,2,1,2,0,2];
-      else if(mem === 'showme') seq = dir > 0 ? [0,2,4,2,3,1,2,4] : [4,2,0,2,1,3,2,0];
-      else seq = dir > 0 ? [0,1,2,3,4,3,2,1] : [4,3,2,1,0,1,2,3];
-      for(let i = 0; i < 8; i++){
-        if(lv < 0.2 && i === 7 && rng() < 0.35) continue;
-        put(i * 2, [seq[i]]);
+  /* 슬롯 목록 위에 인접 레인을 피하는 라인(2칸 이상 점프)을 만든다 */
+  function makeSeq(slotList, pool){
+    const res = [];
+    let prev = -1, dir = 1;
+    for(let i = 0; i < slotList.length; i++){
+      const s = slotList[i];
+      const near = [];
+      for(let j = i - 1; j >= 0 && (s - slotList[j]) <= nearK; j--){ for(const l of (res[j] || [])) near.push(l); }
+      const ok = l => near.every(p => Math.abs(p - l) >= 2);
+      let cands = pool.filter(ok);
+      if(!cands.length) cands = ALL.filter(ok);
+      if(!cands.length){ res.push(null); continue; }
+      let pick;
+      if(prev < 0){ pick = cands[Math.floor(rng() * cands.length)]; dir = pick <= 2 ? 1 : -1; }
+      else {
+        if(prev + dir < 0 || prev + dir > 4) dir = -dir;
+        const fwd = cands.filter(l => (l - prev) * dir > 0);
+        const list = (fwd.length && rng() < 0.72) ? fwd : cands;
+        pick = list[Math.floor(rng() * list.length)];
       }
-      if(lv >= 0.30 && rng() < 0.5) put(15, [seq[7]]);
-      if(lv >= 0.5 && rng() < 0.4) put(7, [seq[3]]);
-      if(lv >= 0.62 && rng() < 0.4) put(4, CH_PAIRS[Math.floor(rng() * 4)].slice());
-    } else if(kind === 'stair16'){
-      const pats = [
-        [0,1,2,3,4,3,2,1,0,1,2,3,4,3,2,1],
-        [4,3,2,1,0,1,2,3,4,3,2,1,0,1,2,3],
-        [0,1,2,1,4,3,2,3,0,1,2,1,4,3,2,3],
-        [0,2,1,3,2,4,3,1,0,2,1,3,2,4,3,1],
-        [4,2,3,1,2,0,1,3,4,2,3,1,2,0,1,3]
+      res.push([pick]); prev = pick;
+    }
+    return res;
+  }
+
+  /* 패턴 가중치 — 앞 스테이지는 입문 패턴만, 뒤로 갈수록 16분 계열이 하나씩 열린다 */
+  const W = [];
+  const add = (n, w) => { if(w > 0.001) W.push([n, w]); };
+  if(no <= 15) add('easy', no <= 4 ? (no <= 2 ? 2.8 : 2.2) : lerp(2.0, 0.30, (no - 5) / 10));
+  add('walk8', no <= 2 ? 0.65 : (no <= 3 ? 0.75 : (no <= 5 ? 0.9 : (no <= 10 ? lerp(1.5, 1.15, (no - 6) / 4) : (no <= 15 ? 1.6 : 1.35)))));
+  if(no >= 6) add('stair16', no <= 10 ? 0.34 : (no <= 15 ? lerp(0.42, 0.72, (no - 11) / 4) : (no <= 20 ? lerp(0.55, 0.45, (no - 16) / 4) : lerp(0.50, 0.68, (no - 21) / 9))));
+  if(no >= 8) add('chord', no <= 15 ? lerp(0.14, 0.40, (no - 8) / 7) : lerp(0.42, 0.60, (no - 16) / 14));
+  if(no >= 12) add('sync16', no <= 15 ? lerp(0.14, 0.28, (no - 12) / 3) : lerp(0.32, 0.55, (no - 16) / 14));
+  if(no >= 16) add('burst', lerp(0.15, 0.36, (no - 16) / 14));
+  if(no >= 19) add('roller', lerp(0.12, 0.34, (no - 19) / 11));
+  if(boss) add('assault', 0.42 + 0.26 * (no - 10) / 20);
+  if(boss) add('reverse', 0.16 + 0.20 * (no - 10) / 20);
+  // 멤버별 취향: 원트=계단, 호야=동시타, 쇼미=싱코, 합동=고난도
+  for(const item of W){
+    const n = item[0];
+    if(n === 'stair16' && mem === 'want') item[1] *= 1.15;
+    else if(n === 'chord' && mem === 'hoya') item[1] *= 1.12;
+    else if(n === 'sync16' && mem === 'showme') item[1] *= 1.15;
+    else if(mem === 'all' && (n === 'stair16' || n === 'sync16' || n === 'burst')) item[1] *= 1.08;
+  }
+  // 마디별 패턴을 가중치 비율대로 고르되, 무작위 쏠림 없이 골고루 섞는다 (스테이지 간 완만한 상승)
+  let tot = 0; for(const it of W) tot += it[1];
+  const kindList = new Array(nMeas).fill('walk8');
+  const rems = [];
+  let assigned = 0;
+  for(const it of W){
+    const exact = it[1] / tot * nMeas;
+    const cnt = Math.floor(exact);
+    rems.push([it[0], exact - cnt]);
+    for(let k = 0; k < cnt; k++) kindList[assigned++] = it[0];
+  }
+  rems.sort((a, b) => b[1] - a[1]);
+  for(let k = 0; assigned < nMeas; k++, assigned++) kindList[assigned] = rems[k % rems.length][0];
+  for(let k = nMeas - 1; k > 0; k--){ const j = Math.floor(rng() * (k + 1)); const tmp = kindList[k]; kindList[k] = kindList[j]; kindList[j] = tmp; }
+  if(boss){ for(let k = 0; k < 3 && k < nMeas; k++){ if(kindList[k] === 'reverse'){ const j = 3 + Math.floor(rng() * Math.max(1, nMeas - 3)); const tmp = kindList[k]; kindList[k] = kindList[j]; kindList[j] = tmp; } } }
+
+  const blackChance = no <= 3 ? 0.06 : (no <= 5 ? 0.14 : lerp(0.22, 0.42, ramp(0.17, 0.7)));
+  const pool = () => rng() < blackChance ? ALL : WHITE;
+  const kinds = {};
+
+  for(let m = 0; m < nMeas; m++){
+    const base = startT + m * measure;
+    const slots = new Array(16).fill(null);
+    const put = (s, lanes) => { if(s >= 0 && s < 16 && !slots[s] && lanes && lanes.length) slots[s] = lanes.slice(); };
+    const putSeq = (slotList, seq) => { for(let i = 0; i < slotList.length; i++){ if(seq[i]) put(slotList[i], seq[i]); } };
+    /* 마디 안에서 이미 놓인 가까운 슬롯들을 피해 필인 레인을 하나 고른다 */
+    const fillNear = (s) => {
+      const near = [];
+      for(let d = -nearK; d <= nearK; d++){
+        if(d === 0) continue;
+        const ss = s + d;
+        if(ss >= 0 && ss < 16 && slots[ss]) for(const l of slots[ss]) near.push(l);
+      }
+      return near;
+    };
+    const pickFill = (s, pool2) => {
+      if(s < 0 || s >= 16 || slots[s]) return;
+      const near = fillNear(s);
+      const c = (pool2 || ALL).filter(l => near.every(p => Math.abs(p - l) >= 2));
+      if(c.length) put(s, [c[Math.floor(rng() * c.length)]]);
+    };
+    const kind = kindList[m];
+    kinds[kind] = (kinds[kind] || 0) + 1;
+
+    if(kind === 'easy'){
+      /* ST1~5 입문: 4분음표 위주의 느긋한 피아노 산책 (박자 간격이 넉넉해 한 칸 옆 건반도 안전) */
+      const tplEarly = [
+        [0,'-',2,'-'], [0,2,'-','-'], ['-',1,2,3], [2,'-',4,'-'], [0,'-',1,'-'], [0,1,2,'-'], [4,3,2,'-'], [0,'-',2,4], [2,1,'-',0], ['-',2,4,3], [0,'-','-',4], [2,'-','-',2]
       ];
-      const pat = pats[Math.floor(rng() * pats.length)];
-      const half = (lv < 0.26 && rng() < 0.5) ? 8 : 16;
-      for(let i = 0; i < half; i++) put(i, [pat[i]]);
-      if(half === 8){ for(let i = 8; i < 16; i += 2) put(i, [pat[i]]); }
-      if(lv >= 0.55 && rng() < 0.35) put(0, [pat[0], pat[4]]);
+      const tplMid = [
+        [0,1,2,'-'], [4,3,2,'-'], [0,2,4,2], [0,1,'-',3], [2,3,4,'-'], [0,2,'-',4], [0,'-',2,4], [2,1,'-',2], [0,2,1,3], ['-',2,4,'-'], ['-',1,'-',3], [2,'-',4,'-']
+      ];
+      const bank = no <= 2 ? tplEarly : tplMid;
+      const tpl = bank[Math.floor(rng() * bank.length)];
+      for(let b = 0; b < 4; b++){ const v = tpl[b]; if(v !== '-' && v != null) put(b * 4, [v]); }
+    } else if(kind === 'walk8'){
+      /* 8분음표 물결: 2칸 이상 점프로 흰·검 노트가 붙지 않는다 */
+      let sl;
+      if(no <= 2) sl = rng() < 0.5 ? [0, 2, 4, 8] : [0, 2, 4, 10];
+      else if(no <= 5) sl = rng() < 0.5 ? [0, 2, 4, 8] : [0, 2, 6, 10];
+      else if(no <= 10) sl = rng() < 0.5 ? [0, 2, 4, 6, 8, 10] : [0, 2, 4, 8, 10, 12];
+      else sl = [0, 2, 4, 6, 8, 10, 12, 14];
+      putSeq(sl, makeSeq(sl, pool()));
+    } else if(kind === 'stair16'){
+      /* 16분음표 아르페지오 계단: 앞 절반만 16분으로 시작해 점차 한 마디 전체로 */
+      let sl;
+      if(no <= 10) sl = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12];
+      else if(no <= 15) sl = rng() < 0.5 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14] : [0, 1, 2, 3, 8, 9, 10, 11, 12, 14];
+      else sl = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+      putSeq(sl, makeSeq(sl, pool()));
     } else if(kind === 'chord'){
-      const nCh = lv < 0.28 ? 2 : 4;
-      const bs = nCh === 2 ? [0, 8] : [0, 4, 8, 12];
-      for(const s of bs) put(s, CH_PAIRS[Math.floor(rng() * CH_PAIRS.length)].slice());
-      const offs = nCh === 2 ? [4, 12] : [2, 6, 10, 14];
-      for(const s of offs){ if(rng() < 0.9) put(s, [white[Math.floor(rng() * 3)]]); }
-      if(lv >= 0.5){ for(const s of [3, 7, 11, 15]) if(rng() < 0.55) put(s, [Math.floor(rng() * 5)]); }
+      /* 동시타: 0+2 · 2+4 · 0+4 · 1+3 만, 사이사이 8분음표 필인 */
+      const beats = no <= 13 ? [0, 8] : [0, 4, 8, 12];
+      for(const s of beats){
+        if(rng() < 0.10) continue;
+        const pair = PAIRS[Math.floor(rng() * PAIRS.length)].slice();
+        put(s, pair);
+        if(!beats.includes(s + 4) && s + 4 < 16 && rng() < 0.85){
+          const cands = ALL.filter(l => pair.every(p => Math.abs(p - l) >= 2));
+          if(cands.length) put(s + 2, [cands[Math.floor(rng() * cands.length)]]);
+        }
+      }
+      if(no >= 18 && rng() < 0.45) pickFill(15);
     } else if(kind === 'sync16'){
       const pats = [[0,3,6,8,11,14],[2,3,6,7,10,11,14,15],[0,2,5,7,8,10,13,15],[1,2,4,6,9,10,12,14]];
-      const pat = pats[Math.floor(rng() * pats.length)];
-      const seq = (m % 2 === 0) ? [0,1,2,3,4,3,2,1,0,2,4,3,1,2,0,4] : [4,3,2,1,0,1,2,3,4,2,0,1,3,2,4,0];
-      pat.forEach((s, i) => put(s, [seq[i]]));
-      if(lv >= 0.6 && rng() < 0.4) put(0, CH_PAIRS[Math.floor(rng() * 6)].slice());
+      const sl = pats[Math.floor(rng() * pats.length)];
+      putSeq(sl, makeSeq(sl, pool()));
     } else if(kind === 'burst'){
-      const starts = [0, 6, 10, 14];
+      const starts = no <= 17 ? [0, 8] : [0, 4, 8, 12];
+      const sl = [];
       for(const s0 of starts){
-        if(rng() < 0.22) continue;
-        const base = Math.floor(rng() * 5);
-        put(s0, [base]);
-        put(s0 + 1, [clamp(base + (rng() < 0.5 ? -1 : 1), 0, 4)]);
-        if(s0 >= 6) put(s0 + 2, [base]);
+        if(rng() < 0.18) continue;
+        sl.push(s0, s0 + 1);
+        if(rng() < 0.25 + 0.45 * ramp(0.50, 1.0)) sl.push(s0 + 2);
       }
+      for(const s of [6, 14]) if(!sl.includes(s) && rng() < 0.75) sl.push(s);
+      sl.sort((a, b) => a - b);
+      putSeq(sl, makeSeq(sl, pool()));
     } else if(kind === 'roller'){
-      const seq = rng() < 0.5 ? [0,1,2,3,4,3,2,1] : [4,3,2,1,0,1,2,3];
-      for(let i = 0; i < 8; i++) put(i, [seq[i]]);
-      if(lv >= 0.55){
-        put(8, [seq[0] === 0 ? 1 : 3]); put(10, [2]); put(12, [white[Math.floor(rng() * 3)]]); put(14, [1]); put(15, [3]);
-      } else { put(8, [seq[4]]); put(12, [seq[0]]); }
+      const sl = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14];
+      if(rng() < 0.45) sl.push(15);
+      putSeq(sl, makeSeq(sl, pool()));
     } else if(kind === 'assault'){
-      for(const s of [0, 4, 8, 12]){ if(rng() < 0.85) put(s, CH_PAIRS[Math.floor(rng() * CH_PAIRS.length)].slice()); else put(s, [Math.floor(rng() * 5)]); }
-      const seqA = rng() < 0.5 ? [0,1,2,3,4,1,3,2] : [4,3,2,1,0,3,1,2];
-      for(let i = 0; i < 8; i++){ put(i * 2 + 1, [seqA[i]]); }
-      if(lv >= 0.55){ for(const s of [2, 6, 10, 14]) if(rng() < 0.45) put(s, [Math.floor(rng() * 5)]); }
+      /* 보스 맹공: 박자마다 동시타 + 8분 필인 (최종 보스는 16분 픽업까지) */
+      const beats = no <= 20 ? [0, 8] : [0, 4, 8, 12];
+      for(const s of beats){ if(rng() < 0.12) continue; put(s, PAIRS[Math.floor(rng() * PAIRS.length)].slice()); }
+      for(const s of [2, 6, 10, 14]) if(rng() < 0.86) pickFill(s);
+      if(no >= 25) for(const s of [1, 15]) if(rng() < 0.42) pickFill(s);
     } else if(kind === 'reverse'){
-      const seq = [4,3,2,1,0,1,2,3,4,3,2,1,0,1,2,3];
-      put(0, [0, 4]); put(8, [4, 2]); if(lv >= 0.7) put(12, [1, 3]);
-      for(let i = 1; i < 16; i++) put(i, [seq[i]]);
+      /* 역재: 보스 후반 16분 음표가 다시 솟구치는 역방향 러시 */
+      if(rng() < 0.55) put(0, PAIRS[Math.floor(rng() * 4)].slice());
+      if(rng() < 0.75) put(8, PAIRS[Math.floor(rng() * 4)].slice());
+      const sl = no <= 20 ? [1, 2, 3, 4, 5, 6, 7, 9, 11, 13, 15] : [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15];
+      putSeq(sl, makeSeq(sl, pool()));
     }
+
     for(let s = 0; s < 16; s++){ if(slots[s]) ev.push({ t: base + s * six, lanes: slots[s] }); }
   }
   ev.sort((a, b) => a.t - b.t);
-  return ev;
+  const out = sanitizeChart(ev, NEAR_SEC);
+  out.kinds = kinds;
+  return out;
 }
 
 function bgmOffsetFor(g){ return g.no <= 2 ? 0 : ((g.no * 17.3) % 100); }
@@ -911,7 +1036,7 @@ function sfxFail(){
 function startBattle(g){
   const st = stageConfig(g);
   Object.assign(battle, {
-    active:true, ghost:g, member:MEMBERS[g.member], memberKey:g.member, gauge:GAUGE_START, combo:0, maxCombo:0,
+    active:true, ghost:g, member:MEMBERS[g.member], memberKey:g.member, gauge:st.gaugeStart, combo:0, maxCombo:0,
     notes:[], parts:[], judges:[], banner:null, t:0, running:true, clearing:0, finished:false, failed:false, failReason:'',
     speedMul:1, phase2:false, serial:0, laneFlash:[0,0,0,0,0], shake:0,
     rng:mulberry32(g.no * 7919 + 13), totals:{perfect:0, good:0, miss:0},
@@ -949,7 +1074,7 @@ function missingNote(n){
   const b = battle;
   if(n.dead || n.hit) return;
   n.dead = true; b.combo = 0; b.totals.miss++;
-  b.gauge = Math.max(0, b.gauge - LOSS_MISS);
+  b.gauge = Math.max(0, b.gauge - (b.st ? b.st.lossMiss : LOSS_MISS));
   b.shake = Math.max(b.shake, 9);
   b.judges.push({ txt:'MISS', color:'#ff4d6a', lane:n.lane, t:0 });
   sfxMiss();
@@ -1041,7 +1166,7 @@ function hitLane(lane){
   }
   if(!best){ sfxTap(lane); return; }
   const perfect = bd <= perfP;
-  const pts = perfect ? GAIN_PERFECT : GAIN_GOOD;
+  const pts = perfect ? b.st.gainPerfect : b.st.gainGood;
   best.hit = true;
   b.combo++; if(b.combo > b.maxCombo) b.maxCombo = b.combo;
   b.gauge = Math.min(100, b.gauge + pts);
@@ -1053,7 +1178,7 @@ function hitLane(lane){
   b.judges.push({ txt: perfect ? 'PERFECT' : 'GOOD', color: perfect ? '#ffe27a' : '#7ff3ff', lane, t:0 });
   sfxHit(lane, perfect, b.ghost.member);
   if(b.ghost.boss && !b.phase2 && b.gauge >= (b.ghost.final ? 55 : 60)){
-    b.phase2 = true; b.fall = Math.max(0.34, b.fall * 0.86); b.shake = 16;
+    b.phase2 = true; b.fall = Math.max(0.62, b.fall * 0.93); b.shake = 16;
     b.banner = { txt: b.ghost.final ? '역재(逆材) — 악보가 거꾸로 솟구친다!' : '맹공(猛攻) — 원한이 쏟아진다!', t:0 };
     sfxThunder();
   }
@@ -1386,25 +1511,30 @@ function drawBattle(){
     if(y > hy + 30) continue;
     const rgb = hexRGB(n.color);
     if(LANE_IS_BLACK[n.lane]){
-      const r = Math.min(g.tw / 6 * 0.34, 15);
-      const grd = ctx.createRadialGradient(lx, y, 0, lx, y, r * 1.9);
-      grd.addColorStop(0, `rgba(${rgb},0.95)`); grd.addColorStop(0.5, `rgba(${rgb},0.38)`); grd.addColorStop(1, `rgba(${rgb},0)`);
-      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(lx, y, r * 1.9, 0, Math.PI * 2); ctx.fill();
-      ctx.save(); ctx.translate(lx, y); ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = '#0a0614'; rr(ctx, -r * 0.72, -r * 0.72, r * 1.44, r * 1.44, 4); ctx.fill();
-      ctx.strokeStyle = `rgb(${rgb})`; ctx.lineWidth = 3; ctx.shadowColor = `rgb(${rgb})`; ctx.shadowBlur = 8; rr(ctx, -r * 0.72, -r * 0.72, r * 1.44, r * 1.44, 4); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.restore();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(lx, y, 3, 0, Math.PI * 2); ctx.fill();
+      // 검은 건반 노트: 선명한 보라 캡슐 + 화이트 테두리 + ♯ (흰 건반 가로 바와 또렷하게 구분)
+      const cw = Math.min(g.tw / 6 * 0.58, 30), chh = 30;
+      const halo = ctx.createLinearGradient(0, y - chh, 0, y + chh);
+      halo.addColorStop(0, 'rgba(167,139,250,0)'); halo.addColorStop(0.30, 'rgba(167,139,250,0.50)'); halo.addColorStop(0.5, 'rgba(196,161,255,0.92)'); halo.addColorStop(0.70, 'rgba(167,139,250,0.50)'); halo.addColorStop(1, 'rgba(167,139,250,0)');
+      ctx.fillStyle = halo; ctx.fillRect(lx - cw / 2, y - chh, cw, chh * 2);
+      const bg = ctx.createLinearGradient(0, y - 16, 0, y + 16);
+      bg.addColorStop(0, '#8a6bff'); bg.addColorStop(0.5, '#3a1d86'); bg.addColorStop(1, '#190a3c');
+      rr(ctx, lx - cw / 2, y - 16, cw, 32, 10); ctx.fillStyle = bg; ctx.fill();
+      ctx.strokeStyle = '#f6f1ff'; ctx.lineWidth = 2.6; ctx.shadowColor = '#b794ff'; ctx.shadowBlur = 10;
+      rr(ctx, lx - cw / 2, y - 16, cw, 32, 10); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 15px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('♯', lx, y + 1);
+      ctx.textBaseline = 'alphabetic';
     } else {
-      const nw = Math.min(g.tw / 3 * 0.62, 118), nh = 18;
+      // 흰 건반 노트: 레인 간격 안에 맞춘 슬림 가로 바 + 밝은 코어 (옆 검은 건반 레인 침범 없음)
+      const nw = Math.min(g.tw / 6 * 0.88, 56), nh = 16;
       const grd = ctx.createLinearGradient(0, y - nh, 0, y + nh);
-      grd.addColorStop(0, `rgba(${rgb},0)`); grd.addColorStop(0.35, `rgba(${rgb},0.55)`); grd.addColorStop(0.5, `rgba(${rgb},0.95)`); grd.addColorStop(0.65, `rgba(${rgb},0.55)`); grd.addColorStop(1, `rgba(${rgb},0)`);
+      grd.addColorStop(0, `rgba(${rgb},0)`); grd.addColorStop(0.30, `rgba(${rgb},0.55)`); grd.addColorStop(0.5, `rgba(${rgb},0.98)`); grd.addColorStop(0.70, `rgba(${rgb},0.55)`); grd.addColorStop(1, `rgba(${rgb},0)`);
       ctx.fillStyle = grd; ctx.fillRect(lx - nw / 2, y - nh, nw, nh * 2);
-      rr(ctx, lx - nw / 2, y - 9, nw, 18, 9); ctx.fillStyle = '#0a0614'; ctx.fill();
-      ctx.strokeStyle = `rgb(${rgb})`; ctx.lineWidth = 3; ctx.shadowColor = `rgb(${rgb})`; ctx.shadowBlur = 10; rr(ctx, lx - nw / 2, y - 9, nw, 18, 9); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = `rgba(${rgb},0.96)`;
-      ctx.beginPath(); ctx.arc(lx - nw * 0.22, y, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(lx + nw * 0.22, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      rr(ctx, lx - nw / 2, y - 8, nw, 16, 8); ctx.fillStyle = '#0c0718'; ctx.fill();
+      ctx.strokeStyle = `rgb(${rgb})`; ctx.lineWidth = 2.4; ctx.shadowColor = `rgb(${rgb})`; ctx.shadowBlur = 8;
+      rr(ctx, lx - nw / 2, y - 8, nw, 16, 8); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      rr(ctx, lx - nw * 0.28, y - 2, nw * 0.56, 4, 2); ctx.fill();
     }
   }
   // ghost portrait (개별 일러스트)
@@ -2045,6 +2175,25 @@ window.__hase = {
   get bgm(){ return { on: BGM.on, idx: BGM.idx, name: BGM.idx >= 0 ? BGM_TRACKS[BGM.idx].name : '', rate: BGM.el ? BGM.el.playbackRate : 0, paused: BGM.el ? BGM.el.paused : true, currentTime: BGM.el ? Math.round(BGM.el.currentTime * 10) / 10 : 0, srcIsMpeg: BGM.el ? /^data:audio\/mpeg/.test(BGM.el.src || '') : false }; },
   get cut(){ return { active: cut.active, i: cut.i, len: cut.slides.length, typing: cut.typing, kicker: (cut.slides[cut.i] || {}).kicker || '', img: (cut.slides[cut.i] || {}).img || '', ghostNo: (cut.slides[cut.i] || {}).ghostNo || 0 }; },
   get ending(){ return E.active ? { scene: E.scene, lineIdx: E.lineIdx, typing: E.typing, titleShown: E.titleShown, t: E.t } : null; },
+  preview(no){
+    const g = GHOSTS[no - 1]; if(!g) return null;
+    const st = stageConfig(g); const ch = genChart(g, st);
+    let badChord = 0, nearAdj = 0, chords = 0;
+    for(const e of ch){
+      if(e.lanes.length > 1) chords++;
+      for(let i = 0; i < e.lanes.length; i++) for(let j = i + 1; j < e.lanes.length; j++) if(Math.abs(e.lanes[i] - e.lanes[j]) === 1) badChord++;
+    }
+    for(let i = 0; i < ch.length; i++) for(let j = i + 1; j < ch.length && ch[j].t - ch[i].t <= 0.28 + 1e-6; j++){
+      for(const a of ch[i].lanes) for(const b of ch[j].lanes) if(Math.abs(a - b) === 1) nearAdj++;
+    }
+    const notes = ch.reduce((a, e) => a + e.lanes.length, 0);
+    const dur = ch.length ? ch[ch.length - 1].t - ch[0].t : 0;
+    return { no, member: g.member, boss: !!g.boss, lv: Math.round(st.lv * 1000) / 1000, fall: Math.round(st.fall * 1000) / 1000,
+      timeLimit: st.timeLimit, gaugeStart: st.gaugeStart, gainPerfect: st.gainPerfect, gainGood: st.gainGood, lossMiss: st.lossMiss,
+      notes, events: ch.length, chords, badChord, nearAdj, rate: notes / Math.max(1, dur), kinds: ch.kinds,
+      firstT: ch.length ? Math.round(ch[0].t * 100) / 100 : 0, lastT: ch.length ? Math.round(ch[ch.length - 1].t * 100) / 100 : 0,
+      lanesUsed: Array.from(new Set(ch.flatMap(e => e.lanes))).sort() };
+  },
   version: '2.0'
 };
 })();
