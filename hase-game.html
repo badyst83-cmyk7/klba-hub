@@ -737,7 +737,7 @@ function saveProgress(){ try{ localStorage.setItem('hase_cleared_max', String(S.
 /* ════════════ 🏆 RUN 누적 스코어 · 명예의 전당 (TOP 10) ════════════ */
 const HOF_KEY = 'hase_hof_v1', HOF_MAX = 10;
 const RUN = { total:0, stage:1, cleared:0, startedAt:0, active:false, evaluated:false };
-const HOF = { list:[], open:false, pending:null, runInfo:null, registeredId:null, lastRegistered:null, lastImage:null, lastShare:null, toastTimer:null };
+const HOF = { list:hofLoad(), open:false, pending:null, runInfo:null, registeredId:null, lastRegistered:null, lastImage:null, lastShare:null, toastTimer:null };
 
 function runStart(stageNo){
   RUN.total = 0; RUN.stage = stageNo || 1; RUN.cleared = 0; RUN.startedAt = Date.now(); RUN.active = true; RUN.evaluated = false;
