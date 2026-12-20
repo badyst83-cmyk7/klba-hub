@@ -233,6 +233,45 @@ body[data-screen="poster"] #topbar{display:none;}
 @keyframes posterBtnPulse{0%,100%{box-shadow:0 18px 44px rgba(255,46,110,.45), 0 0 0 5px rgba(255,220,150,.12), inset 0 2px 0 rgba(255,255,255,.45);}50%{box-shadow:0 20px 54px rgba(255,46,110,.78), 0 0 0 10px rgba(255,220,150,.06), inset 0 2px 0 rgba(255,255,255,.45);}}
 @media (prefers-reduced-motion: reduce){ .posterImg, #posterStartBtn{animation:none;} }
 
+/* ── 🏆 명예의 전당 (TOP 10) ── */
+#hofModal{position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; padding:12px;}
+.hofBack{position:absolute; inset:0; background:rgba(4,2,10,.84); backdrop-filter:blur(7px);}
+.hofPanel{position:relative; width:min(96vw, 560px); max-height:94vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:15px 13px 13px; border-radius:22px; background:linear-gradient(180deg,#1a0f2e,#0b0716); border:1px solid rgba(255,211,110,.45); box-shadow:0 24px 70px rgba(0,0,0,.82), inset 0 1px 0 rgba(255,255,255,.06); -webkit-overflow-scrolling:touch;}
+.hofHead{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.hofTitle{font-size:19px; font-weight:900; color:#ffe27a; text-shadow:0 0 16px rgba(255,160,60,.55); white-space:nowrap;}
+.hofTitle span{font-size:12px; color:#ffb2c4; letter-spacing:.08em;}
+#hofClose{font-size:12px; font-weight:800; padding:7px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#e9e2ff; white-space:nowrap; flex:none;}
+.hofSub{font-size:11px; font-weight:700; color:rgba(230,222,255,.62);}
+.hofBanner{border-radius:14px; padding:10px 10px 9px; background:linear-gradient(135deg, rgba(255,120,60,.24), rgba(255,60,140,.2)); border:1px solid rgba(255,200,110,.62); display:flex; flex-direction:column; gap:7px;}
+.hofBannerBig{font-size:14.5px; font-weight:900; color:#fff2c8; text-shadow:0 0 12px rgba(255,150,50,.5); line-height:1.3;}
+.hofBannerBig b{color:#ffe27a; font-size:18px;}
+.hofBannerRow{display:flex; gap:6px;}
+#hofNick{flex:1; min-width:0; font-size:14px; font-weight:800; padding:10px 11px; border-radius:10px; border:1px solid rgba(255,255,255,.28); background:rgba(8,4,16,.82); color:#fff; outline:none; user-select:text; -webkit-user-select:text;}
+#hofNick:focus{border-color:#ffd36e; box-shadow:0 0 0 2px rgba(255,211,110,.25);}
+#hofNick::placeholder{color:rgba(233,226,255,.38); font-weight:700;}
+.hofRegBtn{font-size:13px; font-weight:900; padding:10px 12px; border-radius:10px; background:linear-gradient(135deg,#ff5a3c,#ff2e6a 55%,#8b2dff); color:#fff; white-space:nowrap; box-shadow:0 6px 18px rgba(255,46,110,.4); flex:none;}
+.hofRegBtn:active{transform:scale(.97);}
+.hofRegMsg{font-size:11.5px; font-weight:800; color:#ffd9a0; line-height:1.35;}
+.hofRegMsg:empty{display:none;}
+.hofRunInfo{font-size:11px; font-weight:800; color:rgba(255,226,160,.86); padding:0 2px;}
+.hofList{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;}
+.hofRow{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:11px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); font-size:12.5px;}
+.hofRow .hofRank{width:26px; text-align:center; font-weight:900; font-size:13px; color:rgba(255,235,205,.75); flex:none;}
+.hofRow .hofNick{flex:1; min-width:0; font-weight:900; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.hofRow .hofMeta{font-size:10.5px; font-weight:700; color:rgba(230,222,255,.62); white-space:nowrap; flex:none;}
+.hofRow .hofScore{font-weight:900; color:#ffe27a; font-variant-numeric:tabular-nums; white-space:nowrap; flex:none;}
+.hofRow.top1{background:linear-gradient(90deg, rgba(255,200,80,.26), rgba(255,150,40,.08)); border-color:rgba(255,211,110,.66);}
+.hofRow.top2{background:linear-gradient(90deg, rgba(200,214,235,.2), rgba(150,170,200,.05)); border-color:rgba(210,220,240,.5);}
+.hofRow.top3{background:linear-gradient(90deg, rgba(230,140,90,.22), rgba(180,100,60,.05)); border-color:rgba(240,160,110,.55);}
+.hofRow.isMe{box-shadow:0 0 0 2px rgba(110,240,255,.6), 0 0 16px rgba(110,240,255,.22);}
+.hofEmpty{font-size:12px; font-weight:800; color:rgba(233,226,255,.6); text-align:center; padding:16px 6px; line-height:1.5;}
+.hofBtns{display:flex; gap:8px; padding-top:4px;}
+.hofBtn{flex:1; font-size:12.5px; font-weight:900; padding:12px 6px; border-radius:12px; border:1px solid rgba(255,211,110,.5); background:rgba(255,211,110,.12); color:#ffe9b5; white-space:nowrap;}
+.hofBtn:active{transform:scale(.97);}
+.hofBtn.kakao{background:#fee500; color:#191600; border-color:#fee500; box-shadow:0 6px 18px rgba(254,229,0,.25);}
+#hofToast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:90; max-width:92vw; padding:10px 14px; border-radius:999px; background:rgba(12,7,22,.95); border:1px solid rgba(255,211,110,.55); color:#ffeec2; font-size:12px; font-weight:800; text-align:center; box-shadow:0 10px 28px rgba(0,0,0,.6); pointer-events:none; line-height:1.4;}
+@media (min-width:900px){ .hofPanel{padding:20px 18px 16px;} .hofRow{font-size:14px;} .hofTitle{font-size:22px;} }
+
 /* ── flash overlay ── */
 #flash{position:fixed; inset:0; z-index:80; pointer-events:none; opacity:0; background:#fff;}
 </style>
@@ -355,12 +394,41 @@ body[data-screen="poster"] #topbar{display:none;}
     <div id="mGrid"></div>
     <div id="mNowTrack"></div>
     <div class="mFoot">
+      <button id="mHof" class="btn small">🏆 명예의 전당</button>
       <button id="mNextSong" class="btn small">⏭ 다음 곡</button>
       <button id="mEnding" class="btn small">엔딩 미리보기 ▶</button>
       <button id="mTitle" class="btn small">타이틀 화면으로</button>
     </div>
   </div>
 </div>
+
+<!-- ═══ 🏆 명예의 전당 (TOP 10) ═══ -->
+<div id="hofModal" class="hidden" role="dialog" aria-modal="true" aria-label="명예의 전당 TOP 10">
+  <div class="hofBack" id="hofBack"></div>
+  <div class="hofPanel">
+    <div class="hofHead">
+      <div class="hofTitle">🏆 명예의 전당 <span>TOP 10</span></div>
+      <button id="hofClose" type="button">닫기</button>
+    </div>
+    <div class="hofSub">밴드 하즈의 퇴마록 — 역대 최고 누적 스코어 TOP 10</div>
+    <div id="hofBanner" class="hofBanner hidden">
+      <div id="hofBannerBig" class="hofBannerBig"></div>
+      <div id="hofBannerRow" class="hofBannerRow">
+        <input id="hofNick" type="text" maxlength="16" placeholder="닉네임 입력 (최대 16자)" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button id="hofReg" type="button" class="hofRegBtn">명예의 전당 등록</button>
+      </div>
+      <div id="hofRegMsg" class="hofRegMsg"></div>
+    </div>
+    <div id="hofRunInfo" class="hofRunInfo hidden"></div>
+    <ol id="hofList" class="hofList"></ol>
+    <div id="hofEmpty" class="hofEmpty hidden">아직 기록이 없습니다.<br>첫 번째 전설의 주인공이 되어 보세요! 🎸</div>
+    <div class="hofBtns">
+      <button id="hofSave" type="button" class="hofBtn">📸 순위표 이미지 저장</button>
+      <button id="hofShare" type="button" class="hofBtn kakao">💬 카카오톡 공유</button>
+    </div>
+  </div>
+</div>
+<div id="hofToast" class="hidden"></div>
 
 <div id="flash"></div>
 
@@ -666,6 +734,358 @@ const S = { screen:'poster', stage:1, clearedMax:0, paused:false };
 try{ S.clearedMax = parseInt(localStorage.getItem('hase_cleared_max')||'0',10) || 0; }catch(e){}
 function saveProgress(){ try{ localStorage.setItem('hase_cleared_max', String(S.clearedMax)); }catch(e){} }
 
+/* ════════════ 🏆 RUN 누적 스코어 · 명예의 전당 (TOP 10) ════════════ */
+const HOF_KEY = 'hase_hof_v1', HOF_MAX = 10;
+const RUN = { total:0, stage:1, cleared:0, startedAt:0, active:false, evaluated:false };
+const HOF = { list:[], open:false, pending:null, runInfo:null, registeredId:null, lastRegistered:null, lastImage:null, lastShare:null, toastTimer:null };
+
+function runStart(stageNo){
+  RUN.total = 0; RUN.stage = stageNo || 1; RUN.cleared = 0; RUN.startedAt = Date.now(); RUN.active = true; RUN.evaluated = false;
+}
+function runAddClear(no, score){
+  RUN.total += Math.max(0, Math.round(score || 0));
+  RUN.cleared += 1;
+  RUN.stage = Math.max(RUN.stage, no);
+  RUN.active = true;
+}
+function runAddFail(no, score){
+  RUN.total += Math.max(0, Math.round(score || 0));
+  RUN.stage = Math.max(RUN.stage, no);
+}
+function hofCleanEntry(e){
+  return { id: String(e.id || ('h' + Math.random().toString(36).slice(2, 9))), nick: String(e.nick || '무명의 퇴마사').slice(0, 16),
+    score: Math.max(0, Math.round(Number(e.score) || 0)), stage: Math.max(1, Math.min(30, parseInt(e.stage, 10) || 1)),
+    cleared: Math.max(0, parseInt(e.cleared, 10) || 0), date: String(e.date || ''), ts: Number(e.ts) || Date.parse(e.date) || 0 };
+}
+function hofCmp(a, b){
+  const sa = Number(a.score) || 0, sb = Number(b.score) || 0;
+  if(sb !== sa) return sb - sa;
+  const ga = Number(a.stage) || 0, gb = Number(b.stage) || 0;
+  if(gb !== ga) return gb - ga;
+  return (Number(a.ts) || 0) - (Number(b.ts) || 0);
+}
+function hofLoad(){
+  try{
+    const raw = localStorage.getItem(HOF_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    if(Array.isArray(arr)) return arr.filter(e => e && isFinite(Number(e.score))).map(hofCleanEntry).sort(hofCmp).slice(0, HOF_MAX);
+  }catch(e){}
+  return [];
+}
+function hofSave(list){ try{ localStorage.setItem(HOF_KEY, JSON.stringify(list.slice(0, HOF_MAX))); }catch(e){} }
+function hofPlacement(run, list){
+  if(!run) return 0;
+  const probe = { score: Math.max(0, Math.round(run.score || 0)), stage: run.stage || 1, ts: run.ts || Date.now() };
+  const arr = (list || HOF.list).concat([probe]).sort(hofCmp);
+  const idx = arr.indexOf(probe);
+  return (idx >= 0 && idx < HOF_MAX) ? idx + 1 : 0;
+}
+function hofFmtDate(v){
+  let d = null;
+  try{ d = (v instanceof Date) ? v : new Date(v); }catch(e){}
+  if(!d || !isFinite(d.getTime())) return '';
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+}
+function hofStageText(e){ return (e.stage >= 30) ? 'ST 30 완주' : ('ST ' + String(e.stage).padStart(2, '0') + ' 도달'); }
+function hofToast(msg){
+  const t = $('#hofToast'); if(!t) return;
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(HOF.toastTimer);
+  HOF.toastTimer = setTimeout(()=>{ t.classList.add('hidden'); }, 3600);
+}
+function hofRender(){
+  const list = HOF.list.slice().sort(hofCmp).slice(0, HOF_MAX);
+  const ol = $('#hofList'); if(!ol) return;
+  ol.innerHTML = '';
+  list.forEach((e, i) => {
+    const li = document.createElement('li');
+    li.className = 'hofRow' + (i < 3 ? (' top' + (i + 1)) : '') + (e.id === HOF.registeredId ? ' isMe' : '');
+    const rk = document.createElement('span'); rk.className = 'hofRank'; rk.textContent = (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1));
+    const nk = document.createElement('span'); nk.className = 'hofNick'; nk.textContent = e.nick;
+    const mt = document.createElement('span'); mt.className = 'hofMeta'; mt.textContent = hofStageText(e) + (e.date ? ' · ' + hofFmtDate(e.date) : '');
+    const sc = document.createElement('span'); sc.className = 'hofScore'; sc.textContent = Number(e.score).toLocaleString('ko-KR') + '점';
+    li.append(rk, nk, mt, sc);
+    ol.appendChild(li);
+  });
+  const emp = $('#hofEmpty'); if(emp) emp.classList.toggle('hidden', list.length > 0);
+}
+function hofRunEnd(reason){
+  if(RUN.evaluated) return;
+  RUN.evaluated = true; RUN.active = false;
+  const run = { score: Math.round(RUN.total), stage: RUN.stage, cleared: RUN.cleared, date: new Date().toISOString(), ts: Date.now(), reason: reason || 'end' };
+  const t0 = RUN.startedAt;
+  setTimeout(()=>{ if(RUN.active && RUN.startedAt !== t0) return; try{ openHof(run); }catch(e){} }, 450);
+}
+function openHof(run){
+  HOF.list = hofLoad();
+  HOF.open = true; HOF.pending = null; HOF.registeredId = null;
+  const bm = $('#hofBanner'), big = $('#hofBannerBig'), row = $('#hofBannerRow'), msg = $('#hofRegMsg');
+  const rank = run ? hofPlacement(run, HOF.list) : 0;
+  HOF.runInfo = run || null;
+  if(run && rank > 0 && !run.registered){
+    HOF.pending = run;
+    big.innerHTML = '🎉 TOP 10 진입! 현재 예상 <b id="hofRank">' + rank + '</b>위!';
+    row.classList.remove('hidden'); msg.textContent = '';
+    try{ $('#hofNick').value = ''; }catch(e){}
+    bm.classList.remove('hidden');
+  } else if(run && run.registered){
+    bm.classList.add('hidden');
+  } else if(run){
+    big.innerHTML = '아쉽네요 — 이번 기록은 TOP 10 밖이에요';
+    row.classList.add('hidden'); msg.textContent = '다음 도전에서 TOP 10에 들어 보세요! 🎸';
+    bm.classList.remove('hidden');
+  } else bm.classList.add('hidden');
+  const ri = $('#hofRunInfo');
+  if(run){ ri.classList.remove('hidden'); ri.textContent = '이번 런 · 누적 ' + run.score.toLocaleString('ko-KR') + '점 · ST ' + String(run.stage).padStart(2, '0') + ' 도달 · ' + run.cleared + '스테이지 성불 · ' + hofFmtDate(run.date); }
+  else ri.classList.add('hidden');
+  hofRender();
+  $('#hofModal').classList.remove('hidden');
+  clearTimeout(HOF.toastTimer); const tt = $('#hofToast'); if(tt) tt.classList.add('hidden');
+  S.paused = true;
+}
+function closeHof(){
+  const m = $('#hofModal'); if(m) m.classList.add('hidden');
+  HOF.open = false;
+  S.paused = !$('#modal').classList.contains('hidden');
+}
+function hofRegister(){
+  const run = HOF.pending; if(!run) return;
+  const inp = $('#hofNick');
+  let nick = (inp.value || '').replace(/\s+/g, ' ').trim();
+  if(!nick){ $('#hofRegMsg').textContent = '닉네임을 입력해 주세요!'; try{ inp.focus(); }catch(e){} return; }
+  nick = nick.slice(0, 16);
+  const entry = { id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nick, score: Math.round(run.score), stage: Math.max(1, Math.min(30, run.stage | 0 || 1)), cleared: run.cleared | 0, date: new Date().toISOString(), ts: Date.now() };
+  const arr = HOF.list.concat([entry]).sort(hofCmp).slice(0, HOF_MAX);
+  HOF.list = arr; hofSave(arr);
+  HOF.registeredId = entry.id; HOF.pending = null; run.registered = true;
+  const rank = arr.findIndex(e => e.id === entry.id) + 1;
+  HOF.lastRegistered = { id: entry.id, rank, nick, score: entry.score, stage: entry.stage };
+  const bm = $('#hofBanner'), big = $('#hofBannerBig'), row = $('#hofBannerRow'), msg = $('#hofRegMsg');
+  bm.classList.remove('hidden');
+  big.innerHTML = '🏆 명예의 전당 <b id="hofRank">' + rank + '</b>위 등록 완료!';
+  row.classList.add('hidden'); msg.textContent = nick + ' 님, 축하합니다! 순위표가 갱신되었습니다.';
+  hofRender();
+  hofToast('🏆 ' + nick + ' 님, 명예의 전당 ' + rank + '위 등록!');
+}
+/* ── 순위표 PNG 캔버스: 하즈 3인 캐리커쳐 + 원트·호야·쇼미 메달 + 1~10위 ── */
+function hofDrawCanvas(){
+  const W = 1200, H = 1780;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  const F = "'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','NanumGothic',system-ui,sans-serif";
+  const bg = c.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0b0616'); bg.addColorStop(0.42, '#1b0b2a'); bg.addColorStop(1, '#07040e');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const rg = c.createRadialGradient(W / 2, 170, 10, W / 2, 170, 560);
+  rg.addColorStop(0, 'rgba(255,150,80,.40)'); rg.addColorStop(0.42, 'rgba(170,70,150,.17)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = rg; c.fillRect(0, 0, W, 740);
+  let seed = 20261220;
+  const rnd = ()=>{ seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  for(let i = 0; i < 150; i++){
+    const x = rnd() * W, y = rnd() * H;
+    c.fillStyle = 'rgba(255,230,190,' + (0.07 + rnd() * 0.33).toFixed(3) + ')';
+    c.beginPath(); c.arc(x, y, 0.8 + rnd() * 1.9, 0, Math.PI * 2); c.fill();
+  }
+  c.strokeStyle = 'rgba(255,211,110,.55)'; c.lineWidth = 4; rr(c, 26, 26, W - 52, H - 52, 30); c.stroke();
+  c.strokeStyle = 'rgba(255,211,110,.16)'; c.lineWidth = 1.5; rr(c, 40, 40, W - 80, H - 80, 22); c.stroke();
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = 'rgba(255,178,196,.96)'; c.font = '900 28px ' + F;
+  c.fillText('밴드 하즈의 퇴마록 · 30귀신 한풀이 공포 아케이드', W / 2, 98);
+  c.fillStyle = '#ffe27a'; c.font = '900 80px ' + F;
+  c.shadowColor = 'rgba(255,150,50,.8)'; c.shadowBlur = 32;
+  c.fillText('명예의 전당 TOP 10', W / 2, 192);
+  c.shadowBlur = 0;
+  c.fillStyle = 'rgba(233,226,255,.68)'; c.font = '700 25px ' + F;
+  c.fillText('HALL OF FAME — 역대 최고 누적 스코어', W / 2, 240);
+  /* 하즈 3인 캐리커쳐 (trio) */
+  const tx = 70, ty = 280, tw = W - 140, th = 420;
+  c.save(); rr(c, tx, ty, tw, th, 26); c.clip();
+  const trio = IMGS.trio;
+  if(trio && trio.complete && trio.naturalWidth){
+    const sw = trio.naturalWidth, sh = trio.naturalHeight;
+    const sc = Math.max(tw / sw, th / sh);
+    const dw = sw * sc, dh = sh * sc;
+    c.drawImage(trio, tx + (tw - dw) / 2, ty + (th - dh) * 0.42, dw, dh);
+  } else { c.fillStyle = '#241236'; c.fillRect(tx, ty, tw, th); }
+  const ov = c.createLinearGradient(0, ty, 0, ty + th);
+  ov.addColorStop(0, 'rgba(20,8,30,.04)'); ov.addColorStop(0.62, 'rgba(10,4,18,.10)'); ov.addColorStop(1, 'rgba(7,4,14,.86)');
+  c.fillStyle = ov; c.fillRect(tx, ty, tw, th);
+  c.restore();
+  c.strokeStyle = 'rgba(255,215,140,.78)'; c.lineWidth = 3; rr(c, tx, ty, tw, th, 26); c.stroke();
+  /* 멤버 3인 메달 — 원트 · 호야 · 쇼미 */
+  const mems = ['want', 'hoya', 'showme'], mr = 76, my = ty + th - 4;
+  mems.forEach((k, i) => {
+    const m = MEMBERS[k] || {}, img = IMGS[k];
+    const mx = W / 2 + (i - 1) * 250;
+    c.save(); c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.clip();
+    c.fillStyle = '#1a0d2a'; c.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    if(img && img.complete && img.naturalWidth){
+      const sw = img.naturalWidth, sh = img.naturalHeight;
+      const sc = Math.max((mr * 2) / sw, (mr * 2) / sh);
+      const dw = sw * sc, dh = sh * sc;
+      c.drawImage(img, mx - dw / 2, my - dh * 0.34, dw, dh);
+    }
+    c.restore();
+    c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2);
+    c.strokeStyle = m.color || '#ffd36e'; c.lineWidth = 7; c.stroke();
+    c.beginPath(); c.arc(mx, my, mr + 8, 0, Math.PI * 2); c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = 3; c.stroke();
+    c.textAlign = 'center';
+    c.font = '900 30px ' + F; c.fillStyle = '#ffffff';
+    c.shadowColor = 'rgba(0,0,0,.9)'; c.shadowBlur = 8;
+    c.fillText(m.name || k, mx, my + mr + 46);
+    c.font = '800 22px ' + F; c.fillStyle = 'rgba(255,225,190,.78)';
+    c.fillText(m.role || '', mx, my + mr + 78);
+    c.shadowBlur = 0;
+  });
+  /* TOP 10 리스트 */
+  const lx = 70, lw = W - 140, rowH = 70, gap = 8, ly0 = 890;
+  const list = HOF.list.slice().sort(hofCmp).slice(0, HOF_MAX);
+  for(let i = 0; i < HOF_MAX; i++){
+    const y = ly0 + i * (rowH + gap);
+    const e = list[i];
+    const isMe = e && e.id === HOF.registeredId;
+    c.save(); rr(c, lx, y, lw, rowH, 16);
+    if(e && i === 0){ const g0 = c.createLinearGradient(lx, 0, lx + lw, 0); g0.addColorStop(0, 'rgba(255,200,80,.30)'); g0.addColorStop(1, 'rgba(255,150,40,.07)'); c.fillStyle = g0; }
+    else if(e && i === 1){ const g0 = c.createLinearGradient(lx, 0, lx + lw, 0); g0.addColorStop(0, 'rgba(205,218,238,.24)'); g0.addColorStop(1, 'rgba(150,170,200,.05)'); c.fillStyle = g0; }
+    else if(e && i === 2){ const g0 = c.createLinearGradient(lx, 0, lx + lw, 0); g0.addColorStop(0, 'rgba(230,140,90,.26)'); g0.addColorStop(1, 'rgba(180,100,60,.05)'); c.fillStyle = g0; }
+    else c.fillStyle = e ? 'rgba(255,255,255,.055)' : 'rgba(255,255,255,.02)';
+    c.fill();
+    c.lineWidth = isMe ? 3 : 1.5;
+    c.strokeStyle = isMe ? 'rgba(110,240,255,.9)' : (e ? (i === 0 ? 'rgba(255,211,110,.8)' : i === 1 ? 'rgba(210,220,240,.6)' : i === 2 ? 'rgba(240,160,110,.65)' : 'rgba(255,255,255,.14)') : 'rgba(255,255,255,.07)');
+    c.stroke(); c.restore();
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    const cy = y + rowH / 2 + 1;
+    c.font = '900 34px ' + F;
+    c.fillStyle = i === 0 ? '#ffe27a' : i === 1 ? '#e3e9f5' : i === 2 ? '#f0a570' : 'rgba(255,235,205,.55)';
+    c.fillText(String(i + 1), lx + 26, cy);
+    if(!e){
+      c.font = '700 24px ' + F; c.fillStyle = 'rgba(233,226,255,.26)';
+      c.fillText('— 도전을 기다리는 자리 —', lx + 110, cy);
+      continue;
+    }
+    let nick = e.nick; c.font = '900 29px ' + F;
+    while(nick.length > 1 && c.measureText(nick).width > 380) nick = nick.slice(0, -1);
+    if(nick !== e.nick) nick = nick.slice(0, -1) + '…';
+    c.fillStyle = '#ffffff'; c.textAlign = 'left'; c.fillText(nick, lx + 84, cy);
+    c.textAlign = 'right'; c.font = '700 21px ' + F; c.fillStyle = 'rgba(233,226,255,.66)';
+    c.fillText(hofStageText(e) + (e.date ? ' · ' + hofFmtDate(e.date) : ''), lx + lw - 270, cy);
+    c.font = '900 32px ' + F; c.fillStyle = '#ffe27a';
+    c.fillText(Number(e.score).toLocaleString('ko-KR') + '점', lx + lw - 26, cy);
+  }
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.font = '800 23px ' + F; c.fillStyle = 'rgba(255,226,180,.82)';
+  c.fillText('하즈(HASE) · 룬(RUNE) · 뮤움(MUUM) 20곡 수록 — 퇴마의 기록을 세워 보세요!', W / 2, H - 78);
+  c.font = '700 20px ' + F; c.fillStyle = 'rgba(200,190,255,.6)';
+  c.fillText('https://badyst83-cmyk7.github.io/klba-hub/hase-game.html · ' + hofFmtDate(new Date()), W / 2, H - 42);
+  return cv;
+}
+function hofMakeImageBlob(){
+  return new Promise((resolve, reject)=>{
+    try{
+      const cv = hofDrawCanvas();
+      if(cv.toBlob){ cv.toBlob(b => { if(b) resolve(b); else reject(new Error('toBlob returned null')); }, 'image/png'); }
+      else {
+        const url = cv.toDataURL('image/png'); const bin = atob(url.split(',')[1]); const u8 = new Uint8Array(bin.length);
+        for(let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        resolve(new Blob([u8], { type: 'image/png' }));
+      }
+    }catch(e){ reject(e); }
+  });
+}
+async function hofSaveImage(){
+  try{
+    const blob = await hofMakeImageBlob();
+    const name = 'bands-hase-exorcist-hof.png';
+    HOF.lastImage = { name, bytes: blob.size, mime: blob.type || 'image/png', w: 1200, h: 1780, at: Date.now() };
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none'; a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{ try{ a.remove(); URL.revokeObjectURL(url); }catch(e){} }, 6000);
+    hofToast('📸 순위표 이미지 저장 완료 — ' + name);
+    return true;
+  }catch(e){
+    HOF.lastImage = { error: String(e && e.message || e), at: Date.now() };
+    hofToast('이미지 저장에 실패했어요: ' + (e && e.message || e));
+    return false;
+  }
+}
+async function hofCopyText(text){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; }
+  }catch(e){}
+  try{
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+async function hofShare(){
+  const url = 'https://badyst83-cmyk7.github.io/klba-hub/hase-game.html';
+  const top = HOF.list.slice().sort(hofCmp).slice(0, HOF_MAX);
+  const lines = ['🏆 밴드 하즈의 퇴마록 — 명예의 전당 TOP 10'];
+  top.slice(0, 5).forEach((e, i) => lines.push((i + 1) + '위 ' + e.nick + ' · ' + Number(e.score).toLocaleString('ko-KR') + '점 · ' + hofStageText(e)));
+  if(!top.length) lines.push('아직 기록이 없어요 — 첫 번째 전설이 되어 보세요!');
+  if(HOF.lastRegistered) lines.push('나의 기록: ' + HOF.lastRegistered.rank + '위 · ' + HOF.lastRegistered.score.toLocaleString('ko-KR') + '점');
+  lines.push(url);
+  const text = lines.join('\n');
+  const title = '밴드 하즈의 퇴마록 · 명예의 전당 TOP 10';
+  try{
+    /* 1) 카카오 JS SDK 가 있으면 Kakao.Share.sendDefault */
+    if(window.Kakao && window.Kakao.Share && window.Kakao.isInitialized && window.Kakao.isInitialized()){
+      window.Kakao.Share.sendDefault({ objectType: 'feed',
+        content: { title, description: lines.slice(1, 4).join(' / '), imageUrl: '', link: { mobile: url, web: url } },
+        buttons: [{ title: '명예의 전당 보기', link: { mobile: url, web: url } }] });
+      HOF.lastShare = { mode: 'kakao', ok: true, text, at: Date.now() };
+      hofToast('💬 카카오톡으로 공유했어요!');
+      return 'kakao';
+    }
+    /* 2) 모바일 웹 공유 시트 — 순위표 이미지 파일까지 함께 공유 */
+    let file = null;
+    try{
+      const blob = await hofMakeImageBlob();
+      if(typeof File !== 'undefined') file = new File([blob], 'bands-hase-exorcist-hof.png', { type: 'image/png' });
+    }catch(e){}
+    if(typeof navigator.share === 'function'){
+      try{
+        if(file && navigator.canShare && navigator.canShare({ files: [file] })){
+          await navigator.share({ files: [file], title, text, url });
+          HOF.lastShare = { mode: 'share-file', ok: true, text, at: Date.now() };
+          hofToast('💬 공유 시트로 순위표 이미지를 공유했어요!');
+          return 'share-file';
+        }
+        await navigator.share({ title, text, url });
+        HOF.lastShare = { mode: 'share', ok: true, text, at: Date.now() };
+        hofToast('💬 카카오톡 등으로 공유 완료!');
+        return 'share';
+      }catch(e){
+        if(e && e.name === 'AbortError'){ HOF.lastShare = { mode: 'share-cancel', ok: false, text, at: Date.now() }; hofToast('공유가 취소되었어요.'); return 'abort'; }
+      }
+    }
+    /* 3) 폴백: 순위표 텍스트 + 게임 링크 클립보드 복사 & 안내 토스트 */
+    const copied = await hofCopyText(text);
+    HOF.lastShare = { mode: 'clipboard', ok: copied, text, at: Date.now() };
+    hofToast(copied ? '💬 순위표 + 게임 링크를 복사했어요! 카카오톡에 붙여넣어 공유해 보세요'
+                    : '💬 이 브라우저는 공유 시트가 없어요. 링크를 복사해 카카오톡으로 보내 보세요: ' + url);
+    return copied ? 'clipboard' : 'none';
+  }catch(e){
+    HOF.lastShare = { mode: 'error', ok: false, error: String(e && e.message || e), text, at: Date.now() };
+    hofToast('공유 중 문제가 생겼어요. 게임 링크를 복사해 보내 보세요: ' + url);
+    return 'error';
+  }
+}
+$('#hofClose').addEventListener('click', ()=>{ try{ sfxClick(); }catch(e){} closeHof(); });
+$('#hofBack').addEventListener('click', closeHof);
+$('#hofReg').addEventListener('click', hofRegister);
+$('#hofNick').addEventListener('keydown', (e)=>{ e.stopPropagation(); if(e.key === 'Enter'){ e.preventDefault(); hofRegister(); } });
+$('#hofSave').addEventListener('click', ()=>{ try{ sfxClick(); }catch(e){} hofSaveImage(); });
+$('#hofShare').addEventListener('click', ()=>{ try{ sfxClick(); }catch(e){} hofShare(); });
+$('#mHof').addEventListener('click', ()=>{ try{ sfxClick(); }catch(e){} openHof(null); });
+
+
 const screens = { poster:$('#posterScreen'), title:$('#scrTitle'), cut:$('#scrCut'), game:$('#scrGame'), ending:$('#scrEnding') };
 function show(name){
   if(S.screen === 'ending' && name !== 'ending') stopEnding();
@@ -806,6 +1226,8 @@ function setTopTitle(txt){ $('#tbTitle').textContent = txt; }
 function enterStage(n){
   if(battle.active) stopBattle();
   S.stage = n; const g = GHOSTS[n - 1];
+  if(!RUN.active || RUN.evaluated) runStart(n);
+  RUN.stage = Math.max(RUN.stage, n);
   setTopTitle(`STAGE ${String(n).padStart(2,'0')} / 30 — ${g.species} ‘${g.name}’`);
   playCut(introSlides(g), ()=> startBattle(g));
 }
@@ -1445,6 +1867,7 @@ function triggerClear(){
 }
 function finishBattle(){
   const g = battle.ghost;
+  runAddClear(g.no, battle.score);
   stopBattle();
   showClear(g);
 }
@@ -1460,9 +1883,11 @@ function failBattle(reason){
     ? `${g.species} ‘${g.name}’의 한을 끝까지 풀지 못했다. 진혼율 ${Math.round(b.purify)}% (목표 ${b.purifyTarget}%).`
     : `${g.species} ‘${g.name}’의 원한이 너무 짙다. 라이프가 0이 되었다.`;
   const t = b.totals;
-  $('#failStats').innerHTML = `SCORE ${Math.round(b.score).toLocaleString('ko-KR')} · PERFECT ${t.perfect} · GREAT ${t.great} · GOOD ${t.good} · MISS ${t.miss}<br>최대 콤보 ${b.maxCombo} · 진혼율 ${Math.round(b.purify)}% / 목표 ${b.purifyTarget}% · 남은 시간 ${Math.max(0, b.timeLeft).toFixed(1)}초`;
+  runAddFail(g.no, b.score);
+  $('#failStats').innerHTML = `SCORE ${Math.round(b.score).toLocaleString('ko-KR')} · PERFECT ${t.perfect} · GREAT ${t.great} · GOOD ${t.good} · MISS ${t.miss}<br>최대 콤보 ${b.maxCombo} · 진혼율 ${Math.round(b.purify)}% / 목표 ${b.purifyTarget}% · 남은 시간 ${Math.max(0, b.timeLeft).toFixed(1)}초<br><b>이번 런 누적 ${Math.round(RUN.total).toLocaleString('ko-KR')}점 · ST ${String(g.no).padStart(2, '0')} 도달</b>`;
   updateHud();
   $('#failOverlay').classList.remove('hidden');
+  hofRunEnd('fail');
 }
 
 /* ── 매 프레임 업데이트 ── */
@@ -2745,6 +3170,7 @@ function showEndTitleCard(){
   $('#endTitleCard').classList.remove('hidden');
   flashScreen('rgba(255,240,230,.85)', 500);
   sfxDragon(); E.shake = 18;
+  if(!E.preview) hofRunEnd('ending');   /* 30스테이지 엔딩 완료 → 명예의 전당 (미리보기는 제외) */
 }
 function jumpToDragonEnding(){
   if(!E.active) return;
@@ -3098,6 +3524,9 @@ function renderDragon(ctx, W, H, t, dt){
 /* ════════════ INPUT ════════════ */
 window.addEventListener('keydown', (e)=>{
   const k = e.key;
+  const _tg = e.target;
+  if(_tg && (_tg.tagName === 'INPUT' || _tg.tagName === 'TEXTAREA' || _tg.isContentEditable)) return;
+  if(HOF.open) return;
   if(S.screen === 'cut'){
     if(k === ' ' || k === 'Enter' || k === 'ArrowRight'){ e.preventDefault(); if(e.repeat) return; advanceCut(); }
     return;
@@ -3118,6 +3547,8 @@ window.addEventListener('keydown', (e)=>{
   }
 });
 window.addEventListener('keyup', (e)=>{
+  const _tgu = e.target;
+  if(_tgu && (_tgu.tagName === 'INPUT' || _tgu.tagName === 'TEXTAREA' || _tgu.isContentEditable)) return;
   if(S.screen !== 'game' || !battle.active) return;
   const lk = e.key.toLowerCase();
   if(lk in KEY_TO_LANE){ const lane = KEY_TO_LANE[lk]; battle.kbDown[lane] = false; recomputeDown(lane); }
@@ -3184,6 +3615,7 @@ function openModal(){
 function closeModal(){ $('#modal').classList.add('hidden'); S.paused = false; }
 function goTitle(){
   closeModal(); stopBattle(); stopEnding();
+  RUN.active = false;
   show('title'); setTopTitle('밴드 하즈의 퇴마록');
 }
 function buildStageGrid(){
@@ -3198,7 +3630,7 @@ function buildStageGrid(){
     const nm = document.createElement('span'); nm.className = 'mName'; nm.textContent = g.name;
     const sp = document.createElement('span'); sp.className = 'mSp'; sp.textContent = g.species;
     b.append(thumb, no, nm, sp);
-    b.addEventListener('click', ()=>{ audioInit(); audioResume(); sfxClick(); closeModal(); enterStage(g.no); });
+    b.addEventListener('click', ()=>{ audioInit(); audioResume(); sfxClick(); closeModal(); runStart(g.no); enterStage(g.no); });
     grid.appendChild(b);
   });
 }
@@ -3208,7 +3640,7 @@ $('#mBack').addEventListener('click', ()=>{ closeModal(); });
 $('#mTitle').addEventListener('click', ()=>{ sfxClick(); goTitle(); });
 $('#mEnding').addEventListener('click', ()=>{ closeModal(); audioInit(); audioResume(); startEnding(true); });
 function startOpeningFromStart(){
-  audioInit(); audioResume(); sfxClick();
+  audioInit(); audioResume(); sfxClick(); runStart(1);
   bgmPlay(OPENING_TRACK, 1.0, 0, 0.72, 1);   /* 오프닝 BGM — HASE 'Colorful Land' */
   playCut(OPENING, ()=>{ enterStage(1); });
 }
@@ -3234,6 +3666,7 @@ $('#mNextSong').addEventListener('click', onNextSongClick);
 $('#btnRetry').addEventListener('click', ()=>{
   audioInit(); audioResume(); sfxClick();
   const g = battle.ghost; $('#failOverlay').classList.add('hidden');
+  runStart(g.no);
   startBattle(g);
 });
 $('#btnFailSelect').addEventListener('click', ()=>{
@@ -3258,6 +3691,15 @@ window.__hase = {
   get stage(){ return S.stage; },
   get paused(){ return S.paused; },
   get clearedMax(){ return S.clearedMax; },
+  get run(){ return { total: Math.round(RUN.total), stage: RUN.stage, cleared: RUN.cleared, active: RUN.active, evaluated: RUN.evaluated, startedAt: RUN.startedAt }; },
+  get hof(){
+    return { open: HOF.open, max: HOF_MAX, key: HOF_KEY,
+      list: HOF.list.slice().sort(hofCmp).map(e => ({ id:e.id, nick:e.nick, score:e.score, stage:e.stage, cleared:e.cleared, date:e.date })),
+      pending: HOF.pending ? { score: HOF.pending.score, stage: HOF.pending.stage, cleared: HOF.pending.cleared, reason: HOF.pending.reason, rank: hofPlacement(HOF.pending, HOF.list) } : null,
+      runInfo: HOF.runInfo ? { score: HOF.runInfo.score, stage: HOF.runInfo.stage, cleared: HOF.runInfo.cleared, reason: HOF.runInfo.reason, date: HOF.runInfo.date } : null,
+      lastRegistered: HOF.lastRegistered, lastImage: HOF.lastImage, lastShare: HOF.lastShare && { mode: HOF.lastShare.mode, ok: HOF.lastShare.ok, error: HOF.lastShare.error || '', at: HOF.lastShare.at } };
+  },
+  hofRankFor(score, stage){ return hofPlacement({ score: Number(score) || 0, stage: Number(stage) || 1, ts: Date.now() }, hofLoad()); },
   get battle(){
     if(!battle.active) return null;
     const g = geo(battle.W, battle.H);
