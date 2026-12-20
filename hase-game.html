@@ -34,10 +34,10 @@ kbd{display:inline-block; padding:1px 6px; border-radius:6px; border:1px solid r
 .tbBtn{font-size:12.5px; font-weight:800; padding:8px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(14,9,26,.72); backdrop-filter:blur(6px); color:#e9e2ff; white-space:nowrap;}
 .tbBtn:active{transform:scale(.96);}
 #tbTitle{flex:1; min-width:0; text-align:center; font-size:12px; font-weight:800; letter-spacing:.2px; color:rgba(237,228,255,.82); text-shadow:0 1px 3px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-#btnBgm{max-width:52vw; overflow:hidden; text-overflow:ellipsis;}
+#btnBgm{max-width:56vw; min-width:0; overflow:hidden; text-overflow:ellipsis;}
 #btnNextSong{display:none;}
 body[data-screen="cut"] #btnNextSong, body[data-screen="game"] #btnNextSong{display:inline-block;}
-@media (max-width:420px){ .tbBtn{font-size:11.5px; padding:7px 9px;} #btnBgm{max-width:44vw;} }
+@media (max-width:480px){ .tbBtn{font-size:10.5px; padding:6px 8px;} #btnBgm{max-width:none;} }
 
 /* ── screens ── */
 .screen{position:fixed; inset:0; display:none; overflow:hidden;}
@@ -141,7 +141,7 @@ body[data-screen="game"] #tbTitle{display:none;}
 #purifyTxt{margin-top:3px; font-size:9.5px; font-weight:800; letter-spacing:.01em; color:rgba(255,232,190,.8); text-shadow:0 1px 2px #000; white-space:nowrap;}
 #purifyWrap.done #purifyFill{background:linear-gradient(90deg,#ffd36e,#fff6d0);}
 #stageLine{margin-top:3px; font-size:10px; font-weight:800; color:rgba(255,238,220,.88); text-shadow:0 1px 3px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-#trackTag{font-size:9.5px; font-weight:700; color:rgba(255,226,200,.55); text-shadow:0 1px 2px #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#trackTag{font-size:9.5px; font-weight:700; color:rgba(255,226,200,.55); text-shadow:0 1px 2px #000; white-space:normal; line-height:1.3; overflow:visible; word-break:keep-all;}
 #scoreLbl{font-size:9px; font-weight:900; letter-spacing:.24em; color:rgba(255,222,160,.72); text-shadow:0 1px 2px #000;}
 #scoreNum{font-size:clamp(21px, 5.4vw, 32px); line-height:1.05; font-weight:900; font-style:italic; color:#ffe27a; text-shadow:0 0 16px rgba(255,150,50,.7), 0 2px 0 rgba(0,0,0,.6); font-variant-numeric:tabular-nums; letter-spacing:.01em;}
 #timeLeft{margin-top:1px; font-size:10px; font-weight:800; color:rgba(255,235,210,.72); text-shadow:0 1px 2px #000; font-variant-numeric:tabular-nums;}
