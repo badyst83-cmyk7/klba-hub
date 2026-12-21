@@ -1,0 +1,222 @@
+{
+"h_kai_idle": {
+"w": 417,
+"h": 620
+},
+"h_kai_punch": {
+"w": 506,
+"h": 620
+},
+"h_kai_kick": {
+"w": 515,
+"h": 620
+},
+"h_kai_dash": {
+"w": 841,
+"h": 620
+},
+"h_kai_air": {
+"w": 643,
+"h": 620
+},
+"h_kai_skill": {
+"w": 509,
+"h": 620
+},
+"h_kai_grab": {
+"w": 450,
+"h": 620
+},
+"h_seokmin_idle": {
+"w": 507,
+"h": 620
+},
+"h_seokmin_punch": {
+"w": 543,
+"h": 620
+},
+"h_seokmin_kick": {
+"w": 731,
+"h": 620
+},
+"h_seokmin_dash": {
+"w": 818,
+"h": 620
+},
+"h_seokmin_air": {
+"w": 550,
+"h": 620
+},
+"h_seokmin_skill": {
+"w": 461,
+"h": 620
+},
+"h_seokmin_grab": {
+"w": 543,
+"h": 620
+},
+"h_hyunmin_idle": {
+"w": 498,
+"h": 620
+},
+"h_hyunmin_punch": {
+"w": 498,
+"h": 620
+},
+"h_hyunmin_kick": {
+"w": 609,
+"h": 620
+},
+"h_hyunmin_dash": {
+"w": 854,
+"h": 620
+},
+"h_hyunmin_air": {
+"w": 547,
+"h": 620
+},
+"h_hyunmin_skill": {
+"w": 469,
+"h": 620
+},
+"h_hyunmin_grab": {
+"w": 494,
+"h": 620
+},
+"h_ruon_idle": {
+"w": 419,
+"h": 620
+},
+"h_ruon_punch": {
+"w": 469,
+"h": 620
+},
+"h_ruon_kick": {
+"w": 566,
+"h": 620
+},
+"h_ruon_dash": {
+"w": 605,
+"h": 620
+},
+"h_ruon_air": {
+"w": 550,
+"h": 620
+},
+"h_ruon_skill": {
+"w": 470,
+"h": 620
+},
+"h_ruon_grab": {
+"w": 438,
+"h": 620
+},
+"h_seonghun_idle": {
+"w": 481,
+"h": 620
+},
+"h_seonghun_punch": {
+"w": 552,
+"h": 620
+},
+"h_seonghun_kick": {
+"w": 480,
+"h": 620
+},
+"h_seonghun_dash": {
+"w": 674,
+"h": 620
+},
+"h_seonghun_air": {
+"w": 596,
+"h": 620
+},
+"h_seonghun_skill": {
+"w": 861,
+"h": 620
+},
+"h_seonghun_grab": {
+"w": 510,
+"h": 620
+},
+"e_grunt_idle": {
+"w": 387,
+"h": 560
+},
+"e_grunt_attack": {
+"w": 409,
+"h": 560
+},
+"e_armed_idle": {
+"w": 345,
+"h": 560
+},
+"e_armed_attack": {
+"w": 441,
+"h": 560
+},
+"e_brute_idle": {
+"w": 369,
+"h": 560
+},
+"e_brute_attack": {
+"w": 450,
+"h": 560
+},
+"e_mid_idle": {
+"w": 309,
+"h": 560
+},
+"e_mid_attack": {
+"w": 670,
+"h": 560
+},
+"e_boss_idle": {
+"w": 359,
+"h": 560
+},
+"e_boss_attack": {
+"w": 450,
+"h": 560
+},
+"e_boss2_idle": {
+"w": 473,
+"h": 560
+},
+"e_boss2_attack": {
+"w": 491,
+"h": 560
+},
+"e_final_idle": {
+"w": 475,
+"h": 560
+},
+"e_final_attack": {
+"w": 473,
+"h": 560
+},
+"prop_tires": {
+"w": 327,
+"h": 420
+},
+"prop_crates": {
+"w": 402,
+"h": 420
+},
+"prop_drum": {
+"w": 250,
+"h": 420
+},
+"prop_barrier": {
+"w": 493,
+"h": 420
+},
+"prop_van": {
+"w": 949,
+"h": 420
+},
+"prop_crystal": {
+"w": 437,
+"h": 420
+}
+}
