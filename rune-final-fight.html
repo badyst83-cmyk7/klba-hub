@@ -321,7 +321,7 @@ button{font-family:inherit; cursor:pointer;}
   .hud-hint{display:none;}
   .hud-tl{transform:scale(.78); transform-origin:top left; left:.8%;}
   .hud-tr{transform:scale(.78); transform-origin:top right; right:.8%;}
-  .hud-pause{top:14.5%; right:1%;}
+  .hud-pause{top:23%; right:1%; width:26px; height:26px; font-size:13px;}
   .hud-combo{top:20%; right:1.5%;}
   .boss-bar{width:74%; top:.8%; transform:translateX(-50%) scale(.86); transform-origin:top center;}
   #announce{top:26%;}
@@ -3908,7 +3908,7 @@ const UI = {
     // rows
     const font = "'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif";
     c.font = `800 26px ${font}`; c.fillStyle = '#9fb4e8';
-    c.textAlign = 'left'; c.fillText('RANK', 110, 372); c.fillText('이름', 230, 372); c.fillText('캐릭터', 500, 372); c.fillText('도달', 680, 372);
+    c.textAlign = 'left'; c.fillText('RANK', 110, 372); c.fillText('이름', 230, 372); c.fillText('캐릭터', 470, 372); c.fillText('도달', 640, 372);
     c.textAlign = 'right'; c.fillText('SCORE', W - 110, 372);
     if (!list.length) { c.textAlign = 'center'; c.fillStyle = '#8b96bc'; c.font = `700 34px ${font}`; c.fillText('아직 기록이 없습니다', W / 2, 600); }
     list.forEach((r, i) => {
@@ -3918,8 +3918,8 @@ const UI = {
       if (i === 0) { c.fillStyle = 'rgba(255,211,110,.18)'; c.fillRect(80, y - 46, W - 160, 64); }
       c.textAlign = 'left'; c.fillStyle = i < 3 ? '#ffd36e' : '#cfd8f6'; c.font = `italic 900 38px ${font}`; c.fillText(String(i + 1), 112, y);
       c.fillStyle = '#ffffff'; c.font = `800 36px ${font}`; c.fillText(String(r.name).slice(0, 12), 230, y);
-      c.fillStyle = '#bfe8ff'; c.font = `700 30px ${font}`; c.fillText(String(r.character), 500, y);
-      c.fillStyle = r.victory ? '#ffe9a8' : '#cfd8f6'; c.font = `700 28px ${font}`; c.fillText(r.victory ? 'TRUE ENDING 👑' : '제' + r.stage + '막', 680, y);
+      c.fillStyle = '#bfe8ff'; c.font = `700 30px ${font}`; c.fillText(String(r.character), 470, y);
+      c.fillStyle = r.victory ? '#ffe9a8' : '#cfd8f6'; c.font = `700 ${r.victory ? 25 : 28}px ${font}`; c.fillText(r.victory ? 'TRUE ENDING' : '제' + r.stage + '막', 640, y);
       c.textAlign = 'right'; c.fillStyle = '#ffd36e'; c.font = `900 38px ${font}`; c.fillText(Number(r.score).toLocaleString(), W - 110, y);
     });
     // footer
