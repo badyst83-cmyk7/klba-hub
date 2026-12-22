@@ -898,7 +898,7 @@ body.touch-device .hud-slots{display:none !important;}
       <h2>조작 방법 · 시스템</h2>
       <div class="help-grid">
         <div class="help-card"><b>이동</b> <span class="k">W A S D</span>/<span class="k">방향키</span> · 모바일 좌측 가상 스틱<br/><b>점프</b> <span class="k">Space</span> — 공중에서 한 번 더 누르면 <span class="hl">에어 체이스 점프!</span></div>
-        <div class="help-card"><b>주먹 콤보</b> <span class="k">J</span> (4연타, 마지막에 띄우기) · <b>발차기 콤보</b> <span class="k">K</span> (3연타, 마지막에 띄우기)<br/>띄운 적은 <span class="hl">점프 → 공중 J/K 공중 콤보</span>로 마무리! — <span class="hl">한 번 띄운 적은 땅에 착지하기 전까지 다시 띄워지지 않으니</span>, 떨어지기 전에 최대한 쏟아붓습니다.</div>
+        <div class="help-card"><b>주먹 콤보</b> <span class="k">J</span> (4연타, 마지막에 띄우기) · <b>발차기 콤보</b> <span class="k">K</span> (3연타, 마지막에 띄우기)<br/>5인 각자 완전히 다른 연속기 동작으로 이어집니다 — 예: 케이 <span class="hl">잽 → 바디 훅 → 스웨이 어퍼컷 → 스피닝 백 엘보</span> / <span class="hl">카프 로우킥 → 미들 사이드킥 → 공중 회전 내려찍기</span>, 석민 <span class="hl">북채 횡베기 → 북채 스트레이트 → 숄더 태클 → 대지 강타</span>.<br/>띄운 적은 <span class="hl">점프 → 공중 J/K 공중 콤보</span>로 마무리! — <span class="hl">한 번 띄운 적은 땅에 착지하기 전까지 다시 띄워지지 않으니</span>, 떨어지기 전에 최대한 쏟아붓습니다.</div>
         <div class="help-card"><b>대시</b> <span class="k">Shift</span> / 방향키 더블탭 / 모바일 DASH — 대시 중 <span class="hl">주먹·발차기</span>를 누르면 캐릭터 고유 <span class="hl">대시 어택!</span></div>
         <div class="help-card"><b>차지 기술</b> 주먹 또는 발차기를 <span class="hl">1.5초간 누르고 있으면</span> 캐릭터 고유 차지 기술 1·2 발동! — <span class="hl">주먹 차지 기술(기술 1)</span>로 띄우면 일반 띄우기보다 <span class="hl">훨씬 더 높이·길게 뜹니다.</span></div>
         <div class="help-card"><b>대장 광역기</b> 대장·최종보스는 주기적으로 <span class="hl">붉은 경고 장판(⚠ 대장 광역기 경고!)</span>을 먼저 깔고 광역기를 터뜨립니다. — <span class="hl">대시로 장판 밖으로 빠지거나, 점프로 띄워 피하십시오!</span></div>
@@ -1329,14 +1329,14 @@ const MOVES = {
   kai: {
     p: [
       MV('잽', 10, 80, 62, { hit: 0.045, dur: 0.17, lunge: 28, fx: 'goldJab' }),
-      MV('크로스', 11, 86, 66, { hit: 0.05, dur: 0.18, lunge: 32, fx: 'goldStraight' }),
-      MV('바디 블로우', 12, 82, 66, { hit: 0.05, dur: 0.19, lunge: 28, fx: 'goldBody' }),
-      MV('스핀 엘보', 21, 94, 78, { hit: 0.07, dur: 0.30, lunge: 44, launch: true, vy: 560, fx: 'goldLauncher', hs: 95, shake: 8 }),
+      MV('바디 훅', 11, 86, 66, { hit: 0.05, dur: 0.18, lunge: 32, fx: 'goldStraight' }),
+      MV('스웨이 어퍼컷', 12, 82, 66, { hit: 0.05, dur: 0.19, lunge: 28, fx: 'goldBody' }),
+      MV('스피닝 백 엘보', 21, 94, 78, { hit: 0.07, dur: 0.30, lunge: 44, launch: true, vy: 560, fx: 'goldLauncher', hs: 95, shake: 8 }),
     ],
     k: [
-      MV('프론트 킥', 13, 94, 72, { hit: 0.06, dur: 0.21, lunge: 30, fx: 'goldKick' }),
-      MV('하이 라운드하우스', 14, 102, 80, { hit: 0.06, dur: 0.23, lunge: 34, fx: 'goldRound' }),
-      MV('사이드 킥', 24, 114, 86, { hit: 0.08, dur: 0.33, lunge: 48, launch: true, vy: 600, fx: 'goldLauncher', hs: 110, shake: 10 }),
+      MV('카프 로우킥', 13, 94, 72, { hit: 0.06, dur: 0.21, lunge: 30, fx: 'goldKick' }),
+      MV('미들 사이드킥', 14, 102, 80, { hit: 0.06, dur: 0.23, lunge: 34, fx: 'goldRound' }),
+      MV('공중 회전 내려찍기', 24, 114, 86, { hit: 0.08, dur: 0.33, lunge: 48, launch: true, vy: 600, fx: 'goldLauncher', hs: 110, shake: 10 }),
     ],
     dashAtk: { n: '플라잉 니킥', dur: 0.36, spd: 980, hits: [{ t: 0.06, reach: 98, w: 80, dz: 24, dmg: 26, launch: true, vy: 500, knock: 180, fx: 'goldKnee', hs: 100, shake: 9 }] },
     air: {
@@ -1350,15 +1350,15 @@ const MOVES = {
   },
   seokmin: {
     p: [
-      MV('드럼 잽', 14, 86, 72, { hit: 0.06, dur: 0.22, lunge: 24, knock: 150, fx: 'crimJab' }),
-      MV('스틱 훅', 15, 94, 80, { hit: 0.06, dur: 0.23, lunge: 28, knock: 170, fx: 'crimHook' }),
-      MV('바디 드럼', 16, 90, 80, { hit: 0.07, dur: 0.25, lunge: 26, knock: 190, fx: 'crimBody' }),
-      MV('크림슨 스매시', 30, 106, 94, { hit: 0.09, dur: 0.36, lunge: 46, launch: true, vy: 600, knock: 260, fx: 'crimLauncher', hs: 130, shake: 13 }),
+      MV('북채 횡베기', 14, 86, 72, { hit: 0.06, dur: 0.22, lunge: 24, knock: 150, fx: 'crimJab' }),
+      MV('북채 스트레이트', 15, 94, 80, { hit: 0.06, dur: 0.23, lunge: 28, knock: 170, fx: 'crimHook' }),
+      MV('숄더 태클', 16, 90, 80, { hit: 0.07, dur: 0.25, lunge: 26, knock: 190, fx: 'crimBody' }),
+      MV('크림슨 대지 강타', 30, 106, 94, { hit: 0.09, dur: 0.36, lunge: 46, launch: true, vy: 600, knock: 260, fx: 'crimLauncher', hs: 130, shake: 13 }),
     ],
     k: [
-      MV('스톰프 킥', 18, 98, 82, { hit: 0.08, dur: 0.26, lunge: 26, knock: 200, fx: 'crimStomp' }),
-      MV('바디 블로우 킥', 18, 102, 84, { hit: 0.08, dur: 0.28, lunge: 30, knock: 220, fx: 'crimKick' }),
-      MV('헤비 힐 드롭', 32, 110, 90, { hit: 0.10, dur: 0.40, lunge: 44, launch: true, vy: 640, knock: 280, fx: 'crimLauncher', hs: 150, shake: 15 }),
+      MV('프론트 니킥', 18, 98, 82, { hit: 0.08, dur: 0.26, lunge: 26, knock: 200, fx: 'crimStomp' }),
+      MV('회전 바디킥', 18, 102, 84, { hit: 0.08, dur: 0.28, lunge: 30, knock: 220, fx: 'crimKick' }),
+      MV('도약 스톰프', 32, 110, 90, { hit: 0.10, dur: 0.40, lunge: 44, launch: true, vy: 640, knock: 280, fx: 'crimLauncher', hs: 150, shake: 15 }),
     ],
     dashAtk: { n: '숄더 램', dur: 0.46, spd: 780, armor: true, hits: [
       { t: 0.08, reach: 82, w: 84, dz: 26, dmg: 18, knock: 120, fx: 'crimRam', hs: 70, shake: 6 },
@@ -1374,15 +1374,15 @@ const MOVES = {
   },
   hyunmin: {
     p: [
-      MV('원 핑거 잽', 8, 80, 58, { hit: 0.035, dur: 0.13, lunge: 30, knock: 90, fx: 'cyberJab', hs: 35 }),
-      MV('투 핑거 슬랩', 8, 84, 60, { hit: 0.035, dur: 0.14, lunge: 32, knock: 100, fx: 'cyberSlap', hs: 35 }),
-      MV('베이스 훅', 9, 86, 64, { hit: 0.04, dur: 0.15, lunge: 30, knock: 110, fx: 'cyberHook', hs: 40 }),
-      MV('스래핑 피니시', 17, 94, 76, { hit: 0.06, dur: 0.26, lunge: 42, launch: true, vy: 540, fx: 'cyberLauncher', hs: 85, shake: 7 }),
+      MV('넥 스트라이크', 8, 80, 58, { hit: 0.035, dur: 0.13, lunge: 30, knock: 90, fx: 'cyberJab', hs: 35 }),
+      MV('베이스 바디 스윙', 8, 84, 60, { hit: 0.035, dur: 0.14, lunge: 32, knock: 100, fx: 'cyberSlap', hs: 35 }),
+      MV('슬랩 스트라이크', 9, 86, 64, { hit: 0.04, dur: 0.15, lunge: 30, knock: 110, fx: 'cyberHook', hs: 40 }),
+      MV('360 넥 스매시', 17, 94, 76, { hit: 0.06, dur: 0.26, lunge: 42, launch: true, vy: 540, fx: 'cyberLauncher', hs: 85, shake: 7 }),
     ],
     k: [
-      MV('퀵 킥', 10, 90, 68, { hit: 0.045, dur: 0.17, lunge: 30, knock: 110, fx: 'cyberKick', hs: 40 }),
-      MV('더블 발차기', 10, 96, 72, { hit: 0.045, dur: 0.18, lunge: 32, knock: 120, fx: 'cyberKick2', hs: 40 }),
-      MV('스핀 힐 킥', 19, 104, 80, { hit: 0.07, dur: 0.28, lunge: 44, launch: true, vy: 560, fx: 'cyberLauncher', hs: 95, shake: 8 }),
+      MV('스텝 로우킥', 10, 90, 68, { hit: 0.045, dur: 0.17, lunge: 30, knock: 110, fx: 'cyberKick', hs: 40 }),
+      MV('2연속 하이킥', 10, 96, 72, { hit: 0.045, dur: 0.18, lunge: 32, knock: 120, fx: 'cyberKick2', hs: 40 }),
+      MV('공중 드롭킥', 19, 104, 80, { hit: 0.07, dur: 0.28, lunge: 44, launch: true, vy: 560, fx: 'cyberLauncher', hs: 95, shake: 8 }),
     ],
     dashAtk: { n: '슬라이딩 슬랩', dur: 0.40, spd: 1150, hits: [
       { t: 0.05, reach: 86, w: 74, dz: 28, dmg: 14, knock: 100, fx: 'cyberSlide', hs: 55, shake: 4 },
@@ -1398,15 +1398,15 @@ const MOVES = {
   },
   ruon: {
     p: [
-      MV('건반 잽', 10, 84, 62, { hit: 0.05, dur: 0.17, lunge: 28, fx: 'neonJab' }),
-      MV('네온 슬래시', 11, 98, 82, { hit: 0.05, dur: 0.19, lunge: 32, fx: 'neonSlash' }),
-      MV('코드 스윙', 12, 104, 88, { hit: 0.06, dur: 0.21, lunge: 34, fx: 'neonSwing' }),
-      MV('스타 피니시', 22, 106, 92, { hit: 0.08, dur: 0.32, lunge: 44, launch: true, vy: 580, fx: 'neonLauncher', hs: 100, shake: 9 }),
+      MV('손날 찌르기', 10, 84, 62, { hit: 0.05, dur: 0.17, lunge: 28, fx: 'neonJab' }),
+      MV('키타르 대각 베기', 11, 98, 82, { hit: 0.05, dur: 0.19, lunge: 32, fx: 'neonSlash' }),
+      MV('회전 백핸드', 12, 104, 88, { hit: 0.06, dur: 0.21, lunge: 34, fx: 'neonSwing' }),
+      MV('음파 어퍼', 22, 106, 92, { hit: 0.08, dur: 0.32, lunge: 44, launch: true, vy: 580, fx: 'neonLauncher', hs: 100, shake: 9 }),
     ],
     k: [
-      MV('스텝 킥', 12, 94, 72, { hit: 0.06, dur: 0.20, lunge: 30, fx: 'neonKick' }),
-      MV('아르페지오 킥', 13, 100, 78, { hit: 0.06, dur: 0.22, lunge: 32, fx: 'neonKick2' }),
-      MV('루미너스 래시', 23, 126, 102, { hit: 0.08, dur: 0.34, lunge: 48, launch: true, vy: 600, fx: 'neonLauncher', hs: 110, shake: 10 }),
+      MV('학다리 미들킥', 12, 94, 72, { hit: 0.06, dur: 0.20, lunge: 30, fx: 'neonKick' }),
+      MV('공중 카트휠 하이킥', 13, 100, 78, { hit: 0.06, dur: 0.22, lunge: 32, fx: 'neonKick2' }),
+      MV('일자 내려찍기', 23, 126, 102, { hit: 0.08, dur: 0.34, lunge: 48, launch: true, vy: 600, fx: 'neonLauncher', hs: 110, shake: 10 }),
     ],
     dashAtk: { n: '네온 텔레포트 대시', dur: 0.36, spd: 0, teleport: 280, hits: [{ t: 0.05, reach: 320, w: 320, dz: 32, dmg: 24, launch: true, vy: 520, knock: 120, fx: 'neonTeleport', hs: 120, shake: 11, corridor: true }] },
     air: {
@@ -1420,14 +1420,14 @@ const MOVES = {
   },
   seonghun: {
     p: [
-      MV('스트럼 잽', 13, 90, 72, { hit: 0.06, dur: 0.20, lunge: 26, fx: 'boltJab' }),
-      MV('기타 훅', 14, 98, 82, { hit: 0.06, dur: 0.21, lunge: 30, fx: 'boltHook' }),
-      MV('파워 스트럼', 15, 104, 90, { hit: 0.07, dur: 0.23, lunge: 32, fx: 'boltSwing' }),
+      MV('기타 헤드 올려치기', 13, 90, 72, { hit: 0.06, dur: 0.20, lunge: 26, fx: 'boltJab' }),
+      MV('역수 가로베기', 14, 98, 82, { hit: 0.06, dur: 0.21, lunge: 30, fx: 'boltHook' }),
+      MV('회전 블레이드 슬래시', 15, 104, 90, { hit: 0.07, dur: 0.23, lunge: 32, fx: 'boltSwing' }),
       MV('블루 크래시', 27, 110, 96, { hit: 0.09, dur: 0.35, lunge: 46, launch: true, vy: 600, fx: 'boltLauncher', hs: 120, shake: 12 }),
     ],
     k: [
-      MV('헤비 킥', 15, 96, 76, { hit: 0.07, dur: 0.24, lunge: 30, fx: 'boltKick' }),
-      MV('스윙 킥', 16, 102, 82, { hit: 0.07, dur: 0.25, lunge: 32, fx: 'boltKick2' }),
+      MV('슬래시 킥', 15, 96, 76, { hit: 0.07, dur: 0.24, lunge: 30, fx: 'boltKick' }),
+      MV('공중 선풍각', 16, 102, 82, { hit: 0.07, dur: 0.25, lunge: 32, fx: 'boltKick2' }),
       MV('썬더 힐 스매시', 29, 114, 92, { hit: 0.10, dur: 0.38, lunge: 46, launch: true, vy: 640, fx: 'boltLauncher', hs: 140, shake: 14 }),
     ],
     dashAtk: { n: '기타 슬라이드 돌진', dur: 0.42, spd: 880, hits: [
@@ -1498,8 +1498,10 @@ const Z_MAX = 100, Z_PLAY_MIN = 8, Z_PLAY_MAX = 92;
 const WORLD_W = 3200;
 const GRAV_P = 1950, GRAV_E = 2050;      // v4: 적 중력 상향(1550→2050) — 둥둥 뜨지 않고 묵직하게 낙하
 const CHARGE_FULL = 1.5, TAP_MAX = 0.22;
-const WALK_SEQ = ['walk1', 'idle', 'walk2', 'idle'];   // v4: 진짜 걸음 사이클(왼발 앞 ↔ 오른발 앞)
-const WALK_FRAME_P = 0.115, WALK_FRAME_E = 0.135;
+// v5: 4박 보행 사이클 — walk1(왼발 앞 착지) → pass(walk3, 다리 교차 통과) → walk2(오른발 앞 착지) → pass
+//     (v4는 사이에 idle을 끼워 넣어 50%가 전투 자세로 돌아가 '사진처럼 끊기고 뒤도는 것처럼' 보였다)
+const WALK_SEQ = ['walk1', 'pass', 'walk2', 'pass'];
+const WALK_FRAME_P = 0.095, WALK_FRAME_E = 0.115;
 const DASH_SPEED = 1080, DASH_DUR = 0.16, DASH_CD = 0.34;
 const HERO_H = 210;                    // z=100 기준 캐릭터 표시 높이(px)
 const SPR = './rune-ff-assets/sprites/';
@@ -1549,7 +1551,8 @@ function viewHalfWorld(z) { return (VW * 0.5) / scaleAt(z); }
 function spriteList() {
   const list = [];
   // v4: 아군·적 전원 보행 2포즈(walk1/walk2) 추가
-  for (const h of HEROES) for (const p of ['idle', 'punch', 'kick', 'dash', 'air', 'skill', 'grab', 'walk1', 'walk2']) list.push(`h_${h.id}_${p}`);
+  // v5: 아군 5인 — 주먹 연속기 p1~p4 · 발차기 연속기 k1~k3 · 보행 walk1/walk2/walk3(pass) 추가
+  for (const h of HEROES) for (const p of ['idle', 'punch', 'kick', 'dash', 'air', 'skill', 'grab', 'walk1', 'walk2', 'walk3', 'p1', 'p2', 'p3', 'p4', 'k1', 'k2', 'k3']) list.push(`h_${h.id}_${p}`);
   for (const e of ['grunt', 'armed', 'brute', 'mid']) for (const p of ['idle', 'attack', 'walk1', 'walk2']) list.push(`e_${e}_${p}`);
   // v3: 모든 중간대장(12)·대장(11)·최종보스(1)가 자기 일러스트와 1:1 매칭되는 전용 스프라이트를 쓴다 (+ v4 보행 2포즈)
   for (let i = 1; i <= 12; i++) for (const p of ['idle', 'attack', 'walk1', 'walk2']) list.push(`e_m${String(i).padStart(2, '0')}_${p}`);
@@ -2002,6 +2005,27 @@ function spawnHeroFx(name, x, z, dir, hero, hb, extra) {
     else if (name === 'boltThrow') { FX.beam(x + dir * 30, zc, dir, 240, col, 26, y, 0.3); FX.bolt(front, zc, col2, 110, 14); FX.ring(front, zc, y, col, 20, 170, 0.32, 16); }
     else { FX.slash(front, zc, dir, 90, -0.8, 0.8, col, 16, 0.26, y); FX.bolt(front, zc, col2, 80, 10); }
   }
+  // ════ v5: 5인 연속기 — 타수마다 궤적 모양·각도·굵기·색·폭발이 전부 다르다 ════
+  if ((ex.kind === 'p' || ex.kind === 'k') && ex.step != null) {
+    const step = ex.step | 0, isK = ex.kind === 'k';
+    const fin = step === (isK ? 2 : 3);
+    const arcTab = isK
+      ? [{ r: 74, a0: 0.30, a1: 1.05, lw: 12, col: col2, y: 34 },
+         { r: 104, a0: -1.00, a1: -0.10, lw: 16, col: col, y: 86 },
+         { r: 132, a0: -1.85, a1: 0.35, lw: 24, col: C.c, y: 120 }]
+      : [{ r: 58, a0: -0.38, a1: 0.42, lw: 10, col: col2, y: 100 },
+         { r: 86, a0: -0.22, a1: 0.26, lw: 16, col: col, y: 102 },
+         { r: 68, a0: 0.18, a1: 1.08, lw: 15, col: col2, y: 84 },
+         { r: 112, a0: -2.70, a1: 0.40, lw: 26, col: C.c, y: 102 }];
+    const a = arcTab[Math.min(arcTab.length - 1, step)];
+    const fxc = x + dir * (28 + step * 10);
+    FX.slash(fxc, zc, dir, a.r, a.a0, a.a1, a.col, a.lw, fin ? 0.30 : 0.24, a.y);
+    if (fin) FX.slash(fxc + dir * 14, zc, dir, a.r * 0.72, a.a0 + 0.2, a.a1 - 0.1, C.c, 8, 0.20, a.y + 8);
+    FX.star(fxc + dir * 10, zc, a.y, fin ? C.c : col2, fin ? 104 : 46 + step * 10, fin ? 0.22 : 0.14);
+    FX.burst(fxc, zc, a.y, fin ? col : col2, fin ? 18 : 6 + step * 2, { sp: fin ? 440 : 240 + step * 34, len: fin ? 44 : 20 + step * 5, life: 0.22 });
+    if (fin) { FX.shock(x + dir * 50, zc, col, 150, 0.32, 14); FX.ring(fxc, zc, a.y, col, 18, 150, 0.3, 12); }
+    if (isK && step === 1) FX.slash(fxc, zc, dir, a.r * 0.8, 0.15, 0.95, C.c, 10, 0.20, a.y - 30);   // 2연속 발차기 궤적 추가
+  }
   if (ex.shake) doShake(ex.shake * 0.6);
 }
 
@@ -2191,40 +2215,76 @@ function drawFighter(ctx, f) {
     ctx.restore();
   }
 
-  // 본체 — v4: 보행 포즈(walk1/walk2) 스프라이트가 없으면 idle로 자동 폴백
-  const isWalkPose = (q) => q === 'walk1' || q === 'walk2';
-  let key = f.spriteKey + '_' + f.pose;
-  let im = CHARS[key];
-  if ((!im || !im.naturalWidth) && isWalkPose(f.pose)) { key = f.spriteKey + '_idle'; im = CHARS[key]; }
+  // 본체 — v5: 주먹 p1~p4 · 발차기 k1~k3 · 보행 walk1/walk3(pass)/walk2 (없으면 punch/kick/idle로 자동 폴백)
+  //     모든 스프라이트는 오른쪽을 보고 그려져 있다(meta: facesRight=true). 왼쪽일 때만 ctx.scale(facing=-1,1)로 반전.
+  const isWalkPose = (q) => q === 'walk1' || q === 'walk2' || q === 'walk3' || q === 'pass';
+  const resolveKey = (pose) => {
+    const k = f.spriteKey + '_' + pose;
+    if (CHARS[k] && CHARS[k].naturalWidth) return k;
+    if (pose === 'pass' || pose === 'walk3') {
+      const k3 = f.spriteKey + '_walk3';
+      if (CHARS[k3] && CHARS[k3].naturalWidth) return k3;                       // 아군: 생성한 패스 프레임
+      const ph = ((f.walkT || 0) / (WALK_FRAME_E * 4)) * Math.PI * 2;
+      return f.spriteKey + (Math.sin(ph) >= 0 ? '_walk2' : '_walk1');           // 적: 보행 프레임으로 대체
+    }
+    if (pose.length === 2 && pose[0] === 'p' && pose[1] >= '1' && pose[1] <= '4') return f.spriteKey + '_punch';
+    if (pose.length === 2 && pose[0] === 'k' && pose[1] >= '1' && pose[1] <= '3') return f.spriteKey + '_kick';
+    if (isWalkPose(pose)) return f.spriteKey + '_idle';
+    return k;
+  };
+  const key = resolveKey(f.pose);
+  const im = CHARS[key];
   if (!im || !im.naturalWidth) return;
   const ratio = im.naturalWidth / im.naturalHeight; f.imgRatio = ratio;
   const DW = H * ratio;
   // 포즈 전환 크로스페이드(부드러운 모션 이어짐) — 보행 프레임 전환은 짧게
-  const fadeDur = (isWalkPose(f.pose) || isWalkPose(f.prevPose)) ? 0.045 : 0.09;
+  const fadeDur = (isWalkPose(f.pose) || isWalkPose(f.prevPose)) ? 0 : 0.09;   // v5: 보행 프레임은 고스팅 없이 선명하게 컷
   if (f.prevPose && f.prevPose !== f.pose && (f.poseT || 0) < fadeDur) {
-    const pim = CHARS[f.spriteKey + '_' + f.prevPose];
+    const pim = CHARS[resolveKey(f.prevPose)];
     if (pim && pim.naturalWidth) {
-      const pa = (1 - (f.poseT || 0) / fadeDur) * 0.55;
+      const pa = (1 - (f.poseT || 0) / fadeDur) * (isWalkPose(f.pose) ? 0.26 : 0.55);
       ctx.save(); ctx.globalAlpha = pa * (f.alpha != null ? f.alpha : 1);
       ctx.translate(sx, gy - yUp); ctx.scale(f.facing * (f.state === 'run' ? 1.03 : 1), 0.98);
       if (f.state === 'dash' || f.state === 'dashAtk') ctx.rotate(0.16 * f.facing);
       ctx.drawImage(pim, -DW / 2, -H, DW, H); ctx.restore();
     }
   }
-  let sqx = 1, sqy = 1, rot = 0, ox = 0, oy = 0;
+  let sqx = 1, sqy = 1, rot = 0, ox = 0, oy = 0, walkShear = 0;
   const t = G.t;
   if (f.landT > 0) { const lk = f.landT / 0.16; sqx = 1 + 0.12 * lk; sqy = 1 - 0.12 * lk; }
   if (f.state === 'idle' || f.state === 'chase' || f.state === 'run') {
     const walking = f.state === 'run' || (f.state === 'chase' && f.walkOn);
     const b = Math.sin(t * (walking ? 14 : 4.2) + (f.phase || 0));
-    oy = -(Math.abs(b) * (walking ? 4.2 : 2.4)) * s; sqy = 1 + b * 0.014; sqx = 1 - b * 0.012;
-    if (walking) rot = 0.028 * f.facing * (f.dirSign || 1);
+    oy = -(Math.abs(b) * (walking ? 3.0 : 2.4)) * s; sqy = 1 + b * 0.014; sqx = 1 - b * 0.012;
+    if (walking) {
+      // v5: 진짜 보행 — 4박 사이클과 동기화된 하체 스트라이드 + 몸통 전경 기울임 + 패스 프레임 바운스
+      const period = (f.isPlayer ? WALK_FRAME_P : WALK_FRAME_E) * 4;
+      const ph = ((f.walkT || 0) / period) * Math.PI * 2;
+      const sw = Math.cos(ph);                        // +1 = walk1(앞발 착지) · 0 = pass · -1 = walk2
+      const step = Math.abs(sw);                      // 양쪽 착지 프레임 모두 1, pass 0
+      walkShear = step * 0.26;                        // 힙을 축으로 하체를 진행 방향으로 크게 내딛게(셰어 스트라이드)
+      oy -= (1 - step) * 6.5 * s;                     // pass 프레임에서 다리가 모이며 몸이 살짝 뜬다
+      rot = 0.06 * f.facing * (0.55 + 0.45 * step);   // 진행 방향으로 몸통 전경 기울임
+      sqx *= 1 + 0.03 * step; sqy *= 1 - 0.02 * step;
+    }
   } else if (f.state === 'dash' || f.state === 'dashAtk' || f.state === 'airDash') {
     sqx = 1.1; sqy = 0.92; rot = 0.22 * f.facing * (f.dirSign || 1);
   } else if (f.state === 'attack' || f.state === 'airAtk' || f.state === 'dashAtk') {
     const at = f.atk;
-    if (at) { const p = clamp(at.t / (at.def.dur || 0.3), 0, 1); const swing = Math.sin(Math.min(1, p * 2.2) * Math.PI);
-      sqx = 1 + 0.06 * swing; sqy = 1 - 0.03 * swing; rot = f.facing * (0.06 + 0.06 * swing); ox = f.facing * 6 * swing * s; }
+    if (at) {
+      const p = clamp(at.t / (at.def.dur || 0.3), 0, 1); const swing = Math.sin(Math.min(1, p * 2.2) * Math.PI);
+      const stepIdx = at.step || 0; const isK = at.kind === 'k' || (f.pose && f.pose[0] === 'k');
+      // v5: 타수마다 몸통 기울기·전진 폭·발차기 중심 상승이 모두 다르다
+      const leanP = [0.06, 0.09, 0.10, 0.17][Math.min(3, stepIdx)];
+      const leanK = [0.04, 0.08, 0.14][Math.min(2, stepIdx)];
+      const pushP = [10, 15, 12, 26][Math.min(3, stepIdx)];
+      const pushK = [8, 13, 24][Math.min(2, stepIdx)];
+      sqx = 1 + 0.07 * swing; sqy = 1 - 0.035 * swing;
+      rot = f.facing * ((isK ? -leanK : leanP) * swing + 0.02);
+      ox = f.facing * (isK ? pushK : pushP) * swing * s;
+      if (isK) oy = -Math.min(2, stepIdx) * 5 * swing * s;
+      else if (stepIdx >= 3) rot += f.facing * 0.14 * swing;
+    }
   } else if (f.state === 'skill' || f.state === 'super') {
     const p = f.skill ? clamp(f.skill.t / f.skill.def.dur, 0, 1) : 0.5; const pulse = Math.sin(t * 22);
     sqx = 1 + 0.04 * pulse; sqy = 1 - 0.02 * pulse; rot = 0.05 * f.facing;
@@ -2245,7 +2305,21 @@ function drawFighter(ctx, f) {
   ctx.rotate(rot);
   // 어두운 배경 대비용 소프트 섀도 아웃라인
   ctx.shadowColor = 'rgba(0,0,0,.72)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
-  ctx.drawImage(im, -DW / 2, -H, DW, H);
+  if (walkShear) {
+    // v5: 보행 스트라이드 — 힙(높이 50%) 위 상체는 그대로, 아래 하체는 힙을 축으로 수평 셰어해 다리를 앞뒤로 크게 뻗는다
+    const yH = -H * 0.50;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-DW * 1.6, -H * 1.7, DW * 3.2, (H * 1.7) + yH); ctx.clip();
+    ctx.drawImage(im, -DW / 2, -H, DW, H);
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-DW * 1.6, yH, DW * 3.2, H * 1.5); ctx.clip();
+    ctx.translate(0, yH); ctx.transform(1, 0, walkShear, 1, 0, 0); ctx.translate(0, -yH);
+    ctx.drawImage(im, -DW / 2, -H, DW, H);
+    ctx.restore();
+  } else {
+    ctx.drawImage(im, -DW / 2, -H, DW, H);
+  }
   ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
   if (f.hitFlash > 0.02) { const tint = tinted(key); if (tint) { ctx.globalAlpha = Math.min(1, f.hitFlash) * (f.alpha != null ? f.alpha : 1); ctx.drawImage(tint, -DW / 2, -H, DW, H); } }
   if (f.isPlayer && f.weapon && f.state !== 'down' && f.state !== 'dead') drawHeldWeapon(ctx, f, DW, H);
@@ -2549,7 +2623,8 @@ function startChain(p, kind, step) {
   const arr = MOVES[p.hero.id][kind]; const def = arr[step]; const am = atkDurMul(p.hero);
   p.state = 'attack'; p.t = 0; p.facing = p.facing || 1;
   p.atk = { kind, step, def, t: 0, dur: def.dur * am, hit: def.hit * am, hitDone: false };
-  p.pose = kind === 'p' ? 'punch' : 'kick';
+  // v5: 5인 개별 연속기 포즈 — 주먹 p1~p4 · 발차기 k1~k3 (타수마다 완전히 다른 동작)
+  p.pose = kind === 'p' ? ('p' + (step + 1)) : ('k' + (step + 1));
   p.holdKind = null; p.holdT = 0; p.chargeKind = null; p.buf = null; p.chainT = 0;
   p.chainKind = kind; p.nextStep = (step + 1) % arr.length;
   Sound.sfx(step === 0 ? 'swing' : 'swing2');
@@ -2946,15 +3021,16 @@ function updatePlayer(p, dt) {
       const len = Math.hypot(ix, iz); if (len > 1) { vx /= len; vz /= len; }
       p.x = viewClampX(p.x + vx * dt, p.z); p.z = clamp(p.z + vz * dt, Z_PLAY_MIN, Z_PLAY_MAX);
       p.walkAmt = Math.min(1, Math.hypot(vx, vz) / 120);
-      if (Math.abs(ix) > 0.25) p.facing = ix > 0 ? 1 : -1;
+      // v5: 살짝 기울인 스틱(ix 0.08~0.25)에도 이동하는 만큼 반드시 그 진행 방향을 본다(뒷걸음질 방지)
+      if (Math.abs(ix) > 0.08) p.facing = ix > 0 ? 1 : -1;
       p.pose = 'idle';
       p.state = (Math.abs(vx) + Math.abs(vz) > 20) ? 'run' : 'idle';
-      // v4: 진짜 걸음 — 이동 중 walk1 ↔ idle ↔ walk2 ↔ idle 사이클로 다리가 앞뒤로 교차
+      // v5: 진짜 걸음 — 이동 중 4박 보행 사이클(walk1 → pass → walk2 → pass)로 다리가 앞뒤로 크게 교차
       if (p.state === 'run') {
         p.walkT = (p.walkT || 0) + dt;
         p.walkFrame = (window.__RFF && window.__RFF.lockWalkFrame) ? window.__RFF.lockWalkFrame : WALK_SEQ[Math.floor(p.walkT / WALK_FRAME_P) % WALK_SEQ.length];
         p.pose = p.walkFrame;
-        p.stepT = (p.stepT || 0) - dt; if (p.stepT <= 0) { p.stepT = 0.24; FX.dust(p.x, p.z, 2, 'rgba(200,205,225,.32)'); }
+        p.stepT = (p.stepT || 0) - dt; if (p.stepT <= 0) { p.stepT = WALK_FRAME_P * 2; FX.dust(p.x - p.facing * 10, p.z, 2, 'rgba(200,205,225,.34)'); }
       } else { p.walkT = 0; p.walkFrame = 'idle'; }
       // 자동 잡기: 완전 밀착 시 GRAB
       if (p.grabCd <= 0 && p.state !== 'run' || (p.grabCd <= 0 && p.state === 'run')) {
@@ -2991,7 +3067,12 @@ function updatePlayer(p, dt) {
           FX.slash(p.x + p.facing * 70, p.z, p.facing, a.step === 0 ? 96 : 112, a.step === 0 ? -1.1 : -1.5, 0.7, wd.col, 15, 0.24, 104);
           FX.burst(p.x + p.facing * 84, p.z, 104, wd.col2 || wd.col, 8, { sp: 260, len: 24, life: 0.2 });
           if (landed) consumeWeaponUse(p);
-        } else spawnHeroFx(a.def.fx, p.x, p.z, p.facing, p.hero, a.def, { shake: a.def.shake });
+        } else spawnHeroFx(a.def.fx, p.x, p.z, p.facing, p.hero, a.def, { shake: a.def.shake, step: a.step, kind: a.kind });
+        // v5: 타격 순간 기술 이름 팝업(타수마다 색·크기 다름) — 아케이드 손맛 연출
+        if (landed && (a.kind === 'p' || a.kind === 'k')) {
+          const C = FXCOL[p.hero.id]; const fin = a.step === (a.kind === 'p' ? 3 : 2);
+          popAdd(p.x + p.facing * 54, p.z, fin ? 232 : 208, a.def.n, fin ? C.c : C.b, fin ? 30 : 22, { life: 0.68, vy: 74, crit: fin });
+        }
         if (landed && a.def.launch) doHitstop(0.06);
       }
       if (p.buf && a.t >= a.hit + 0.04) {
@@ -3027,7 +3108,7 @@ function updatePlayer(p, dt) {
       if (p.airDashT > 0) { p.airDashT -= dt; if (p.airDashT <= 0) p.airVx = ix * sp; if (p.afterT <= 0) { pushAfter(p, { alpha: 0.4, col: FXCOL[p.hero.id].a }); p.afterT = 0.04; } }
       else if (!p.hurtAir) p.airVx = ix * sp;
       p.x = viewClampX(p.x + p.airVx * dt, p.z); p.z = clamp(p.z + iz * sp * 0.5 * dt, Z_PLAY_MIN, Z_PLAY_MAX);
-      if (Math.abs(p.airVx) > 60 && !p.hurtAir) p.facing = sign(p.airVx);
+      if (Math.abs(p.airVx) > 20 && !p.hurtAir) p.facing = sign(p.airVx);
       p.vy -= GRAV_P * dt; p.y += p.vy * dt;
       if (p.y <= 0) {
         p.y = 0; p.vy = 0; p.airDashUsed = false; p.airJumpUsed = false; p.airAtk = null; p.airHits = 0; p.hurtAir = false;
@@ -3080,6 +3161,8 @@ function updatePlayer(p, dt) {
       if (!e || e.state !== 'grabbed') { releaseGrab(p); break; }
       p.grabT += dt;
       p.x = viewClampX(p.x + ix * 120 * dt, p.z); p.z = clamp(p.z + iz * 86 * dt, Z_PLAY_MIN, Z_PLAY_MAX);
+      // v5: 잡은 채 이동할 때도 진행 방향을 본다(뒤로 돌아서서 이동하지 않도록)
+      if (Math.abs(ix) > 0.08) p.facing = ix > 0 ? 1 : -1;
       e.x = p.x + p.facing * 48; e.z = p.z; e.y = 0; e.vy = 0; e.vx = 0; e.facing = -p.facing;
       if (p.grabT >= GRAB_HOLD) { releaseGrab(p, 'timeout'); popAdd(p.x, p.z, 190, '놓침!', '#cfd8f6', 22); }
       break;
@@ -3240,16 +3323,18 @@ function updateEnemy(e, dt) {
       const dxp = p.x - e.x, dzp = p.z - e.z; const reach = e.atk.reach;
       const standoff = e.atk.proj ? 290 : Math.min(reach * 0.66, 138) + (e.standoffAdd || 0);
       let moved = false;
+      let faceDir = sign(dxp) || e.facing;
       if (!e.atk.proj) {
-        if (Math.abs(dxp) > standoff) { e.x += sign(dxp) * e.speed * dt; moved = true; }
-        else if (Math.abs(dxp) < standoff * 0.45) { e.x -= sign(dxp) * e.speed * 0.5 * dt; moved = true; }
+        if (Math.abs(dxp) > standoff) { e.x += sign(dxp) * e.speed * dt; moved = true; faceDir = sign(dxp); }
+        // v5: 거리를 벌릴 때는 뒷걸음질(뒤로 미끄러짐) 대신 진행 방향으로 돌아서서 걸어 물러난다
+        else if (Math.abs(dxp) < standoff * 0.45) { e.x -= sign(dxp) * e.speed * 0.5 * dt; moved = true; faceDir = -sign(dxp); }
       } else {
-        const want = 300; if (Math.abs(dxp) < want - 60) { e.x -= sign(dxp) * e.speed * dt; moved = true; }
-        else if (Math.abs(dxp) > want + 120) { e.x += sign(dxp) * e.speed * dt; moved = true; }
+        const want = 300; if (Math.abs(dxp) < want - 60) { e.x -= sign(dxp) * e.speed * dt; moved = true; faceDir = -sign(dxp); }
+        else if (Math.abs(dxp) > want + 120) { e.x += sign(dxp) * e.speed * dt; moved = true; faceDir = sign(dxp); }
       }
       const tz = clamp(p.z + (e.zOff || 0), Z_PLAY_MIN, Z_PLAY_MAX);
       if (Math.abs(tz - e.z) > 3) { e.z = clamp(e.z + clamp(tz - e.z, -1, 1) * e.speed * 0.72 * dt, Z_PLAY_MIN, Z_PLAY_MAX); moved = true; }
-      e.facing = sign(dxp) || e.facing;
+      e.facing = faceDir;
       e.state = moved ? 'chase' : 'idle'; e.walkOn = moved;
       // v4: 대장·최종보스 광역기 — 쿨타임/체력단계마다 사전 경고 후 발동
       if ((e.kind === 'boss' || e.kind === 'final') && e.aoeCd <= 0 && p.state !== 'dead' && p.state !== 'super' && Math.abs(dxp) < 640) { startBossAoe(e); break; }
@@ -3366,7 +3451,7 @@ function updateEnemy(e, dt) {
       break;
     }
   }
-  // 스프라이트 포즈 결정 (v4: 추적 이동 중에는 walk1↔idle↔walk2↔idle 보행 사이클)
+  // 스프라이트 포즈 결정 (v5: 추적 이동 중에는 4박 보행 사이클 walk1 → pass → walk2 → pass)
   const attackPose = (e.state === 'strike' || e.state === 'air' || e.state === 'thrown' || e.state === 'juggle' || e.state === 'dead' || e.state === 'aoeWind' || e.state === 'aoeStrike' || (e.state === 'rec' && e.t < e.atk.rec * 0.6));
   let ppose = attackPose ? 'attack' : 'idle';
   if (!attackPose && e.state === 'chase' && e.walkOn) {
