@@ -501,9 +501,7 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
   #scr-select .sel-foot .btn{ padding:.42em 1.1em; font-size:clamp(11px,2.6dvh,16px); }
 
   /* 타이틀 · 스토리 · 클리어 · 컨티뉴 · 게임오버 · 엔딩 · HOF · 도움말 · 일시정지 — 넘침 방지용 컴팩트 */
-  #scr-title .title-inner{ padding:max(1.6dvh, env(safe-area-inset-top)) 2vmin max(1.2dvh, env(safe-area-inset-bottom)); }
-  #scr-title .title-menu{ gap:1.1dvh; margin-bottom:0.8dvh; }
-  #scr-title .title-menu .btn{ font-size:clamp(12px,2.9dvh,18px); padding:.62em .9em; }
+  /* 타이틀 컴팩트 규칙은 파일 끝 v4 블록에서 일괄 처리 */
   #scr-story{ padding:max(1.4dvh, env(safe-area-inset-top)) 2.4vmin max(1.4dvh, env(safe-area-inset-bottom)); }
   #scr-story .story-box{ padding:1.4dvh 2.2vmin; }
   #scr-story .story-text{ font-size:clamp(13px,3.0dvh,20px); line-height:1.5; min-height:2.6em; }
@@ -623,6 +621,71 @@ body.touch-device .hud-slots{display:none !important;}
 #scr-select .sel-foot{margin-top:0; gap:1.2vmin;}
 #scr-select .sel-foot .btn{padding:.42em 1.1em; font-size:clamp(11px,2.6dvh,16px);}
 
+/* ════════════════════════════════════════════════════════════════
+   v4 (2026-12-22) — 타이틀 5인 얼굴 100% 무가림 · 전체화면 밀착 구도
+   · 상단 로고 / 하단 메뉴(space-between) → 가운데 5인 얼굴·상반신 완전히 비움
+   · 가로: 원화(16:9)를 cover로 꽉 채우고 위 기준 크롭 → 얼굴 띠(원본 y 150~330)가 상·하 UI 사이에 안전하게 온다
+   · 세로: 얼굴 띠만 가로 꽉 차게 잘라 배치(5명 전원 포함) + 나머지는 블러 배경으로 꽉 채움
+   ════════════════════════════════════════════════════════════════ */
+#scr-title{background:#05060f; padding:0; overflow:hidden; justify-content:flex-start;}
+#scr-title::before{content:''; position:absolute; inset:-6%; background:url('./rune-ff-assets/title.webp') center 20%/cover no-repeat; filter:blur(22px) brightness(.5) saturate(1.15); z-index:0; pointer-events:none;}
+#scr-title .title-bg{
+  background-image:url('./rune-ff-assets/title.webp');
+  background-size:cover; background-repeat:no-repeat; background-position:50% 0%;
+  transform:none; animation:none; z-index:1;
+  filter:saturate(1.06) brightness(1);
+}
+#scr-title .shade{z-index:1; background:linear-gradient(180deg, rgba(2,4,14,.78) 0%, rgba(2,4,14,.34) 13%, rgba(2,4,14,0) 24%, rgba(2,4,14,0) 64%, rgba(2,4,14,.52) 82%, rgba(2,4,14,.9) 100%);}
+#scr-title .title-inner{
+  z-index:2; position:relative; width:100%; height:100%;
+  display:flex; flex-direction:column; justify-content:space-between; align-items:center;
+  padding:max(0.9dvh, env(safe-area-inset-top)) max(1.6vmin, env(safe-area-inset-right)) max(0.7dvh, env(safe-area-inset-bottom)) max(1.6vmin, env(safe-area-inset-left));
+  gap:0;
+}
+#scr-title .title-top{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:0.25dvh; line-height:1;}
+#scr-title .title-kicker{font-size:clamp(7.5px,1.9dvh,13px); letter-spacing:.34em; line-height:1.05; white-space:nowrap;}
+#scr-title .title-logo{font-size:clamp(18px,5.6dvh,54px); line-height:1;}
+#scr-title .title-logo .sm{font-size:.42em; margin-top:0; line-height:1.1;}
+#scr-title .title-logo .lg{line-height:1.02;}
+#scr-title .title-sub{margin-top:0.25dvh; font-size:clamp(9.5px,2.0dvh,16px); line-height:1.15;}
+
+#scr-title .title-bottom{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:0.45dvh; width:100%;}
+#scr-title .title-menu{
+  display:grid; grid-template-columns:repeat(4, auto); justify-content:center; align-items:center;
+  gap:0.75dvh 1vmin; margin:0;
+}
+#scr-title .title-menu .btn{width:auto; font-size:clamp(11px,2.7dvh,18px); padding:.5em 1.05em; border-radius:999px; line-height:1.15; white-space:nowrap;}
+#scr-title .title-menu #btn-start{
+  grid-column:1 / -1; justify-self:center;
+  width:min(48vw, 360px); min-width:min(56vw, 220px);
+  font-size:clamp(15px,3.9dvh,26px); font-weight:900; padding:.58em 1.5em;
+  letter-spacing:.04em;
+}
+#scr-title .title-menu .icon-btn{padding:.5em 1.05em; border-radius:999px; font-size:clamp(11px,2.7dvh,18px); line-height:1.15; white-space:nowrap;}
+#scr-title .title-foot{font-size:clamp(7.5px,1.55dvh,12px); line-height:1.1; gap:6px; opacity:.85;}
+
+/* 세로 화면: 5인 얼굴 띠를 가로 꽉 차게(원본 x 약 211~1068, 5명 얼굴 전원 포함) + 나머지는 블러 배경으로 빈틈 없이 */
+@media (orientation: portrait){
+  #scr-title .title-bg{
+    inset:auto 0 auto 0; top:50%; height:min(84vw, 44vh); transform:translateY(-54%);
+    background-size:auto 100%; background-position:50% 50%;
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+    mask-image:linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  }
+  #scr-title::before{filter:blur(16px) brightness(.58) saturate(1.2); background-position:50% 28%;}
+  #scr-title .shade{background:linear-gradient(180deg, rgba(2,4,14,.8) 0%, rgba(2,4,14,.34) 14%, rgba(2,4,14,0) 26%, rgba(2,4,14,0) 62%, rgba(2,4,14,.5) 78%, rgba(2,4,14,.92) 100%);}
+  #scr-title .title-inner{padding:max(2.2dvh, env(safe-area-inset-top)) 4vw max(2.0dvh, env(safe-area-inset-bottom));}
+  #scr-title .title-top{gap:0.9dvh;}
+  #scr-title .title-kicker{font-size:clamp(8px,2.1vw,13px); letter-spacing:.28em;}
+  #scr-title .title-logo{font-size:clamp(28px, 8.6vw, 56px);}
+  #scr-title .title-sub{font-size:clamp(11px, 3.1vw, 16px);}
+  #scr-title .title-bottom{gap:1.2dvh;}
+  #scr-title .title-menu{grid-template-columns:repeat(2, auto); gap:1.1dvh 3vw;}
+  #scr-title .title-menu #btn-start{width:min(78vw, 340px); font-size:clamp(19px, 5.4vw, 26px); padding:.72em 1.4em;}
+  #scr-title .title-menu .btn, #scr-title .title-menu .icon-btn{font-size:clamp(13px, 3.6vw, 17px); padding:.6em 1.1em;}
+  #scr-title .title-foot{font-size:clamp(9.5px, 2.7vw, 13px);}
+}
+
 </style>
 </head>
 <body>
@@ -665,7 +728,7 @@ body.touch-device .hud-slots{display:none !important;}
       <div class="hud-weapon hidden" id="hud-weapon"></div>
       <div class="hud-slots" id="hud-slots"></div>
       <div class="grab-flag hidden" id="grab-flag"><b>GRAB!</b><span>주먹: 잡기 타격 · 발차기: 던지기</span></div>
-      <div class="hud-hint" id="hud-hint">이동 WASD/방향키 · 주먹 J · 발차기 K · 점프 Space · 대시 Shift · 필살기 L · 주먹+발차기 동시=진초필살기(하트1) · 3초 누르면 차지 기술 · 밀착하면 자동 잡기!</div>
+      <div class="hud-hint" id="hud-hint">이동 WASD/방향키 · 주먹 J · 발차기 K · 점프 Space · 대시 Shift · 필살기 L · 주먹+발차기 동시=진초필살기(하트1) · 1.5초 누르면 차지 기술 · 밀착하면 자동 잡기!</div>
     </div>
 
     <div id="announce"></div>
@@ -697,15 +760,17 @@ body.touch-device .hud-slots{display:none !important;}
           <h1 class="title-logo"><span class="sm">밴드 룬</span><span class="lg">돌아온 파이널 파이트</span></h1>
           <div class="title-sub">사라진 하트 크리스탈 문 수정을 찾아 — 달빛의 거리로!</div>
         </div>
-        <div class="title-menu">
-          <button class="btn primary" id="btn-start">▶ 게임 시작</button>
-          <button class="btn ghost" id="btn-reopen">🎬 오프닝 애니메이션</button>
-          <button class="btn ghost" id="btn-hof-title">🏆 명예의 전당</button>
-          <button class="btn ghost" id="btn-help">❓ 조작 방법</button>
-        </div>
-        <div class="title-foot">
-          <span>밴드 룬 × 대한로컬밴드협회(KLBA)</span>
-          <button class="icon-btn sound-label" id="btn-sound-title">🔊 소리 켜짐</button>
+        <div class="title-bottom">
+          <div class="title-menu">
+            <button class="btn primary" id="btn-start">▶ 게임 시작</button>
+            <button class="btn ghost" id="btn-reopen" aria-label="오프닝 애니메이션">🎬 오프닝</button>
+            <button class="btn ghost" id="btn-hof-title">🏆 명예의 전당</button>
+            <button class="btn ghost" id="btn-help">❓ 조작 방법</button>
+            <button class="icon-btn sound-label" id="btn-sound-title">🔊 소리 켜짐</button>
+          </div>
+          <div class="title-foot">
+            <span>밴드 룬 × 대한로컬밴드협회(KLBA)</span>
+          </div>
         </div>
       </div>
     </div>
@@ -835,7 +900,7 @@ body.touch-device .hud-slots{display:none !important;}
         <div class="help-card"><b>이동</b> <span class="k">W A S D</span>/<span class="k">방향키</span> · 모바일 좌측 가상 스틱<br/><b>점프</b> <span class="k">Space</span> — 공중에서 한 번 더 누르면 <span class="hl">에어 체이스 점프!</span></div>
         <div class="help-card"><b>주먹 콤보</b> <span class="k">J</span> (4연타, 마지막에 띄우기) · <b>발차기 콤보</b> <span class="k">K</span> (3연타, 마지막에 띄우기)<br/>띄운 적은 <span class="hl">점프 → 공중 J/K 공중 콤보</span>로 마무리!</div>
         <div class="help-card"><b>대시</b> <span class="k">Shift</span> / 방향키 더블탭 / 모바일 DASH — 대시 중 <span class="hl">주먹·발차기</span>를 누르면 캐릭터 고유 <span class="hl">대시 어택!</span></div>
-        <div class="help-card"><b>차지 기술</b> 주먹 또는 발차기를 <span class="hl">3초간 누르고 있으면</span> 캐릭터 고유 차지 기술 1·2 발동!</div>
+        <div class="help-card"><b>차지 기술</b> 주먹 또는 발차기를 <span class="hl">1.5초간 누르고 있으면</span> 캐릭터 고유 차지 기술 1·2 발동!</div>
         <div class="help-card"><b>필살기</b> <span class="k">L</span> (SP 60 소모 — 타격·피격으로 SP가 빠르게 찹니다) · <b>진초필살기</b> <span class="hl">주먹+발차기 동시 입력</span> — 하트 2개 이상일 때만, <span class="hl">하트 1개를 소모</span>하고 무적 + 화면 전체 광역기! (하트 1개면 발동 불가)</div>
         <div class="help-card"><b>잡기</b> 적에게 <span class="hl">완전 밀착</span>하면 자동 GRAB! — <span class="k">J</span> 잡기 타격 연타 / <span class="k">K</span> 캐릭터별 잡기 던지기(던진 적이 다른 적을 덮치면 <span class="hl">볼링 넉백!</span>)</div>
         <div class="help-card"><b>아이템</b> 🍖 고기(+1 하트) · 💉 파란 주사기(10초 파괴력 1.5배) · 💉 빨간 주사기(5초 필살기 무제한)<br/><b>보너스</b> 10의 배수 스테이지 클리어 시 <span class="hl">목숨 +1</span></div>
@@ -1431,7 +1496,7 @@ const FLOOR_TOP = 318;                 // 필드 원경 상단 y (화면)
 const Z_MAX = 100, Z_PLAY_MIN = 8, Z_PLAY_MAX = 92;
 const WORLD_W = 3200;
 const GRAV_P = 1950, GRAV_E = 1550;
-const CHARGE_FULL = 3.0, TAP_MAX = 0.22;
+const CHARGE_FULL = 1.5, TAP_MAX = 0.22;
 const DASH_SPEED = 1080, DASH_DUR = 0.16, DASH_CD = 0.34;
 const HERO_H = 210;                    // z=100 기준 캐릭터 표시 높이(px)
 const SPR = './rune-ff-assets/sprites/';
@@ -3652,7 +3717,7 @@ const UI = {
     // 퀵슬롯
     const sk = SKILL_FAST[G.hero.id], mv = MOVES[G.hero.id];
     $('#hud-slots').innerHTML = [
-      { k: 'c1', l: '기술1', s: '3초 차지 P', n: sk.c1.name }, { k: 'c2', l: '기술2', s: '3초 차지 K', n: sk.c2.name },
+      { k: 'c1', l: '기술1', s: '1.5초 차지 P', n: sk.c1.name }, { k: 'c2', l: '기술2', s: '1.5초 차지 K', n: sk.c2.name },
       { k: 'sp', l: '필살기', s: 'SP 60', n: sk.sp.name }, { k: 'sup', l: '진초필', s: 'J+K · ♥1', n: mv.sup.n },
       { k: 'dash', l: '대시', s: 'Shift', n: mv.dashAtk.n }, { k: 'air', l: '공중', s: '점프 후 J/K', n: mv.air.p.n + '→' + mv.air.k.n },
     ].map((x) => `<div class="slot" data-k="${x.k}" title="${x.n}"><b>${x.l}</b><small>${x.s}</small></div>`).join('');
@@ -4228,7 +4293,6 @@ function bindUI() {
   $('#btn-hof-title').onclick = () => { Sound.sfx('ui'); UI.showHOF('title', -1); };
   $('#btn-help').onclick = () => { Sound.sfx('ui'); $$('#scr-help,#scr-title').forEach((e) => e.classList.toggle('hidden')); };
   $('#help-back').onclick = () => { Sound.sfx('ui'); $('#scr-help').classList.add('hidden'); $('#scr-title').classList.remove('hidden'); };
-  $('#btn-sound-title').onclick = () => { Sound.init(); Sound.toggle(); UI.syncSoundLabels(); };
   $$('.sound-label').forEach((el) => { el.addEventListener('click', () => { Sound.init(); Sound.toggle(); UI.syncSoundLabels(); }); });
   $('#open-skip').onclick = () => { Sound.sfx('ui'); UI.skipOpening(); };
   $('#open-tap').onclick = () => { UI.skipOpening(); };
