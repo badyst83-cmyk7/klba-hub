@@ -556,6 +556,73 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
   #scr-select .hcard .nm i{ display:none; }
 }
 
+/* ════════════════════════════════════════════════════════════════
+   v3 (2026-12-22) — 9대 업그레이드 · 첫화면 5인 전원 · 선택화면 심플
+   ════════════════════════════════════════════════════════════════ */
+
+/* 10. 첫 화면(타이틀): 5명 전원이 절대 잘리지 않게 contain + 좌우는 블러 앰비언스로 채움 */
+#scr-title{background:#05060f;}
+#scr-title::before{content:''; position:absolute; inset:-6%; background:url('./rune-ff-assets/title.webp') center/cover no-repeat; filter:blur(26px) brightness(.4) saturate(1.2); z-index:0; pointer-events:none;}
+#scr-title .title-bg{background-image:url('./rune-ff-assets/title.webp'); background-size:contain; background-repeat:no-repeat; background-position:center center; transform:none; animation:none; z-index:1; filter:saturate(1.06) brightness(.97);}
+#scr-title .shade{z-index:1; background:linear-gradient(180deg, rgba(2,4,14,.36) 0%, rgba(2,4,14,0) 30%, rgba(2,4,14,0) 60%, rgba(2,4,14,.84) 100%);}
+#scr-title .title-inner{z-index:2;}
+
+/* 1. 오른쪽 터치 버튼: 손그림 2행 3열 [빈칸][필살기][점프] / [주먹][발][대쉬] — 전체 확대 + 대쉬·점프·필살기 더 큼직하게 */
+:root{--btn:clamp(58px, 20.5dvh, 112px); --btn-sm:calc(var(--btn) * .9); --pad-gap:calc(var(--btn) * .10);}
+.pad-zone{right:max(10px, 1.2vmin, env(safe-area-inset-right)); bottom:max(8px, 1.4dvh, env(safe-area-inset-bottom));
+  grid-template-columns:var(--btn-sm) var(--btn) var(--btn); grid-template-rows:repeat(2, var(--btn)); gap:var(--pad-gap);}
+.pbtn{font-size:calc(var(--btn) * .195);}
+.pbtn.big{box-shadow:0 6px 0 rgba(0,0,0,.55), 0 0 26px rgba(120,150,255,.55); border-width:2.5px;}
+.pbtn.special{grid-area:1 / 2;}
+.pbtn.jump{grid-area:1 / 3;}
+.pbtn.punch{grid-area:2 / 1; width:var(--btn-sm); height:var(--btn-sm); align-self:center; justify-self:center;}
+.pbtn.kick{grid-area:2 / 2; width:var(--btn-sm); height:var(--btn-sm); align-self:center; justify-self:center;}
+.pbtn.dash{grid-area:2 / 3;}
+.joy-zone{width:max(120px, calc(var(--btn) * 2.15)); height:max(120px, calc(var(--btn) * 2.15));}
+/* 터치 기기에서는 하단 중앙 퀵슬롯 안내판이 커진 패드·스틱과 겹치지 않게 항상 숨김 */
+body.touch-device .hud-slots{display:none !important;}
+
+/* 4·9. 오프닝/엔딩 애니메이션 동영상 공용 */
+.vid-film{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; z-index:1;}
+#scr-ending{background:#000; padding:0;}
+#scr-ending .end-video-shade{position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(180deg, rgba(2,4,14,.5) 0%, rgba(2,4,14,0) 16%, rgba(2,4,14,0) 60%, rgba(2,4,14,.8) 100%);}
+#scr-ending .end-top{position:absolute; top:0; left:0; right:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));}
+#scr-ending .vid-cap{position:absolute; left:5%; right:5%; bottom:11%; z-index:4; text-align:center; font-size:clamp(14px,3.7dvh,28px); font-weight:800; color:#fff;
+  text-shadow:0 2px 10px #000, 0 0 18px rgba(120,180,255,.5); line-height:1.5; letter-spacing:.01em; padding:.55em 1em; border-radius:14px;
+  background:rgba(3,5,16,.78); border:1.5px solid rgba(150,190,255,.42); box-shadow:0 6px 24px rgba(0,0,0,.55); opacity:0; transition:opacity .45s; pointer-events:none; width:auto; min-height:0;}
+#scr-ending .vid-cap.on{opacity:1;}
+#scr-ending .vid-cap.gold{color:#ffe9a8; border-color:rgba(255,211,110,.55); box-shadow:0 0 26px rgba(255,211,110,.26) inset;}
+#scr-ending .end-inner{position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); width:min(94vw, 1040px); padding:2.2vmin 3vmin; border-radius:18px;
+  background:rgba(4,6,20,.88); border:1.5px solid rgba(160,190,255,.35); box-shadow:0 20px 60px rgba(0,0,0,.72); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);}
+#scr-ending .end-inner.hidden{display:none;}
+#scr-ending .end-big{font-size:clamp(20px,5dvh,46px);}
+#scr-ending .end-subline{font-size:clamp(11px,2.2dvh,20px); color:#ffe9a8; font-weight:800; margin:.35em 0 .15em; text-shadow:0 2px 8px #000;}
+#scr-ending .end-score{margin:.3vmin 0 .4vmin;}
+
+/* 11. 캐릭터 선택 화면: 카드 크게 + 하단 정보 심플(이름·한 줄 컨셉·능력치·필살기 2줄) */
+#scr-select{display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; gap:.8dvh; align-content:stretch; justify-content:stretch; justify-items:center; align-items:stretch; overflow:hidden; padding:1vmin 1.4vmin;}
+#scr-select .sel-head{margin-bottom:0; justify-content:center;}
+#scr-select .sel-head h2{font-size:clamp(13px,3.3dvh,24px); line-height:1.05; letter-spacing:.08em;}
+#scr-select .sel-cards{height:100%; min-height:0; gap:1vmin; align-items:stretch;}
+#scr-select .hcard{display:flex; flex-direction:column; min-height:0; max-width:min(340px, 20vw); border-radius:12px;}
+#scr-select .hcard .pic{aspect-ratio:auto; flex:1 1 0; min-height:0; background-position:center 16%;}
+#scr-select .hcard .nm{left:8px; right:8px; bottom:5px; gap:6px;}
+#scr-select .hcard .nm b{font-size:clamp(13px,3.3dvh,24px);}
+#scr-select .hcard .nm i{font-size:clamp(8px,1.9dvh,12px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#scr-select .hcard .tag{top:5px; left:5px; font-size:clamp(8px,1.85dvh,11px); padding:2px 7px;}
+#scr-select .hcard.sel{transform:translateY(-2px) scale(1.02);}
+#scr-select .hcard.sel::before{top:4px; right:6px; font-size:clamp(11px,2.5dvh,17px);}
+#scr-select .sel-info{height:auto; min-height:0; margin-top:0; gap:1.1vmin; align-items:stretch;}
+#scr-select .sel-panel{min-height:0; display:flex; flex-direction:column; justify-content:center; padding:.55dvh 1.3vmin; border-radius:11px; overflow:hidden;}
+#scr-select .sel-panel h3{margin:0 0 .1dvh; font-size:clamp(11px,2.9dvh,19px); gap:7px; line-height:1.15;}
+#scr-select .sel-panel .concept{margin:0 0 .15dvh; color:#ffe3a1; font-weight:800; font-size:clamp(9.5px,2.4dvh,14px); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#scr-select .sel-stats{gap:.12dvh .8vmin; font-size:clamp(9px,2.25dvh,12px); margin-top:.1dvh;}
+#scr-select .sel-stats .bar{height:clamp(5px,1.2dvh,9px);}
+#scr-select .sel-panel .moves{margin-top:.1dvh; font-size:clamp(10px,2.5dvh,14px); line-height:1.45;}
+#scr-select .sel-panel .moves b{display:inline-block; min-width:4.6em; color:#ffd36e;}
+#scr-select .sel-foot{margin-top:0; gap:1.2vmin;}
+#scr-select .sel-foot .btn{padding:.42em 1.1em; font-size:clamp(11px,2.6dvh,16px);}
+
 </style>
 </head>
 <body>
@@ -643,8 +710,9 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
       </div>
     </div>
 
-    <!-- opening cutscene -->
+    <!-- opening cutscene (opening_v2.mp4 애니메이션 동영상) -->
     <div id="scr-opening" class="screen hidden transparent">
+      <video id="open-video" class="vid-film" playsinline webkit-playsinline preload="auto" poster="./rune-ff-assets/opening_poster.jpg"><source src="./rune-ff-assets/opening_v2.mp4" type="video/mp4" /></video>
       <div class="vid-top">
         <span class="icon-btn">오프닝 애니메이션</span>
         <span class="row">
@@ -658,7 +726,7 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
 
     <!-- character select -->
     <div id="scr-select" class="screen hidden">
-      <div class="sel-head"><h2>FIGHTER SELECT</h2><span>5인의 밴드 룬 — 플레이할 멤버를 골라 주세요</span></div>
+      <div class="sel-head"><h2>FIGHTER SELECT</h2></div>
       <div class="sel-cards" id="sel-cards"></div>
       <div class="sel-info">
         <div class="sel-panel" id="sel-info"></div>
@@ -724,18 +792,24 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
       </div>
     </div>
 
-    <!-- ending -->
+    <!-- ending (ending_v2.mp4 애니메이션 동영상 + 자막 → 끝나면 결과 패널) -->
     <div id="scr-ending" class="screen hidden">
-      <div class="end-bg"></div>
-      <div class="end-shade"></div>
-      <div class="end-inner">
+      <video id="end-video" class="vid-film" playsinline webkit-playsinline preload="auto" poster="./rune-ff-assets/ending_poster.jpg"><source src="./rune-ff-assets/ending_v2.mp4" type="video/mp4" /></video>
+      <div class="end-video-shade"></div>
+      <div class="vid-cap" id="end-cap"></div>
+      <div class="end-top">
+        <span class="icon-btn">TRUE ENDING · 최종보스 루나 녹스 격파</span>
+        <button class="icon-btn" id="end-skip">SKIP ▶</button>
+      </div>
+      <div class="end-inner hidden" id="end-panel">
         <div class="end-kicker">TRUE ENDING · 최종보스 루나 녹스 격파</div>
         <div class="end-big">달빛이 돌아온 밤</div>
-        <div id="end-caps"></div>
+        <div class="end-subline">“이제 곡을 쓸 수 있게 되었어요.” — 그리고, 하트야!</div>
         <div class="end-score" id="end-score"></div>
         <div class="name-row" style="justify-content:center"><span>명예의 전당에 남길 이름</span><input id="end-name" maxlength="12" /></div>
         <div class="row">
           <button class="btn primary" id="end-hof">🏆 명예의 전당 등록</button>
+          <button class="btn ghost" id="end-video-replay">🎬 엔딩 다시 보기</button>
           <button class="btn ghost" id="end-title">◀ 타이틀로</button>
         </div>
         <div class="end-credit">밴드 룬 — 케이(보컬) · 석민(드럼) · 현민(베이스) · 루운(키보드) · 레오(일렉기타)<br/>밴드 룬 × 대한로컬밴드협회(KLBA)</div>
@@ -762,10 +836,10 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
         <div class="help-card"><b>주먹 콤보</b> <span class="k">J</span> (4연타, 마지막에 띄우기) · <b>발차기 콤보</b> <span class="k">K</span> (3연타, 마지막에 띄우기)<br/>띄운 적은 <span class="hl">점프 → 공중 J/K 공중 콤보</span>로 마무리!</div>
         <div class="help-card"><b>대시</b> <span class="k">Shift</span> / 방향키 더블탭 / 모바일 DASH — 대시 중 <span class="hl">주먹·발차기</span>를 누르면 캐릭터 고유 <span class="hl">대시 어택!</span></div>
         <div class="help-card"><b>차지 기술</b> 주먹 또는 발차기를 <span class="hl">3초간 누르고 있으면</span> 캐릭터 고유 차지 기술 1·2 발동!</div>
-        <div class="help-card"><b>필살기</b> <span class="k">L</span> (SP 60 소모) · <b>진초필살기</b> <span class="hl">주먹+발차기 동시 입력</span> — 하트 2개 이상일 때만, <span class="hl">하트 1개를 소모</span>하고 무적 + 화면 전체 광역기! (하트 1개면 발동 불가)</div>
+        <div class="help-card"><b>필살기</b> <span class="k">L</span> (SP 60 소모 — 타격·피격으로 SP가 빠르게 찹니다) · <b>진초필살기</b> <span class="hl">주먹+발차기 동시 입력</span> — 하트 2개 이상일 때만, <span class="hl">하트 1개를 소모</span>하고 무적 + 화면 전체 광역기! (하트 1개면 발동 불가)</div>
         <div class="help-card"><b>잡기</b> 적에게 <span class="hl">완전 밀착</span>하면 자동 GRAB! — <span class="k">J</span> 잡기 타격 연타 / <span class="k">K</span> 캐릭터별 잡기 던지기(던진 적이 다른 적을 덮치면 <span class="hl">볼링 넉백!</span>)</div>
         <div class="help-card"><b>아이템</b> 🍖 고기(+1 하트) · 💉 파란 주사기(10초 파괴력 1.5배) · 💉 빨간 주사기(5초 필살기 무제한)<br/><b>보너스</b> 10의 배수 스테이지 클리어 시 <span class="hl">목숨 +1</span></div>
-        <div class="help-card"><b>필드 무기</b> 🔧 쇠파이프(강력한 근접) · 🪵 각목(<span class="hl">5번 치면 부러짐</span>) · 🔫 권총(15발) · 🏹 활(20발, 관통) — 다가가면 자동 획득, <span class="hl">적에게 맞으면 무기를 떨어뜨립니다</span>(다시 주울 수 있음). 잔여 횟수·탄수는 HUD에 표시!</div>
+        <div class="help-card"><b>필드 무기</b> 🔧 쇠파이프(강력한 근접) · 🪵 각목(<span class="hl">5번 치면 부러짐</span>) · 🔫 권총(15발) · 🏹 활(20발, 관통) — 다가가면 자동 획득, <span class="hl">적에게 맞으면 무기를 떨어뜨립니다</span>(다시 주울 수 있음). <span class="hl">무기를 든 채 점프 중 발차기(K)</span>를 누르면 <span class="hl">무기 던지기!</span> 큰 피해+넉백 후 바닥에 떨어져 다시 주울 수 있습니다.</div>
         <div class="help-card"><b>컨티뉴</b> 최대 3회 · 컨티뉴 화면에서 <span class="hl">5인 멤버 중 원하는 캐릭터로 교체 출격</span> 가능! 컨티뉴 없이 끝나면… 룬 5인의 무덤이 기다립니다.</div>
       </div>
       <div class="row" style="margin-top:1.6vmin"><button class="btn primary sm" id="help-back">◀ 돌아가기</button></div>
@@ -782,12 +856,12 @@ body.touch-device .hud-weapon{bottom:clamp(30px,6.8dvh,50px);}
   <div id="touch">
     <div class="joy-zone" id="joy-zone"><div class="joy-base"></div><div class="joy-knob" id="joy-knob"></div></div>
     <div class="pad-zone">
-      <!-- 손그림 배치: 윗줄 [빈칸][필살기][대쉬] / 아랫줄 [점프][주먹][발] -->
-      <div class="pbtn special" id="pb-special">필살기<small>SP</small></div>
-      <div class="pbtn dash" id="pb-dash">대쉬<small>DASH</small></div>
-      <div class="pbtn jump" id="pb-jump">점프<small>JUMP</small></div>
+      <!-- 손그림 배치: 윗줄 [빈칸][필살기][점프] / 아랫줄 [주먹][발][대쉬] — 대쉬·점프·필살기 큼직하게 -->
+      <div class="pbtn special big" id="pb-special">필살기<small>SP</small></div>
+      <div class="pbtn jump big" id="pb-jump">점프<small>JUMP</small></div>
       <div class="pbtn punch" id="pb-punch">주먹<small>PUNCH</small><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)"/></svg></div>
       <div class="pbtn kick" id="pb-kick">발<small>KICK</small><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 50 50)"/></svg></div>
+      <div class="pbtn dash big" id="pb-dash">대쉬<small>DASH</small></div>
     </div>
   </div>
   <div class="toast" id="toast"></div>
@@ -1084,14 +1158,14 @@ const STAGES = [
 
 /* ───── 스토리 컷신 (전원 존댓말) ───── */
 const STORY_INTRO = [
-  { who: '', face: '', name: '새벽 세 시', role: '달빛이 가장 짙어지는 시간', text: '도시의 불빛이 잠드는 새벽, 룬의 연습실에만 은은한 달빛이 내려앉습니다.', bg: 'bg_10.webp' },
-  { who: '', face: '', name: '밴드 룬의 가방', role: '하트 크리스탈 문 수정', text: '가방 속에는 언제나 함께하는 보물이 있습니다. — 하트 크리스탈 문 수정. 룬은 이 수정으로 새벽의 달빛을 받아 곡을 씁니다.', bg: 'bg_01.webp' },
-  { who: '', face: '', name: '그런데…', role: '사건 발생!', text: '그 수정을 마피아 조직 \'흑월회\'에게 도둑맞고 말았습니다! 수정이 없으면 룬은 새벽의 달빛을 받지 못해 단 한 곡도 쓸 수 없습니다.', bg: 'bg_01.webp' },
-  { who: 'kai', face: 'hero_kai.webp', name: '케이', role: '보컬 · 리더', text: '“수정을 되찾아야 합니다. 우리 노래를, 우리 달빛을 지키기 위해.”', bg: 'bg_01.webp' },
-  { who: 'seokmin', face: 'hero_seokmin.webp', name: '석민', role: '드러머 · 가장 큰형', text: '“다섯이 함께라면 어디든 갑시다. 준비됐습니까, 여러분?”', bg: 'bg_01.webp' },
-  { who: 'hyunmin', face: 'hero_hyunmin.webp', name: '현민', role: '베이스', text: '“누가 제일 빠른지, 보여드리죠. 제가 앞장서겠습니다.”', bg: 'bg_01.webp' },
-  { who: 'ruon', face: 'hero_ruon.webp', name: '루운', role: '키보드', text: '“그럼… 달빛을 되찾으러, 출발하겠습니다.”', bg: 'bg_01.webp' },
-  { who: 'seonghun', face: 'hero_seonghun.webp', name: '레오', role: '파란 일렉기타 · 막내', text: '“형님들, 제 기타가 벌써 미쳐 날뛰려고 합니다! 가시죠!”', bg: 'bg_01.webp' },
+  { who: '', face: '', name: '새벽 세 시', role: '달이 가장 높이 뜨는 시간', text: '도시가 잠든 자정 너머. 달빛이 가장 짙어지는 이 시간에만, 룬의 연습실은 푸른빛으로 깨어난다.', bg: 'bg_10.webp' },
+  { who: '', face: '', name: '하트 크리스탈', role: '달빛을 담는 문 수정', text: '무대 한쪽 가방 속, 하트 모양 수정이 달빛을 머금는다. 이 수정이 있어야만 룬의 곡은 세상 밖으로 나올 수 있다.', bg: 'bg_01.webp' },
+  { who: '', face: '', name: '그리고 그날 새벽', role: '수정 실종', text: '검은 그림자가 가방을 채 가고, 수정은 흔적도 없이 사라졌다. 빛을 잃은 연습실에는 무거운 침묵만 남았다.', bg: 'bg_01.webp' },
+  { who: 'kai', face: 'hero_kai.webp', name: '케이', role: '보컬 · 리더', text: '“노래가 멈췄습니다. 하지만 우리의 무대까지 멈추게 두진 않겠습니다.”', bg: 'bg_01.webp' },
+  { who: 'seokmin', face: 'hero_seokmin.webp', name: '석민', role: '드러머 · 맏형', text: '“다섯이면 충분합니다. 흔적을 쫓아갑시다.”', bg: 'bg_01.webp' },
+  { who: 'hyunmin', face: 'hero_hyunmin.webp', name: '현민', role: '베이스', text: '“가장 빠른 건 제 베이스입니다. 제가 먼저 길을 열겠습니다.”', bg: 'bg_01.webp' },
+  { who: 'ruon', face: 'hero_ruon.webp', name: '루운', role: '키보드', text: '“그 빛은 우리만의 것입니다. 반드시 돌려받겠습니다.”', bg: 'bg_01.webp' },
+  { who: 'seonghun', face: 'hero_seonghun.webp', name: '레오', role: '일렉기타 · 막내', text: '“제 기타가 먼저 화가 났습니다. 가시죠, 형들!”', bg: 'bg_01.webp' },
 ];
 
 const STAGE_INTRO_LINES = [
@@ -1109,15 +1183,23 @@ const STAGE_INTRO_LINES = [
   '흑월 제단. 지금까지의 모든 대장을 넘어, 최종보스 루나 녹스가 기다립니다.',
 ];
 
+/* ───── v3: 엔딩 애니메이션(ending_v2.mp4, 30초) 자막 ───── */
+const ENDING_DUR = 30.08, OPENING_DUR = 15.04;
 const ENDING_CAPS = [
-  { t0: 0.2, t1: 4.6, text: '최종보스 루나 녹스를 쓰러뜨리고, 마침내 하트 크리스탈 문 수정을 되찾았습니다.' },
-  { t0: 4.9, t1: 8.6, text: '그때, 하늘에서 달빛이 내려와 수정을 비추기 시작했습니다…' },
-  { t0: 8.9, t1: 15.2, text: '…수정이 눈부신 빛으로 흩어지자, 그 안에서 사랑스러운 강아지가 모습을 드러냈습니다!', gold: true },
+  { t0: 0.3, t1: 4.7, text: '루나 녹스가 쓰러지고, 하트 크리스탈이 마침내 돌아왔다.' },
+  { t0: 5.0, t1: 9.6, text: '달빛이 수정에 쏟아지는 순간 — 멈췄던 멜로디가 다시 흐른다.' },
+  { t0: 9.9, t1: 14.6, text: '“이제 곡을 쓸 수 있게 되었어요.”', gold: true },
+  { t0: 15.4, t1: 19.9, text: '가방을 연 순간, 수정이 있던 자리에서 무언가가 쏙 고개를 내민다.' },
+  { t0: 20.2, t1: 24.8, text: '“하트야!” 다섯 목소리가 달빛 아래로 퍼진다.' },
+  { t0: 25.1, t1: 30.0, text: '룬의 가장 따뜻한 밤이, 그렇게 시작되었다.' },
 ];
+/* ───── v3: 오프닝 애니메이션(opening_v2.mp4, 15초) 자막 ───── */
 const OPENING_CAPS = [
-  { t0: 0.3, t1: 4.2, text: '새벽 세 시. 달빛이 가장 짙어지는 시간…' },
-  { t0: 4.5, t1: 8.6, text: '밴드 룬의 가방 속 하트 크리스탈 문 수정이 마피아 흑월회에게 도둑맞았습니다!' },
-  { t0: 8.9, t1: 15.2, text: '수정을 되찾아라 — 《밴드 룬: 돌아온 파이널 파이트》', gold: true },
+  { t0: 0.25, t1: 3.3, text: '새벽 세 시. 도시는 잠들고, 무대만 깨어 있었다.' },
+  { t0: 3.3, t1: 6.5, text: '그 순간, 검은 손이 \'하트 크리스탈\'을 채 갔다.' },
+  { t0: 6.5, t1: 9.7, text: '빛을 잃은 수정. 룬의 노래가 거기서 끊겼다.' },
+  { t0: 9.7, t1: 12.5, text: '그래도 다섯은 멈추지 않는다. 달을 되찾으러.' },
+  { t0: 12.5, t1: 15.1, text: '《밴드 룬: 돌아온 파이널 파이트》', gold: true },
 ];
 
 const CLEAR_VOICES = [
@@ -1297,23 +1379,30 @@ const MOVES = {
 };
 
 /* 적 공격 사양 */
+/* 적 공격 사양 — v3: 난이도 한 단계 상향(선딜레이 단축·공격 판정 강화) */
 const EATK = {
-  punk:    { wind: 0.44, strike: 0.14, rec: 0.48, reach: 76,  w: 72,  dz: 18, dm: 1.0,  knock: 140, rush: 0,   launchChance: 0 },
-  knife:   { wind: 0.30, strike: 0.12, rec: 0.40, reach: 96,  w: 70,  dz: 18, dm: 1.05, knock: 150, rush: 340, launchChance: 0.2 },
-  brute:   { wind: 0.64, strike: 0.20, rec: 0.68, reach: 96,  w: 102, dz: 24, dm: 1.4,  knock: 320, rush: 0,   launchChance: 0.5 },
-  thrower: { wind: 0.50, strike: 0.10, rec: 0.55, reach: 560, w: 30,  dz: 30, dm: 0.9,  knock: 120, rush: 0,   launchChance: 0, proj: true },
-  ninja:   { wind: 0.24, strike: 0.12, rec: 0.34, reach: 92,  w: 72,  dz: 20, dm: 1.15, knock: 170, rush: 520, launchChance: 0.4 },
-  mid:     { wind: 0.42, strike: 0.18, rec: 0.52, reach: 108, w: 92,  dz: 24, dm: 1.3,  knock: 240, rush: 160, launchChance: 0.35 },
-  boss:    { wind: 0.40, strike: 0.20, rec: 0.52, reach: 122, w: 108, dz: 28, dm: 1.5,  knock: 280, rush: 0,   launchChance: 0.3 },
-  boss2:   { wind: 0.32, strike: 0.18, rec: 0.44, reach: 130, w: 96,  dz: 28, dm: 1.55, knock: 260, rush: 300, launchChance: 0.35 },
-  final:   { wind: 0.34, strike: 0.20, rec: 0.46, reach: 140, w: 120, dz: 32, dm: 1.7,  knock: 300, rush: 0,   launchChance: 0.35 },
+  punk:    { wind: 0.37, strike: 0.14, rec: 0.42, reach: 78,  w: 74,  dz: 19, dm: 1.05, knock: 140, rush: 0,   launchChance: 0 },
+  knife:   { wind: 0.25, strike: 0.12, rec: 0.35, reach: 98,  w: 72,  dz: 19, dm: 1.1,  knock: 150, rush: 380, launchChance: 0.22 },
+  brute:   { wind: 0.55, strike: 0.20, rec: 0.60, reach: 98,  w: 104, dz: 25, dm: 1.45, knock: 320, rush: 0,   launchChance: 0.5 },
+  thrower: { wind: 0.44, strike: 0.10, rec: 0.50, reach: 580, w: 32,  dz: 30, dm: 0.95, knock: 120, rush: 0,   launchChance: 0, proj: true },
+  ninja:   { wind: 0.20, strike: 0.12, rec: 0.30, reach: 94,  w: 74,  dz: 21, dm: 1.2,  knock: 170, rush: 560, launchChance: 0.42 },
+  mid:     { wind: 0.35, strike: 0.18, rec: 0.46, reach: 110, w: 94,  dz: 25, dm: 1.35, knock: 240, rush: 180, launchChance: 0.38 },
+  boss:    { wind: 0.33, strike: 0.20, rec: 0.45, reach: 124, w: 110, dz: 29, dm: 1.58, knock: 280, rush: 0,   launchChance: 0.32 },
+  boss2:   { wind: 0.27, strike: 0.18, rec: 0.38, reach: 132, w: 98,  dz: 29, dm: 1.62, knock: 260, rush: 340, launchChance: 0.38 },
+  final:   { wind: 0.29, strike: 0.20, rec: 0.40, reach: 142, w: 122, dz: 33, dm: 1.78, knock: 300, rush: 0,   launchChance: 0.38 },
 };
 
-/* 적 스프라이트 매핑 (kind/type → 스프라이트 키, 스케일 보정) */
+/* 적 스프라이트 매핑 (kind/type → 스프라이트 키, 스케일 보정)
+   v3: 중간대장 m01~m12 · 대장 b01~b11 · 최종보스 fin — 각자 일러스트와 1:1 매칭되는 전용 스프라이트 */
+function bossSpriteKey(kind, idx) {
+  if (kind === 'final') return 'fin';
+  const n = String((idx || 0) + 1).padStart(2, '0');
+  return (kind === 'boss' ? 'b' : 'm') + n;
+}
 function enemySprite(kind, type) {
-  if (kind === 'final') return { key: 'final', sc: 1.16 };
-  if (kind === 'boss') return { key: (type >= 6 ? 'boss2' : 'boss'), sc: 1.12 };
-  if (kind === 'mid') return { key: 'mid', sc: 1.0 };
+  if (kind === 'final') return { key: 'fin', sc: 1.16 };
+  if (kind === 'boss') return { key: bossSpriteKey('boss', type), sc: 1.12 };
+  if (kind === 'mid') return { key: bossSpriteKey('mid', type), sc: 1.0 };
   switch (type) {
     case 'punk': return { key: 'grunt', sc: 0.94 };
     case 'knife': return { key: 'armed', sc: 0.94 };
@@ -1392,7 +1481,11 @@ function viewHalfWorld(z) { return (VW * 0.5) / scaleAt(z); }
 function spriteList() {
   const list = [];
   for (const h of HEROES) for (const p of ['idle', 'punch', 'kick', 'dash', 'air', 'skill', 'grab']) list.push(`h_${h.id}_${p}`);
-  for (const e of ['grunt', 'armed', 'brute', 'mid', 'boss', 'boss2', 'final']) for (const p of ['idle', 'attack']) list.push(`e_${e}_${p}`);
+  for (const e of ['grunt', 'armed', 'brute', 'mid']) for (const p of ['idle', 'attack']) list.push(`e_${e}_${p}`);
+  // v3: 모든 중간대장(12)·대장(11)·최종보스(1)가 자기 일러스트와 1:1 매칭되는 전용 스프라이트를 쓴다
+  for (let i = 1; i <= 12; i++) for (const p of ['idle', 'attack']) list.push(`e_m${String(i).padStart(2, '0')}_${p}`);
+  for (let i = 1; i <= 11; i++) for (const p of ['idle', 'attack']) list.push(`e_b${String(i).padStart(2, '0')}_${p}`);
+  for (const p of ['idle', 'attack']) list.push(`e_fin_${p}`);
   for (const p of ['prop_tires', 'prop_crates', 'prop_drum', 'prop_barrier', 'prop_van', 'prop_crystal']) list.push(p);
   return list;
 }
@@ -1453,10 +1546,11 @@ const Sound = {
   resumeBgm() { if (G.bgm && G.bgm.paused && G.soundOn) G.bgm.play().catch(() => {}); },
   toggle() {
     G.soundOn = !G.soundOn;
-    if (!G.soundOn) { this.pauseBgm(); this.stopGameOver(); }
-    else { this.resumeBgm(); if (G.scene === 'gameover') this.gameOverBgm(); }
+    if (!G.soundOn) { this.pauseBgm(); this.stopGameOver(); this.setVideosMuted(true); }
+    else { if (G.scene !== 'opening' && G.scene !== 'ending') this.resumeBgm(); if (G.scene === 'gameover') this.gameOverBgm(); this.setVideosMuted(false); }
     return G.soundOn;
   },
+  setVideosMuted(m) { for (const id of ['open-video', 'end-video']) { const v = document.getElementById(id); if (v) v.muted = !!m; } },
   tone(freq, dur, type, vol, slideTo, delay) {
     if (!this.ac || !G.soundOn) return;
     const t0 = this.ac.currentTime + (delay || 0);
@@ -2286,6 +2380,26 @@ function dropPlayerWeapon(p, dir) {
   G.weapons.push({ type: w.type, x: p.x, z: clamp(p.z + rnd(-6, 6), Z_PLAY_MIN, Z_PLAY_MAX), y: 130, vy: 260, vx: -(dir || 1) * 150, t: 0, lock: 0.75, uses: w.uses, max: w.max });
   popAdd(p.x, p.z, 215, '무기 드롭!', '#ffd36e', 22, { life: 0.9 });
 }
+/* v3: 점프 중 발차기(K) → 들고 있던 무기를 앞으로 힘껏 던진다!
+   맞은 적은 큰 데미지+넉백, 무기는 바닥에 떨어져 다시 주워 쓸 수 있다. (각목=내구도 1 소모, 총·활=잔탄 유지, 쇠파이프=무한) */
+const THROW_DMG = { pipe: 56, plank: 44, gun: 40, bow: 38 };
+function throwPlayerWeapon(p) {
+  const w = p.weapon; if (!w) return false;
+  const def = WEAPON_DEF[w.type];
+  const dir = p.facing || 1;
+  let uses = w.uses;
+  if (w.type === 'plank') uses = (isFinite(w.uses) ? w.uses : 5) - 1;
+  p.weapon = null; UI.syncWeapon();
+  const dmg = (THROW_DMG[w.type] || 42) * playerPower(p);
+  G.projs.push({ kind: 'thrown', from: 'player', wt: w.type, uses: Math.max(0, uses), max: w.max, x: p.x + dir * 34, z: p.z, y: Math.max(46, (p.y || 0) + 96), vy: 150, vx: dir * 1080, dir, dmg, t: 0, life: 1.6, pierce: 3, hitSet: new Set(), rot: -0.4 * dir, spin: dir * 17 });
+  p.throwT = 0.3; p.airAtk = null; p.afterT = 0;
+  Sound.sfx('swing2'); Sound.sfx('throw');
+  FX.slash(p.x + dir * 36, p.z, dir, 66, -1.0, 0.5, def.col, 8, 0.18, (p.y || 0) + 96);
+  FX.burst(p.x + dir * 44, p.z, (p.y || 0) + 96, def.col, 7, { sp: 240, len: 22, life: 0.2 });
+  popAdd(p.x, p.z, (p.y || 0) + 200, WEAPON_ICON[w.type] + ' 무기 던지기!', def.col, 24, { life: 0.85 });
+  doShake(5);
+  return true;
+}
 function updateWeapons(dt) {
   const p = G.player;
   for (let i = G.weapons.length - 1; i >= 0; i--) {
@@ -2379,7 +2493,10 @@ function onAttackPress(p, btn) {
   }
   if (p.state === 'grabbing') { grabAction(p, btn === 'punch' ? 'p' : 'k'); return; }
   if (p.state === 'dash' || ((p.state === 'idle' || p.state === 'run') && p.dashBufT > 0)) { if (p.dashBufT > 0 || p.state === 'dash') p.dashBufT = 0; startDashAtk(p); return; }
-  if (p.state === 'air') { if (p.airDashT > 0) { p.airDashT = 0; } startAirAtk(p, btn); return; }
+  if (p.state === 'air') {
+    if (btn === 'kick' && p.weapon) { if (p.airDashT > 0) p.airDashT = 0; throwPlayerWeapon(p); return; } // 점프 + 발 = 무기 던지기!
+    if (p.airDashT > 0) { p.airDashT = 0; } startAirAtk(p, btn); return;
+  }
   const kb = btn === 'punch' ? 'p' : 'k';
   if (p.state === 'airAtk') { p.buf = kb; return; }
   if (p.state === 'attack') { p.buf = kb; return; }
@@ -2451,6 +2568,10 @@ function doPlayerHit(p, def, opts) {
   return hitAny;
 }
 
+function gainSp(p, amt) {
+  if (!p) return;
+  p.sp = clamp(p.sp + amt, 0, 100); G.sp = p.sp;
+}
 function addCombo(dmg) {
   G.combo++; G.comboDmg += dmg; G.comboT = 2.3; G.comboMax = Math.max(G.comboMax, G.combo);
   G.rankPts = G.combo;
@@ -2467,6 +2588,12 @@ function damageEnemy(e, dmg, opts) {
   const d = Math.max(1, Math.round(dmg));
   e.hp -= d; e.hitFlash = 1; e.hpShowT = 3;
   addCombo(d);
+  // v3: SP 수급 대폭 상향 — 타격·콤보로 SP가 빨리 차고, 피격으로도 소량 찬다
+  if (o.fromP && !o.noSp) {
+    let g = o.spGain != null ? o.spGain : (o.crit ? 6.5 : 5);
+    g += Math.min(3, G.combo * 0.12);
+    gainSp(o.fromP, g);
+  }
   const heavy = !!o.crit;
   popAdd(e.x + rnd(-10, 10), e.z, 150 + (e.y || 0) + (e.kind === 'boss' || e.kind === 'final' ? 60 : 30), d, heavy ? '#ffe27a' : '#ffffff', heavy ? 34 : 25, { crit: heavy });
   G.totalDmg = (G.totalDmg || 0) + d;
@@ -2524,7 +2651,7 @@ function damagePlayer(amount, dir, opts) {
   let dmg = Math.max(1, Math.round(amount * (p.buffs.blue > 0 ? 0.85 : 1)));
   if (G.debugGod) dmg = 0;
   p.hp -= dmg; p.hitFlash = 1;
-  if (dmg > 0) popAdd(p.x, p.z, 165, '-' + dmg, '#ff6a8a', 24);
+  if (dmg > 0) { popAdd(p.x, p.z, 165, '-' + dmg, '#ff6a8a', 24); gainSp(p, 8); }
   doShake(8); doHitstop(0.05); Sound.sfx('hurt');
   if (p.weapon) dropPlayerWeapon(p, dir);
   if (p.hp <= 0) { p.hp = 0; loseHeart(p); return; }
@@ -2854,7 +2981,7 @@ function doSkillHit(p, si) {
     else { const dx = (e.x - cx) * dir; if (dx < -w / 2 - 30 || dx > w / 2 + 30) continue; }
     if (e.y > 260) continue;
     landed = true;
-    damageEnemy(e, st.dmg * pw, { dir: st.aoe ? (sign(e.x - p.x) || dir) : dir, launch: !!st.launch, vy: st.vy, knock: 240, hs: st.hs || 60, shake: st.shake || 6, crit: sk.kind === 'sp', super: sk.kind === 'sp' });
+    damageEnemy(e, st.dmg * pw, { dir: st.aoe ? (sign(e.x - p.x) || dir) : dir, launch: !!st.launch, vy: st.vy, knock: 240, hs: st.hs || 60, shake: st.shake || 6, crit: sk.kind === 'sp', super: sk.kind === 'sp', fromP: p, spGain: sk.kind === 'sp' ? 0 : 2.4 });
   }
   if (st.launch) { doHitstop((st.hs || 110) / 1000); doShake(st.shake || 12); }
   if (landed) Sound.sfx(st.launch ? 'launch' : 'hit');
@@ -2869,17 +2996,17 @@ function makeEnemy(kind, opt) {
   e.kind = kind; e.id = G.nextEnemyId++;
   if (kind === 'grunt') {
     type = o.type; def = ENEMY_TYPES[type]; e.type = type;
-    e.name = def.name; e.title = '조무래기'; e.hp = def.hp * (1 + G.stageIdx * 0.05); e.dmg = def.dmg * 13; e.speed = def.speed * 1.22; e.score = def.score;
+    e.name = def.name; e.title = '조무래기'; e.hp = def.hp * (1 + G.stageIdx * 0.085); e.dmg = def.dmg * 14.5; e.speed = def.speed * 1.34; e.score = def.score;
     e.atk = EATK[type]; const sp = enemySprite('grunt', type); e.spriteKey = 'e_' + sp.key; e.sc = sp.sc; e.hm = 0.96;
     e.portrait = o.face || null;
   } else if (kind === 'mid') {
-    const m = MIDBOSSES[o.idx]; def = m; e.type = 'mid'; e.name = m.name; e.title = m.title; e.hp = m.hp * 1.15; e.dmg = m.dmg * 13; e.speed = 200 * m.speed; e.score = 900 + o.idx * 120;
-    e.atk = EATK.mid; const sp = enemySprite('mid', 'mid'); e.spriteKey = 'e_' + sp.key; e.sc = sp.sc * (m.size || 1.05); e.hm = 0.98; e.portrait = m.img; e.quote = m.quote;
+    const m = MIDBOSSES[o.idx]; def = m; e.type = 'mid'; e.name = m.name; e.title = m.title; e.hp = m.hp * 1.3; e.dmg = m.dmg * 14.5; e.speed = 212 * m.speed; e.score = 900 + o.idx * 120;
+    e.atk = EATK.mid; const sp = enemySprite('mid', o.idx); e.spriteKey = 'e_' + sp.key; e.sc = sp.sc * (m.size || 1.05); e.hm = 0.98; e.portrait = m.img; e.quote = m.quote;
   } else if (kind === 'boss') {
-    const b = BOSSES[o.idx]; def = b; e.type = o.idx; e.name = b.name; e.title = b.title; e.hp = b.hp * 0.95; e.dmg = b.dmg * 13; e.speed = 205 * b.speed; e.score = 2600 + o.idx * 220;
+    const b = BOSSES[o.idx]; def = b; e.type = o.idx; e.name = b.name; e.title = b.title; e.hp = b.hp * 1.1; e.dmg = b.dmg * 14.5; e.speed = 218 * b.speed; e.score = 2600 + o.idx * 220;
     e.atk = o.idx >= 6 ? EATK.boss2 : EATK.boss; const sp = enemySprite('boss', o.idx); e.spriteKey = 'e_' + sp.key; e.sc = sp.sc * (b.size || 1.1); e.hm = 1.0; e.portrait = b.img; e.quote = b.quote;
   } else { // final
-    const f = FINAL_BOSS; def = f; e.type = 'final'; e.name = f.name; e.title = f.title; e.hp = f.hp * 0.82; e.dmg = f.dmg * 13; e.speed = 200 * f.speed; e.score = 12000;
+    const f = FINAL_BOSS; def = f; e.type = 'final'; e.name = f.name; e.title = f.title; e.hp = f.hp * 0.95; e.dmg = f.dmg * 14.5; e.speed = 214 * f.speed; e.score = 12000;
     e.atk = EATK.final; const sp = enemySprite('final'); e.spriteKey = 'e_' + sp.key; e.sc = sp.sc * 1.05; e.hm = 1.0; e.portrait = f.img; e.quote = f.quote;
   }
   e.maxHp = e.hp;
@@ -2887,7 +3014,7 @@ function makeEnemy(kind, opt) {
   e.x = o.x != null ? o.x : (G.camX + (o.side || 1) * (VW * 0.46));
   e.z = clamp(o.z != null ? o.z : rnd(30, 86), Z_PLAY_MIN, Z_PLAY_MAX);
   e.y = 0; e.vy = 0; e.vx = 0; e.facing = (G.player && G.player.x < e.x) ? -1 : 1;
-  e.state = 'spawn'; e.t = 0; e.alpha = 0; e.atkCd = rnd(0.4, 1.1); e.hitFlash = 0; e.hitstun = 0; e.armor = false; e.armorCd = rnd(2.5, 4.5);
+  e.state = 'spawn'; e.t = 0; e.alpha = 0; e.atkCd = rnd(0.25, 0.8); e.hitFlash = 0; e.hitstun = 0; e.armor = false; e.armorCd = rnd(2.2, 4.0);
   e.juggle = 0; e.phase = rnd(0, 6); e.hpShowT = 0; e.deadT = 0; e.bounced = false; e.spiked = false; e.thrown = null; e.hpShowT = 0; e.pose = 'idle'; e.dirSign = 1;
   G.enemies.push(e);
   return e;
@@ -2910,7 +3037,7 @@ function enemyStrike(e) {
   }
   const dx = (p.x - e.x) * e.facing, dz = Math.abs(p.z - e.z);
   if (dx > -14 && dx < a.reach + 14 && dz <= (a.dz || 18) + 6 && p.y < 110) {
-    damagePlayer(a.dm * 13 * (0.9 + G.stageIdx * 0.02), e.facing, { launch: !!e.willLaunch });
+    damagePlayer(a.dm * 14.5 * (0.95 + G.stageIdx * 0.03), e.facing, { launch: !!e.willLaunch });
     FX.slash(e.x + e.facing * (a.reach * 0.5), e.z, e.facing, a.reach * 0.5, -0.6, 0.6, e.kind === 'boss' || e.kind === 'final' ? '#ff4a5a' : '#ff9d7a', 10, 0.2, 90);
   }
   e.willLaunch = false;
@@ -2929,7 +3056,7 @@ function updateEnemy(e, dt) {
     case 'idle': case 'chase': {
       e.alpha = 1; if (!p) break;
       const dxp = p.x - e.x, dzp = p.z - e.z; const reach = e.atk.reach;
-      const standoff = e.atk.proj ? 300 : Math.min(reach * 0.72, 150) + (e.standoffAdd || 0);
+      const standoff = e.atk.proj ? 290 : Math.min(reach * 0.66, 138) + (e.standoffAdd || 0);
       let moved = false;
       if (!e.atk.proj) {
         if (Math.abs(dxp) > standoff) { e.x += sign(dxp) * e.speed * dt; moved = true; }
@@ -2939,11 +3066,12 @@ function updateEnemy(e, dt) {
         else if (Math.abs(dxp) > want + 120) { e.x += sign(dxp) * e.speed * dt; moved = true; }
       }
       const tz = clamp(p.z + (e.zOff || 0), Z_PLAY_MIN, Z_PLAY_MAX);
-      if (Math.abs(tz - e.z) > 3) { e.z = clamp(e.z + clamp(tz - e.z, -1, 1) * e.speed * 0.62 * dt, Z_PLAY_MIN, Z_PLAY_MAX); moved = true; }
+      if (Math.abs(tz - e.z) > 3) { e.z = clamp(e.z + clamp(tz - e.z, -1, 1) * e.speed * 0.72 * dt, Z_PLAY_MIN, Z_PLAY_MAX); moved = true; }
       e.facing = sign(dxp) || e.facing;
       e.state = moved ? 'chase' : 'idle';
       const inRange = e.atk.proj ? (Math.abs(dzp) < 14 && Math.abs(dxp) > 130 && Math.abs(dxp) < e.atk.reach) : (Math.abs(dxp) < reach + 10 && Math.abs(dzp) < (e.atk.dz || 18) - 2);
-      const limit = (e.kind === 'boss' || e.kind === 'final' || e.kind === 'mid') ? 1 : 2;
+      // v3 난이도 상향: 뒤로 갈수록 동시에 덤벼드는 적이 늘어난다 (포위 압박)
+      const limit = (e.kind === 'boss' || e.kind === 'final' || e.kind === 'mid') ? 1 : 2 + Math.min(2, Math.floor(G.stageIdx / 4));
       if (inRange && e.atkCd <= 0 && activeAttackers() < limit && p.state !== 'dead' && p.state !== 'super') startEnemyAttack(e);
       break;
     }
@@ -2960,7 +3088,7 @@ function updateEnemy(e, dt) {
       break;
     }
     case 'rec': {
-      e.t += dt; if (e.t >= e.atk.rec) { e.state = 'chase'; e.atkCd = rnd(0.55, 1.4) * (e.kind === 'boss' || e.kind === 'final' ? 0.8 : 1); e.armor = false; }
+      e.t += dt; if (e.t >= e.atk.rec) { e.state = 'chase'; e.atkCd = rnd(0.32, 0.92) * (e.kind === 'boss' || e.kind === 'final' ? 0.72 : 1); e.armor = false; }
       break;
     }
     case 'hurt': {
@@ -2985,7 +3113,7 @@ function updateEnemy(e, dt) {
     }
     case 'down': {
       e.t += dt; e.x = clamp(e.x + e.vx * dt, G.camX - 820, G.camX + 820); e.vx *= Math.pow(0.02, dt);
-      if (e.t >= 0.55) { e.state = 'chase'; e.atkCd = rnd(0.5, 1.0); }
+      if (e.t >= 0.55) { e.state = 'chase'; e.atkCd = rnd(0.28, 0.7); }
       break;
     }
     case 'grabbed': { e.t += dt; break; }
@@ -3067,16 +3195,46 @@ function updateJuggleP(dt) {
 }
 
 /* ── 투사체 · 아이템 ── */
+function landThrown(pr) {
+  const def = WEAPON_DEF[pr.wt]; if (!def) return;
+  const uses = pr.uses;
+  if (!isFinite(uses) || uses > 0) {
+    G.weapons.push({ type: pr.wt, x: clamp(pr.x, G.camX - 520, G.camX + 520), z: clamp(pr.z, Z_PLAY_MIN, Z_PLAY_MAX), y: Math.min(60, Math.max(12, pr.y || 0)), vy: 140, vx: pr.dir * 70, t: 0, lock: 0.5, uses: isFinite(uses) ? uses : Infinity, max: pr.max });
+    FX.dust(pr.x, pr.z, 4); Sound.sfx('land');
+  } else {
+    popAdd(pr.x, pr.z, 120, def.name + '이(가) 부서졌다!', '#ffcf9a', 22, { life: 1.0 });
+    FX.burst(pr.x, pr.z, 60, def.col, 10, { sp: 260, len: 20 }); Sound.sfx('kill');
+  }
+}
 function updateProjs(dt) {
   const p = G.player;
   for (let i = G.projs.length - 1; i >= 0; i--) {
-    const pr = G.projs[i]; pr.t += dt; pr.x += pr.vx * dt;
+    const pr = G.projs[i]; pr.t += dt;
+    if (pr.kind === 'thrown') {
+      // v3: 던진 무기 — 포물선을 그리며 날아가 적에게 큰 데미지+넉백, 바닥에 떨어지면 다시 줍는다
+      pr.vy -= 1150 * dt; pr.y += pr.vy * dt; pr.x += pr.vx * dt; pr.rot += pr.spin * dt;
+      if (pr.y <= 0) { pr.y = 0; landThrown(pr); G.projs.splice(i, 1); continue; }
+      for (const e of G.enemies) {
+        if (e.remove || e.state === 'dead' || e.state === 'grabbed' || pr.hitSet.has(e.id)) continue;
+        if (Math.abs(pr.x - e.x) < 48 && Math.abs(pr.z - e.z) < 24 && (e.y || 0) < 200) {
+          pr.hitSet.add(e.id);
+          damageEnemy(e, pr.dmg, { dir: pr.dir, knock: 420, launch: true, vy: 520, hs: 120, shake: 14, crit: true, fromP: p, spGain: 8 });
+          FX.burst(pr.x, pr.z, Math.max(60, pr.y), '#ffe27a', 12, { sp: 340, len: 30, life: 0.24 }); FX.star(pr.x, pr.z, Math.max(70, pr.y), '#fff', 120, 0.22);
+          popAdd(e.x, e.z, 190, '무기 강타!', '#ffe27a', 28, { life: 0.9, crit: true });
+          Sound.sfx('hitHeavy'); doHitstop(0.07); doShake(12);
+          pr.pierce -= 1; if (pr.pierce <= 0) break;
+        }
+      }
+      if (pr.pierce <= 0 || pr.t >= pr.life || Math.abs(pr.x - G.camX) > VW * 0.62) { landThrown(pr); G.projs.splice(i, 1); }
+      continue;
+    }
+    pr.x += pr.vx * dt;
     if (pr.from === 'player') {
       for (const e of G.enemies) {
         if (e.remove || e.state === 'dead' || e.state === 'grabbed' || pr.hitSet.has(e.id)) continue;
         if (Math.abs(pr.x - e.x) < 34 && Math.abs(pr.z - e.z) < 22 && (e.y || 0) < 150) {
           pr.hitSet.add(e.id);
-          damageEnemy(e, pr.dmg, { dir: pr.dir, knock: 200, hs: 70, crit: pr.kind === 'bullet' });
+          damageEnemy(e, pr.dmg, { dir: pr.dir, knock: 200, hs: 70, crit: pr.kind === 'bullet', fromP: p, spGain: 4.5 });
           FX.burst(pr.x, pr.z, pr.y, pr.kind === 'bullet' ? '#ffe27a' : '#9ff4ff', 6, { sp: 220, len: 18, life: 0.18 });
           Sound.sfx('hit'); doHitstop(0.03);
           pr.pierce -= 1; if (pr.pierce <= 0) break;
@@ -3095,6 +3253,14 @@ function updateProjs(dt) {
 function drawProjs(ctx) {
   for (const pr of G.projs) {
     const sx = scrX(pr.x, pr.z), sy = groundY(pr.z) - pr.y * scaleAt(pr.z), s = scaleAt(pr.z);
+    if (pr.kind === 'thrown') {
+      const def = WEAPON_DEF[pr.wt];
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(pr.rot);
+      ctx.shadowColor = def.col; ctx.shadowBlur = 14;
+      if (pr.wt === 'gun' || pr.wt === 'bow') drawWeaponShape(ctx, pr.wt, 56 * s, 8 * s, def.col, def.col2);
+      else drawWeaponShape(ctx, pr.wt, 92 * s, 10 * s, def.col, def.col2);
+      ctx.restore(); continue;
+    }
     if (pr.from === 'player') {
       ctx.save(); ctx.translate(sx, sy); ctx.scale(pr.dir, 1); ctx.globalCompositeOperation = 'lighter';
       if (pr.kind === 'bullet') {
@@ -3127,7 +3293,7 @@ function updateItems(dt) {
     if (p && Math.abs(it.x - p.x) < 44 && Math.abs(it.z - p.z) < 13 && p.state !== 'dead') {
       const C = FXCOL[p.hero.id];
       if (it.kind === 'meat') { if (p.hearts < 5) { p.hearts++; G.hearts = p.hearts; p.hp = 100; popAdd(p.x, p.z, 190, '+1 하트 ♥', '#ff9db0', 28); } else { p.hp = 100; popAdd(p.x, p.z, 190, 'HP 회복!', '#9fe6ff', 26); } }
-      else if (it.kind === 'blue') { p.buffs.blue = 10; popAdd(p.x, p.z, 190, '파괴력 1.5배 · 10초!', '#8fd8ff', 26); }
+      else if (it.kind === 'blue') { p.buffs.blue = 10; gainSp(p, 20); popAdd(p.x, p.z, 190, '파괴력 1.5배 · SP +20!', '#8fd8ff', 26); }
       else { p.buffs.red = 5; popAdd(p.x, p.z, 190, '필살기 무제한 · 5초!', '#ff9db0', 26); }
       FX.ring(p.x, p.z, 80, ITEM_INFO[it.kind].c, 16, 120, 0.3, 12); FX.star(p.x, p.z, 90, ITEM_INFO[it.kind].c, 70, 0.18);
       Sound.sfx('pickup'); G.items.splice(i, 1); continue;
@@ -3178,13 +3344,17 @@ function startStage(idx, keepPlayer) {
 function startWave(wi) {
   G.waveIdx = wi; G.waveT = 0; G.spawnQ = []; G.rushQ = []; G.waveTotalKills = 0;
   const tokens = STAGES[G.stageIdx].waves[wi].slice();
+  // v3: 뒤로 갈수록(1막→12막) 웨이브당 등장하는 적 수를 점진적으로 늘려 후반 난전 재미를 끌어올린다
+  const hasChief = tokens.some((t) => t === 'MID' || t === 'BOSS' || t === 'FINAL' || t === 'RUSH');
+  const extraN = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7][G.stageIdx] || 0;
+  if (extraN > 0 && !hasChief) { const pool = tokens.slice(); for (let k = 0; k < extraN; k++) tokens.push(pool[(k + wi) % pool.length]); }
   let isBoss = false;
   tokens.forEach((tok, i) => {
     if (tok === 'BOSS') { G.spawnQ.push({ kind: 'boss', idx: G.stageIdx, delay: 0.9, cutin: true }); isBoss = true; }
     else if (tok === 'FINAL') { G.spawnQ.push({ kind: 'final', delay: 0.9, cutin: true }); isBoss = true; }
     else if (tok === 'RUSH') { isBoss = true; }
     else if (tok === 'MID') G.spawnQ.push({ kind: 'mid', idx: G.stageIdx, delay: 0.6, cutin: true });
-    else G.spawnQ.push({ kind: 'grunt', type: tok, delay: 0.25 + i * 0.28 });
+    else G.spawnQ.push({ kind: 'grunt', type: tok, delay: 0.22 + i * 0.2 });
   });
   G.waveState = 'spawning';
   if (tokens.includes('RUSH')) { G.waveState = 'rush'; G.rushQ = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
@@ -3195,7 +3365,8 @@ function aliveEnemies() { return G.enemies.filter((e) => !e.remove && e.state !=
 
 function updateWave(dt) {
   G.waveT += dt;
-  const maxAlive = 4 + Math.min(2, G.stageIdx >= 6 ? 1 : 0) + (G.stageIdx >= 10 ? 1 : 0);
+  // v3: 스테이지가 뒤로 갈수록 한 화면에 동시에 몰려오는 적이 늘어난다
+  const maxAlive = 4 + Math.floor(G.stageIdx * 0.45) + (G.stageIdx >= 8 ? 1 : 0);
   // 지연 스폰
   for (let i = 0; i < G.spawnQ.length; i++) {
     const s = G.spawnQ[i];
@@ -3221,10 +3392,13 @@ function updateWave(dt) {
     G.waveState = 'cleared'; G.waveT = 0;
     const lastWave = G.waveIdx >= 4;
     if (!lastWave) { UI.announce('WAVE CLEAR!', '다음 무리가 다가옵니다…', 'gold'); }
+    else { UI.announce('BOSS DOWN!', '떨어진 고기·아이템을 챙기십시오!', 'gold'); }
     Sound.sfx('wave');
   }
   if (G.waveState === 'cleared') {
-    if (G.waveT >= 1.5) {
+    // v3: 대장 처치 후 최소 3.4초(≥2.5초) 자유 이동하며 고기/아이템을 줍고 나서 스테이지 클리어
+    const grace = G.waveIdx >= 4 ? 3.4 : 1.5;
+    if (G.waveT >= grace) {
       if (G.waveIdx < 4) startWave(G.waveIdx + 1);
       else stageClear();
     }
@@ -3428,19 +3602,14 @@ const UI = {
       b.ondblclick = () => { this._selHero = i; this.confirmSelect(); };
       wrap.appendChild(b);
     });
-    const h = HEROES[this._selHero]; const mv = MOVES[h.id]; const C = FXCOL[h.id];
-    $('#sel-info').innerHTML = `<h3>${h.name} <small>${h.role} · ${h.rank}</small></h3><p class="quote">${h.quote}</p><p>${h.desc}</p>
+    /* v3: 선택 화면 심플 다이어트 — 이름·포지션 + 한 줄 컨셉 + 능력치 바 + 필살기 2줄만 */
+    const h = HEROES[this._selHero]; const mv = MOVES[h.id]; const sk = SKILL_FAST[h.id];
+    $('#sel-info').innerHTML = `<h3>${h.name} <small>${h.role}</small></h3>
+      <p class="concept">${h.tag}</p>
       <div class="sel-stats">${Object.entries(h.bars).map(([k, v]) => `<span>${k}</span><div class="bar ${k === '파괴력' ? 'gold' : ''}"><i style="width:${v * 10}%"></i></div><b>${v}</b>`).join('')}</div>`;
-    $('#sel-moves').innerHTML = `<h3>${h.name}의 기술 <small>${C.name} 무브셋</small></h3>
-      <div class="moves"><b>주먹 콤보</b> <span>${mv.p.map(m => m.n).join(' → ')}</span></div>
-      <div class="moves"><b>발차기 콤보</b> <span>${mv.k.map(m => m.n).join(' → ')}</span></div>
-      <div class="moves"><b>대시 어택</b> <span>${mv.dashAtk.n}</span></div>
-      <div class="moves"><b>공중 콤보</b> <span>${mv.air.p.n} → ${mv.air.k.n}</span></div>
-      <div class="moves"><b>차지 기술 1 (주먹 3초)</b> <span>${SKILL_FAST[h.id].c1.name}</span></div>
-      <div class="moves"><b>차지 기술 2 (발차기 3초)</b> <span>${SKILL_FAST[h.id].c2.name}</span></div>
-      <div class="moves"><b>필살기 (SP 60)</b> <span>${SKILL_FAST[h.id].sp.name}</span></div>
-      <div class="moves"><b>진초필살기 (주먹+발차기, 하트 1 소모)</b> <span>${mv.sup.n}</span></div>
-      <div class="moves"><b>잡기</b> <span>주먹: ${mv.grabP.n} / 발차기: ${mv.grabK.n}</span></div>`;
+    $('#sel-moves').innerHTML = `<h3>${h.name}의 대표기</h3>
+      <div class="moves"><b>필살기</b> <span>${h.special.icon || ''} ${sk.sp.name}</span></div>
+      <div class="moves"><b>진초필살기</b> <span>${mv.sup.n} <small>하트 1 소모 · 주먹+발 동시</small></span></div>`;
   },
   confirmSelect() {
     const h = HEROES[this._selHero]; G.hero = h; G.hearts = 3; G.lives = 3; G.sp = 0; G.score = 0; G.continues = 3;
@@ -3649,17 +3818,37 @@ const UI = {
   /* ── 엔딩 ── */
   showEnding() {
     G.scene = 'ending'; this.showOnly('scr-ending'); $('#hud').classList.add('hidden'); $('#touch').classList.remove('on');
-    Sound.stopBgm(); if (G.soundOn) Sound.playBgm('rune-goodbye');
+    Sound.stopBgm();
     try { $('#end-name').value = localStorage.getItem(NAME_KEY) || '밴드 룬'; } catch (e) {}
     $('#end-score').textContent = `FINAL SCORE ${G.score.toLocaleString()}`;
-    const caps = $('#end-caps'); caps.innerHTML = ENDING_CAPS.map((c) => `<p class="end-cap" data-t0="${c.t0}" data-t1="${c.t1}">${c.text}</p>`).join('');
-    const start = performance.now(); clearInterval(this._endT);
+    this.playEndingVideo();
+    $('#scr-ending').classList.remove('hidden');
+  },
+  /* v3: 엔딩 애니메이션 동영상(ending_v2.mp4, 30초) + 읽기 편한 속도의 자막 → 끝나면 결과 패널 */
+  playEndingVideo() {
+    clearInterval(this._endT); clearTimeout(this._endT2);
+    $('#end-panel').classList.add('hidden');
+    const v = $('#end-video'), cap = $('#end-cap'); if (cap) { cap.classList.remove('on'); cap.textContent = ''; }
+    if (v) {
+      v.muted = !G.soundOn; try { v.currentTime = 0; } catch (e) {}
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+    }
+    const start = performance.now();
     this._endT = setInterval(() => {
       if (G.scene !== 'ending') { clearInterval(this._endT); return; }
-      const t = (performance.now() - start) / 1000;
-      $$('#end-caps .end-cap').forEach((p) => { const a = +p.dataset.t0, b = +p.dataset.t1 + 3; p.classList.toggle('on', t >= a && t <= b); });
-    }, 200);
-    $('#scr-ending').classList.remove('hidden');
+      let t = (performance.now() - start) / 1000;
+      if (v && !isNaN(v.currentTime) && (!v.paused || v.currentTime > 0)) t = v.currentTime;
+      let cur = null; for (const c of ENDING_CAPS) if (t >= c.t0 && t < c.t1) cur = c;
+      if (cur) { if (cap.textContent !== cur.text) cap.textContent = cur.text; cap.classList.toggle('gold', !!cur.gold); cap.classList.add('on'); } else cap.classList.remove('on');
+      if (t >= ENDING_DUR + 0.2) UI.finishEnding();
+    }, 120);
+    this._endT2 = setTimeout(() => { if (G.scene === 'ending') UI.finishEnding(); }, (ENDING_DUR + 0.45) * 1000);
+  },
+  finishEnding() {
+    clearInterval(this._endT); clearTimeout(this._endT2);
+    const v = $('#end-video'); if (v) { try { v.pause(); } catch (e) {} }
+    const cap = $('#end-cap'); if (cap) cap.classList.remove('on');
+    const p = $('#end-panel'); if (p) p.classList.remove('hidden');
   },
   endingSave() {
     const name = ($('#end-name').value || '').trim() || '밴드 룬';
@@ -3751,29 +3940,42 @@ const UI = {
     G.paused2 = !G.paused2; $('#scr-pause').classList.toggle('hidden', !G.paused2);
     if (G.paused2) { Sound.pauseBgm(); Sound.sfx('ui'); } else Sound.resumeBgm();
   },
-  syncSoundLabels() { const on = G.soundOn; $$('.sound-label').forEach((el) => { el.textContent = on ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'; }); },
+  syncSoundLabels() { const on = G.soundOn; $$('.sound-label').forEach((el) => { el.textContent = on ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'; }); ['#open-video', '#end-video'].forEach((s) => { const v = $(s); if (v) v.muted = !on; }); },
 
-  /* ── 오프닝 컷신 (캔버스 애니메이션) ── */
+  /* ── 오프닝 컷신 (v3: opening_v2.mp4 애니메이션 동영상 + 읽기 편한 자막) ── */
   startOpening() {
     G.scene = 'opening'; this.showOnly('scr-opening'); $('#hud').classList.add('hidden'); $('#touch').classList.remove('on');
-    if (G.soundOn) Sound.playBgm(STAGES[0].bgm);
-    G.opening = { t: 0, dur: 39.0, wipe: 0, lines: [
-      { t0: 0.4, t1: 4.4, text: '새벽 세 시. 달빛이 가장 짙어지는 시간… — 룬의 가방 속 하트 크리스탈 문 수정을 노리는 그림자가 다가옵니다.' },
-      { t0: 4.4, t1: 8.8, text: '마피아 흑월회가 수정을 빼앗아 도주 차량에 올라탄 채 달아났습니다!' },
-      { t0: 8.8, t1: 13.0, text: '수정이 없으면 달의 힘을 받지 못해 곡을 쓸 수가 없습니다 — 룬의 다섯 멤버가 뒤쫓기 시작합니다!' },
-      { t0: 32.8, t1: 37.2, text: '수정을 되찾아라 — 《밴드 룬: 돌아온 파이널 파이트》', gold: true } ] };
-    $('#open-cap').classList.remove('on');
+    Sound.pauseBgm();
+    const v = $('#open-video');
+    if (v) {
+      v.muted = !G.soundOn; try { v.currentTime = 0; } catch (e) {}
+      const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+    }
+    G.opening = { t: 0, dur: OPENING_DUR, lines: OPENING_CAPS };
+    const cap = $('#open-cap'); cap.classList.remove('on'); cap.textContent = '';
     $('#scr-opening').classList.remove('hidden');
   },
-  skipOpening() { if (G.scene === 'opening') { G.opening = null; this.showSelect(); } },
+  skipOpening() { if (G.scene === 'opening') this.finishOpening(); },
+  finishOpening() {
+    if (G.scene !== 'opening') return;
+    G.opening = null;
+    const v = $('#open-video'); if (v) { try { v.pause(); v.currentTime = 0; } catch (e) {} }
+    const cap = $('#open-cap'); if (cap) cap.classList.remove('on');
+    if (G.soundOn) Sound.resumeBgm();
+    this.showSelect();
+  },
   updateOpening(dt) {
     const o = G.opening; if (!o) return; o.t += dt;
-    const t = o.t; let cur = null; for (const l of o.lines) if (t >= l.t0 && t < l.t1) cur = l;
-    const cap = $('#open-cap'); if (cur) { if (cap.textContent !== cur.text) { cap.textContent = cur.text; } cap.classList.toggle('gold', !!cur.gold); cap.classList.add('on'); } else cap.classList.remove('on');
-    if (t >= o.dur) { G.opening = null; this.showSelect(); }
+    const v = $('#open-video');
+    let t = o.t; if (v && !isNaN(v.currentTime) && (!v.paused || v.currentTime > 0)) t = v.currentTime;
+    let cur = null; for (const l of o.lines) if (t >= l.t0 && t < l.t1) cur = l;
+    const cap = $('#open-cap'); if (cur) { if (cap.textContent !== cur.text) cap.textContent = cur.text; cap.classList.toggle('gold', !!cur.gold); cap.classList.add('on'); } else cap.classList.remove('on');
+    if (t >= o.dur + 0.15) this.finishOpening();
   },
   renderOpening(ctx) {
     const o = G.opening; if (!o) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, VW, VH); return; }
+    // v3: 오프닝은 opening_v2.mp4 동영상이 화면을 가득 채우므로 캔버스는 검게만 비운다
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, VW, VH); return;
     const t = o.t;
     const W = VW, H = VH;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -4030,6 +4232,10 @@ function bindUI() {
   $$('.sound-label').forEach((el) => { el.addEventListener('click', () => { Sound.init(); Sound.toggle(); UI.syncSoundLabels(); }); });
   $('#open-skip').onclick = () => { Sound.sfx('ui'); UI.skipOpening(); };
   $('#open-tap').onclick = () => { UI.skipOpening(); };
+  const ovid = $('#open-video'); if (ovid) ovid.addEventListener('ended', () => UI.finishOpening());
+  const evid = $('#end-video'); if (evid) evid.addEventListener('ended', () => { if (G.scene === 'ending') UI.finishEnding(); });
+  $('#end-skip').onclick = () => { Sound.sfx('ui'); UI.finishEnding(); };
+  $('#end-video-replay').onclick = () => { Sound.sfx('ui'); UI.playEndingVideo(); };
   $('#sel-back').onclick = () => { Sound.sfx('ui'); UI.showTitle(); };
   $('#sel-go').onclick = () => { Sound.sfx('select'); UI.confirmSelect(); };
   $('#story-next').onclick = () => { Sound.sfx('ui'); UI.storyNext(); };
