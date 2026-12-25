@@ -2836,6 +2836,7 @@ function startSuper(p) {
   p.invuln = def.dur + 1.4; p.hurtAir = false;
   p.hearts -= 1; G.hearts = p.hearts; p.hp = 100;
   doFlash('#ffffff', 0.85, 0.35); doHitstop(0.16); G.slowmo = 0.35; doShake(22);
+  if (p.grabE) releaseGrab(p, 'super');   // v9: 진초필 발동 시 잡기 링크가 남아 있으면 정리
   Sound.sfx('super'); UI.showSuperCutin(hero, def); UI.setGrab(false);
   FX.ring(p.x, p.z, 0, C.a, 30, 420, 0.6, 22, true); FX.ring(p.x, p.z, 90, C.c, 30, 300, 0.5, 16); FX.star(p.x, p.z, 110, C.c, 260, 0.3);
   popAdd(p.x, p.z, 220, '진 · 초필살기!!', C.c, 40, { life: 1.1, vy: 40, crit: true });
@@ -3047,7 +3048,8 @@ function killEnemy(e, o) {
   else if (e.kind === 'mid') { dropItem(e.x, e.z, r < 0.6 ? 'meat' : r < 0.85 ? 'blue' : 'red'); }
   else if (r < 0.10) dropItem(e.x, e.z, 'meat'); else if (r < 0.15) dropItem(e.x, e.z, 'blue'); else if (r < 0.19) dropItem(e.x, e.z, 'red');
   if (e.thrown) { /* 이미 던져진 적 */ }
-  if (G.player && G.player.grabE === e) { G.player.grabE = null; G.player.state = 'idle'; G.player.grabCd = 0.6; }
+  // v9: 잡고 있던 적이 죽으면 잡기를 정식 해제(GRAB! 배지·상태 정리)
+  if (G.player && G.player.grabE === e) { releaseGrab(G.player, 'kill'); G.player.state = 'idle'; G.player.grabCd = 0.6; }
 }
 
 function damagePlayer(amount, dir, opts) {
@@ -3063,6 +3065,8 @@ function damagePlayer(amount, dir, opts) {
   doShake(8); doHitstop(0.05); Sound.sfx('hurt');
   if (p.weapon && !charging) dropPlayerWeapon(p, dir);
   if (p.hp <= 0) { p.hp = 0; loseHeart(p); return; }
+  // v9: 피격으로 잡기가 끊길 때는 잡은 적도 반드시 풀어 준다 (안 풀면 적이 'grabbed'로 영원히 남아 웨이브 soft-lock · GRAB! 배지 고착)
+  if (!charging && (p.state === 'grabbing' || p.grabE)) releaseGrab(p, 'hit', dir);
   if (charging) {
     // v8: 버튼을 떼면 차지 스킬이 그대로 정상 발동하도록 상태 유지(chargeKind·chargeT 보존)
     const C = FXCOL[p.hero.id];
@@ -3075,12 +3079,13 @@ function damagePlayer(amount, dir, opts) {
     G.juggleP = { t: 0.24, hits: 0 }; doShake(10); popAdd(p.x, p.z, 210, '공중 콤보 위험!', '#ffb3c4', 24, { life: 1.0 });
   } else if (opts && opts.launch) { p.vy = Math.max(p.vy, 420); }
   else if (!armored) {
-    p.state = 'hurt'; p.t = 0; p.hurtT = 0.30; p.atk = null; p.skill = null; p.holdKind = null; p.chargeKind = null; p.grabE = null;
+    p.state = 'hurt'; p.t = 0; p.hurtT = 0.30; p.atk = null; p.skill = null; p.holdKind = null; p.chargeKind = null;
     p.vxKnock = dir * 210;
   }
   p.invuln = Math.max(p.invuln, 0.8);
 }
 function loseHeart(p) {
+  if (p.state === 'grabbing' || p.grabE) releaseGrab(p, 'down', p.facing);   // v9: 하트를 잃을 때도 잡은 적을 풀어 준다
   p.hearts -= 1; G.hearts = Math.max(0, p.hearts); UI.flashHearts();
   if (p.hearts > 0) {
     p.hp = 100; p.invuln = 1.9; p.state = 'idle'; p.atk = null; p.skill = null; p.holdKind = null; p.chargeKind = null;
@@ -3088,7 +3093,7 @@ function loseHeart(p) {
   } else {
     p.lives -= 1; G.lives = Math.max(0, p.lives);
     if (p.lives > 0) {
-      p.hearts = 3; G.hearts = 3; p.hp = 100; p.invuln = 2.4; p.state = 'idle'; p.atk = null; p.skill = null; p.holdKind = null; p.chargeKind = null; p.grabE = null;
+      p.hearts = 3; G.hearts = 3; p.hp = 100; p.invuln = 2.4; p.state = 'idle'; p.atk = null; p.skill = null; p.holdKind = null; p.chargeKind = null;
       popAdd(p.x, p.z, 210, '목숨 -1', '#ffd36e', 30, { life: 1.2 }); doFlash('#ffffff', 0.4, 0.3); Sound.sfx('launch');
     } else {
       p.state = 'dead'; p.hp = 0;
@@ -3102,7 +3107,7 @@ function loseHeart(p) {
 function findGrabTarget(p) {
   let best = null, bd = 999;
   for (const e of G.enemies) {
-    if (e.state === 'dead' || e.remove) continue;
+    if (e.state === 'dead' || e.remove || e.hp <= 0) continue;
     if (e.kind === 'boss' || e.kind === 'final') continue;           // 대장·최종보스는 못 잡음
     if (!(e.state === 'idle' || e.state === 'chase' || e.state === 'run' || e.state === 'rec')) continue;
     if (e.y > 1) continue;
@@ -3112,9 +3117,10 @@ function findGrabTarget(p) {
   return best;
 }
 function startGrab(p, e) {
+  if (!e || e.remove || e.state === 'dead' || e.hp <= 0) return;   // v9: 죽었거나 사라진 적은 잡지 않는다
   p.state = 'grabbing'; p.t = 0; p.grabE = e; p.grabT = 0; p.grabStep = 0; p.pose = 'grab';
   p.facing = sign(e.x - p.x) || p.facing; p.atk = null; p.holdKind = null; p.chargeKind = null; p.buf = null;
-  e.state = 'grabbed'; e.grabbedBy = p; e.y = 0; e.vy = 0; e.vx = 0; e.armor = false; e.hitFlash = 0.8; e.airLaunched = false;
+  e.state = 'grabbed'; e.grabbedBy = p; e.grabOrphanT = 0; e.y = 0; e.vy = 0; e.vx = 0; e.armor = false; e.hitFlash = 0.8; e.airLaunched = false;
   Sound.sfx('grab'); doHitstop(0.04);
   const C = FXCOL[p.hero.id];
   FX.ring(p.x + p.facing * 40, p.z, 80, C.a, 16, 100, 0.24, 10);
@@ -3123,12 +3129,52 @@ function startGrab(p, e) {
 function releaseGrab(p, mode, dir) {
   const e = p.grabE; p.grabE = null; if (p.state === 'grabbing') { p.state = 'idle'; p.pose = 'idle'; } p.grabCd = 0.95; p.grabT = 0;
   UI.setGrab(false);
-  if (e && e.state === 'grabbed') {
+  if (e && e.state === 'grabbed' && e.grabbedBy === p) {
     e.state = 'hurt'; e.hitstun = 0.3; e.t = 0; e.vx = (dir || p.facing) * 140;
   }
+  if (e) { e.grabbedBy = null; e.grabOrphanT = 0; }
+}
+/* v9: 잡기 무결성 검사(매 프레임) — GRAB! 배지 고착·잡힌 적 영구 정지(웨이브 soft-lock)를 원천 차단
+   · grabbing인데 잡은 적이 없거나 죽었/사라졌으면 즉시 해제
+   · grabbing이 아닌데 grabE가 남아 있으면 정리
+   · 주인을 잃은 채 'grabbed'로 남은 고아 적은 0.15초 뒤 자동으로 풀어 준다 */
+function validateGrab(p, dt) {
+  const e = p.grabE;
+  if (p.state === 'grabbing') {
+    const bad = !e || e.remove || e.state !== 'grabbed' || e.hp <= 0 || Math.abs(e.x - p.x) > 200 || Math.abs(e.z - p.z) > 40;
+    if (bad) releaseGrab(p, 'auto');
+    else if (p.grabT > GRAB_HOLD + 1.3) releaseGrab(p, 'timeout');   // ≈3초 백스톱(정상 타임아웃 1.7초가 어떤 이유로든 안 걸렸을 때)
+  } else if (e) {
+    releaseGrab(p, 'auto');
+  }
+  for (const o of G.enemies) {
+    if (o.state !== 'grabbed') { o.grabOrphanT = 0; continue; }
+    const owned = (o.grabbedBy === p && p.state === 'grabbing' && p.grabE === o && o.hp > 0 && !o.remove);
+    if (owned) { o.grabOrphanT = 0; continue; }
+    o.grabOrphanT = (o.grabOrphanT || 0) + dt;
+    if (o.grabOrphanT >= 0.15) {
+      o.grabOrphanT = 0; o.grabbedBy = null;
+      if (o.hp <= 0 || o.remove) { if (!o.remove) killEnemy(o, { dir: p.facing }); }
+      else { o.state = 'chase'; o.t = 0; o.atkCd = Math.max(o.atkCd || 0, rnd(0.4, 0.9)); o.vx = 0; o.hitstun = 0; o.y = 0; o.vy = 0; }
+    }
+  }
+}
+/* v9: 프레임 예외 복구 — 예외로 남은 잘못된 참조를 정리해 루프가 계속 진행되게 한다 */
+function recoverFrameError() {
+  const p = G.player; if (!p) return;
+  if (!isFinite(p.x)) p.x = G.camX; if (!isFinite(p.z)) p.z = 62;
+  if (p.state === 'grabbing' && (!p.grabE || p.grabE.state !== 'grabbed' || p.grabE.remove || p.grabE.hp <= 0)) { p.state = 'idle'; p.grabE = null; p.pose = 'idle'; p.grabT = 0; }
+  if (p.state !== 'grabbing' && p.grabE) { const g = p.grabE; p.grabE = null; p.grabT = 0; if (g.state === 'grabbed') { g.state = 'chase'; g.grabbedBy = null; } }
+  for (const e of G.enemies) {
+    if (!isFinite(e.x)) e.x = G.camX; if (!isFinite(e.z)) e.z = 62; if (!isFinite(e.y)) { e.y = 0; e.vy = 0; }
+    if (e.state === 'grabbed' && (e.grabbedBy !== p || p.state !== 'grabbing' || p.grabE !== e)) { e.state = 'chase'; e.grabbedBy = null; e.t = 0; }
+  }
+  const on = !!(p.state === 'grabbing' && p.grabE && p.grabE.state === 'grabbed');
+  if (UI && UI.setGrab) UI.setGrab(on);
+  G.hitstop = 0;
 }
 function grabAction(p, kind) {
-  const e = p.grabE; if (!e || e.state !== 'grabbed') { releaseGrab(p); return; }
+  const e = p.grabE; if (!e || e.state !== 'grabbed' || e.hp <= 0 || e.remove) { releaseGrab(p); return; }
   const mv = MOVES[p.hero.id]; const C = FXCOL[p.hero.id]; const dir = p.facing; const pw = playerPower(p);
   if (kind === 'p') {
     const seq = mv.grabP; const step = Math.min(p.grabStep, seq.hits.length - 1); const h = seq.hits[step];
@@ -3201,6 +3247,7 @@ function updatePlayer(p, dt) {
   p.airChainT = Math.max(0, p.airChainT - dt); p.afterT -= dt; p.chainT = Math.max(0, (p.chainT || 0) - dt); p.shootCd = Math.max(0, p.shootCd - dt); p.landT = Math.max(0, p.landT - dt); p.poseT = (p.poseT || 0) + dt; p.jumpBuf = Math.max(0, (p.jumpBuf || 0) - dt); p.dashBufT = Math.max(0, (p.dashBufT || 0) - dt);
   if (p.buffs.blue > 0) p.buffs.blue = Math.max(0, p.buffs.blue - dt);
   if (p.buffs.red > 0) p.buffs.red = Math.max(0, p.buffs.red - dt);
+  validateGrab(p, dt);   // v9: 잡기 상태 무결성 검사(고아 'grabbed' 적 자동 복귀 포함)
   const { ix, iz } = inputAxis();
   const pressed = G.pressed, released = G.released;
 
@@ -3738,7 +3785,7 @@ function updateEnemy(e, dt) {
       }
       break;
     }
-    case 'grabbed': { e.t += dt; e.airLaunched = false; break; }
+    case 'grabbed': { e.t += dt; e.airLaunched = false; if (e.hp <= 0 && !e.remove) killEnemy(e, { dir: e.facing || -1 }); break; }
     case 'thrown': {
       const th = e.thrown; if (!th) { e.state = 'down'; e.t = 0; break; }
       th.t += dt; e.t += dt;
@@ -3799,8 +3846,28 @@ function updateEnemy(e, dt) {
   } else if (!attackPose) { e.walkT = 0; }
   if (ppose !== e.pose) { e.prevPose = e.pose; e.poseT = 0; e.pose = ppose; } else e.poseT = (e.poseT || 0) + dt;
   e.landT = Math.max(0, (e.landT || 0) - dt);
-  // 화면 밖으로 너무 멀리 못 가게
-  if (e.state !== 'dead' && e.state !== 'grabbed' && e.state !== 'thrown') e.x = clamp(e.x, G.camX - VW * 0.62, G.camX + VW * 0.62);
+  // v9: 화면 밖 이탈 방지 — 모든 적의 x·z를 현재 락 존(카메라 가시 범위, z 원근 배율 반영) 안으로 클램프
+  //     던져진 적만 잠깐 화면 밖으로 나갈 수 있고, 5초 이상 화면 밖에 머문 적은 자동 복귀시킨다.
+  if (e.state !== 'dead') {
+    if (!isFinite(e.x)) e.x = G.camX;
+    if (!isFinite(e.z)) e.z = Z_PLAY_MIN;
+    if (!isFinite(e.y) || e.y > 900) { e.y = 0; e.vy = 0; }
+    e.z = clamp(e.z, Z_PLAY_MIN, Z_PLAY_MAX);
+    const hwE = viewHalfWorld(e.z);
+    const pad = e.state === 'thrown' ? 160 : e.state === 'grabbed' ? 60 : -26;
+    e.x = clamp(e.x, G.camX - (hwE + pad), G.camX + (hwE + pad));
+    const offScreen = e.state !== 'grabbed' && (Math.abs(e.x - G.camX) > hwE - 2 || e.y > 700);
+    if (offScreen) {
+      e.offT = (e.offT || 0) + dt;
+      if (e.offT >= 5) {   // 5초 이상 화면 밖 → 락 존 안으로 강제 복귀
+        e.offT = 0; e.x = clamp(e.x, G.camX - hwE + 70, G.camX + hwE - 70); e.z = clamp(e.z, Z_PLAY_MIN, Z_PLAY_MAX);
+        if (e.y > 300) { e.y = 0; e.vy = 0; }
+        if (e.state === 'thrown') { e.state = 'down'; e.t = 0; e.thrown = null; e.vx = 0; e.y = 0; e.vy = 0; e.invulnT = Math.max(e.invulnT || 0, 1.2); e.invulnMax = e.invulnT; }
+        else if (e.state === 'grabbed') { e.state = 'chase'; e.grabbedBy = null; }
+        FX.ring(e.x, e.z, 60, '#9fe6ff', 16, 120, 0.3, 10); popAdd(e.x, e.z, 210, '적 복귀!', '#9fe6ff', 20, { life: 0.7 });
+      }
+    } else e.offT = 0;
+  }
 }
 
 /* 플레이어가 공중에 떴을 때 적들의 공중 추격 */
@@ -3967,7 +4034,7 @@ function startStage(idx, keepPlayer) {
   G.waveTriggers = buildWaveTriggers();
   const p = G.player;
   if (!keepPlayer || !p) G.player = makePlayer(G.hero, 640, 62);
-  else { p.weapon = null; p.x = 640; p.z = 62; p.y = 0; p.vy = 0; p.facing = 1; p.state = 'idle'; p.atk = null; p.skill = null; p.sup = null; p.holdKind = null; p.chargeKind = null; p.buf = null; p.y = 0; p.grabE = null; p.invuln = 1.2; }
+  else { if (p.grabE) releaseGrab(p, 'stage'); p.weapon = null; p.x = 640; p.z = 62; p.y = 0; p.vy = 0; p.facing = 1; p.state = 'idle'; p.atk = null; p.skill = null; p.sup = null; p.holdKind = null; p.chargeKind = null; p.buf = null; p.y = 0; p.grabE = null; p.invuln = 1.2; }
   G.sp = G.player.sp; G.hearts = G.player.hearts; G.lives = G.player.lives;
   G.bgmName = ''; Sound.playBgm(STAGES[idx].bgm);
   G.scene = 'play';
@@ -4081,6 +4148,7 @@ function spawnWaveEnemy(s) {
   return e;
 }
 function stageClear() {
+  if (G.player && (G.player.state === 'grabbing' || G.player.grabE)) releaseGrab(G.player, 'clear');   // v9: 잡기 링크 정리
   G.scene = 'clear'; G.player.state = 'idle'; G.player.atk = null;
   Sound.pauseBgm();
   Sound.sfx('clear');
@@ -4104,6 +4172,8 @@ function updatePlay(dt) {
   if (G.combo > 0) { G.comboT -= dt; if (G.comboT <= 0) { G.combo = 0; G.comboDmg = 0; G.rankPts = 0; G.rank = 'D'; } }
 
   updatePlayer(p, dt);
+  // v9: GRAB! 배지는 실제 잡기 상태에서만 표시 — 상태가 어긋나도 배지가 영구 고착되지 않는다
+  { const gOn = !!(p.state === 'grabbing' && p.grabE && !p.grabE.remove && p.grabE.state === 'grabbed' && p.grabE.hp > 0); if (UI._grab !== gOn) UI.setGrab(gOn); }
 
   // 카메라 추종 — v7: 웨이브 진행 중에는 트리거 지점에 카메라 고정(아레나), 걷기 단계에서만 플레이어를 따라간다
   if (G.camLock != null) {
@@ -4411,7 +4481,7 @@ const UI = {
   },
   flashHearts() { const h = $('#hp-hearts'); h.classList.remove('shake'); void h.offsetWidth; h.classList.add('shake'); },
   flashSlot(k) { const sl = document.querySelector(`#hud-slots .slot[data-k="${k}"]`); if (!sl) return; sl.classList.remove('deny'); void sl.offsetWidth; sl.classList.add('deny'); },
-  setGrab(on) { this._grab = on; $('#grab-flag').classList.toggle('hidden', !on); },
+  setGrab(on) { this._grab = !!on; const el = $('#grab-flag'); if (el) el.classList.toggle('hidden', !on); },
 
   /* ── 알림/커트인/배너 ── */
   announce(big, sub, cls) {
@@ -4987,28 +5057,36 @@ let _last = 0;
 function frame(ts) {
   requestAnimationFrame(frame);
   if (!_last) _last = ts; let dt = Math.min(0.05, (ts - _last) / 1000); _last = ts;
-  updateRotateBanner();
-  G.t += dt;
-  // 페이드/쉐이크 타이머
-  if (G.shakeT > 0) G.shakeT = Math.max(0, G.shakeT - dt);
-  if (G.flash > 0) { G.flashT = Math.max(0, G.flashT - dt); if (G.flashT <= 0) G.flash = 0; }
+  try {
+    updateRotateBanner();
+    G.t += dt;
+    // 페이드/쉐이크 타이머
+    if (G.shakeT > 0) G.shakeT = Math.max(0, G.shakeT - dt);
+    if (G.flash > 0) { G.flashT = Math.max(0, G.flashT - dt); if (G.flashT <= 0) G.flash = 0; }
 
-  if (G.scene === 'play') {
-    if (!G.paused2) {
-      let sdt = dt;
-      if (G.hitstop > 0) { G.hitstop = Math.max(0, G.hitstop - dt); sdt = dt * 0.08; }
-      if (G.slowmo > 0) { G.slowmo -= dt; sdt *= 0.55; }
-      updatePlay(sdt);
+    if (G.scene === 'play') {
+      if (!G.paused2) {
+        let sdt = dt;
+        if (G.hitstop > 0) { G.hitstop = Math.max(0, G.hitstop - dt); sdt = dt * 0.08; }
+        if (G.slowmo > 0) { G.slowmo -= dt; sdt *= 0.55; }
+        updatePlay(sdt);
+      }
+      renderPlay();
+    } else if (G.scene === 'opening') {
+      UI.updateOpening(dt); UI.renderOpening(G.ctx);
+    } else if (G.scene === 'title' || G.scene === 'select' || G.scene === 'story' || G.scene === 'clear' || G.scene === 'continue' || G.scene === 'gameover' || G.scene === 'ending' || G.scene === 'hof') {
+      // 배경: 타이틀/선택 등에서도 캔버스를 정적으로 비워 둠
+      const ctx = G.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, VW, VH);
     }
-    renderPlay();
-  } else if (G.scene === 'opening') {
-    UI.updateOpening(dt); UI.renderOpening(G.ctx);
-  } else if (G.scene === 'title' || G.scene === 'select' || G.scene === 'story' || G.scene === 'clear' || G.scene === 'continue' || G.scene === 'gameover' || G.scene === 'ending' || G.scene === 'hof') {
-    // 배경: 타이틀/선택 등에서도 캔버스를 정적으로 비워 둠
-    const ctx = G.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, VW, VH);
+    // 엣지 플래그 소비
+    G.pressed = {}; G.released = {};
+  } catch (err) {
+    /* v9: 프레임 예외 안전장치 — 예기치 않은 null 참조 등으로 루프·진행이 멈추지 않도록 기록 후 최소 복구 */
+    G.lastError = String((err && err.stack) || err); G.errorCount = (G.errorCount || 0) + 1;
+    if (G.errorCount <= 3) console.error('frame error', err);
+    try { if (typeof recoverFrameError === 'function') recoverFrameError(); } catch (e2) {}
+    G.pressed = {}; G.released = {};
   }
-  // 엣지 플래그 소비
-  G.pressed = {}; G.released = {};
 }
 
 /* ── 부트 ── */
