@@ -400,12 +400,12 @@ body.touch-device .hud-slots .slot{width:clamp(40px,7.0dvh,62px);}
 #scr-ending .end-credit{margin-top:1.2vmin; font-size:clamp(9px,1.6dvh,13px); color:#9aa6cc; line-height:1.6;}
 #scr-ending .end-score{margin:.6vmin 0; font-size:clamp(13px,2.5dvh,22px); color:#ffd36e; font-weight:900;}
 
-/* rotate overlay */
-#rotate-overlay{position:absolute; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(2,3,10,.94); text-align:center; padding:8vw;}
-#rotate-overlay .rot-ico{font-size:min(18vw,90px); animation:rotWig 1.6s ease-in-out infinite;}
-@keyframes rotWig{0%,100%{transform:rotate(0)} 50%{transform:rotate(-90deg)}}
-#rotate-overlay .rot-t{font-size:clamp(20px,5.4vw,40px); font-weight:900; letter-spacing:.02em; color:#ffe9a8;}
-#rotate-overlay .rot-s{font-size:clamp(11px,2.8vw,16px); color:#9fb4e8;}
+/* v8: 세로 화면 안내 배너 — 전체 암막 제거, 작고 반투명한 띠 (터치로 닫기 · 화면 조작 방해 없음) */
+#rotate-banner{position:absolute; left:50%; top:84px; transform:translateX(-50%); z-index:55; display:flex; align-items:center; gap:6px; max-width:calc(100vw - 12px); padding:5px 6px 5px 11px; border-radius:999px; background:rgba(6,10,26,.66); border:1px solid rgba(160,200,255,.42); color:#ffe9a8; font-weight:800; font-size:clamp(10.5px,2.9vw,14px); line-height:1.2; letter-spacing:.01em; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.4); pointer-events:auto; cursor:pointer; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); text-shadow:0 1px 2px #000;}
+#rotate-banner.hidden{display:none;}
+#rotate-banner .rb-ico{font-size:1.05em; flex:none;}
+#rotate-banner .rb-t{overflow:hidden; text-overflow:ellipsis;}
+#rotate-banner button{flex:none; width:22px; height:22px; padding:0; border-radius:50%; border:1px solid rgba(160,200,255,.45); background:rgba(24,32,64,.85); color:#dfe8ff; font-size:10px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer;}
 
 /* ───── 터치 컨트롤 (가로 전체화면 아케이드 패드 · 손그림 배치) ─────
    윗줄: [빈칸] [필살기] [대쉬]
@@ -710,6 +710,28 @@ body.touch-device .hud-slots{display:none !important;}
 .adv-hint span{font-size:clamp(9px,1.7dvh,13px); font-weight:800; color:#fff3d0; letter-spacing:.02em;}
 @keyframes advPulse{from{opacity:.55; transform:translateX(0);} to{opacity:1; transform:translateX(8px);}}
 
+/* ══ v8: 세로 화면 — 암막 없이 정상 노출·조작(16:9 필드를 화면 안에 정상 비율로 배치, HUD·터치 겹침 방지) ══ */
+body.portrait #game{ inset:auto 0 auto 0; top:40%; width:100vw; height:auto; aspect-ratio:16 / 9; }
+body.portrait .hud-face{ width:40px; height:40px; }
+body.portrait .hud-bars{ min-width:108px; }
+body.portrait .hud-name{ font-size:11px; gap:4px; }
+body.portrait .hud-name small{ font-size:9px; }
+body.portrait .hp-bar{ height:12px; }
+body.portrait .hp-hearts{ height:17px; }
+body.portrait .hud-lives{ font-size:11px; }
+body.portrait .sp-label{ font-size:8px; }
+body.portrait .hud-stage{ font-size:11px; }
+body.portrait .hud-stage small{ font-size:7.5px; letter-spacing:.06em; }
+body.portrait .hud-tr{ max-width:50%; gap:1px; }
+body.portrait .stage-progress i{ width:12px; height:5px; }
+body.portrait #hud-rank{ font-size:24px; }
+body.portrait .hud-score{ font-size:12px; }
+body.portrait .hud-sys{ top:15%; }
+body.portrait .hud-combo{ top:53%; }
+body.portrait .adv-hint{ top:42%; }
+body.portrait{ --btn: clamp(46px, 7.2dvh, 62px); --btn-sm: calc(var(--btn) * .9); }
+body.portrait .joy-zone{ width:max(104px, calc(var(--btn) * 2.1)); height:max(104px, calc(var(--btn) * 2.1)); }
+
 </style>
 </head>
 <body>
@@ -756,19 +778,17 @@ body.touch-device .hud-slots{display:none !important;}
       <div class="adv-hint hidden" id="adv-hint"><b>▶ 진행</b><span>오른쪽으로 걸어가십시오</span></div>
       <div class="hud-slots" id="hud-slots"></div>
       <div class="grab-flag hidden" id="grab-flag"><b>GRAB!</b><span>주먹: 잡기 타격 · 발차기: 던지기</span></div>
-      <div class="hud-hint" id="hud-hint">이동 WASD/방향키 · 주먹 J · 발차기 K · 점프 Space · 대시 Shift · 필살기 L · 주먹+발차기 동시=진초필살기(하트1) · 1.5초 누르면 차지 기술 · 밀착하면 자동 잡기!</div>
+      <div class="hud-hint" id="hud-hint">이동 WASD/방향키 · 주먹 J · 발차기 K · 점프 Space · 대시 Shift · 필살기 L · 주먹+발차기 동시=진초필살기(하트1) · 0.8초 누르면 차지 기술(맞아도 안 풀림!) · 밀착하면 자동 잡기!</div>
     </div>
 
     <div id="announce"></div>
     <div id="cutin" class="hidden"></div>
     <div id="super-cutin" class="hidden"></div>
 
-    <!-- rotate overlay -->
-    <div id="rotate-overlay" class="hidden">
-      <div class="rot-ico">📱↻</div>
-      <div class="rot-t">가로로 돌려 주세요!</div>
-      <div class="rot-s">이 게임은 16:9 가로 전체화면에 최적화되어 있습니다.</div>
-      <button class="btn primary sm" id="rot-fs">⛶ 전체화면으로 시작</button>
+    <!-- v8: 세로 화면 안내 배너(작고 반투명 · 터치로 닫기 · 화면 조작 방해 없음) -->
+    <div id="rotate-banner" class="hidden" role="status">
+      <span class="rb-ico">📱</span><span class="rb-t">가로로 돌리면 더 넓게 즐길 수 있어요</span>
+      <button id="rot-close" type="button" aria-label="안내 닫기">✕</button>
     </div>
 
     <!-- loading -->
@@ -928,7 +948,7 @@ body.touch-device .hud-slots{display:none !important;}
         <div class="help-card"><b>이동</b> <span class="k">W A S D</span>/<span class="k">방향키</span> · 모바일 좌측 가상 스틱<br/><b>점프</b> <span class="k">Space</span> — 공중에서 한 번 더 누르면 <span class="hl">에어 체이스 점프!</span></div>
         <div class="help-card"><b>주먹 콤보</b> <span class="k">J</span> (4연타, 마지막에 띄우기) · <b>발차기 콤보</b> <span class="k">K</span> (3연타, 마지막에 띄우기)<br/>5인 각자 완전히 다른 연속기 동작으로 이어집니다 — 예: 케이 <span class="hl">잽 → 바디 훅 → 스웨이 어퍼컷 → 스피닝 백 엘보</span> / <span class="hl">카프 로우킥 → 미들 사이드킥 → 공중 회전 내려찍기</span>, 석민 <span class="hl">북채 횡베기 → 북채 스트레이트 → 숄더 태클 → 대지 강타</span>.<br/>띄운 적은 <span class="hl">점프 → 공중 J/K 공중 콤보</span>로 마무리! — <span class="hl">한 번 띄운 적은 땅에 착지하기 전까지 다시 띄워지지 않고, 공중에서 최대 5타째에 도달하면 즉시 바닥으로 강제 추락해 일어납니다.</span></div>
         <div class="help-card"><b>대시</b> <span class="k">Shift</span> / 방향키 더블탭 / 모바일 DASH — 대시 중 <span class="hl">주먹·발차기</span>를 누르면 캐릭터 고유 <span class="hl">대시 어택!</span></div>
-        <div class="help-card"><b>차지 기술</b> 주먹 또는 발차기를 <span class="hl">1.5초간 누르고 있으면</span> 캐릭터 고유 차지 기술 1·2 발동! — <span class="hl">주먹 차지 기술(기술 1)</span>로 띄우면 일반 띄우기보다 <span class="hl">훨씬 더 높이·길게 뜹니다.</span></div>
+        <div class="help-card"><b>차지 기술</b> 주먹 또는 발차기를 <span class="hl">0.8초간 누르고 있으면</span> 캐릭터 고유 차지 기술 1·2 발동! 차지 중에는 <span class="hl">슈퍼아머(맞아도 차지가 취소되지 않고 피해 50%만)</span> — <span class="hl">주먹 차지 기술(기술 1)</span>로 띄우면 일반 띄우기보다 <span class="hl">훨씬 더 높이·길게 뜹니다.</span></div>
         <div class="help-card"><b>대장 광역기</b> 1~11막 대장과 최종보스 루나 녹스는 <span class="hl">각자 완전히 다른 고유 광역기</span>를 씁니다 — 원형·가로 레일·3연속 추적·십자·도넛·부채꼴 브레스·X자·지그재그 메테오·2단 수축·상하 레이저·5지점+플레이어·다크 문! 발동 전 <span class="hl">1.3초 동안 바닥에 빨간 위험 지점</span>이 표시된 뒤 폭발합니다. — <span class="hl">빨간 영역 밖으로 대시하거나, 점프로 뛰어오르면 피할 수 있습니다!</span> 그리고 대장·최종보스는 쓰러졌다 일어나면 <span class="hl">1초간 기상 무적(🛡 기상 무적)</span>이 됩니다.</div>
         <div class="help-card"><b>필살기</b> <span class="k">L</span> (SP 60 소모 — 타격·피격으로 SP가 빠르게 찹니다) · <b>진초필살기</b> <span class="hl">주먹+발차기 동시 입력</span> — 하트 2개 이상일 때만, <span class="hl">하트 1개를 소모</span>하고 무적 + 화면 전체 광역기! (하트 1개면 발동 불가)</div>
         <div class="help-card"><b>잡기</b> 적에게 <span class="hl">완전 밀착</span>하면 자동 GRAB! — <span class="k">J</span> 잡기 타격 연타 / <span class="k">K</span> 캐릭터별 잡기 던지기(던진 적이 다른 적을 덮치면 <span class="hl">볼링 넉백!</span>)</div>
@@ -994,8 +1014,8 @@ const HEROES = [
   {
     id: 'kai', name: '케이', role: '보컬 · 리더', rank: '둘째', tag: '리더 · 올라운더', tagClass: '',
     img: 'hero_kai.webp',
-    stats: { speed: 3.45, atk: 1.0, power: 1.0 },
-    bars: { '이동': 7, '공격속도': 7, '파괴력': 7, '화려함': 7 },
+    stats: { speed: 3.45, atk: 1.0, power: 1.15 },
+    bars: { '이동': 7, '공격속도': 7, '파괴력': 8, '화려함': 7 },
     quote: '“수정을 되찾아야 합니다. 우리 노래를, 우리 달빛을 지키기 위해.”',
     desc: '모든 능력치가 균등한 최고의 밸런스형. 킥복싱 콤보로 빠르고 안정적으로 싸웁니다.',
     special: { name: '사자후', desc: '락커의 샤우팅 음파 충격! 전방을 휩쓰는 황금빛 사자 음파로 적들을 쓸어 버립니다.', icon: '🦁' },
@@ -1024,8 +1044,8 @@ const HEROES = [
   {
     id: 'hyunmin', name: '현민', role: '베이스', rank: '셋째', tag: '공격·이동 속도 최강', tagClass: '',
     img: 'hero_hyunmin.webp',
-    stats: { speed: 4.2, atk: 1.5, power: 0.72 },
-    bars: { '이동': 10, '공격속도': 10, '파괴력': 3, '화려함': 6 },
+    stats: { speed: 4.2, atk: 1.5, power: 0.95 },
+    bars: { '이동': 10, '공격속도': 10, '파괴력': 6, '화려함': 6 },
     quote: '“누가 제일 빠른지, 보여드리죠.”',
     desc: '공격속도·이동속도 5명 중 최강! 한 방은 약하지만, 눈에 보이지 않을 만큼 빠른 베이스 슬랩 연타로 몰아붙입니다.',
     special: { name: '베이스 러시', desc: '바람처럼 돌진하며 8연속 베이스 슬랩 난무! 마지막엔 강렬한 업퍼로 띄웁니다.', icon: '🎸' },
@@ -1039,8 +1059,8 @@ const HEROES = [
   {
     id: 'ruon', name: '루온', role: '키보드', rank: '넷째', tag: '가장 화려한 기술', tagClass: '',
     img: 'hero_ruon.webp',
-    stats: { speed: 3.3, atk: 1.05, power: 1.05 },
-    bars: { '이동': 6, '공격속도': 6, '파괴력': 7, '화려함': 10 },
+    stats: { speed: 3.3, atk: 1.05, power: 1.18 },
+    bars: { '이동': 6, '공격속도': 6, '파괴력': 8, '화려함': 10 },
     quote: '“그럼… 달빛을 되찾으러, 출발하겠습니다.”',
     desc: '음표와 건반 이펙트가 넘실대는 가장 화려한 기술형. 파괴력은 중간이지만 눈을 뗄 수 없는 무대를 만듭니다.',
     special: { name: '심포니아 브레이크', desc: '가장 화려한 필살기! 무지개빛 오선과 대형 음표가 화면을 훑고 지나가며 적들을 공중에 띄웁니다.', icon: '🎹' },
@@ -1054,8 +1074,8 @@ const HEROES = [
   {
     id: 'seonghun', name: '레오', role: '파란 일렉기타 · 막내', rank: '막내', tag: '파괴력 2위 · 광역 필살기', tagClass: 'big',
     img: 'hero_seonghun.webp',
-    stats: { speed: 2.8, atk: 0.9, power: 1.3 },
-    bars: { '이동': 5, '공격속도': 5, '파괴력': 9, '화려함': 8 },
+    stats: { speed: 2.8, atk: 0.98, power: 1.48 },
+    bars: { '이동': 5, '공격속도': 6, '파괴력': 9, '화려함': 8 },
     quote: '“형들, 제 기타가 벌써 미쳐 날뛰려고 합니다!”',
     desc: '파괴력은 석민 다음! 이동·공격 속도는 석민 다음으로 느리지만, 파란 일렉기타의 벼락으로 적을 쓸어 버립니다.',
     special: { name: '블루 썬더 코드', desc: '파란 일렉기타의 광역 다단 타격! 주변을 벼락으로 휩쓸며 적들을 공중에 띄웁니다.', icon: '⚡' },
@@ -1353,6 +1373,8 @@ function fastSkill(def, k) {
   });
 }
 const SKILL_FAST = {};
+/* v8: 현민 — 중간 타격은 제자리 경직(pin)만, 막타(업퍼)에서만 띄운다 → 연타·필살기 지속딜이 끝까지 들어간다 */
+for (const sk of ['c1', 'c2', 'sp']) for (const st of SKILLS.hyunmin[sk].steps) if (!st.launch) { st.pin = true; st.knock = 0; }
 for (const hid in SKILLS) {
   SKILL_FAST[hid] = {
     c1: fastSkill(SKILLS[hid].c1, 0.82),
@@ -1413,14 +1435,14 @@ const MOVES = {
   },
   hyunmin: {
     p: [
-      MV('넥 스트라이크', 8, 80, 58, { hit: 0.035, dur: 0.13, lunge: 30, knock: 90, fx: 'cyberJab', hs: 35 }),
-      MV('베이스 바디 스윙', 8, 84, 60, { hit: 0.035, dur: 0.14, lunge: 32, knock: 100, fx: 'cyberSlap', hs: 35 }),
-      MV('슬랩 스트라이크', 9, 86, 64, { hit: 0.04, dur: 0.15, lunge: 30, knock: 110, fx: 'cyberHook', hs: 40 }),
+      MV('넥 스트라이크', 8, 80, 58, { hit: 0.035, dur: 0.13, lunge: 30, knock: 0, pin: true, fx: 'cyberJab', hs: 35 }),
+      MV('베이스 바디 스윙', 8, 84, 60, { hit: 0.035, dur: 0.14, lunge: 32, knock: 0, pin: true, fx: 'cyberSlap', hs: 35 }),
+      MV('슬랩 스트라이크', 9, 86, 64, { hit: 0.04, dur: 0.15, lunge: 30, knock: 0, pin: true, fx: 'cyberHook', hs: 40 }),
       MV('360 넥 스매시', 17, 94, 76, { hit: 0.06, dur: 0.26, lunge: 42, launch: true, vy: 540, fx: 'cyberLauncher', hs: 85, shake: 7 }),
     ],
     k: [
-      MV('스텝 로우킥', 10, 90, 68, { hit: 0.045, dur: 0.17, lunge: 30, knock: 110, fx: 'cyberKick', hs: 40 }),
-      MV('2연속 하이킥', 10, 96, 72, { hit: 0.045, dur: 0.18, lunge: 32, knock: 120, fx: 'cyberKick2', hs: 40 }),
+      MV('스텝 로우킥', 10, 90, 68, { hit: 0.045, dur: 0.17, lunge: 30, knock: 0, pin: true, fx: 'cyberKick', hs: 40 }),
+      MV('2연속 하이킥', 10, 96, 72, { hit: 0.045, dur: 0.18, lunge: 32, knock: 0, pin: true, fx: 'cyberKick2', hs: 40 }),
       MV('공중 드롭킥', 19, 104, 80, { hit: 0.07, dur: 0.28, lunge: 44, launch: true, vy: 560, fx: 'cyberLauncher', hs: 95, shake: 8 }),
     ],
     dashAtk: { n: '슬라이딩 슬랩', dur: 0.40, spd: 1150, hits: [
@@ -1566,7 +1588,8 @@ const V7_BAL = {
   CHIEF_ESCORT: [1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5],   // 중간보스·대장·최종보스 웨이브 호위 잡몹 (v6: 0마리)
 };
 const GRAV_P = 1950, GRAV_E = 2050;      // v4: 적 중력 상향(1550→2050) — 둥둥 뜨지 않고 묵직하게 낙하
-const CHARGE_FULL = 1.5, TAP_MAX = 0.22;
+const CHARGE_FULL = 0.8, TAP_MAX = 0.22;   // v8: 차지 완료 1.5초 → 0.8초
+const CHARGE_ARMOR_DMG = 0.5;               // v8: 차지 중 슈퍼아머 — 피격 데미지 50% 경감
 // v5: 4박 보행 사이클 — walk1(왼발 앞 착지) → pass(walk3, 다리 교차 통과) → walk2(오른발 앞 착지) → pass
 //     (v4는 사이에 idle을 끼워 넣어 50%가 전투 자세로 돌아가 '사진처럼 끊기고 뒤도는 것처럼' 보였다)
 const WALK_SEQ = ['walk1', 'pass', 'walk2', 'pass'];
@@ -1602,7 +1625,7 @@ const G = {
   keys: {}, held: {}, pressed: {}, released: {}, joy: { x: 0, y: 0, active: false },
   lastTapT: { left: 0, right: 0 }, downT: { punch: 0, kick: 0, jump: 0, dash: 0, special: 0 },
   soundOn: true, bgm: null, bgmName: '', musicGain: null,
-  paused: false, isTouch: false, portrait: false,
+  paused: false, isTouch: false, portrait: false, rotClosed: false,
   stageStartT: 0, stageTime: 0, playT: 0,
   groundLayer: null, groundKey: '', rainDrops: [], embers: [],
   nextEnemyId: 1, waveTotalKills: 0, totalKills: 0, juggleP: null, introT: 0,
@@ -2440,6 +2463,11 @@ function drawChargeAura(ctx, sx, sy, s, f) {
   ctx.beginPath(); ctx.ellipse(sx, groundY(f.z), 46 * s * (0.7 + k * 0.4), 13 * s * (0.7 + k * 0.4), 0, 0, 6.283); ctx.stroke();
   ctx.globalAlpha = 0.75; ctx.strokeStyle = k >= 1 ? '#ffffff' : C.b; ctx.lineWidth = 6 * s; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(sx, sy - 120 * s, 42 * s, -Math.PI / 2, -Math.PI / 2 + 6.283 * k); ctx.stroke();
+  // v8: 차지 중 슈퍼아머 — 몸을 감싸는 방어막 링(맞아도 차지가 풀리지 않는다는 표시). 피격 직후엔 밝게 번쩍인다
+  const arm = clamp(f.chargeArmorT || 0, 0, 1);
+  ctx.globalAlpha = 0.30 + 0.16 * Math.sin(G.t * 16) + arm * 0.5; ctx.strokeStyle = '#bfe9ff'; ctx.lineWidth = (3.5 + arm * 3) * s; ctx.shadowColor = '#7fdcff'; ctx.shadowBlur = 16 + arm * 16;
+  ctx.beginPath(); ctx.ellipse(sx, sy - 104 * s, (44 + arm * 10) * s, (108 + arm * 14) * s, 0, 0, 6.283); ctx.stroke();
+  ctx.globalAlpha = 0.55 + arm * 0.4; ctx.fillStyle = '#bfe9ff'; ctx.font = `900 ${Math.round(22 * s)}px 'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif`; ctx.textAlign = 'center'; ctx.fillText('🛡', sx, sy - 222 * s);
   if (k >= 1) { ctx.globalAlpha = 0.5 + 0.3 * Math.sin(G.t * 30);
     for (let i = 0; i < 5; i++) { const a = G.t * 5 + i * 1.256; const r = 60 * s; ctx.fillStyle = i % 2 ? C.a : C.b; ctx.beginPath(); ctx.arc(sx + Math.cos(a) * r, sy - 100 * s + Math.sin(a) * r * 0.7, 5 * s, 0, 6.283); ctx.fill(); } }
   ctx.restore();
@@ -2643,7 +2671,7 @@ function makePlayer(hero, x, z) {
     x: clamp(x, G.camX - viewHalfWorld(z) + 60, G.camX + viewHalfWorld(z) - 60), z: clamp(z, Z_PLAY_MIN, Z_PLAY_MAX),
     y: 0, vy: 0, facing: 1, state: 'idle', t: 0, hp: HP_MAX, maxHp: HP_MAX, hearts: G.hearts, lives: G.lives, sp: G.sp,
     buffs: { blue: 0, red: 0 }, invuln: 1.4, hitFlash: 0, phase: rnd(0, 6), alpha: 1,
-    atk: null, skill: null, sup: null, holdKind: null, holdT: 0, chargeKind: null, chargeT: 0, chargeFull: false,
+    atk: null, skill: null, sup: null, holdKind: null, holdT: 0, chargeKind: null, chargeT: 0, chargeFull: false, chargeArmorT: 0,
     buf: null, holdBtnT: 0,
     dash: { cd: 0 }, dirSign: 1, vxKnock: 0,
     grabE: null, grabT: 0, grabCd: 0, grabStep: 0,
@@ -2894,9 +2922,10 @@ function doPlayerHit(p, def, opts) {
     else { const dx = (e.x - p.x) * p.facing; hit = dx > -16 && dx < def.reach + 14; }
     if (!hit) continue;
     if (o.air) { if (e.y > 320) continue; if (Math.abs(e.y - p.y) > 150 && e.y > 50) continue; }
+    else if (def.pin && e.y > 24) continue;   // v8: 제자리 경직 타격(현민 연타)은 공중의 적을 건드리지 않는다
     else if (e.y > 150) continue;
     if (e.invulnT > 0 || e.state === 'down' || e.state === 'rise' || (e.state === 'air' && e.airCapped)) continue; // 무적·다운·강제 추락 중에는 맞지 않는다
-    if (damageEnemy(e, def.dmg * pw, { dir: p.facing, knock: def.knock, launch: def.launch, vy: def.vy, hs: def.hs, shake: def.shake, spike: def.spike, crit: !!(def.launch || def.spike), fromP: p, super: !!o.super })) hitAny = true;
+    if (damageEnemy(e, def.dmg * pw, { dir: p.facing, knock: def.knock, launch: def.launch, vy: def.vy, hs: def.hs, shake: def.shake, spike: def.spike, pin: !!def.pin, crit: !!(def.launch || def.spike), fromP: p, super: !!o.super })) hitAny = true;
   }
   if (hitAny) {
     Sound.sfx(def.spike ? 'spike' : def.launch ? 'launch' : 'hit');
@@ -2973,7 +3002,13 @@ function damageEnemy(e, dmg, opts) {
   if (isBoss && e.hp > 0) { const ph = Math.ceil(e.hp / e.maxHp * 4); if (e.aoePhase == null) e.aoePhase = 4; if (ph < e.aoePhase) { e.aoePhase = ph; e.aoeCd = Math.min(e.aoeCd == null ? 0.4 : e.aoeCd, 0.3); } }
   const kb = (o.knock || 120) * (isMid ? 0.55 : isBoss ? 0.34 : 1);
   e.vx = o.dir * kb;
-  // v6: ‘공중에 뜬 적’ 판정 — 한 번 띄워진 뒤(airLaunched && airHits>0) 공중('air')에 있는 상태
+  // v8: 제자리 경직(standing hitstun·pin) — 넉백·띄우기·다운 없이 그 자리에서만 경직(현민 연타·필살기 지속딜용)
+  if (o.pin && e.y <= 24 && !o.launch) {
+    e.state = 'hurt'; e.hitstun = Math.max(stun, 0.42); e.t = 0; e.vx = 0; e.y = 0; e.vy = 0;
+    e.airLaunched = false; e.airHits = 0; e.airCapped = false; e.airGrav = 1; e.spiked = false;
+    return true;
+  }
+  // v6: ‘공중에 띄운 적’ 판정 — 한 번 띄워진 뒤(airLaunched && airHits>0) 공중('air')에 있는 상태
   const wasAir = !!e.airLaunched && (e.airHits || 0) > 0 && e.state === 'air';
   if (o.spike && wasAir) {
     // 공중 내려찍기(스파이크) — 즉시 아래로 강제 다운 추락(무적)
@@ -3018,15 +3053,23 @@ function killEnemy(e, o) {
 function damagePlayer(amount, dir, opts) {
   const p = G.player; if (!p || G.scene !== 'play' || p.state === 'dead') return;
   if (p.invuln > 0 || p.state === 'super') return;
+  const charging = p.state === 'charge';                     // v8: 차지 중 슈퍼아머 — 경직·취소 없음
   const armored = (p.state === 'dashAtk' && p.atk && p.atk.def.armor);
   let dmg = Math.max(1, Math.round(amount * (p.buffs.blue > 0 ? 0.85 : 1)));
+  if (charging) dmg = Math.max(1, Math.round(dmg * CHARGE_ARMOR_DMG));   // 피격 데미지 50% 경감
   if (G.debugGod) dmg = 0;
   p.hp -= dmg; p.hitFlash = 1;
   if (dmg > 0) { popAdd(p.x, p.z, 165, '-' + dmg, '#ff6a8a', 24); gainSp(p, 8); }
   doShake(8); doHitstop(0.05); Sound.sfx('hurt');
-  if (p.weapon) dropPlayerWeapon(p, dir);
+  if (p.weapon && !charging) dropPlayerWeapon(p, dir);
   if (p.hp <= 0) { p.hp = 0; loseHeart(p); return; }
-  if (opts && opts.launch && p.y <= 0.5) {
+  if (charging) {
+    // v8: 버튼을 떼면 차지 스킬이 그대로 정상 발동하도록 상태 유지(chargeKind·chargeT 보존)
+    const C = FXCOL[p.hero.id];
+    p.chargeArmorT = 0.4; doShake(7);
+    FX.ring(p.x, p.z, 90, '#bfe9ff', 18, 150, 0.28, 10); FX.burst(p.x, p.z, 110, C.b, 8, { sp: 220, len: 20 });
+    popAdd(p.x, p.z, 218, '차지 가드!', '#bfe9ff', 24, { life: 0.6 });
+  } else if (opts && opts.launch && p.y <= 0.5) {
     p.y = 1; p.vy = 560; p.state = 'air'; p.hurtAir = true; p.airVx = dir * 240; p.facing = -dir;
     p.airDashUsed = true; p.airJumpUsed = true; p.airAtk = null; p.atk = null; p.skill = null; p.holdKind = null; p.chargeKind = null;
     G.juggleP = { t: 0.24, hits: 0 }; doShake(10); popAdd(p.x, p.z, 210, '공중 콤보 위험!', '#ffb3c4', 24, { life: 1.0 });
@@ -3153,6 +3196,7 @@ function playerAirJump(p) {
 function updatePlayer(p, dt) {
   if (p.y > 0 && p.state !== 'air' && p.state !== 'airAtk') p.y = Math.max(0, p.y - 1100 * dt);
   p.invuln = Math.max(0, p.invuln - dt); p.hitFlash = Math.max(0, p.hitFlash - dt * 5);
+  p.chargeArmorT = Math.max(0, (p.chargeArmorT || 0) - dt);
   p.dash.cd = Math.max(0, p.dash.cd - dt); p.grabCd = Math.max(0, p.grabCd - dt); p.jumpChaseT = Math.max(0, p.jumpChaseT - dt);
   p.airChainT = Math.max(0, p.airChainT - dt); p.afterT -= dt; p.chainT = Math.max(0, (p.chainT || 0) - dt); p.shootCd = Math.max(0, p.shootCd - dt); p.landT = Math.max(0, p.landT - dt); p.poseT = (p.poseT || 0) + dt; p.jumpBuf = Math.max(0, (p.jumpBuf || 0) - dt); p.dashBufT = Math.max(0, (p.dashBufT || 0) - dt);
   if (p.buffs.blue > 0) p.buffs.blue = Math.max(0, p.buffs.blue - dt);
@@ -3354,6 +3398,13 @@ function updatePlayer(p, dt) {
   if (p.pose !== p.lastPose) { p.prevPose = p.lastPose || p.pose; p.poseT = 0; p.lastPose = p.pose; }
 }
 
+/* v8: 현민 러시형 기술 — 맞은 적을 제자리 경직으로 붙잡아 플레이어 앞으로 끌고 다닌다(8연타 지속딜) */
+function pinEnemyTo(p, e, st, dir) {
+  const off = st.aoe ? 44 : Math.min(60, st.dx || 30) + 24;
+  e.x = clamp(p.x + dir * off, G.camX - 900, G.camX + 900);
+  e.vx = 0; e.y = 0; e.vy = 0;
+  e.pinOwner = p; e.pinAt = G.t;
+}
 function doSkillHit(p, si) {
   const sk = p.skill; const st = sk.def.steps[si]; const dir = p.facing;
   spawnSkillFx(st.fx, p, st, sk.def, dir);
@@ -3362,12 +3413,21 @@ function doSkillHit(p, si) {
   let landed = false; const pw = playerPower(p) * (sk.kind === 'sp' ? 1.12 : 1);
   for (const e of G.enemies) {
     if (e.state === 'dead' || e.remove || e.state === 'grabbed' || e.state === 'thrown') continue;
-    if (Math.abs(e.z - p.z) > dz) continue;
-    if (st.aoe) { if (Math.abs(e.x - p.x) > w / 2) continue; }
-    else { const dx = (e.x - cx) * dir; if (dx < -w / 2 - 30 || dx > w / 2 + 30) continue; }
-    if (e.y > 260) continue;
+    const sticky = e.pinOwner === p && (G.t - (e.pinAt == null ? -9 : e.pinAt)) < 0.6;   // v8: 이 기술에 끌려오는 적
+    if (!sticky) {
+      if (Math.abs(e.z - p.z) > dz) continue;
+      if (st.aoe) { if (Math.abs(e.x - p.x) > w / 2) continue; }
+      else { const dx = (e.x - cx) * dir; if (dx < -w / 2 - 30 || dx > w / 2 + 30) continue; }
+    }
+    if (e.y > (st.pin ? 24 : 260) && !sticky) continue;
     if (e.invulnT > 0 || e.state === 'down' || e.state === 'rise' || (e.state === 'air' && e.airCapped)) continue;
-    if (damageEnemy(e, st.dmg * pw, { dir: st.aoe ? (sign(e.x - p.x) || dir) : dir, launch: !!st.launch, vy: st.vy, knock: 240, hs: st.hs || 60, shake: st.shake || 6, crit: sk.kind === 'sp', super: sk.kind === 'sp', fromP: p, spGain: sk.kind === 'sp' ? 0 : 2.4 })) landed = true;
+    const hitDir = st.aoe ? (sign(e.x - p.x) || dir) : dir;
+    if (damageEnemy(e, st.dmg * pw, { dir: hitDir, launch: !!st.launch, vy: st.vy, knock: 240, hs: st.hs || 60, shake: st.shake || 6, pin: !!st.pin, crit: sk.kind === 'sp', super: sk.kind === 'sp', fromP: p, spGain: sk.kind === 'sp' ? 0 : 2.4 })) {
+      landed = true;
+      if (e.state === 'dead' || e.hp <= 0) { e.pinOwner = null; }
+      else if (st.pin) pinEnemyTo(p, e, st, dir);
+      else if (sticky) e.pinOwner = null;   // 막타(업퍼) → 붙잡이 해제하고 정상 띄우기
+    }
   }
   if (st.launch) { doHitstop((st.hs || 110) / 1000); doShake(st.shake || 12); }
   if (landed) Sound.sfx(st.launch ? 'launch' : 'hit');
@@ -4279,6 +4339,7 @@ const UI = {
 
   /* ── 플레이 화면 ── */
   showPlay() {
+    tryLockLandscape();
     this.showOnly(null); $('#hud').classList.remove('hidden');
     $('#touch').classList.toggle('on', G.isTouch);
     $('#hud-face').style.backgroundImage = `url('${ASSET}${G.hero.img}')`;
@@ -4288,7 +4349,7 @@ const UI = {
     // 퀵슬롯
     const sk = SKILL_FAST[G.hero.id], mv = MOVES[G.hero.id];
     $('#hud-slots').innerHTML = [
-      { k: 'c1', l: '기술1', s: '1.5초 차지 P', n: sk.c1.name }, { k: 'c2', l: '기술2', s: '1.5초 차지 K', n: sk.c2.name },
+      { k: 'c1', l: '기술1', s: '0.8초 차지 P', n: sk.c1.name }, { k: 'c2', l: '기술2', s: '0.8초 차지 K', n: sk.c2.name },
       { k: 'sp', l: '필살기', s: 'SP 60', n: sk.sp.name }, { k: 'sup', l: '진초필', s: 'J+K · ♥1', n: mv.sup.n },
       { k: 'dash', l: '대시', s: 'Shift', n: mv.dashAtk.n }, { k: 'air', l: '공중', s: '점프 후 J/K', n: mv.air.p.n + '→' + mv.air.k.n },
     ].map((x) => `<div class="slot" data-k="${x.k}" title="${x.n}"><b>${x.l}</b><small>${x.s}</small></div>`).join('');
@@ -4739,18 +4800,33 @@ function resizeCanvas() {
   const w = window.innerWidth, h = window.innerHeight;
   const aspect = w / h;
   G.portrait = h > w * 1.05;
-  $('#rotate-overlay').classList.toggle('hidden', !G.portrait || (G.scene !== 'play' && G.scene !== 'opening' && G.scene !== 'select' && G.scene !== 'continue'));
-  $('#rotate-overlay').classList.toggle('on', G.portrait);
-  VW = Math.round(clamp(720 * aspect, 1080, 1760)); G.W = VW; G.H = VH;
+  // v8: 세로 화면에서도 시커먼 암막 없이 플레이 화면을 그대로 보여 준다(세로에선 16:9 필드를 정상 비율로 표시)
+  document.body.classList.toggle('portrait', G.portrait);
+  updateRotateBanner();
+  VW = G.portrait ? 1280 : Math.round(clamp(720 * aspect, 1080, 1760)); G.W = VW; G.H = VH;
   const cv = G.canvas; if (cv) { cv.width = VW; cv.height = VH; }
   G.groundKey = '';
+}
+/* v8: 세로 화면 전용 작은 반투명 배너(전체 암막 아님 · 터치로 닫기 · 조작 방해 없음) */
+function updateRotateBanner() {
+  const el = $('#rotate-banner'); if (!el) return;
+  const want = G.portrait && !G.rotClosed && ['play', 'opening', 'select', 'story', 'continue'].includes(G.scene);
+  if (el._want !== want) { el._want = want; el.classList.toggle('hidden', !want); }
+}
+/* v8: 가로 회전 요청 — 브라우저가 허용하는 경우에만 시도하고, 거절돼도 게임은 그대로 동작 */
+function tryLockLandscape() {
+  try {
+    if (screen.orientation && screen.orientation.lock) {
+      const r = screen.orientation.lock('landscape'); if (r && r.catch) r.catch(() => {});
+    }
+  } catch (e) {}
 }
 function enterFullscreen() {
   try {
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (req && !document.fullscreenElement) req.call(el).catch(() => {});
-    if (screen.orientation && screen.orientation.lock) { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }
+    tryLockLandscape();
   } catch (e) {}
 }
 
@@ -4901,7 +4977,7 @@ function bindUI() {
   $('#pause-exit').onclick = () => UI.openExitConfirm('pause');
   $('#exit-cancel').onclick = () => UI.cancelExit();
   $('#exit-confirm').onclick = () => UI.exitToTitle();
-  $('#rotate-overlay').onclick = () => { try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  $('#rotate-banner').onclick = () => { G.rotClosed = true; updateRotateBanner(); };
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
 }
@@ -4911,7 +4987,7 @@ let _last = 0;
 function frame(ts) {
   requestAnimationFrame(frame);
   if (!_last) _last = ts; let dt = Math.min(0.05, (ts - _last) / 1000); _last = ts;
-  if (G.portrait && G.scene !== 'title' && G.scene !== 'hof' && G.scene !== 'help') { G.pressed = {}; G.released = {}; return; }
+  updateRotateBanner();
   G.t += dt;
   // 페이드/쉐이크 타이머
   if (G.shakeT > 0) G.shakeT = Math.max(0, G.shakeT - dt);
