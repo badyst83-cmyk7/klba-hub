@@ -17314,13 +17314,14 @@ function erpAssignCardHtml() {
     var lid = String(u.login_id || u.id || "");
     return '<option value="' + erpEsc(lid) + '"' + (a && a.user_id === lid ? " selected" : "") + '>' + erpEsc(u.nickname || "") + ' (@' + erpEsc(lid) + ' · 직책1: ' + erpEsc(u.role || "") + (u.title2 ? ' · 직책2: ' + erpEsc(u.title2) : '') + ')</option>';
   }).join("");
-  var topts = ERP_TITLE2_DEFS.map(function (d) { return '<option value="' + erpEsc(d.title) + '"' + (a && a.title === d.title ? " selected" : "") + '>' + erpEsc(d.title) + ' — ' + erpEsc(d.desc) + '</option>'; }).join("");
+  var topts = ERP_TITLE2_DEFS.map(function (d) { return '<option value="' + erpEsc(d.title) + '"' + (a && a.title === d.title ? " selected" : "") + '>' + erpEsc(d.title) + '</option>'; }).join("");
   var h = '<div class="erp-card" style="margin:0 0 8px; background:#F8FAFD;" id="erp-assign-card">' +
     '<div class="erp-card-h"><div class="erp-sec-h" style="margin:0;">🧾 직책2 담당자 지정 <span class="erp-tag">' + (canEdit ? "이사장 전용 · 편집 가능" : "이사장만 지정 · 해제") + '</span></div></div>' +
     '<div class="erp-info"><div><span>직책2 현황</span><b>' + (a ? erpEsc(a.nick || a.user_id) + ' (직책1: ' + erpEsc(a.role || "-") + ') → 직책2: ' + erpEsc(a.title) : "아직 지정 없음") + '</b></div>' +
     (a ? '<div><span>지정자 · 일시</span><b>' + erpEsc(a.by || "이사장") + ' · ' + erpEsc(String(a.at || "").replace("T", " ").slice(0, 16)) + '</b></div>' : '') + '</div>' +
     '<div class="erp-f2" style="margin-top:6px;"><div class="erp-f"><span>임원 계정 (직책1: 부이사장·이사·사외이사·고문)</span><select class="erp-in" id="erp-assign-user"' + (canEdit ? "" : " disabled") + '>' + opts + '</select></div>' +
     '<div class="erp-f"><span>부여할 직책2</span><select class="erp-in" id="erp-assign-title"' + (canEdit ? "" : " disabled") + '>' + topts + '</select></div></div>' +
+    '<div class="erp-note" style="margin-top:4px;">' + ERP_TITLE2_DEFS.map(function (d) { return '<b>' + erpEsc(d.title) + '</b> ' + erpEsc(d.desc); }).join(" · ") + '</div>' +
     '<div class="erp-btns"><button class="adm-btn primary" type="button" onclick="erpAssignSave()"' + (canEdit ? "" : " disabled") + '>직책2 지정 저장</button>' +
     '<button class="adm-btn" type="button" onclick="erpAssignClear()"' + (canEdit ? "" : " disabled") + '>직책2 지정 해제</button></div>' +
     '<div class="erp-note">' + (canEdit ? "직책2는 회원등급(직책1)과 별개로 이사장만 임원에게 부여하는 집행 직책이에요. 지금은 「사무국장」(방법 1 정산 상태 변경 집행) · 「감사」가 있고, 앞으로 생기는 직책2도 이 목록에 추가해요. 회원가입 때는 직책2를 고를 수 없어요." : "🔒 직책2 지정·해제는 이사장만 할 수 있어요. 현재 지정 현황만 볼 수 있어요.") +
