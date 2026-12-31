@@ -6671,6 +6671,53 @@ body.player-folded #klba-public-site .player-unfold { display: inline-flex; }
 #klba-admin-site .erp-tab .erp-tab-dot { display: none; }
 #klba-admin-site .erp-inline { margin-top: 6px; }
 
+/* ══════════ 🧾 ERP 고도화 (2026-12-31) — 3통장 · 증빙 · 원천세 · 백업 · 배지 ══════════ */
+#klba-admin-site .erp-bankgrid { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 4px 0 6px; }
+@media (min-width: 620px) { #klba-admin-site .erp-bankgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#klba-admin-site .erp-bankcard { padding: 9px 10px; border: 1px solid #e2e9f3; border-radius: 13px; background: linear-gradient(150deg, #F7FAFF 0%, #FFFFFF 80%); min-width: 0; }
+#klba-admin-site .erp-bankcard.tax { background: linear-gradient(150deg, #FFF8EA 0%, #FFFFFF 80%); }
+#klba-admin-site .erp-bankcard.don { background: linear-gradient(150deg, #F1FBF6 0%, #FFFFFF 80%); }
+#klba-admin-site .erp-bankcard h4 { margin: 0; font-size: 11px; font-weight: 900; color: #1b2432; letter-spacing: -0.02em; }
+#klba-admin-site .erp-bankcard .bk-acct { margin-top: 3px; font-size: 11.2px; font-weight: 900; color: #1d4ed8; word-break: break-all; line-height: 1.4; }
+#klba-admin-site .erp-bankcard .bk-hold { font-size: 9.6px; font-weight: 700; color: #7a8ba3; }
+#klba-admin-site .erp-bankcard .bk-sum { margin-top: 4px; font-size: 10.4px; font-weight: 800; color: #334155; line-height: 1.55; }
+#klba-admin-site .erp-bankcard .bk-sum b { color: #1b2432; }
+#klba-admin-site .erp-cmp { display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px; font-size: 9.4px; font-weight: 900; }
+#klba-admin-site .erp-cmp.ok { background: #e6f7ee; color: #0f7a45; }
+#klba-admin-site .erp-cmp.short { background: #fdeeee; color: #b42318; }
+#klba-admin-site .erp-cmp.over { background: #e8eeff; color: #1d4ed8; }
+#klba-admin-site .erp-cmp.none { background: #eef2f8; color: #56657d; }
+#klba-admin-site .erp-ledger-row { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f4f9; font-size: 10.8px; color: #334155; }
+#klba-admin-site .erp-ledger-row:last-child { border-bottom: 0; }
+#klba-admin-site .erp-ledger-row .lg-kind { flex: 0 0 auto; padding: 1px 6px; border-radius: 6px; background: #EEF3FF; color: #1d4ed8; font-size: 9.2px; font-weight: 900; }
+#klba-admin-site .erp-ledger-row .lg-kind.k1 { background: #F1FBF6; color: #0f7a45; }
+#klba-admin-site .erp-ledger-row .lg-kind.k2 { background: #FFF4E0; color: #a66407; }
+#klba-admin-site .erp-ledger-row .lg-main { flex: 1 1 auto; min-width: 0; font-weight: 800; }
+#klba-admin-site .erp-ledger-row .lg-main small { display: block; color: #8b9bb4; font-size: 9.2px; font-weight: 700; }
+#klba-admin-site .erp-ledger-row .lg-amt { flex: 0 0 auto; font-weight: 900; color: #1b2432; }
+#klba-admin-site .erp-chk { display: inline-flex; align-items: center; gap: 4px; font-size: 9.8px; font-weight: 800; color: #40506a; cursor: pointer; white-space: nowrap; }
+#klba-admin-site .erp-chk input { width: 15px; height: 15px; accent-color: #1d4ed8; margin: 0; }
+#klba-admin-site .erp-chk.done { color: #0f7a45; }
+#klba-admin-site .erp-chk.na { color: #b6c0d0; cursor: default; }
+#klba-admin-site .erp-proofs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+#klba-admin-site .erp-proof { position: relative; width: 62px; }
+#klba-admin-site .erp-proof .pf-box { position: relative; width: 62px; height: 62px; border-radius: 9px; overflow: hidden; border: 1px solid #dbe3ee; background: #F1F5FB; }
+#klba-admin-site .erp-proof .pf-box img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+#klba-admin-site .erp-proof .pf-x { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border: 0; border-radius: 50%; background: rgba(180, 35, 24, .92); color: #fff; font-size: 10px; line-height: 1; cursor: pointer; padding: 0; }
+#klba-admin-site .erp-proof .pf-name { margin-top: 1px; font-size: 8.6px; color: #7a8ba3; font-weight: 700; text-align: center; max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#klba-admin-site .erp-audit { padding: 6px 8px; border-bottom: 1px solid #f0f4f9; font-size: 10.2px; line-height: 1.55; color: #334155; }
+#klba-admin-site .erp-audit:last-child { border-bottom: 0; }
+#klba-admin-site .erp-audit b { font-weight: 900; color: #1b2432; }
+#klba-admin-site .erp-audit .au-x { color: #1d4ed8; font-weight: 800; }
+#klba-admin-site .erp-audit small { display: block; color: #8b9bb4; font-size: 9.2px; font-weight: 700; }
+#klba-admin-site .erp-receipt-sel { width: auto; max-width: 132px; padding: 5px 6px; font-size: 10.2px; border-radius: 8px; }
+#klba-admin-site .erp-bank-bal { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+#klba-admin-site .erp-bank-bal .erp-in { flex: 1 1 130px; width: auto; font-size: 13px; }
+#klba-admin-site .erp-refund-box { margin-top: 5px; padding: 5px 7px; border-radius: 9px; background: #FFF7ED; border: 1px solid #FDE2B8; font-size: 10px; font-weight: 800; color: #9a4b06; line-height: 1.55; }
+.auth-admin-btn .ad-count { display: inline-block; margin-left: 2px; min-width: 15px; padding: 0 4px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 9.4px; font-weight: 900; line-height: 15px; text-align: center; vertical-align: 1px; }
+.auth-admin-btn .ad-count:empty { display: none; }
+#klba-admin-site .erp-tab em.tot { background: #e11d48; color: #FFFFFF; }
+
 /* ══════════════ 🔐 회원가입 · 계정찾기 고도화 (2026-12-30) ══════════════ */
 #auth-modal .authx-row { display: flex; gap: 6px; align-items: stretch; }
 #auth-modal .authx-row input { flex: 1 1 auto; min-width: 0; }
@@ -8794,6 +8841,17 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
     <div class="erp-btns"><button class="adm-btn primary" type="button" onclick="erpTabOpen('settle')">💰 정산 탭 → 담당자 지정 열기</button></div>
   </div>
   <div class="erp-card"><div class="erp-sec-h">🔔 알림 설정 안내</div><div class="erp-info" id="erp-set-noti"></div></div>
+  <div class="erp-card">
+    <div class="erp-sec-h">🗂️ ERP 데이터 백업 · 복원 · 변경이력 <span class="erp-tag">백업 다운로드 전체 임원 · 복원은 이사장 전용</span></div>
+    <div class="erp-btns">
+      <button class="adm-btn primary" type="button" onclick="erpBackupDownload()">⬇️ ERP 데이터 백업 다운로드 (JSON)</button>
+      <button class="adm-btn" type="button" onclick="erpBackupPick()">⬆️ 백업 파일 복원</button>
+      <input type="file" id="erp-restore-file" accept="application/json,.json" style="display:none" onchange="erpBackupRestorePick(this)">
+    </div>
+    <div class="erp-note" id="erp-backup-note">직책2·계약서·전자결재 문서(증빙사진 포함)·상품 정산 설정·섭외 문의·세금 통장 잔액·후원통장 장부·정산/원천세/영수증/부분환불 상태를 하나의 JSON 파일로 내려받고 되돌릴 수 있어요.</div>
+    <div class="erp-sec-h" style="margin-top:8px;">🕘 최근 변경이력 (Audit Log) <span class="erp-tag" id="erp-audit-cnt"></span></div>
+    <div class="erp-list" id="erp-audit-list" style="max-height:320px; overflow-y:auto;"></div>
+  </div>
 </section>
 
 <section class="erp-pane" id="erp-pane-contract">
@@ -12681,7 +12739,7 @@ function renderAuthBar() {
       if (vname) html += `<span class="auth-venue" title="소속 공연장 · ${esc(vname)}">${esc(vname)}</span>`;
     }
     if (CERT_REQUEST_ROLES.indexOf(role) >= 0 || role === "팀리더") {
-      html += `<button class="auth-admin-btn" type="button" onclick="adminSiteOpen()" title="${role === "팀리더" ? "위탁판매 계약서 전자서명" : "KLBA 관리자 ERP · 임원진 전용 (대시보드·기획·공연·쇼핑몰·주문관리·정산·전자결재)"}">🛡️<span class="ad-label"> 관리자</span></button>`;
+      html += `<button class="auth-admin-btn" id="auth-admin-btn" type="button" onclick="adminSiteOpen()" title="${role === "팀리더" ? "위탁판매 계약서 전자서명" : "KLBA 관리자 ERP · 임원진 전용 (대시보드·기획·공연·쇼핑몰·주문관리·정산·전자결재)"}">🛡️<span class="ad-label"> 관리자</span><span class="ad-count" id="auth-admin-count"></span></button>`;
     }
     if (role === "이사장") {
       html += `<button class="auth-approve-btn" type="button" onclick="approveOpen()" title="가입 승인 관리${pend ? " · 대기 " + pend + "명" : ""}">👑<span class="ap-label"> 승인관리</span>${pend ? "(" + pend + ")" : ""}</button>`;
@@ -12691,6 +12749,8 @@ function renderAuthBar() {
     html += `<button class="auth-btn" type="button" onclick="authOpen()">로그인</button>`;
   }
   slot.innerHTML = html;
+  /* 🔔 처리 대기 합계 배지 (입금대기 주문 + 결재 대기 + 신규 섭외 문의) */
+  if (typeof erpBadgeRefresh === "function") { try { erpBadgeRefresh(); } catch (e) {} }
   const team = document.getElementById("rc-team");
   if (u && me && team && !String(team.value || "").trim()) team.value = me.nick;
   if (typeof renderTeamPromo === "function") renderTeamPromo();
@@ -17742,7 +17802,10 @@ var erpState = {
   sub: {}, cat: {}, shopOv: {}, newItems: [], docs: [], docSeq: 0, docSub: "server", docFilter: "all",
   posts: [], coupons: [], plans: [], mems: [], invites: [], settings: {}, bookings: [],
   sync: { on: false, at: 0, err: "" },
-  dashBusy: false
+  dashBusy: false,
+  /* 2026-12-31 고도화 — 버전(rev) · 3통장 · 원천세 · 영수증 · 환불 · 증빙 · 감사로그 */
+  rev: 0, donations: [], taxBankBal: null, taxBankAt: "", wht: {}, receipts: {}, refunds: {}, proofs: {}, auditLog: [], logs: {},
+  docProofDraft: []
 };
 
 /* ── 저장 도우미 (이 기기) ─────────────────────────────────────────────── */
@@ -17761,6 +17824,21 @@ function erpLoadLocal() {
   erpState.invites = erpLsGet("klba_erp_invites_v1", []) || [];
   erpState.settings = erpLsGet("klba_erp_settings_v1", {}) || {};
   erpState.bookings = erpLsGet("klba_erp_bookings_v1", []) || [];
+  var lg = erpLsGet("klba_erp_ledger_v1", {}) || {};
+  erpState.rev = Number(lg.rev || 0);
+  erpState.donations = lg.donations || [];
+  erpState.taxBankBal = (lg.taxBankBal == null || lg.taxBankBal === "") ? null : Number(lg.taxBankBal);
+  erpState.taxBankAt = lg.taxBankAt || "";
+  erpState.wht = lg.wht || {};
+  erpState.receipts = lg.receipts || {};
+  erpState.refunds = lg.refunds || {};
+  erpState.proofs = lg.proofs || {};
+  erpState.auditLog = lg.auditLog || [];
+  erpState.logs = lg.logs || {};
+}
+function erpSaveLedger() {
+  erpLsSet("klba_erp_ledger_v1", { rev: erpState.rev, donations: erpState.donations, taxBankBal: erpState.taxBankBal, taxBankAt: erpState.taxBankAt,
+    wht: erpState.wht, receipts: erpState.receipts, refunds: erpState.refunds, proofs: erpState.proofs, auditLog: erpState.auditLog, logs: erpState.logs });
 }
 function erpSaveShop() { erpLsSet("klba_erp_shop_v1", { ov: erpState.shopOv, "new": erpState.newItems }); }
 function erpSaveDocs() { erpLsSet("klba_erp_docs_v1", erpState.docs); erpLsSet("klba_erp_docseq_v1", erpState.docSeq); }
@@ -17779,6 +17857,7 @@ function erpApplyServerDoc(doc) {
   if (!doc) return;
   var st = erpState.settings || {};
   st.assign = doc.assign || null;
+  st.assignCleared = !!doc.assign_cleared;
   st.assignLog = doc.assign_log || [];
   st.biz = (doc.settings && doc.settings.biz) || {};
   var _srvTb = (doc.settings && doc.settings.tax_bank) || {};
@@ -17795,6 +17874,18 @@ function erpApplyServerDoc(doc) {
   try { localStorage.setItem("klba_erp_settle_v1", JSON.stringify(doc.settle_status || {})); } catch (e) {}
   erpState.bookings = doc.bookings || [];
   erpLsSet("klba_erp_bookings_v1", erpState.bookings);
+  /* 2026-12-31 — 버전(rev) · 3통장 · 원천세 · 영수증 · 환불 · 증빙 · 감사로그 */
+  erpState.rev = Number(doc.rev || 0);
+  erpState.donations = Array.isArray(doc.donations) ? doc.donations : [];
+  erpState.taxBankBal = (doc.tax_bank_balance == null || doc.tax_bank_balance === "") ? null : Number(doc.tax_bank_balance);
+  erpState.taxBankAt = doc.tax_bank_checked_at || "";
+  erpState.wht = doc.wht_status || {};
+  erpState.receipts = doc.receipt_status || {};
+  erpState.refunds = doc.refunds || {};
+  erpState.proofs = doc.settle_proofs || {};
+  erpState.auditLog = doc.audit_log || [];
+  erpState.logs = { assign_log: doc.assign_log || [], settings_log: doc.settings_log || [], shop_log: doc.shop_log || [], contract_log: doc.contract_log || [], settle_log: doc.settle_log || [], booking_log: doc.booking_log || [], donation_log: doc.donation_log || [] };
+  erpSaveLedger();
   erpState.sync = { on: true, at: Date.now(), err: "" };
   erpApplyShopOv();
   /* 상단 바 직책2 배지 — 내 계정에 부여된 직책2를 기기 계정에도 반영 */
@@ -17821,13 +17912,19 @@ function erpAfterSync() {
   else if (t === "approval") erpRenderDocs();
   else if (t === "contract") { if (typeof ctRender === "function") ctRender(); }
   else if (t === "settings") erpRenderSettings();
+  erpBadgeRefresh();
 }
 function erpSyncPull(force, cb) {
   if (typeof force === "function") { cb = force; force = false; }
   if (!erpOnline()) { erpState.sync = { on: false, at: Date.now(), err: "" }; erpRoleBar(); if (cb) cb(false); return; }
   if (!force && erpState.sync && erpState.sync.at && (Date.now() - erpState.sync.at < 4000)) { if (cb) cb(true); return; }
+  var _seq = erpState._pullSeq = (erpState._pullSeq || 0) + 1;
   fcHttp("/api/klba/erp/data", { timeout: 12000 }).then(function (r) {
+    /* 뚁 더 새로운 pull 이 이미 떠났거나, 응답 rev 가 지금 내가 가진 rev 보다 오래되면 반영하지 않는다 (뒤늦게 도착한 옛 응답이 새 값을 되돌리지 않게) */
+    if (_seq !== erpState._pullSeq) { if (cb) cb(true); return; }
     if (r.status === 200 && r.data && r.data.ok) {
+      var _srev = Number(r.data.rev != null ? r.data.rev : ((r.data.doc || {}).rev || 0));
+      if (_srev && Number(erpState.rev || 0) > _srev) { if (cb) cb(true); return; }
       erpApplyServerDoc(r.data.doc || {});
       var m = r.data.me || {};
       erpState.sync = { on: true, at: Date.now(), err: "", me: m };
@@ -17842,12 +17939,26 @@ function erpSyncPull(force, cb) {
     erpRoleBar(); if (cb) cb(false);
   });
 }
-/* 서버에 저장 — 결과를 cb({ok, offline, error, data}) 로 알려준다 */
+/* 서버에 저장 — 결과를 cb({ok, offline, error, data}) 로 알려준다
+   · base_rev(내가 보고 있는 서버 버전)를 함께 보낸다 — 서버 rev 와 다르면 409 Conflict
+   · 409 면 "다른 임원이 방금 내용을 수정했어요" 안내 후 최신 내용을 자동으로 다시 불러온다 */
 function erpPush(path, body, cb) {
   if (!erpOnline()) { if (cb) cb({ ok: false, offline: true }); return; }
+  body = body || {};
+  if (body.base_rev == null) body.base_rev = Number(erpState.rev || 0);
   fcHttp(path, { method: "POST", body: body, timeout: 15000 }).then(function (r) {
     var ok = (r.status === 200 || r.status === 201) && r.data && r.data.ok;
-    if (ok) { if (cb) cb({ ok: true, data: r.data }); return; }
+    if (ok) {
+      if (r.data && r.data.rev != null) erpState.rev = Number(r.data.rev);
+      if (cb) cb({ ok: true, data: r.data }); return;
+    }
+    if (r.status === 409) {
+      showToast("다른 임원이 방금 내용을 수정했어요. 최신 내용을 불러옵니다.");
+      if (r.data && r.data.rev != null) erpState.rev = Number(r.data.rev);
+      erpSyncPull(true);
+      if (cb) cb({ ok: false, status: 409, conflict: true, error: (r.data && r.data.error) || "다른 임원이 방금 내용을 수정했어요. 최신 내용을 불러옵니다." });
+      return;
+    }
     if (r.status === 401) { try { if (cb) cb({ ok: false, status: 401, error: "세션이 끝났어요 — 다시 로그인해 주세요" }); } catch (e) {} return; }
     if (cb) cb({ ok: false, status: r.status, error: (r.data && r.data.error) || "서버에 저장하지 못했어요" });
   }).catch(function () { if (cb) cb({ ok: false, offline: true }); });
@@ -17897,7 +18008,16 @@ var ERP_TITLE2_DEFS = [
   { title: "감사", settle: false, desc: "추후 감사 점검 권한 자리 — 지금은 지정·표시만" }
 ];
 function erpTitle2Def(t) { for (var i = 0; i < ERP_TITLE2_DEFS.length; i++) if (ERP_TITLE2_DEFS[i].title === t) return ERP_TITLE2_DEFS[i]; return null; }
-function erpAssignGet() { var st = erpState.settings || {}; return st.assign || null; }
+function erpAssignGet() {
+  var st = erpState.settings || {};
+  if (st.assign) return st.assign;
+  if (st.assignCleared) return null;
+  /* 기본값 — 이사장 본인(김수완 · 케이 / 이사장 계정)이 직책2 · 사무국장을 겸한다 (2026-12-31 수완 님 지시) */
+  var me = null; try { me = authMe(); } catch (e) {}
+  var role = ""; try { role = authRoleOf(me || {}); } catch (e2) {}
+  if (me && role === "이사장") return { user_id: erpMyLoginId(), nick: me.nick || "케이", role: "이사장", title: "사무국장", by: "기본 지정 · 이사장 본인", at: "", "default": true };
+  return { user_id: "badyst", nick: "케이", role: "이사장", title: "사무국장", by: "기본 지정 · 이사장 본인", at: "", "default": true };
+}
 function erpMyLoginId() {
   try { var s = fcSession(); if (s && s.user && s.user.login_id) return String(s.user.login_id); } catch (e) {}
   try { var m = authMe(); if (m) return String(m.loginId || m.id || ""); } catch (e2) {}
@@ -17928,7 +18048,7 @@ function erpLoadUsers(cb) {
 function erpAssignCardHtml() {
   var a = erpAssignGet();
   var canEdit = erpCan("settle.edit");
-  var us = (erpState.users || []).filter(function (u) { return ["부이사장", "이사", "사외이사", "고문"].indexOf(u.role || "") >= 0; });
+  var us = (erpState.users || []).filter(function (u) { return ["이사장", "부이사장", "이사", "사외이사", "고문"].indexOf(u.role || "") >= 0; });
   var opts = '<option value="">— 임원 계정 선택 —</option>' + us.map(function (u) {
     var lid = String(u.login_id || u.id || "");
     return '<option value="' + erpEsc(lid) + '"' + (a && a.user_id === lid ? " selected" : "") + '>' + erpEsc(u.nickname || "") + ' (@' + erpEsc(lid) + ' · 직책1: ' + erpEsc(u.role || "") + (u.title2 ? ' · 직책2: ' + erpEsc(u.title2) : '') + ')</option>';
@@ -17936,14 +18056,14 @@ function erpAssignCardHtml() {
   var topts = ERP_TITLE2_DEFS.map(function (d) { return '<option value="' + erpEsc(d.title) + '"' + (a && a.title === d.title ? " selected" : "") + '>' + erpEsc(d.title) + '</option>'; }).join("");
   var h = '<div class="erp-card" style="margin:0 0 8px; background:#F8FAFD;" id="erp-assign-card">' +
     '<div class="erp-card-h"><div class="erp-sec-h" style="margin:0;">🧾 직책2 담당자 지정 <span class="erp-tag">' + (canEdit ? "이사장 전용 · 편집 가능" : "이사장만 지정 · 해제") + '</span></div></div>' +
-    '<div class="erp-info"><div><span>직책2 현황</span><b>' + (a ? erpEsc(a.nick || a.user_id) + ' (직책1: ' + erpEsc(a.role || "-") + ') → 직책2: ' + erpEsc(a.title) : "아직 지정 없음") + '</b></div>' +
-    (a ? '<div><span>지정자 · 일시</span><b>' + erpEsc(a.by || "이사장") + ' · ' + erpEsc(String(a.at || "").replace("T", " ").slice(0, 16)) + '</b></div>' : '') + '</div>' +
-    '<div class="erp-f2" style="margin-top:6px;"><div class="erp-f"><span>임원 계정 (직책1: 부이사장·이사·사외이사·고문)</span><select class="erp-in" id="erp-assign-user"' + (canEdit ? "" : " disabled") + '>' + opts + '</select></div>' +
+    '<div class="erp-info"><div><span>직책2 현황</span><b>' + (a ? erpEsc(a.nick || a.user_id) + ' (직책1: ' + erpEsc(a.role || "-") + ') → 직책2: ' + erpEsc(a.title) + (a["default"] ? ' <span class="erp-tag">기본값 · 이사장 겸임</span>' : '') : "아직 지정 없음") + '</b></div>' +
+    (a ? '<div><span>지정자 · 일시</span><b>' + erpEsc(a.by || "이사장") + (a.at ? ' · ' + erpEsc(String(a.at || "").replace("T", " ").slice(0, 16)) : '') + '</b></div>' : '') + '</div>' +
+    '<div class="erp-f2" style="margin-top:6px;"><div class="erp-f"><span>임원 계정 (직책1: 이사장·부이사장·이사·사외이사·고문)</span><select class="erp-in" id="erp-assign-user"' + (canEdit ? "" : " disabled") + '>' + opts + '</select></div>' +
     '<div class="erp-f"><span>부여할 직책2</span><select class="erp-in" id="erp-assign-title"' + (canEdit ? "" : " disabled") + '>' + topts + '</select></div></div>' +
     '<div class="erp-note" style="margin-top:4px;">' + ERP_TITLE2_DEFS.map(function (d) { return '<b>' + erpEsc(d.title) + '</b> ' + erpEsc(d.desc); }).join(" · ") + '</div>' +
     '<div class="erp-btns"><button class="adm-btn primary" type="button" onclick="erpAssignSave()"' + (canEdit ? "" : " disabled") + '>직책2 지정 저장</button>' +
     '<button class="adm-btn" type="button" onclick="erpAssignClear()"' + (canEdit ? "" : " disabled") + '>직책2 지정 해제</button></div>' +
-    '<div class="erp-note">' + (canEdit ? "직책2는 회원등급(직책1)과 별개로 이사장만 임원에게 부여하는 집행 직책이에요. 지금은 「사무국장」(방법 1 정산 상태 변경 집행) · 「감사」가 있고, 앞으로 생기는 직책2도 이 목록에 추가해요. 회원가입 때는 직책2를 고를 수 없어요." : "🔒 직책2 지정·해제는 이사장만 할 수 있어요. 현재 지정 현황만 볼 수 있어요.") +
+    '<div class="erp-note">' + (canEdit ? "직책2는 회원등급(직책1)과 별개로 이사장만 임원에게 부여하는 집행 직책이에요. 기본값은 <b>이사장(김수완) 본인이 사무국장을 겸하는 것</b> — 위 선택박스에서 언제든 다른 임원으로 바꿀 수도, 해제할 수도 있어요. 지금은 「사무국장」(방법 1 정산 상태 변경 집행) · 「감사」가 있어요." : "🔒 직책2 지정·해제는 이사장만 할 수 있어요. 현재 지정 현황만 볼 수 있어요.") +
     (us.length ? "" : " · 임원 목록을 불러오려면 회원 탭을 한 번 열어 주세요.") + '</div></div>';
   return h;
 }
@@ -17956,14 +18076,14 @@ function erpAssignSave() {
   var st = erpState.settings || {};
   var me = null; try { me = authMe(); } catch (e) {}
   var rec = { user_id: uid, nick: u.nickname || uid, role: u.role || "", title: title, by: "이사장 " + ((me && me.nick) || ""), at: new Date().toISOString() };
-  st.assign = rec;
+  st.assign = rec; st.assignCleared = false;
   st.assignLog = (st.assignLog || []).concat([{ at: rec.at, by: rec.by, user_id: uid, nick: rec.nick, title: title }]).slice(-30);
   erpState.settings = st; erpLsSet("klba_erp_settings_v1", st);
   erpRoleBar(); erpRenderSettle();
   erpPush("/api/klba/erp/assign", { user_id: uid, title: title }, function (res) {
     if (res.ok) { showToast("「" + rec.nick + "」 님 직책2 · " + title + " 지정 — 모든 임원 기기에 반영"); erpSyncPull(true); }
     else if (res.offline) showToast("「" + rec.nick + "」 님을 " + title + "으로 지정했어요 (오프라인 · 이 기기 저장)");
-    else { showToast(res.error || "직책2를 지정하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "직책2를 지정하지 못했어요"); erpSyncPull(true); }
   });
 }
 function erpAssignClear() {
@@ -17972,12 +18092,12 @@ function erpAssignClear() {
   if (st.assign) {
     st.assignLog = (st.assignLog || []).concat([{ at: new Date().toISOString(), by: "이사장", user_id: st.assign.user_id, nick: st.assign.nick, title: "해제", prev: st.assign.title }]).slice(-30);
   }
-  st.assign = null; erpState.settings = st; erpLsSet("klba_erp_settings_v1", st);
+  st.assign = null; st.assignCleared = true; erpState.settings = st; erpLsSet("klba_erp_settings_v1", st);
   erpRoleBar(); erpRenderSettle();
   erpPush("/api/klba/erp/assign", { clear: true }, function (res) {
     if (res.ok) { showToast("직책2 지정을 해제했어요 — 모든 임원 기기에 반영"); erpSyncPull(true); }
     else if (res.offline) showToast("직책2 지정을 해제했어요 (오프라인 · 이 기기 저장)");
-    else { showToast(res.error || "해제하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "해제하지 못했어요"); erpSyncPull(true); }
   });
 }
 function erpAssignLogHtml() {
@@ -18013,6 +18133,7 @@ function erpInit() {
     }).join("");
   }
   erpApplyShopOv();
+  erpBadgeRefresh();
 }
 function erpOnEnter() {
   erpInit();
@@ -18028,6 +18149,8 @@ function erpOnEnter() {
   }
   erpTabOpen(erpState.tab || (r === "팀리더" ? "contract" : "dashboard"));
   if (r !== "팀리더") erpSyncPull(true);   /* ☁️ 서버의 최신 ERP 데이터(직책2 · 계약서 · 전자결재 · 정산 · 섭외 문의)를 불러온다 */
+  if (ERP_ROLES.indexOf(r) >= 0 && !erpState.ordersLoaded) erpOrdersLoad(true);   /* 상단·탭바 처리 대기 배지용 */
+  erpBadgeRefresh();
 }
 function erpTabOpen(tab) {
   var isLeader = erpRole() === "팀리더";
@@ -18207,6 +18330,8 @@ function erpItemOv(it) { return (erpState.shopOv && erpState.shopOv[it.id]) || {
 function erpItemStatus(it) {
   var ov = erpItemOv(it);
   if (ov.status) return ov.status;
+  var stk = (ov.stock != null && ov.stock !== "") ? Number(ov.stock) : ((it.stock != null && it.stock !== "") ? Number(it.stock) : null);
+  if (stk != null && !isNaN(stk) && stk <= 0) return "품절";
   return it.sold_out ? "품절" : "판매중";
 }
 function erpApplyShopOv() {
@@ -18281,16 +18406,55 @@ function erpItemQuick(id, status) {
   erpPush("/api/klba/erp/shop", { id: id, title: it.title || "", ov: erpState.shopOv[id] }, function (res) {
     if (res.ok) showToast("상태를 「" + status + "」로 바꿨어요 — 서버 반영");
     else if (res.offline) showToast("상태를 「" + status + "」로 바꿨어요 (이 기기 저장 · 오프라인)");
-    else { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
   });
 }
+/* ── 과세/정산 구분 — 협회는 간이과세자 (2026-12-31 확정) · 세무사 최종 확인 권장 ── */
+var ERP_TAX_OPTS = [
+  "간이과세(소매·굿즈 1.5%)",
+  "간이과세(용역·공연 3.0%)",
+  "간이과세(납부면제 0%)",
+  "비사업자(원천징수 3.3% 분리)",
+  "일반과세(부가세 10% 분리)",
+  "면세·없음"
+];
+function erpTaxDefault(it) { return (it && (it.group === "show" || it.group === "book")) ? "간이과세(용역·공연 3.0%)" : "간이과세(소매·굿즈 1.5%)"; }
+/* 세금 분리액 계산 — 금액(L) 기준
+   · 간이과세(소매·굿즈 1.5%)   : 부가가치율 15% × 10% = 실효 1.5%   → 금액 × 0.015
+   · 간이과세(용역·공연 3.0%)   : 부가가치율 30% × 10% = 실효 3.0%   → 금액 × 0.03
+   · 간이과세(납부면제 0%)      : 연 매출 4,800만 원 미만 면제       → 0
+   · 비사업자(원천징수 3.3% 분리): 금액 × 0.033
+   · 일반과세(부가세 10% 분리)   : 금액 × 10 / 110
+   · 면세·없음                   : 0 */
+function erpTaxCalc(amount, tax) {
+  var t = String(tax || ""), L = Number(amount || 0);
+  if (t.indexOf("1.5") >= 0) return Math.round(L * 0.015);
+  if (t.indexOf("3.3") >= 0) return Math.round(L * 0.033);
+  if (t.indexOf("3.0") >= 0) return Math.round(L * 0.03);
+  if (t.indexOf("납부면제") >= 0) return 0;
+  if (t.indexOf("부가세") >= 0) return Math.round(L * 10 / 110);
+  if (t.indexOf("원천징수") >= 0) return Math.round(L * 0.033);
+  return 0;
+}
+function erpTaxShort(tax) {
+  var t = String(tax || "");
+  if (t.indexOf("1.5") >= 0) return "간이 1.5%";
+  if (t.indexOf("3.3") >= 0) return "원천징수 3.3%";
+  if (t.indexOf("3.0") >= 0) return "간이 3.0%";
+  if (t.indexOf("납부면제") >= 0) return "간이 면제 0%";
+  if (t.indexOf("부가세") >= 0) return "부가세 10%";
+  if (t.indexOf("원천징수") >= 0) return "원천징수 3.3%";
+  return "면세";
+}
+function erpTaxIsWht(tax) { return String(tax || "").indexOf("3.3") >= 0; }
+
 function erpSettleDefault(it) {
   var team = it.team || "";
   return {
     name: team ? team + " 리더" : "KLBA 직접판매",
     type: team ? "위탁·팀 정산" : "직접판매(KLBA)",
     bank: "", acct: "", holder: "",
-    tax: "과세(부가세 10% 분리)",
+    tax: erpTaxDefault(it),
     fee: 0
   };
 }
@@ -18303,11 +18467,14 @@ function erpSettleOf(it) {
 function erpSettleFields(it) {
   var st = erpSettleOf(it);
   var types = ["직접판매(KLBA)", "위탁·팀 정산"].map(function (x) { return '<option' + (x === st.type ? " selected" : "") + '>' + x + '</option>'; }).join("");
-  var taxes = ["과세(부가세 10% 분리)", "비사업자(원천징수 3.3% 분리)", "면세·없음"].map(function (x) { return '<option' + (x === st.tax ? " selected" : "") + '>' + x + '</option>'; }).join("");
+  var taxList = ERP_TAX_OPTS.slice();
+  if (st.tax && taxList.indexOf(st.tax) < 0) taxList.unshift(st.tax);
+  var taxes = taxList.map(function (x) { return '<option' + (x === st.tax ? " selected" : "") + '>' + x + '</option>'; }).join("");
   return '<div class="erp-sec-h" style="margin-top:12px;">💳 정산 정보 <span class="erp-tag">품목마다 따로 정산</span></div>' +
     '<div class="erp-f"><span>정산 대상 팀 · 수취인명 (예: 뮤움(MuuM) 리더)</span><input class="erp-in" id="erpi-set-name" type="text" value="' + erpEsc(st.name) + '" maxlength="40"></div>' +
     '<div class="erp-f2"><div class="erp-f"><span>정산 유형</span><select class="erp-in" id="erpi-set-type">' + types + '</select></div>' +
     '<div class="erp-f"><span>과세/정산 구분</span><select class="erp-in" id="erpi-set-tax">' + taxes + '</select></div></div>' +
+    '<div class="erp-note" style="margin-top:0;">간이과세자 기준 — 굿즈·소매는 기본 「간이과세(소매·굿즈 1.5%)」, 공연·섭외는 기본 「간이과세(용역·공연 3.0%)」. 세무사 최종 확인 권장.</div>' +
     '<div class="erp-f2"><div class="erp-f"><span>은행명</span><input class="erp-in" id="erpi-set-bank" type="text" value="' + erpEsc(st.bank) + '" placeholder="예: 카카오뱅크" maxlength="20"></div>' +
     '<div class="erp-f"><span>계좌번호</span><input class="erp-in" id="erpi-set-acct" type="text" value="' + erpEsc(st.acct) + '" placeholder="정산받을 통장" maxlength="30"></div></div>' +
     '<div class="erp-f2"><div class="erp-f"><span>예금주</span><input class="erp-in" id="erpi-set-holder" type="text" value="' + erpEsc(st.holder) + '" maxlength="20"></div>' +
@@ -18317,7 +18484,7 @@ function erpSettleRead() {
   return {
     name: erpMv("erpi-set-name") || "KLBA 직접판매", type: erpMv("erpi-set-type") || "직접판매(KLBA)",
     bank: erpMv("erpi-set-bank"), acct: erpMv("erpi-set-acct"), holder: erpMv("erpi-set-holder"),
-    tax: erpMv("erpi-set-tax") || "면세·없음", fee: Number(erpMv("erpi-set-fee") || 0)
+    tax: erpMv("erpi-set-tax") || ERP_TAX_OPTS[0], fee: Number(erpMv("erpi-set-fee") || 0)
   };
 }
 function erpItemEdit(id) {
@@ -18328,7 +18495,7 @@ function erpItemEdit(id) {
   erpModalOpen("편집 · " + it.title.slice(0, 22), '' +
     '<div class="erp-f"><span>제목</span><input class="erp-in" id="erpi-title" type="text" value="' + erpEsc(it.title) + '" maxlength="80"></div>' +
     '<div class="erp-f2"><div class="erp-f"><span>가격(원)</span><input class="erp-in" id="erpi-price" type="number" inputmode="numeric" value="' + Number(ov.price != null && ov.price !== "" ? ov.price : it.price) + '"></div>' +
-    '<div class="erp-f"><span>재고</span><input class="erp-in" id="erpi-stock" type="number" inputmode="numeric" value="' + (ov.stock != null && ov.stock !== "" ? ov.stock : (it.stock != null ? it.stock : "")) + '"></div></div>' +
+    '<div class="erp-f"><span>재고 (0 입력 시 자동 품절 · 비우면 무제한)</span><input class="erp-in" id="erpi-stock" type="number" inputmode="numeric" value="' + (ov.stock != null && ov.stock !== "" ? ov.stock : (it.stock != null ? it.stock : "")) + '"></div></div>' +
     (it.group === "goods" ? '<div class="erp-f"><span>배송비(원)</span><input class="erp-in" id="erpi-ship" type="number" inputmode="numeric" value="' + Number((it.shipping && it.shipping.fee) || 0) + '"></div>' : '<div class="erp-f"><span>공연·이용 시작 (예: 2026-12-31 20:00)</span><input class="erp-in" id="erpi-start" type="text" value="' + erpEsc((it.period && it.period.start) || "") + '"></div>') +
     '<div class="erp-f"><span>상태</span><select class="erp-in" id="erpi-status">' + opts + '</select></div>' +
     erpSettleFields(it) +
@@ -18340,9 +18507,13 @@ function erpItemSave(id) {
   var ov = erpState.shopOv[id] || {};
   var t = erpMv("erpi-title"); if (t) { it.title = t; if (it.id.charAt(0) === "x") erpState.newItems.forEach(function (x) { if (x.id === id) x.title = t; }); }
   ov.price = Number(erpMv("erpi-price") || it.price);
-  ov.stock = erpMv("erpi-stock");
+  var stockRaw = erpMv("erpi-stock");
+  ov.stock = stockRaw;
   if (it.group === "goods") ov.ship = erpMv("erpi-ship"); else ov.start = erpMv("erpi-start");
   ov.status = erpMv("erpi-status") || "판매중";
+  /* 재고 0 이면 자동으로 품절 배지 · 재고가 다시 생기면(품절 자동이었을 때) 판매중으로 */
+  if (stockRaw !== "" && !isNaN(Number(stockRaw)) && Number(stockRaw) <= 0) { ov.stock = "0"; ov.status = "품절"; ov.stockZero = true; }
+  else if (stockRaw !== "" && Number(stockRaw) > 0) { if (ov.stockZero && ov.status === "품절") ov.status = "판매중"; ov.stockZero = false; }
   ov.settle = erpSettleRead();
   erpState.shopOv[id] = ov;
   var nx = erpState.newItems.filter(function (x) { return x.id === id; })[0];
@@ -18353,7 +18524,7 @@ function erpItemSave(id) {
   erpPush("/api/klba/erp/shop", { id: id, title: it.title || "", ov: ov }, function (res) {
     if (res.ok) showToast("저장했어요 — 서버 반영 · 정산 설정 포함");
     else if (res.offline) showToast("저장했어요 · 이 기기에 저장 (오프라인)");
-    else { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
   });
 }
 function erpItemOpenNew(group) {
@@ -18388,7 +18559,7 @@ function erpItemCreate(group) {
   erpPush("/api/klba/erp/shop", { new_item: it, ov: erpState.shopOv[id] }, function (res) {
     if (res.ok) showToast("등록했어요 — 서버 반영 (🛍️ 굿즈·예매에도 보여요)");
     else if (res.offline) showToast("등록했어요 · 이 기기에 저장 (🛍️ 굿즈·예매에도 보여요)");
-    else { showToast(res.error || "등록하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "등록하지 못했어요"); erpSyncPull(true); }
   });
 }
 
@@ -18470,6 +18641,7 @@ function erpRenderOrders() {
     }).join("");
   }
   host.innerHTML = html || '<div class="erp-empty">' + (erpState.ordersLoaded ? "주문이 없어요." : "주문 목록을 불러오는 중…") + "</div>";
+  erpBadgeRefresh();
 }
 function erpOrderCard(o, canEdit) {
   var its = o.items || [];
@@ -18481,6 +18653,13 @@ function erpOrderCard(o, canEdit) {
     return '<button class="adm-btn ' + (s === "취소" ? "danger" : (s === "입금확인" ? "ok" : "primary")) + '" type="button" onclick="erpOrderSetStatus(\'' + erpEsc(o.order_no) + '\',\'' + erpEsc(s) + '\')">' + erpEsc(s) + '</button>';
   }).join("");
   var track = o.tracking_no || "";
+  var rf = erpRefundSum(o.order_no); var rfList = (erpState.refunds || {})[o.order_no] || [];
+  if (!Array.isArray(rfList)) rfList = [];
+  var total = Number(o.total || 0); var netPay = Math.max(0, total - rf);
+  var rstat = (erpState.receipts || {})[o.order_no] || "미발행";
+  var recOpts = ["미발행", "현금영수증", "세금계산서", "불필요"].map(function (x) { return '<option value="' + x + '"' + (x === rstat ? " selected" : "") + '>' + x + '</option>'; }).join("");
+  var recHtml = '<div class="erp-btns" style="margin-top:5px;"><span class="erp-item-s" style="margin:0;"><b>현금영수증/영수증 발행</b></span><select class="erp-in erp-receipt-sel" id="erp-rec-' + erpEsc(o.order_no) + '" aria-label="현금영수증/세금계산서 발행 상태" onchange="erpReceiptSet(\'' + erpEsc(o.order_no) + '\', this.value)"' + (canEdit ? '' : ' disabled title="영수증·세금계산서 상태 변경은 이사장·부이사장만"') + '>' + recOpts + '</select>' +
+    (canEdit ? '<button class="adm-btn" type="button" onclick="erpRefundOpen(\'' + erpEsc(o.order_no) + '\')">💸 부분환불</button>' : '') + '</div>';
   var trackHtml = canEdit
     ? '<div class="erp-btns" style="margin-top:6px;"><input class="erp-in" id="erp-trk-' + erpEsc(o.order_no) + '" type="text" placeholder="송장번호 · 택배사" value="' + erpEsc(track) + '" maxlength="40"><button class="adm-btn" type="button" onclick="erpOrderTracking(\'' + erpEsc(o.order_no) + '\')">송장 저장</button><button class="adm-btn" type="button" onclick="erpReceipt(\'' + erpEsc(o.order_no) + '\')">영수증</button></div>'
     : '<div class="erp-btns" style="margin-top:6px;"><button class="adm-btn" type="button" onclick="erpReceipt(\'' + erpEsc(o.order_no) + '\')">영수증 보기</button>' + (track ? '<span class="erp-item-s">송장 ' + erpEsc(track) + '</span>' : '') + '</div>';
@@ -18491,10 +18670,12 @@ function erpOrderCard(o, canEdit) {
       var line = (it.line != null) ? it.line : ((it.price || 0) * (it.qty || 0));
       return '<li><span>' + erpEsc(it.title || "") + (it.option ? ' <small>' + erpEsc(it.option) + '</small>' : '') + ' × ' + erpEsc(it.qty) + '</span><b>' + erpM(line) + '</b></li>';
     }).join("") + '</ul>' +
-    '<div class="ord-sum">상품 ' + erpM(o.items_total || 0) + ' + 배송 ' + erpM(o.shipping_fee || 0) + ' = <b>' + erpM(o.total || 0) + '</b></div>' +
+    '<div class="ord-sum">상품 ' + erpM(o.items_total || 0) + ' + 배송 ' + erpM(o.shipping_fee || 0) + ' = <b>' + erpM(total) + '</b>' + (rf > 0 ? ' · 환불 -' + erpM(rf) + ' → <b>순결제액 ' + erpM(netPay) + '</b>' : '') + '</div>' +
+    (rf > 0 ? '<div class="erp-refund-box">💸 부분환불 ' + erpM(rf) + (rfList.length ? ' — ' + rfList.map(function (x) { return erpEsc(x.reason || '사유 없음') + ' ' + erpM(x.amount) + (x.at ? ' (' + erpEsc(String(x.at).slice(5, 10).replace('-', '/')) + ')' : ''); }).join(' · ') : '') + ' · 순결제액 <b>' + erpM(netPay) + '</b></div>' : '') +
     '<div class="ord-line"><b>' + recv + '</b>' + (o.address ? ' · ' + erpEsc((o.postcode ? "(" + o.postcode + ") " : "") + o.address) : '') + '</div>' +
     (o.memo ? '<div class="ord-line"><b>요청</b> · ' + erpEsc(o.memo) + '</div>' : '') +
     (o.admin_memo ? '<div class="ord-line"><b>관리 메모</b> · ' + erpEsc(o.admin_memo) + '</div>' : '') +
+    recHtml +
     trackHtml +
     (acts ? '<div class="ord-acts">' + acts + '</div>' : '') +
   '</div>';
@@ -18536,27 +18717,79 @@ function erpReceipt(no) {
     '<div class="erp-info" style="margin-top:6px;"><div><span>상품 합계</span><b>' + erpM(o.items_total || 0) + '</b></div><div><span>배송비</span><b>' + erpM(o.shipping_fee || 0) + '</b></div><div><span>총 결제금액</span><b>' + erpM(o.total || 0) + '</b></div></div>' +
     '<div class="erp-note">판매자: 대한로컬밴드협회(KLBA) · 사업자등록번호 801-32-01591 · 통신판매업 2025-대구남구-0283</div>');
 }
+function erpReceiptSet(no, status) {
+  if (!erpCan("orders.edit")) { showToast("영수증·세금계산서 발행 상태 변경은 이사장·부이사장만 할 수 있어요"); erpRenderOrders(); return; }
+  erpState.receipts = erpState.receipts || {};
+  if (status === "미발행") delete erpState.receipts[no]; else erpState.receipts[no] = status;
+  erpSaveLedger();
+  erpPush("/api/klba/erp/receipt", { order_no: no, status: status }, function (res) {
+    if (res.ok) { showToast("영수증 발행 상태 → 「" + status + "」 — 서버 반영"); erpSyncPull(true); }
+    else if (res.offline) showToast("영수증 발행 상태 → 「" + status + "」 (이 기기 저장 · 오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
+  });
+}
+function erpRefundOpen(no) {
+  if (!erpCan("orders.edit")) { showToast("부분환불 기록은 이사장·부이사장만 할 수 있어요"); return; }
+  var o = (erpState.orders || []).filter(function (x) { return x.order_no === no; })[0];
+  var total = o ? Number(o.total || 0) : 0;
+  var rf = erpRefundSum(no);
+  var left = Math.max(0, total - rf);
+  erpModalOpen("💸 부분환불 · " + no, '<div class="erp-info"><div><span>총 결제 금액</span><b>' + erpM(total) + '</b></div><div><span>이미 환불</span><b>' + erpM(rf) + '</b></div><div><span>환불 가능 잔액</span><b>' + erpM(left) + '</b></div></div>' +
+    '<div class="erp-f" style="margin-top:8px;"><span>부분환불 금액(원)</span><input class="erp-in" id="erp-rf-amount" type="number" inputmode="numeric" placeholder="예: 20000" max="' + left + '"></div>' +
+    '<div class="erp-f"><span>환불 사유</span><input class="erp-in" id="erp-rf-reason" type="text" placeholder="예: 파손 부분 보상 · 배송비 차감" maxlength="100"></div>' +
+    '<div class="erp-note">환불액은 주문의 순결제액과 정산(정산 내역·세금·팀 실정산)에서 자동으로 차감돼요.</div>' +
+    '<div class="erp-cta"><button class="adm-btn" type="button" onclick="erpModalClose()">취소</button><button class="adm-btn primary" type="button" onclick="erpRefundApply(\'' + erpEsc(no) + '\')">부분환불 기록</button></div>');
+}
+function erpRefundApply(no) {
+  if (!erpCan("orders.edit")) { showToast("부분환불 기록은 이사장·부이사장만 할 수 있어요"); return; }
+  var o = (erpState.orders || []).filter(function (x) { return x.order_no === no; })[0];
+  var total = o ? Number(o.total || 0) : 0;
+  var amt = Math.round(Number(erpMv("erp-rf-amount") || 0));
+  var reason = erpMv("erp-rf-reason");
+  var already = erpRefundSum(no), left = Math.max(0, total - already);
+  if (!(amt > 0)) { showToast("환불 금액을 1원 이상 입력해 주세요"); return; }
+  if (amt > left) { showToast("환불 금액이 남은 결제 금액(" + erpM(left) + ")을 넘을 수 없어요"); return; }
+  if (!reason) { showToast("환불 사유를 입력해 주세요"); return; }
+  erpState.refunds = erpState.refunds || {};
+  var lst = erpState.refunds[no]; if (!Array.isArray(lst)) lst = [];
+  lst.push({ amount: amt, reason: reason, at: new Date().toISOString(), by: erpRole() });
+  erpState.refunds[no] = lst; erpSaveLedger(); erpModalClose(); erpRenderOrders(); erpRenderDash();
+  if (erpState.tab === "settle") erpRenderSettle();
+  erpPush("/api/klba/erp/refund", { order_no: no, amount: amt, reason: reason }, function (res) {
+    if (res.ok) { erpState.refunds[no] = res.data.refunds || lst; erpSaveLedger(); showToast("부분환불 " + erpM(amt) + " 기록 — 순결제액 " + erpM(Math.max(0, total - erpRefundSum(no))) + " · 서버 반영"); erpRenderOrders(); if (erpState.tab === "settle") erpRenderSettle(); erpSyncPull(true); }
+    else if (res.offline) showToast("부분환불을 이 기기에 기록했어요 (오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "부분환불을 저장하지 못했어요"); erpSyncPull(true); }
+  });
+}
 
 /* ── 정산 ─────────────────────────────────────────────────────────────── */
+function erpRefundSum(orderNo) {
+  var l = (erpState.refunds || {})[orderNo];
+  if (Array.isArray(l)) return l.reduce(function (s, x) { return s + Number((x && x.amount) || 0); }, 0);
+  if (l && typeof l === "object") return Number(l.amount || 0);
+  return 0;
+}
 function erpSettleCalc() {
   var list = (erpState.orders || []).filter(function (o) { return o.status !== "취소"; });
-  var rows = [], team = {}, tot = { pay: 0, pg: 0, tax: 0, fee: 0, team: 0, klba: 0, ship: 0 };
+  var rows = [], team = {}, tot = { pay: 0, pg: 0, tax: 0, fee: 0, team: 0, klba: 0, ship: 0, refund: 0 };
   var doneMap = erpLsGet("klba_erp_settle_v1", {}) || {};
+  var whtMap = erpState.wht || {}; var proofMap = erpState.proofs || {};
   list.forEach(function (o) {
-    var oPay = Number(o.total || 0);
+    var oPay0 = Number(o.total || 0);
+    var rf = Math.min(oPay0, Math.max(0, erpRefundSum(o.order_no)));
+    var oPay = Math.max(0, oPay0 - rf);          /* 부분환불 차감 → 순결제액 기준으로 정산 */
+    var scale = oPay0 > 0 ? (oPay / oPay0) : 1;
+    tot.refund += rf; tot.pay += oPay;
     var items = o.items || [];
-    var itemsPay = items.reduce(function (s, it) { return s + Number(it.line != null ? it.line : (it.price || 0) * (it.qty || 0)); }, 0);
-    var ship = Math.max(0, oPay - itemsPay);
-    tot.pay += oPay; tot.ship += ship;
+    var itemsPay = 0;
+    var scaled = items.map(function (it) { return Math.round(Number(it.line != null ? it.line : (it.price || 0) * (it.qty || 0)) * scale); });
     items.forEach(function (it, idx) {
-      var L = Number(it.line != null ? it.line : (it.price || 0) * (it.qty || 0));
+      var L = scaled[idx]; itemsPay += L;
       var src = erpFindAny(it.id) || { id: it.id, team: "", group: it.group };
       var st = erpSettleOf(src);
       var pg = Math.round(L * 0.033);
       var A = L - pg;
-      var tax = 0, taxLabel = "면세·없음";
-      if (st.tax.indexOf("부가세") >= 0) { tax = Math.round(L * 10 / 110); taxLabel = "부가세 10%"; }
-      else if (st.tax.indexOf("3.3") >= 0) { tax = Math.round(A * 0.033); taxLabel = "원천징수 3.3%"; }
+      var tax = erpTaxCalc(L, st.tax), taxLabel = erpTaxShort(st.tax);
       var fee = Math.round(A * (Number(st.fee) || 0) / 100);
       var teamNet = (st.type.indexOf("위탁") >= 0) ? Math.max(0, A - tax - fee) : 0;
       var klbaNet = A - tax - teamNet;
@@ -18564,13 +18797,15 @@ function erpSettleCalc() {
       var stt = doneMap[key];
       if (stt === true) stt = "팀송금완료";
       if (ERP_SETTLE_STATES.indexOf(stt) < 0) stt = "정산대기";
-      rows.push({ key: key, order_no: o.order_no, title: it.title || "", option: it.option || "", qty: it.qty || 1, pay: L, pg: pg, tax: tax, taxLabel: taxLabel, fee: fee, teamNet: teamNet, klbaNet: klbaNet, target: st.name, type: st.type, account: (st.bank ? st.bank + " " + st.acct + " (" + st.holder + ")" : ""), stt: stt });
+      rows.push({ key: key, order_no: o.order_no, title: it.title || "", option: it.option || "", qty: it.qty || 1, pay: L, pg: pg, tax: tax, taxLabel: taxLabel, taxType: st.tax, wht: erpTaxIsWht(st.tax), whtDone: whtMap[key] === true, fee: fee, teamNet: teamNet, klbaNet: klbaNet, target: st.name, type: st.type, account: (st.bank ? st.bank + " " + st.acct + " (" + st.holder + ")" : ""), stt: stt, hasProof: !!proofMap[key], refunded: rf });
       tot.pg += pg; tot.tax += tax; tot.fee += fee; tot.team += teamNet; tot.klba += klbaNet;
       if (st.type.indexOf("위탁") >= 0 && teamNet > 0) {
         team[st.name] = team[st.name] || { name: st.name, bank: st.bank, acct: st.acct, holder: st.holder, team: 0, tax: 0, fee: 0, pay: 0, n: 0 };
         team[st.name].team += teamNet; team[st.name].tax += tax; team[st.name].fee += fee; team[st.name].pay += L; team[st.name].n++;
       }
     });
+    var ship = Math.max(0, oPay - itemsPay);
+    tot.ship += ship;
     if (ship > 0) { tot.klba += ship; tot.pg += Math.round(ship * 0.033); }
   });
   var teamList = Object.keys(team).map(function (k) { return team[k]; }).sort(function (a, b) { return b.team - a.team; });
@@ -18589,7 +18824,7 @@ function erpSettleToggle(key) {
   erpPush("/api/klba/erp/settle", { key: key, state: nxt }, function (res) {
     if (res.ok) { showToast("정산 상태 → 「" + nxt + "」 — 서버 반영"); erpSyncPull(true); }
     else if (res.offline) showToast("정산 상태 → 「" + nxt + "」 (이 기기 저장 · 오프라인)");
-    else { showToast(res.error || "정산 상태를 바꾸지 못했어요"); erpSyncPull(true); erpRenderSettle(); }
+    else if (res.status !== 409) { showToast(res.error || "정산 상태를 바꾸지 못했어요"); erpSyncPull(true); erpRenderSettle(); }
   });
 }
 function erpSettleCsv() {
@@ -18605,16 +18840,191 @@ function erpSettleCsv() {
     showToast("정산 내역 CSV를 내려받았어요");
   } catch (e) { showToast("CSV 저장을 열지 못했어요"); }
 }
+/* ── 🏦 KLBA 3통장 (공식 정보 — 절대 변경 금지) ─────────────────────────── */
+var ERP_BANKS = {
+  biz: { label: "💳 사업자 통장", bank: "카카오뱅크", acct: "3333-33-4915649", holder: "김수완(대한로컬밴드협회(KLBA))" },
+  tax: { label: "🧾 세금통장", bank: "카카오뱅크", acct: "3333-34-6942725", holder: "김수완" },
+  don: { label: "🎁 후원통장", bank: "토스뱅크", acct: "1002-6495-1911", holder: "김수완" }
+};
+function erpDonationTotal() { return (erpState.donations || []).reduce(function (s, d) { return s + Number(d.amount || 0); }, 0); }
+function erpTaxCmpInfo(expected, actual) {
+  if (actual == null || actual === "" || isNaN(Number(actual))) return { cls: "none", txt: "잔액 미입력", diff: null };
+  var d = Number(actual) - Number(expected);
+  if (d === 0) return { cls: "ok", txt: "일치", diff: 0 };
+  if (d < 0) return { cls: "short", txt: "부족 " + erpM(Math.abs(d)), diff: d };
+  return { cls: "over", txt: "여유 " + erpM(d), diff: d };
+}
+function erpBankSummaryHtml(t) {
+  var B = ERP_BANKS;
+  var list = (erpState.orders || []).filter(function (o) { return o.status !== "취소" && String(o.order_no || "").indexOf("INV-") !== 0; });
+  var wait = list.filter(function (o) { return o.status === "입금대기"; }).reduce(function (s, o) { return s + Number(o.total || 0); }, 0);
+  var paid = list.filter(function (o) { return o.status !== "입금대기"; }).reduce(function (s, o) { return s + Number(o.total || 0); }, 0);
+  var cmp = erpTaxCmpInfo(t.tax, erpState.taxBankBal);
+  var dnTot = erpDonationTotal(); var dnN = (erpState.donations || []).length;
+  return '<div class="erp-bankgrid" id="erp-bank-summary">' +
+    '<div class="erp-bankcard"><h4>' + B.biz.label + ' · 입금 수취</h4><div class="bk-acct">' + B.biz.bank + ' ' + B.biz.acct + '</div><div class="bk-hold">예금주 ' + erpEsc(B.biz.holder) + '</div>' +
+      '<div class="bk-sum">입금 완료 <b>' + erpM(paid) + '</b> · 대기 <b>' + erpM(wait) + '</b></div></div>' +
+    '<div class="erp-bankcard tax"><h4>' + B.tax.label + ' · 세금 적립</h4><div class="bk-acct">' + B.tax.bank + ' ' + B.tax.acct + '</div><div class="bk-hold">예금주 ' + erpEsc(B.tax.holder) + '</div>' +
+      '<div class="bk-sum">유보 예정 <b>' + erpM(t.tax) + '</b> · 실제 잔액 <b>' + (erpState.taxBankBal == null ? "미입력" : erpM(erpState.taxBankBal)) + '</b>' + (cmp.diff == null ? '' : '<span class="erp-cmp ' + cmp.cls + '">' + erpEsc(cmp.txt) + '</span>') + '</div></div>' +
+    '<div class="erp-bankcard don"><h4>' + B.don.label + ' · 후원·공연팁</h4><div class="bk-acct">' + B.don.bank + ' ' + B.don.acct + '</div><div class="bk-hold">예금주 ' + erpEsc(B.don.holder) + '</div>' +
+      '<div class="bk-sum">누적 후원 <b>' + erpM(dnTot) + '</b> · ' + dnN + '건</div></div>' +
+    '</div>';
+}
+function erpSettleAccountsHtml(c) {
+  var t = c.tot, B = ERP_BANKS;
+  var cmp = erpTaxCmpInfo(t.tax, erpState.taxBankBal);
+  var editable = erpCan("orders.edit");
+  var h = erpBankSummaryHtml(t);
+  /* 세금통장 적립 대조 */
+  h += '<div class="erp-card" style="margin:0 0 8px; background:#FFFFFF;"><div class="erp-sec-h">🧾 세금통장 적립 대조 <span class="erp-tag">' + B.tax.bank + ' ' + B.tax.acct + ' · ' + B.tax.holder + '</span></div>' +
+    '<div class="erp-info">' +
+      '<div><span>ERP 세금 분리 유보 예정액</span><b>' + erpM(t.tax) + '</b></div>' +
+      '<div><span>실제 통장 잔액</span><b>' + (erpState.taxBankBal == null ? "미입력" : erpM(erpState.taxBankBal)) + '</b></div>' +
+      '<div><span>차이 (실제 − 예정)</span><b>' + (cmp.diff == null ? "—" : ((cmp.diff > 0 ? "+" : (cmp.diff < 0 ? "-" : "")) + erpM(Math.abs(cmp.diff)))) + ' <span class="erp-cmp ' + cmp.cls + '" id="erp-tax-cmp">' + erpEsc(cmp.txt) + '</span></b></div>' +
+    '</div>' +
+    '<div class="erp-bank-bal"><input class="erp-in" id="erp-tax-bank-bal" type="number" inputmode="numeric" placeholder="실제 통장 잔액(원)" value="' + (erpState.taxBankBal == null ? "" : erpState.taxBankBal) + '"' + (editable ? "" : " disabled") + '>' +
+    '<button class="adm-btn primary" type="button" onclick="erpTaxBankSave()"' + (editable ? "" : " disabled") + '>잔액 저장</button></div>' +
+    '<div class="erp-note">유보 예정액 = ERP 정산 계산에서 세금으로 분리한 금액 합계(간이과세 1.5%·3.0%·3.3%·부가세 10% 등)예요. 실제 잔액을 입력하면 차이를 <b>일치 / 부족 / 여유</b>로 보여줘요.' + (erpState.taxBankAt ? ' · 마지막 입력 ' + erpEsc(String(erpState.taxBankAt).replace("T", " ").slice(0, 16)) : '') + (editable ? '' : ' · 잔액 입력은 이사장·부이사장만 할 수 있어요.') + '</div></div>';
+  /* 후원통장 장부 */
+  var kinds = ["후원업체", "협회 후원금", "관객 공연팁"];
+  var list = erpState.donations || [];
+  h += '<div class="erp-card" style="margin:0 0 8px; background:#FFFFFF;"><div class="erp-sec-h">🎁 후원통장 장부 <span class="erp-tag">' + B.don.bank + ' ' + B.don.acct + ' · ' + B.don.holder + '</span></div>' +
+    '<div class="erp-btns">' +
+      '<select class="erp-in" id="erp-dn-kind" style="flex:0 0 auto; width:auto;" aria-label="후원 구분">' + kinds.map(function (k) { return '<option>' + k + '</option>'; }).join("") + '</select>' +
+      '<input class="erp-in" id="erp-dn-source" type="text" placeholder="후원처 (업체·후원자·관객)" maxlength="40">' +
+      '<input class="erp-in" id="erp-dn-amount" type="number" inputmode="numeric" placeholder="금액(원)">' +
+      '<input class="erp-in" id="erp-dn-date" type="date" style="flex:0 0 auto; width:auto;" aria-label="입금일">' +
+      '<input class="erp-in" id="erp-dn-memo" type="text" placeholder="메모(선택)" maxlength="60">' +
+      '<button class="adm-btn primary" type="button" onclick="erpDonationAdd()">+ 후원 입금 추가</button>' +
+    '</div>' +
+    '<div class="erp-info" style="margin-top:6px;"><div><span>총 후원금 합계</span><b id="erp-donation-total">' + erpM(erpDonationTotal()) + ' · ' + list.length + '건</b></div>' +
+      kinds.map(function (k) { var s = list.filter(function (d) { return d.kind === k; }).reduce(function (a, d) { return a + Number(d.amount || 0); }, 0); return '<div><span>' + k + '</span><b>' + erpM(s) + '</b></div>'; }).join("") + '</div>' +
+    '<div class="erp-list" style="margin-top:6px;" id="erp-donation-list">' + (list.length ? list.map(function (d) {
+      var kc = d.kind === "협회 후원금" ? "k1" : (d.kind === "관객 공연팁" ? "k2" : "");
+      return '<div class="erp-ledger-row"><span class="lg-kind ' + kc + '">' + erpEsc(d.kind || "후원") + '</span><span class="lg-main">' + erpEsc(d.source || "") + '<small>' + erpEsc(d.date || String(d.at || "").slice(0, 10)) + (d.memo ? ' · ' + erpEsc(d.memo) : '') + (d.by ? ' · ' + erpEsc(d.by) : '') + '</small></span><span class="lg-amt">' + erpM(d.amount) + '</span>' +
+        (editable ? '<button class="adm-btn danger" type="button" style="padding:4px 7px;font-size:9.6px;" onclick="erpDonationDel(\'' + erpEsc(d.id) + '\')">삭제</button>' : '') + '</div>';
+    }).join("") : '<div class="erp-empty">후원통장 입금 내역이 없어요. 위에서 후원업체·협회 후원금·관객 공연팁 입금을 기록해 보세요.</div>') + '</div>' +
+    '<div class="erp-note">후원통장은 토스뱅크 1002-6495-1911 (김수완) 고정 계좌예요. 구분(후원업체·협회 후원금·관객 공연팁)별로 쌓이고 합계가 자동 계산돼요. 서버 동기화로 모든 임원 기기에 반영돼요.' + (editable ? '' : ' · 내역 삭제는 이사장·부이사장만 할 수 있어요.') + '</div></div>';
+  return h;
+}
+function erpDonationAdd() {
+  var kind = erpMv("erp-dn-kind") || "후원업체", source = erpMv("erp-dn-source"), amount = Number(erpMv("erp-dn-amount") || 0);
+  if (!source) { showToast("후원처(업체·후원자·관객) 이름을 입력해 주세요"); return; }
+  if (!(amount > 0)) { showToast("금액을 1원 이상으로 입력해 주세요"); return; }
+  var rec = { id: "DN-local-" + Date.now(), kind: kind, source: source, amount: amount, date: erpMv("erp-dn-date") || erpToday(), memo: erpMv("erp-dn-memo"), at: new Date().toISOString(), by: erpRole() };
+  erpState.donations = erpState.donations || []; erpState.donations.unshift(rec); erpSaveLedger(); erpRenderSettle();
+  erpPush("/api/klba/erp/donation", { action: "add", kind: kind, source: source, amount: amount, date: rec.date, memo: rec.memo }, function (res) {
+    if (res.ok) { erpState.donations = res.data.donations || erpState.donations; erpSaveLedger(); showToast("후원 입금을 기록했어요 — 서버 반영 · 합계 " + erpM(res.data.total)); erpRenderSettle(); erpSyncPull(true); }
+    else if (res.offline) showToast("후원 입금을 기록했어요 (이 기기 저장 · 오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "후원 내역을 저장하지 못했어요"); erpSyncPull(true); }
+  });
+}
+function erpDonationDel(id) {
+  if (!erpCan("orders.edit")) { showToast("후원 내역 삭제는 이사장·부이사장만 할 수 있어요"); return; }
+  erpState.donations = (erpState.donations || []).filter(function (d) { return d.id !== id; }); erpSaveLedger(); erpRenderSettle();
+  erpPush("/api/klba/erp/donation", { action: "del", id: id }, function (res) {
+    if (res.ok) { erpState.donations = res.data.donations || erpState.donations; erpSaveLedger(); showToast("후원 내역을 삭제했어요 — 서버 반영"); erpRenderSettle(); erpSyncPull(true); }
+    else if (res.offline) showToast("후원 내역을 삭제했어요 (이 기기 저장 · 오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "삭제하지 못했어요"); erpSyncPull(true); }
+  });
+}
+function erpTaxBankSave() {
+  if (!erpCan("orders.edit")) { showToast("세금통장 잔액 입력은 이사장·부이사장만 할 수 있어요"); return; }
+  var v = erpMv("erp-tax-bank-bal");
+  if (v === "" || isNaN(Number(v))) { showToast("실제 통장 잔액을 숫자로 입력해 주세요"); return; }
+  var bal = Math.max(0, Math.round(Number(v)));
+  erpState.taxBankBal = bal; erpState.taxBankAt = new Date().toISOString(); erpSaveLedger(); erpRenderSettle();
+  erpPush("/api/klba/erp/taxbank", { balance: bal }, function (res) {
+    if (res.ok) { showToast("세금통장 실제 잔액을 저장했어요 — 서버 반영"); erpSyncPull(true); }
+    else if (res.offline) showToast("세금통장 잔액을 저장했어요 (이 기기 저장 · 오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
+  });
+}
+function erpWhtToggle(key, checked) {
+  if (!erpCanSettleExec()) { showToast("원천세 신고 체크는 이사장 또는 직책2 사무국장만 할 수 있어요"); erpRenderSettle(); return; }
+  erpState.wht = erpState.wht || {};
+  if (checked) erpState.wht[key] = true; else delete erpState.wht[key];
+  erpSaveLedger(); erpRenderSettle();
+  erpPush("/api/klba/erp/wht", { key: key, done: !!checked }, function (res) {
+    if (res.ok) { showToast(checked ? "3.3% 원천세 신고 완료로 체크했어요" : "원천세 신고 체크를 해제했어요"); erpSyncPull(true); }
+    else if (res.offline) showToast("원천세 신고 체크를 이 기기에 저장했어요 (오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpRenderSettle(); erpSyncPull(true); }
+  });
+}
+/* ── 증빙 사진 (Canvas 리사이즈 max 900px · JPEG q=0.72 · 150KB 이하) ──── */
+function erpDataBytes(url) { var s = String(url || ""); var i = s.indexOf(","); var b64 = i >= 0 ? s.slice(i + 1) : s; return Math.floor(b64.length * 3 / 4); }
+function erpImgResize(file, cb) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || "")) { showToast("이미지 파일(JPG·PNG 등)만 첨부할 수 있어요"); return; }
+  var fr = new FileReader();
+  fr.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var w0 = img.naturalWidth || img.width || 800, h0 = img.naturalHeight || img.height || 600;
+      var scale = Math.min(1, 900 / Math.max(w0, h0));
+      var q = 0.72, url = "", w = Math.max(1, Math.round(w0 * scale)), h = Math.max(1, Math.round(h0 * scale));
+      for (var pass = 0; pass < 7; pass++) {
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        var ctx = cv.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+        url = cv.toDataURL("image/jpeg", q);
+        if (erpDataBytes(url) <= 150 * 1024) break;
+        q = Math.max(0.35, q - 0.08);
+        if (pass >= 2) { w = Math.max(40, Math.round(w * 0.8)); h = Math.max(40, Math.round(h * 0.8)); q = 0.72; }
+      }
+      var nm = String(file.name || "증빙사진").replace(/\.[^.]+$/, "").slice(0, 40) || "증빙사진";
+      cb(url, nm + ".jpg");
+    };
+    img.onerror = function () { showToast("이미지를 읽지 못했어요 — 다른 사진으로 시도해 주세요"); };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function erpImgZoom(src) { erpModalOpen("🔍 증빙 사진", '<img src="' + erpEsc(src) + '" alt="증빙사진" style="display:block;width:100%;height:auto;border-radius:12px;">'); }
+function erpSettleProofOpen(key) {
+  var p = (erpState.proofs || {})[key];
+  var canExec = erpCanSettleExec();
+  var h = '<div class="erp-note" style="margin-top:0;">정산 완료 처리 증빙 — 이체확인증 · 영수증 · 견적서 사진 (자동 리사이즈 max 900px · JPEG q=0.72 · 1장 150KB 이하)</div>' +
+    '<div class="erp-proofs" id="erp-proof-prev">' + (p ? '<div class="erp-proof"><div class="pf-box"><img src="' + erpEsc(p.data) + '" alt="증빙" onclick="erpImgZoom(this.src)"></div><div class="pf-name">' + erpEsc(p.name || "증빙사진") + '</div></div>' : '<div class="erp-empty" style="padding:10px 0;">첨부된 증빙 사진이 없어요.</div>') + '</div>' +
+    (canExec ? '<div class="erp-f" style="margin-top:8px;"><span>증빙 사진 선택</span><input class="erp-in" id="erp-proof-file" type="file" accept="image/*" onchange="erpSettleProofPick(this,\'' + erpEsc(key) + '\')"></div>' : '<div class="erp-note">🔒 증빙 첨부는 이사장 또는 직책2 사무국장만 할 수 있어요.</div>') +
+    '<div class="erp-cta">' + (p && canExec ? '<button class="adm-btn danger" type="button" onclick="erpSettleProofDel(\'' + erpEsc(key) + '\')">증빙 삭제</button>' : '') + '<button class="adm-btn" type="button" onclick="erpModalClose()">닫기</button></div>';
+  erpModalOpen("📎 정산 증빙 사진 · " + key, h);
+}
+function erpSettleProofPick(inp, key) {
+  var f = inp && inp.files && inp.files[0]; if (!f) return;
+  if (!erpCanSettleExec()) { showToast("정산 증빙 첨부는 이사장 또는 직책2 사무국장만 할 수 있어요"); return; }
+  erpImgResize(f, function (dataUrl, name) {
+    var rec = { name: name, data: dataUrl, at: new Date().toISOString(), by: erpRole() };
+    erpState.proofs = erpState.proofs || {}; erpState.proofs[key] = rec; erpSaveLedger();
+    showToast("증빙 사진을 첨부했어요 (" + Math.max(1, Math.round(erpDataBytes(dataUrl) / 1024)) + "KB)");
+    erpModalClose(); erpRenderSettle();
+    erpPush("/api/klba/erp/proof", { key: key, data: dataUrl, name: name }, function (res) {
+      if (res.ok) erpSyncPull(true);
+      else if (res.offline) showToast("증빙을 이 기기에만 저장했어요 (오프라인)");
+      else if (res.status !== 409) { showToast(res.error || "증빙을 저장하지 못했어요"); erpSyncPull(true); }
+    });
+  });
+}
+function erpSettleProofDel(key) {
+  if (!erpCanSettleExec()) { showToast("증빙 삭제는 이사장 또는 직책2 사무국장만 할 수 있어요"); return; }
+  if (erpState.proofs) delete erpState.proofs[key]; erpSaveLedger(); erpModalClose(); erpRenderSettle();
+  erpPush("/api/klba/erp/proof", { key: key, del: true }, function (res) {
+    if (res.ok) { showToast("증빙 사진을 삭제했어요"); erpSyncPull(true); }
+    else if (res.offline) showToast("증빙을 삭제했어요 (이 기기 저장 · 오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "삭제하지 못했어요"); erpSyncPull(true); }
+  });
+}
 function erpRenderSettle() {
   var subs = document.getElementById("erp-settle-subs");
   var cur = erpState.sub["settle"] || "list";
   if (subs) subs.innerHTML = '<button type="button" class="erp-sub' + (cur === "list" ? " on" : "") + '" onclick="erpSubSet(\'settle\',\'list\');erpRenderSettle()">정산 내역</button>' +
+    '<button type="button" class="erp-sub' + (cur === "accounts" ? " on" : "") + '" onclick="erpSubSet(\'settle\',\'accounts\');erpRenderSettle()">🏦 3통장 · 후원 · 세금</button>' +
     '<button type="button" class="erp-sub' + (cur === "info" ? " on" : "") + '" onclick="erpSubSet(\'settle\',\'info\');erpRenderSettle()">정산 정보</button>';
   var box = document.getElementById("erp-settle-body"); if (!box) return;
   erpLoadUsers(function () { if (erpState.tab === "settle") erpRenderSettle(); });
   var assignCard = erpAssignCardHtml() + erpAssignLogHtml();
   if (cur === "info") { box.innerHTML = assignCard + erpSettleInfoHtml(); return; }
   var c = erpSettleCalc(), t = c.tot;
+  if (cur === "accounts") { box.innerHTML = assignCard + erpSettleAccountsHtml(c); return; }
   var canExec = erpCanSettleExec();
   var list = (erpState.orders || []).filter(function (o) { return o.status !== "취소"; });
   var wait = list.filter(function (o) { return o.status === "입금대기"; }).reduce(function (s, o) { return s + Number(o.total || 0); }, 0);
@@ -18626,9 +19036,12 @@ function erpRenderSettle() {
   var cntSt = { "정산대기": 0, "세금적립완료": 0, "팀송금완료": 0 };
   c.rows.forEach(function (r) { cntSt[r.stt] = (cntSt[r.stt] || 0) + 1; });
   var doneN = (cntSt["세금적립완료"] || 0) + (cntSt["팀송금완료"] || 0);
-  var html = '<div class="adm-notice" style="margin-top:2px;"><b>방법 1(위탁판매) 운영 기준 — KLBA 단일 계좌로 수취한 뒤 아래처럼 자동 분리 계산해 월별로 정산해요.</b><span>세금 분리액은 KLBA 지정 세금통장으로, 팀 실정산액은 각 팀 리더 통장으로 입금 예정이에요. 추후 거래량이 늘면 PG 지급대행(서브몰 스플릿) API 연동으로 자동 송금까지 확장할 수 있어요. 위탁판매 계약서 서식은 추후 이 화면에서 내려받도록 추가할 예정이에요.</span></div>' +
+  var whtRows = c.rows.filter(function (r) { return r.wht; });
+  var whtDone = whtRows.filter(function (r) { return r.whtDone; }).length;
+  var html = '<div class="adm-notice" style="margin-top:2px;"><b>간이과세자 기준 — 협회는 간이과세자예요. 과세/정산 구분을 품목마다 「간이과세(소매·굿즈 1.5%)」·「간이과세(용역·공연 3.0%)」·「간이과세(납부면제 0%)」·「비사업자(원천징수 3.3% 분리)」·「일반과세(부가세 10% 분리)」·「면세·없음」 중에서 골라요. · 세무사 최종 확인 권장</b><span>방법 1(위탁판매): KLBA 단일 계좌로 수취한 뒤 자동 분리 계산해 월별로 정산해요. 세금 분리액은 KLBA 지정 세금통장으로, 팀 실정산액은 각 팀 리더 통장으로 입금 예정이에요. 위탁판매 계약서 서식은 추후 이 화면에서 내려받도록 추가할 예정이에요.</span></div>' +
+    erpBankSummaryHtml(t) +
     '<div class="erp-kpis">' +
-      '<div class="erp-kpi live"><b>' + erpM(t.pay) + '</b><span>총 결제액</span></div>' +
+      '<div class="erp-kpi live"><b>' + erpM(t.pay) + '</b><span>총 결제액 (순결제)</span></div>' +
       '<div class="erp-kpi"><b>' + erpM(t.pg) + '</b><span>PG 수수료(예상 3.3%)</span></div>' +
       '<div class="erp-kpi"><b>' + erpM(t.tax) + '</b><span>세금 분리 → KLBA 세금통장</span></div>' +
       '<div class="erp-kpi"><b>' + erpM(t.fee) + '</b><span>협회 수수료</span></div>' +
@@ -18637,8 +19050,10 @@ function erpRenderSettle() {
     '</div>' +
     '<div class="erp-note">' + ERP_LEGACY.label + ' 누적 9,799,500원 · 433건은 참고값으로만 두고 위 계산에는 허브에서 새로 접수된 주문만 넣었어요. ' +
       '<b>세금통장</b>: ' + (taxBank.acct ? erpEsc(taxBank.bank + " " + taxBank.acct + " (" + taxBank.holder + ")") : "미설정 — 정산 정보 탭에서 입력") + ' · 정산 예정일 ' + nextTxt +
-      ' · 입금 완료 ' + erpM(paid) + ' / 대기 ' + erpM(wait) + ' · 정산 상태: 정산대기 ' + (cntSt["정산대기"] || 0) + ' · 세금적립완료 ' + (cntSt["세금적립완료"] || 0) + ' · 팀송금완료 ' + (cntSt["팀송금완료"] || 0) + ' (' + doneN + '/' + c.rows.length + '건 진행)</div>' +
-    '<div class="erp-btns"><button class="adm-btn" type="button" onclick="erpSettleCsv()">⬇️ 정산 내역 CSV</button><button class="adm-btn" type="button" onclick="erpRenderSettle()">새로고침</button></div>' +
+      ' · 입금 완료 ' + erpM(paid) + ' / 대기 ' + erpM(wait) + ' · 정산 상태: 정산대기 ' + (cntSt["정산대기"] || 0) + ' · 세금적립완료 ' + (cntSt["세금적립완료"] || 0) + ' · 팀송금완료 ' + (cntSt["팀송금완료"] || 0) + ' (' + doneN + '/' + c.rows.length + '건 진행)' +
+      (t.refund > 0 ? ' · <b>부분환불 차감 ' + erpM(t.refund) + '</b> — 순결제액 기준으로 계산했어요' : '') + '</div>' +
+    '<div class="erp-note" style="margin-top:2px;" id="erp-wht-summary"><b>3.3% 원천세 신고 체크</b> — 신고 기준 다음 달 10일(' + nextTxt + ') · 원천징수 3.3% 대상 ' + whtRows.length + '건 중 <b>' + whtDone + '건 완료</b> · 미완료 ' + (whtRows.length - whtDone) + '건</div>' +
+    '<div class="erp-btns"><button class="adm-btn" type="button" onclick="erpSettleCsv()">⬇️ 정산 내역 CSV</button><button class="adm-btn" type="button" onclick="erpRenderSettle()">새로고침</button><button class="adm-btn" type="button" onclick="erpSubSet(\'settle\',\'accounts\');erpRenderSettle()">🏦 3통장 · 후원 · 세금</button></div>' +
     (canExec ? '<div class="shop-msg" style="color:#0f7a45;font-weight:800;font-size:11px;">✅ ' + (erpRole() === "이사장" ? "이사장" : "직책2 · " + erpEsc(erpExecTitle() || "사무국장")) + ' 권한으로 정산 상태를 집행할 수 있어요.</div>'
              : '<div class="adm-notice" style="margin-top:2px;"><b>🔒 이사장이 직책2 「사무국장」으로 지정한 임원 또는 이사장만 집행할 수 있습니다.</b><span>현재는 정산 내역 열람만 가능해요. 직책2 지정은 사무실 탭 상단 「직책2 담당자 지정」에서 이사장이 해요.</span></div>') +
     '<div class="erp-sec-h" style="margin-top:8px;">🎤 팀별 정산 합계</div>' +
@@ -18646,11 +19061,13 @@ function erpRenderSettle() {
       c.team.map(function (x) { return '<tr><td>' + erpEsc(x.name) + (x.acct ? '<br><small>' + erpEsc(x.bank + " " + x.acct + " · " + x.holder) + '</small>' : '') + '</td><td>' + erpM(x.pay) + '</td><td>' + erpM(x.tax) + '</td><td>' + erpM(x.fee) + '</td><td><b>' + erpM(x.team) + '</b></td></tr>'; }).join("") +
       '</tbody></table></div>' : '<div class="erp-empty">위탁·팀 정산으로 설정된 판매가 아직 없어요. 상품·공연 편집 → 「정산 정보」에서 팀과 계좌를 넣어 주세요.</div>') +
     '<div class="erp-sec-h" style="margin-top:10px;">📑 주문·상품별 정산 내역</div>' +
-    (c.rows.length ? '<div class="erp-tblwrap"><table class="erp-tbl"><thead><tr><th>상품</th><th>결제</th><th>PG</th><th>세금</th><th>협회</th><th>팀 실정산</th><th>정산 상태</th></tr></thead><tbody>' +
+    (c.rows.length ? '<div class="erp-tblwrap"><table class="erp-tbl"><thead><tr><th>상품</th><th>결제</th><th>PG</th><th>세금</th><th>협회</th><th>팀 실정산</th><th>정산 상태</th><th>3.3% 원천세 신고</th><th>증빙</th></tr></thead><tbody>' +
       c.rows.map(function (r) {
         return '<tr><td>' + erpEsc(r.title.slice(0, 22)) + (r.option ? ' <small>(' + erpEsc(r.option) + ')</small>' : '') + '<br><small>' + erpEsc(r.order_no) + ' · ' + erpEsc(r.target) + '</small></td>' +
           '<td>' + erpM(r.pay) + '</td><td>' + erpM(r.pg) + '</td><td>' + erpM(r.tax) + '<br><small>' + erpEsc(r.taxLabel) + '</small></td><td>' + erpM(r.fee) + '</td><td><b>' + erpM(r.teamNet) + '</b></td>' +
-          '<td><button class="adm-btn ' + (r.stt === "팀송금완료" ? "ok" : (r.stt === "세금적립완료" ? "primary" : "")) + '" type="button"' + (canExec ? '' : ' disabled title="이사장이 지정한 사무국장 또는 이사장만 집행할 수 있습니다"') + ' onclick="erpSettleToggle(\'' + erpEsc(r.key) + '\')">' + (canExec ? '' : '🔒 ') + erpEsc(r.stt) + '</button></td></tr>';
+          '<td><button class="adm-btn ' + (r.stt === "팀송금완료" ? "ok" : (r.stt === "세금적립완료" ? "primary" : "")) + '" type="button"' + (canExec ? '' : ' disabled title="이사장이 지정한 사무국장 또는 이사장만 집행할 수 있습니다"') + ' onclick="erpSettleToggle(\'' + erpEsc(r.key) + '\')">' + (canExec ? '' : '🔒 ') + erpEsc(r.stt) + '</button></td>' +
+          '<td><label class="erp-chk' + (r.whtDone ? ' done' : (r.wht ? '' : ' na')) + '" title="' + (r.wht ? '다음 달 10일 신고 기준 3.3% 원천세 신고 완료' : '원천징수 3.3% 대상 아님') + '"><input type="checkbox" data-wht="' + erpEsc(r.key) + '"' + (r.whtDone ? ' checked' : '') + ((r.wht && canExec) ? '' : ' disabled') + ' onchange="erpWhtToggle(\'' + erpEsc(r.key) + '\', this.checked)">3.3% 원천세 신고 완료</label></td>' +
+          '<td><button class="adm-btn' + (r.hasProof ? ' ok' : '') + '" type="button" onclick="erpSettleProofOpen(\'' + erpEsc(r.key) + '\')">' + (r.hasProof ? '📎 증빙 ✓' : '📎 첨부') + '</button></td></tr>';
       }).join("") + '</tbody></table></div>' : '<div class="erp-empty">정산 내역이 없어요. 주문이 들어오면 여기에 자동으로 쌓여요.</div>');
   box.innerHTML = assignCard + html;
 }
@@ -18703,7 +19120,7 @@ function erpSettleSaveInfo() {
   erpPush("/api/klba/erp/settings", { biz: s.biz, tax_bank: s.taxBank }, function (res) {
     if (res.ok) { showToast("정산 정보 · 세금통장을 저장했어요 — 서버 반영"); erpSyncPull(true); }
     else if (res.offline) showToast("정산 정보를 저장했어요 (이 기기 저장 · 오프라인)");
-    else { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
   });
 }
 
@@ -18745,6 +19162,7 @@ function erpRenderDocs() {
   });
   var host = document.getElementById("erp-docs-list"); if (!host) return;
   host.innerHTML = list.length ? list.map(erpDocCard).join("") : '<div class="erp-empty">문서가 없어요. 「+ 새 결재 올리기」로 결재 문서를 만들어 보세요.</div>';
+  erpBadgeRefresh();
 }
 function erpDocFilterSet(f) { erpState.docFilter = f; erpRenderDocs(); }
 function erpDocCard(d) {
@@ -18770,21 +19188,73 @@ function erpDocCard(d) {
       acts = '<input class="erp-in" id="erp-doc-note-' + erpEsc(d.no) + '" type="text" placeholder="1차 검토 의견" maxlength="120"><button class="adm-btn" type="button" onclick="erpDocAct(\'' + erpEsc(d.no) + '\',\'note\')">의견 남기기</button>';
     }
   }
+  var proofs = (d.proofs || []);
+  var canProof = ERP_ROLES.indexOf(erpRole()) >= 0;
+  var proofHtml = (proofs.length ? '<div class="erp-proofs">' + proofs.map(function (p) {
+    return '<div class="erp-proof"><div class="pf-box"><img src="' + erpEsc(p.data) + '" alt="증빙" onclick="erpImgZoom(this.src)"></div><div class="pf-name">' + erpEsc(p.name || "증빙사진") + '</div>' + (canProof ? '<button class="pf-x" type="button" title="증빙 삭제" onclick="erpDocProofDel(\'' + erpEsc(d.no) + '\',\'' + erpEsc(p.id) + '\')">✕</button>' : '') + '</div>';
+  }).join("") + '</div>' : '');
+  var addProof = canProof ? '<label class="adm-btn" style="padding:4px 8px;font-size:10px;cursor:pointer;">📎 증빙 사진 추가<input type="file" accept="image/*" style="display:none" onchange="erpDocProofAddPick(this,\'' + erpEsc(d.no) + '\')"></label>' : '';
   return '<div class="erp-doc"><div class="erp-doc-top"><span class="erp-doc-no">' + erpEsc(d.no) + '</span><span class="erp-doc-ty">' + erpEsc(d.type) + '</span><span class="erp-st" data-st="' + erpEsc(s) + '">' + erpEsc(s) + '</span></div>' +
     '<div class="erp-doc-t">' + erpEsc(d.title) + (d.amount ? ' · <span style="color:#1d4ed8">' + erpM(d.amount) + '</span>' : '') + '</div>' +
     (d.body ? '<div class="erp-doc-b">' + erpEsc(d.body) + '</div>' : '') +
     '<div class="erp-doc-flow">' + flow + '</div>' +
     (log ? '<div class="erp-doc-log">' + log + '</div>' : '') +
     (acts ? '<div class="erp-doc-acts">' + acts + '</div>' : '') +
+    (addProof ? '<div class="erp-doc-acts">' + addProof + '</div>' : '') + proofHtml +
     ((d.files && d.files.length && typeof ctDocAttachHtml === "function") ? ctDocAttachHtml(d) : '') + '</div>';
+}
+/* ── 전자결재 증빙 사진 (작성 드래프트 + 상세 추가/삭제) ─────── */
+function erpDocProofRender() {
+  var box = document.getElementById("erp-doc-proof-prev"); if (!box) return;
+  var ds = erpState.docProofDraft || [];
+  box.innerHTML = ds.length ? ds.map(function (p, i) {
+    return '<div class="erp-proof"><div class="pf-box"><img src="' + erpEsc(p.data) + '" alt="증빙" onclick="erpImgZoom(this.src)"></div><div class="pf-name">' + erpEsc(p.name || "증빙사진") + '</div><button class="pf-x" type="button" title="삭제" onclick="erpDocProofRemove(' + i + ')">✕</button></div>';
+  }).join("") : '';
+}
+function erpDocProofPick(inp) {
+  var f = inp && inp.files && inp.files[0]; if (!f) return;
+  var ds = erpState.docProofDraft = erpState.docProofDraft || [];
+  if (ds.length >= 3) { showToast("증빙 사진은 최대 3장까지 첨부할 수 있어요"); inp.value = ""; return; }
+  erpImgResize(f, function (dataUrl, name) {
+    ds.push({ name: name, data: dataUrl }); erpDocProofRender(); inp.value = "";
+  });
+}
+function erpDocProofRemove(i) { erpState.docProofDraft = (erpState.docProofDraft || []).filter(function (x, k) { return k !== i; }); erpDocProofRender(); }
+function erpDocProofAddPick(inp, no) {
+  var f = inp && inp.files && inp.files[0]; if (!f) return;
+  if (ERP_ROLES.indexOf(erpRole()) < 0) { showToast("증빙 첨부는 임원진만 할 수 있어요"); return; }
+  erpImgResize(f, function (dataUrl, name) {
+    var d = (erpState.docs || []).filter(function (x) { return x.no === no; })[0];
+    if (d && (d.proofs || []).length >= 3) { showToast("증빙 사진은 문서당 최대 3장까지 첨부할 수 있어요"); return; }
+    if (d) { d.proofs = (d.proofs || []).concat([{ id: "pf-local-" + Date.now(), name: name, data: dataUrl, at: new Date().toISOString() }]); erpSaveDocs(); }
+    showToast("증빙 사진을 첨부했어요 (" + Math.max(1, Math.round(erpDataBytes(dataUrl) / 1024)) + "KB)");
+    erpRenderDocs();
+    erpPush("/api/klba/erp/docs/proof", { no: no, data: dataUrl, name: name }, function (res) {
+      if (res.ok) erpSyncPull(true);
+      else if (res.offline) showToast("증빙을 이 기기에만 저장했어요 (오프라인)");
+      else if (res.status !== 409) { showToast(res.error || "증빙을 저장하지 못했어요"); erpSyncPull(true); }
+    });
+  });
+}
+function erpDocProofDel(no, pid) {
+  if (ERP_ROLES.indexOf(erpRole()) < 0) { showToast("증빙 삭제는 임원진만 할 수 있어요"); return; }
+  var d = (erpState.docs || []).filter(function (x) { return x.no === no; })[0];
+  if (d) { d.proofs = (d.proofs || []).filter(function (p) { return String(p.id) !== String(pid); }); erpSaveDocs(); erpRenderDocs(); }
+  erpPush("/api/klba/erp/docs/proof", { no: no, del: pid }, function (res) {
+    if (res.ok) { showToast("증빙 사진을 삭제했어요"); erpSyncPull(true); }
+    else if (res.offline) showToast("증빙을 삭제했어요 (이 기기 저장 · 오프라인)");
+    else if (res.status !== 409) { showToast(res.error || "삭제하지 못했어요"); erpSyncPull(true); }
+  });
 }
 function erpDocNewOpen() {
   var me = null; try { me = authMe(); } catch (e) {}
   var opts = ERP_DOC_TYPES.map(function (t) { return '<option>' + t + '</option>'; }).join("");
+  erpState.docProofDraft = [];
   erpModalOpen("📝 새 결재 올리기", '<div class="erp-f"><span>문서 유형</span><select class="erp-in" id="erp-doc-type">' + opts + '</select></div>' +
     '<div class="erp-f"><span>제목</span><input class="erp-in" id="erp-doc-title" type="text" placeholder="예: 12월 정산 승인 건" maxlength="60"></div>' +
     '<div class="erp-f"><span>금액 (있으면)</span><input class="erp-in" id="erp-doc-amt" type="number" inputmode="numeric" placeholder="0"></div>' +
     '<div class="erp-f"><span>내용</span><textarea class="erp-in" id="erp-doc-body" rows="4" maxlength="500"></textarea></div>' +
+    '<div class="erp-f"><span>증빙 사진 첨부 (이체확인증·영수증·견적서 · 최대 3장 · 자동 리사이즈 150KB 이하)</span><input class="erp-in" id="erp-doc-proof-file" type="file" accept="image/*" onchange="erpDocProofPick(this)"><div class="erp-proofs" id="erp-doc-proof-prev"></div></div>' +
     '<div class="erp-note">결재선: 기안(' + erpEsc((me && me.nick) || "나") + ') → 부이사장 검토 → 이사장 최종승인(전결 가능) · 문서번호 자동 채번</div>' +
     '<div class="erp-cta"><button class="adm-btn" type="button" onclick="erpModalClose()">취소</button><button class="adm-btn primary" type="button" onclick="erpDocCreate()">기안 올리기</button></div>');
 }
@@ -18806,11 +19276,15 @@ function erpDocCreate() {
   if (role === "이사장") { steps[1] = { role: "부이사장", who: "전결", state: "done", at: now, note: "이사장 전결" }; steps[2] = { role: "이사장", who: nick, state: "done", at: now, note: "" }; }
   var doc = { no: no, type: ty, title: title, body: erpMv("erp-doc-body"), amount: Number(erpMv("erp-doc-amt") || 0) || 0, by: nick, byRole: role, steps: steps,
     log: [{ at: now, who: nick, what: "기안 작성 (" + ty + ")" }], created: now };
+  var draft = (erpState.docProofDraft || []).slice(0, 3);
+  if (draft.length) doc.proofs = draft.map(function (p, i) { return { id: "pf" + (i + 1) + "-" + String(Date.now()).slice(-5), name: p.name, data: p.data, at: now, by: nick }; });
+  erpState.docProofDraft = [];
   erpState.docs.unshift(doc);
-  erpSaveDocs(); erpModalClose(); erpRenderDocs(); showToast("결재 문서를 올렸어요 · " + no);
-  erpPush("/api/klba/erp/docs", { no: no, type: ty, title: title, body: doc.body, amount: doc.amount }, function (res) {
+  erpSaveDocs(); erpModalClose(); erpRenderDocs(); showToast("결재 문서를 올렸어요 · " + no + (draft.length ? " · 증빙 " + draft.length + "장" : ""));
+  erpBadgeRefresh();
+  erpPush("/api/klba/erp/docs", { no: no, type: ty, title: title, body: doc.body, amount: doc.amount, proofs: draft.map(function (p) { return { name: p.name, data: p.data }; }) }, function (res) {
     if (res.ok) { erpSyncPull(true); }
-    else if (!res.offline) { showToast(res.error || "결재 문서를 서버에 올리지 못했어요"); erpSyncPull(true); }
+    else if (!res.offline && res.status !== 409) { showToast(res.error || "결재 문서를 서버에 올리지 못했어요"); erpSyncPull(true); }
   });
 }
 function erpDocAct(no, kind) {
@@ -18826,7 +19300,7 @@ function erpDocAct(no, kind) {
     erpSaveDocs(); erpRenderDocs(); showToast("검토 의견을 남겼어요");
     erpPush("/api/klba/erp/docs/act", { no: no, kind: "note", note: note }, function (res) {
       if (res.ok) erpSyncPull(true);
-      else if (!res.offline) { showToast(res.error || "의견을 서버에 남기지 못했어요"); erpSyncPull(true); }
+      else if (!res.offline && res.status !== 409) { showToast(res.error || "의견을 서버에 남기지 못했어요"); erpSyncPull(true); }
     });
     return;
   }
@@ -18843,7 +19317,7 @@ function erpDocAct(no, kind) {
   showToast(kind === "rej" ? "반려했어요" : "승인했어요");
   erpPush("/api/klba/erp/docs/act", { no: no, kind: kind, note: note }, function (res) {
     if (res.ok) erpSyncPull(true);
-    else if (!res.offline) { showToast(res.error || "결재를 처리하지 못했어요"); erpSyncPull(true); }
+    else if (!res.offline && res.status !== 409) { showToast(res.error || "결재를 처리하지 못했어요"); erpSyncPull(true); }
   });
 }
 
@@ -19072,6 +19546,7 @@ function erpRenderSettings() {
   if (pn) pn.textContent = "연동 대기 = 카드결제 버튼이 잠기고 계좌이체 주문만 접수돼요. 테스트 = 포트원 테스트 채널로 결제창을 열어요. 실결제 = 가맹 심사 통과 뒤 실제 카드 결제를 받아요.";
   var n = document.getElementById("erp-set-noti");
   if (n) n.innerHTML = '<div><span>새 주문 알림</span><b>관리자 페이지 → 주문관리에서 새로고침</b></div><div><span>입금 확인</span><b>주문관리 → 입금확인 버튼</b></div><div><span>문의 알림</span><b>게시판 → 문의 게시판</b></div><div><span>알림 발송(문자·카톡)</span><b>문구 복사로 안내</b></div>';
+  erpRenderAudit();
 }
 function erpSetPg(mode) {
   erpState.settings.pgMode = mode; erpLsSet("klba_erp_settings_v1", erpState.settings);
@@ -19079,7 +19554,7 @@ function erpSetPg(mode) {
   erpPush("/api/klba/erp/settings", { pg_mode: mode }, function (res) {
     if (res.ok) { showToast("PG 결제 모드를 「" + mode + "」로 저장했어요 — 서버 반영"); erpSyncPull(true); }
     else if (res.offline) showToast("PG 결제 모드를 「" + mode + "」로 저장했어요 (이 기기 · 오프라인)");
-    else { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "저장하지 못했어요"); erpSyncPull(true); }
   });
 }
 
@@ -19100,6 +19575,7 @@ function erpRenderBkInq() {
       '<div class="erp-doc-acts"><select class="erp-in" style="max-width:150px;" id="erp-bkinq-st-' + i + '"' + (canEdit ? '' : ' disabled') + '>' + opts + '</select>' +
       '<button class="adm-btn primary" type="button" onclick="erpBkInqSave(' + i + ')"' + (canEdit ? '' : ' disabled') + '>' + (canEdit ? '상태 저장' : '🔒 이사장·부이사장만') + '</button></div></div>';
   }).join("") : '<div class="erp-empty">접수된 섭외 문의가 없어요. 🎤 밴드섭외에서 문의가 들어오면 여기에 서버로 쌓여요.</div>';
+  erpBadgeRefresh();
 }
 function erpBkInqSave(i) {
   if (!erpCan("orders.edit")) { showToast("문의 상태는 이사장·부이사장만 바꿀 수 있어요"); return; }
@@ -19109,8 +19585,137 @@ function erpBkInqSave(i) {
   erpPush("/api/klba/erp/booking/status", { no: b.no, status: st }, function (res) {
     if (res.ok) { showToast("문의 상태 → 「" + st + "」 — 서버 반영"); erpSyncPull(true); }
     else if (res.offline) showToast("문의 상태 → 「" + st + "」 (이 기기 저장 · 오프라인)");
-    else { showToast(res.error || "상태를 바꾸지 못했어요"); erpSyncPull(true); }
+    else if (res.status !== 409) { showToast(res.error || "상태를 바꾸지 못했어요"); erpSyncPull(true); }
   });
+}
+
+/* ══════════ 🗂️ 백업 · 복원 · 변경이력(Audit Log) · 처리 대기 배지 (2026-12-31) ══════════ */
+function erpAuditEntries() {
+  var list = [];
+  if ((erpState.auditLog || []).length) {
+    list = erpState.auditLog.map(function (a) { return { at: a.at || "", by: a.by || "", what: a.what || "", before: a.before || "", after: a.after || "" }; });
+  } else {
+    /* 서버 통합 로그가 비어 있으면 기존 항목별 로그에서 모아 보여줌 */
+    var L = erpState.logs || {};
+    (L.assign_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "이사장", what: "직책2 지정 · " + (x.nick || x.user_id || "") + " → " + (x.title || ""), before: "", after: "" }); });
+    (L.settings_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "", what: x.what || "", before: "", after: "" }); });
+    (L.shop_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "", what: "상품 수정 · " + (x.title || x.item_id || "") + " · " + (x.what || ""), before: "", after: "" }); });
+    (L.settle_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "", what: "정산 상태 · " + (x.order_no || x.key || ""), before: x.from || "", after: x.to || "" }); });
+    (L.booking_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "", what: x.what || "", before: "", after: "" }); });
+    (L.contract_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "", what: "계약서 · " + (x.what || "") + " · " + (x.no || ""), before: "", after: "" }); });
+    (L.donation_log || []).forEach(function (x) { list.push({ at: x.at, by: x.by || "", what: x.what || "", before: "", after: "" }); });
+  }
+  list.sort(function (a, b) { return String(b.at || "").localeCompare(String(a.at || "")); });
+  return list;
+}
+function erpRenderAudit() {
+  var box = document.getElementById("erp-audit-list"); if (!box) return;
+  var all = erpAuditEntries();
+  var cnt = document.getElementById("erp-audit-cnt"); if (cnt) cnt.textContent = all.length + "건";
+  box.innerHTML = all.length ? all.slice(0, 40).map(function (a) {
+    var when = String(a.at || "").replace("T", " ").slice(0, 16);
+    return '<div class="erp-audit"><b>' + erpEsc(a.by || "-") + '</b> · ' + erpEsc(when) + '<br>' + erpEsc(a.what || "") +
+      ((a.before || a.after) ? '<small>변경 전: ' + erpEsc(a.before || "—") + ' → <span class="au-x">' + erpEsc(a.after || "—") + '</span></small>' : '') + '</div>';
+  }).join("") : '<div class="erp-empty">아직 변경이력이 없어요. 직책2 지정·정산 집행·증빙 첨부·후원 입금 등을 하면 여기에 누가·언제·무엇을 남겨요.</div>';
+}
+function erpBackupObj() {
+  var s = erpState.settings || {};
+  return {
+    format: "klba-erp-backup", version: 1, exported_at: new Date().toISOString(), rev: Number(erpState.rev || 0),
+    data: {
+      assign: s.assign || null, assign_cleared: !!s.assignCleared, assign_log: s.assignLog || [],
+      settings: { biz: s.biz || {}, tax_bank: s.taxBank || {}, pg_mode: s.pgMode || "대기" },
+      shop_ov: erpState.shopOv || {}, "new_items": erpState.newItems || [],
+      docs: erpState.docs || [], doc_seq: erpState.docSeq || 0,
+      contracts: erpLsGet("klba_contracts_v1", {}) || {}, settle_status: erpLsGet("klba_erp_settle_v1", {}) || {},
+      bookings: erpState.bookings || [], donations: erpState.donations || [], tax_bank_balance: erpState.taxBankBal,
+      wht_status: erpState.wht || {}, receipt_status: erpState.receipts || {}, refunds: erpState.refunds || {}, settle_proofs: erpState.proofs || {}
+    }
+  };
+}
+function erpBackupDownload() {
+  try {
+    var obj = erpBackupObj();
+    var blob = new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "klba-erp-backup-" + erpToday().replace(/-/g, "") + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) {} }, 1500);
+    showToast("ERP 데이터 백업 JSON을 내려받았어요 (rev " + obj.rev + " · 문서 " + obj.data.docs.length + "건)");
+  } catch (e) { showToast("백업 파일을 만들지 못했어요"); }
+}
+function erpBackupPick() { var f = document.getElementById("erp-restore-file"); if (f) { f.value = ""; f.click(); } }
+function erpBackupRestorePick(inp) {
+  var f = inp && inp.files && inp.files[0]; if (!f) return;
+  var fr = new FileReader();
+  fr.onload = function () {
+    var obj = null;
+    try { obj = JSON.parse(String(fr.result || "")); } catch (e) { obj = null; }
+    if (!obj || typeof obj !== "object" || !obj.data || typeof obj.data !== "object") { showToast("백업 파일이 아니에요 — 「ERP 데이터 백업 다운로드」로 받은 JSON을 골라 주세요"); inp.value = ""; return; }
+    erpState.restoreCand = obj;
+    var dd = obj.data;
+    var nDocs = Array.isArray(dd.docs) ? dd.docs.length : 0, nDon = Array.isArray(dd.donations) ? dd.donations.length : 0, nBk = Array.isArray(dd.bookings) ? dd.bookings.length : 0;
+    erpModalOpen("⬆️ 백업 파일 복원 확인", '<div class="erp-info">' +
+      '<div><span>내보낸 시각</span><b>' + erpEsc(String(obj.exported_at || "-").replace("T", " ").slice(0, 16)) + ' · rev ' + erpEsc(obj.rev != null ? obj.rev : "-") + '</b></div>' +
+      '<div><span>결재 문서</span><b>' + nDocs + '건</b></div><div><span>후원 내역</span><b>' + nDon + '건</b></div><div><span>섭외 문의</span><b>' + nBk + '건</b></div>' +
+      '<div><span>세금통장 잔액</span><b>' + (dd.tax_bank_balance == null ? "미입력" : erpM(dd.tax_bank_balance)) + '</b></div></div>' +
+      '<div class="erp-note">복원하면 현재 ERP 데이터(직책2·계약서·문서·상품 정산 설정·문의·통장 잔액·후원 장부·정산/원천세/영수증/환불 상태)가 백업 내용으로 바뀌어요. 변경이력(Audit Log)은 남기고 복원 기록을 추가해요. ' + (erpOnline() ? "서버 저장은 이사장만 할 수 있어요." : "오프라인 — 이 기기에만 복원돼요.") + '</div>' +
+      '<div class="erp-cta"><button class="adm-btn" type="button" onclick="erpBackupRestoreCancel()">취소</button><button class="adm-btn primary" type="button" onclick="erpBackupRestoreApply()">복원 적용</button></div>');
+  };
+  fr.readAsText(f);
+}
+function erpBackupRestoreCancel() { erpState.restoreCand = null; erpModalClose(); }
+function erpBackupRestoreApply() {
+  var obj = erpState.restoreCand; if (!obj || !obj.data) { erpModalClose(); return; }
+  function applyLocal() {
+    var dd = obj.data;
+    erpApplyServerDoc({
+      assign: dd.assign || null, assign_cleared: dd.assign_cleared, assign_log: dd.assign_log || [], settings: dd.settings || {}, shop_ov: dd.shop_ov || {}, new_items: dd.new_items || [],
+      docs: dd.docs || [], doc_seq: dd.doc_seq || 0, contracts: dd.contracts || {}, settle_status: dd.settle_status || {}, bookings: dd.bookings || [],
+      donations: dd.donations || [], tax_bank_balance: dd.tax_bank_balance, tax_bank_checked_at: "", wht_status: dd.wht_status || {}, receipt_status: dd.receipt_status || {}, refunds: dd.refunds || {}, settle_proofs: dd.settle_proofs || {}
+    });
+    erpState.restoreCand = null; erpModalClose(); erpRenderAudit(); erpBadgeRefresh(); erpRoleBar();
+    if (erpState.tab === "settings") erpRenderSettings(); else if (erpState.tab === "settle") erpRenderSettle(); else if (erpState.tab === "orders") erpRenderOrders(); else if (erpState.tab === "approval") erpRenderDocs();
+  }
+  if (!erpOnline()) { applyLocal(); showToast("백업을 이 기기에 복원했어요 (오프라인)"); return; }
+  if (erpRole() !== "이사장") { showToast("백업 복원은 이사장만 할 수 있어요"); return; }
+  erpPush("/api/klba/erp/restore", { data: obj.data }, function (res) {
+    if (res.ok) { erpState.restoreCand = null; erpModalClose(); showToast("백업을 복원했어요 — 모든 임원 기기에 반영"); erpSyncPull(true); }
+    else if (res.offline) { applyLocal(); showToast("백업을 이 기기에 복원했어요 (오프라인)"); }
+    else if (res.status !== 409) { showToast(res.error || "백업을 복원하지 못했어요"); erpSyncPull(true); }
+  });
+}
+
+/* ── 🔔 처리 대기 합계 배지 (입금대기 주문 + 결재 대기 + 신규 섭외 문의) ── */
+function erpPendingCounts() {
+  var orders = erpState.orders || [];
+  var waitPay = orders.filter(function (o) { return (o.status || "") === "입금대기" && String(o.order_no || "").indexOf("INV-") !== 0; }).length;
+  var docs = (erpState.docs || []).filter(function (d) { try { return erpDocMine(d); } catch (e) { return false; } }).length;
+  var voteWait = 0; try { voteWait = Number((typeof _admHero !== "undefined" && _admHero && _admHero.voteWait) || 0) || 0; } catch (e2) {}
+  var inq = (erpState.bookings || []).filter(function (b) { return (b.status || "문의 접수") === "문의 접수"; }).length;
+  return { waitPay: waitPay, docs: docs + voteWait, inq: inq, total: waitPay + docs + voteWait + inq };
+}
+function erpBadgeRefresh() {
+  var c = erpPendingCounts();
+  var tb = document.getElementById("erp-tabbar");
+  if (tb) {
+    var per = { dashboard: c.total, orders: c.waitPay, approval: c.docs, plan: c.inq };
+    tb.querySelectorAll(".erp-tab").forEach(function (b) {
+      var id = b.getAttribute("data-erp"); var n = per[id] || 0;
+      var old = b.querySelector("em"); if (old) old.parentNode.removeChild(old);
+      if (n > 0) {
+        var em = document.createElement("em"); em.textContent = String(n);
+        em.title = id === "dashboard" ? "처리 대기 합계 (입금대기 주문 + 결재 대기 + 신규 섭외 문의)" : (id === "orders" ? "입금대기 주문" : (id === "approval" ? "결재 대기" : "신규 섭외 문의"));
+        if (id === "dashboard") em.className = "tot";
+        b.appendChild(em);
+      }
+    });
+  }
+  var ab = document.getElementById("auth-admin-count");
+  if (ab) { ab.textContent = c.total > 0 ? String(c.total) : ""; ab.title = "처리 대기 " + c.total + "건 (입금대기 " + c.waitPay + " · 결재 " + c.docs + " · 섭외 " + c.inq + ")"; }
+  var btn = document.getElementById("auth-admin-btn");
+  if (btn) btn.title = (erpRole() === "팀리더" ? "위탁판매 계약서 전자서명" : "KLBA 관리자 ERP · 처리 대기 " + c.total + "건 (입금대기 주문 " + c.waitPay + " · 결재 대기 " + c.docs + " · 신규 섭외 문의 " + c.inq + ")");
+  return c;
 }
 
 /* ══════════ 📄 위탁판매 계약서 · 보고서 반출 · 승인 결재 (2026-12-30) ══════════ */
