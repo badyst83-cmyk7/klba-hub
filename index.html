@@ -8174,8 +8174,8 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
       <div class="ad-settle-title">함께해 주시는 마음이 다음 무대를 만듭니다</div>
       <div class="ad-settle-account">스폰서 광고비 및 후원금 입금 계좌</div>
       <div class="ad-settle-row">
-        <span class="ad-settle-num">카카오뱅크 <b id="ad-inquiry-acct">3333-33-4915649</b></span>
-        <span class="ad-settle-holder">(예금주: 김수완(대한로컬밴드협회(KLBA)))</span>
+        <span class="ad-settle-num">토스뱅크 <b id="ad-inquiry-acct">1002-6495-1911</b></span>
+        <span class="ad-settle-holder">(예금주: 김수완)</span>
         <button class="ad60-copy" type="button" onclick="adCopyAccount(this)">계좌번호 복사</button>
       </div>
     </div>
@@ -8327,9 +8327,9 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
 
     <div class="ad60-acct">
       <p class="ad60-acct-thanks">대구의 작은 무대들이 꺼지지 않도록, 한 사람의 따뜻한 관심이 밴드의 다음 노래가 됩니다.</p>
-      <div class="ad60-acct-label">KLBA 공식 후원 &amp; 스폰서 계좌</div>
+      <div class="ad60-acct-label">KLBA 공식 후원 · 스폰서 · 공연팁 계좌</div>
       <div class="ad60-acct-row">
-        <span class="ad60-acct-num">카카오뱅크 <b id="ad60-acct">3333-33-4915649</b> 김수완(대한로컬밴드협회(KLBA))</span>
+        <span class="ad60-acct-num">토스뱅크 <b id="ad60-acct">1002-6495-1911</b> 김수완</span>
         <button class="ad60-copy" type="button" onclick="adCopyAccount(this)">계좌번호 복사</button>
       </div>
     </div>
@@ -16909,7 +16909,7 @@ function _songUnlock() {
 }
 var _adOpen = false;                    // 팝업·광고가 떠 있는 동안은 중복으로 띄우지 않음
 var _adToastTimer = null;
-const AD_SETTLE = {"bank": "카카오뱅크", "number": "3333-33-4915649", "digits": "3333334915649", "holder": "김수완(대한로컬밴드협회(KLBA))"};   // 정산 계좌(카카오뱅크) — build_hub.py AD_SETTLEMENT
+const AD_SETTLE = {"bank": "토스뱅크", "number": "1002-6495-1911", "digits": "100264951911", "holder": "김수완"};   // 정산 계좌(카카오뱅크) — build_hub.py AD_SETTLEMENT
 
 /* 광고 문의 모달 (스폰서 배너의 [광고·후원 문의 →]) */
 function adInquiryOpen() {
@@ -18670,6 +18670,7 @@ function erpSettleInfoHtml() {
     '<div><span>사업장 주소</span><b>' + erpEsc(biz.addr || "대구 남구 봉덕동 687-7") + '</b></div>' +
     '<div><span>대표 정산 계좌</span><b>' + erpEsc(biz.bank || bank.bank) + ' ' + erpEsc(biz.acct || bank.number) + ' (예금주 ' + erpEsc(biz.holder || bank.holder) + ')</b></div>' +
     '<div><span>KLBA 지정 세금통장</span><b>' + (tb.acct ? erpEsc(tb.bank + " " + tb.acct + " (" + tb.holder + ")") : "미설정") + '</b></div>' +
+    '<div><span>후원 · 공연팁 통장</span><b>토스뱅크 1002-6495-1911 (김수완)</b></div>' +
     '<div><span>PG 연동</span><b>' + (pg ? "포트원 V2 연동됨" : "미연동 · 가맹 심사 준비 중") + '</b></div>' +
     '</div>';
   h += '<div class="erp-sec-h" style="margin-top:10px;">🏦 KLBA 지정 세금통장 <span class="erp-tag">' + (editable ? "이사장 전용" : "이사장만 수정 가능") + '</span></div>' +
