@@ -5395,6 +5395,11 @@ body.is-logged-in #klba-public-site .auth-out { margin-left: auto; color: var(--
 #klba-public-site .pb-main { min-width: 0; display: flex; flex-direction: column; gap: 1px; overflow: hidden; }
 #klba-public-site .pb-now { display: flex; align-items: center; gap: 5px; line-height: 1.1; }
 #klba-public-site .pb-now-t { font-size: 8.4px; font-weight: 900; letter-spacing: 0.08em; color: #1E48FF; text-transform: uppercase; }
+/* 🎬 영상 재생 중 잠시 멈춤 안내 — 좁은 화면에서도 한 줄로 (지금 재생 중 라벨 자리를 대신한다) */
+#klba-public-site .pb-vidnote { display: inline-block; font-size: 8.4px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: #1E48FF; background: rgba(30, 72, 255, 0.09); border-radius: 999px; padding: 1px 6px 1px 5px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+#klba-public-site .pb-vidnote[hidden] { display: none; }
+body.is-video-pause #klba-public-site .pb-now-t { display: none; }
+body.is-video-pause #klba-public-site .pb-eq { opacity: 0.55; }
 #klba-public-site .pb-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 9px; }
 #klba-public-site .pb-eq i { display: block; width: 2px; height: 3px; border-radius: 2px; background: #1E48FF; opacity: 0.45; transition: height .18s; }
 body.is-playing #klba-public-site .pb-eq i { opacity: 1; animation: klbaEq 0.9s ease-in-out infinite; }
@@ -6995,7 +7000,7 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
   <div class="pb-prog" aria-hidden="true"><i id="p-prog-fill"></i></div>
   <img class="pb-cover" id="p-cover" src="media/team-01-rune.jpg" alt="" width="80" height="80">
   <div class="pb-main">
-    <div class="pb-now"><span class="pb-eq" id="p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pb-now-t">지금 재생 중</span></div>
+    <div class="pb-now"><span class="pb-eq" id="p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pb-now-t">지금 재생 중</span><span class="pb-vidnote" id="p-vidnote" hidden>🎬 영상 재생 중 · 잠시 멈춤</span></div>
     <div class="player-title" id="p-title">재생 대기 중 · ▶를 눌러 봐!</div>
     <div class="player-sub">
       <span id="p-artist">KLBA 플레이리스트</span>
@@ -9814,7 +9819,8 @@ function renderDetailVideo(item) {
   if (!v) return "";
   const ytId = extractYoutubeId(v);
   if (ytId) {
-    const embedSrc = "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + "?rel=0";
+    const _ytOrig = (location.protocol === "http:" || location.protocol === "https:") ? ("&origin=" + encodeURIComponent(location.origin)) : "";
+    const embedSrc = "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + "?rel=0&enablejsapi=1" + _ytOrig;
     return `<div class="pv-video-embed"><iframe src="${embedSrc}" title="${esc(item.title || "영상")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a class="pv-video-embed-foot" href="${esc(v)}" target="_blank" rel="noopener noreferrer"><span>🎬 유튜브에서 영상 바로 보기 (앱에선 탭해서 열기)</span><span class="ext">재생 ▶</span></a></div>`;
   }
   if (/\.(mp4|webm|mov)(\?|$)/i.test(v)) {
@@ -10335,7 +10341,9 @@ function wsSectionHtml(s) {
 function wsHighlightHtml(v) {
   if (!v || !v.video_id) return "";
   const url = v.url || ("https://www.youtube.com/watch?v=" + v.video_id);
-  const embed = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.video_id) + "?rel=0";
+  /* enablejsapi=1 — 허브 BGM 이 영상 재생 중 잠시 멈췄다가 끝나면 이어서 재생되도록 (build_hub.py VIDEO_BGM_JS 가 상태를 듣는다) */
+  const _ytOrigin = (location.protocol === "http:" || location.protocol === "https:") ? ("&origin=" + encodeURIComponent(location.origin)) : "";
+  const embed = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.video_id) + "?rel=0&enablejsapi=1" + _ytOrigin;
   return `<section class="ws-cover-video" aria-label="라이브 연주 영상">
     <div class="ws-vh">
       <div class="ws-vh-head">
@@ -19972,6 +19980,364 @@ initMenu5();
       }
     }, true);
   }
+})();
+
+</script>
+<script>
+/* ── 🎬 영상 시청 중 배경음악 자동 일시정지 → 재개 (2026-12-31) ─────────────────
+   · 유튜브 영상(iframe)이나 <video> 가 실제로 재생을 시작하면 BGM 을 그 자리에서 잠시 멈춘다.
+   · 영상이 끝나거나(pause · ended) 닫히거나(상세 닫기 · DOM 제거) 다른 게시판으로 이동하면
+     멈췄던 위치 그대로 BGM 을 이어서 재생한다.
+   · 원칙 ①: BGM 이 실제로 재생 중이었을 때만 멈춘다 — 사용자가 직접 꺼 둔 BGM 은 영상이 끝나도 틀지 않는다.
+   · 원칙 ②: 영상이 떠 있는 동안 사용자가 하단 바 ▶/⏸ 를 누르면 그 의도를 우선한다(그 영상 세션 동안 자동 일시정지를 쉰다).
+   · 유튜브: 모든 임베드 iframe 에 enablejsapi=1 을 보장하고, postMessage 'listening' →
+     onStateChange / infoDelivery 의 playerState 를 듣는다. (iframe_api 스크립트도 한 번 비동기로 준비해 둔다)
+     postMessage 가 막히는 웹뷰에서는 iframe 이 포커스를 받았다가 잃는(blur→focus) 것을 안전망으로 쓴다. */
+(function () {
+  "use strict";
+  var ST_ENDED = 0, ST_PLAYING = 1, ST_PAUSED = 2, ST_BUFFERING = 3, ST_CUED = 5;
+  var ytFrames = [];
+  var ytSeq = 0;
+  var activeYt = new Set();          // 지금 재생(또는 버퍼링) 중인 YouTube iframe
+  var activeMedia = new Set();       // 지금 재생 중인 <video>
+  var activeFallback = new Set();    // postMessage 상태를 못 받는 환경에서 포커스로 추정한 iframe
+  var pausedByVideo = false;         // BGM 을 '영상 때문에' 멈춘 상태인지
+  var resumePending = false;         // 자동 재개가 브라우저에 막혀 다음 터치에서 다시 시도할지
+  var userForce = false;             // 영상이 떠 있는데 사용자가 직접 BGM 재생을 누른 경우
+
+  function byId(id) { return document.getElementById(id); }
+  function bgm() { try { return audioEl; } catch (e) { return byId("klba-audio"); } }
+  function bgmPlaying() { var a = bgm(); return !!(a && !a.paused && !a.ended); }
+  function bgmHasSrc() { var a = bgm(); return !!(a && a.getAttribute && a.getAttribute("src")); }
+  function hubModalOpen() {
+    try {
+      return (typeof _adOpen !== "undefined" && _adOpen) || (typeof _songGateOpen !== "undefined" && _songGateOpen);
+    } catch (e) { return false; }
+  }
+  function setPlayerPlaying(on) {
+    try { pPlaying = !!on; if (typeof updatePlayerUI === "function") updatePlayerUI(); } catch (e) {}
+  }
+  function hasActiveVideo() { return activeYt.size > 0 || activeMedia.size > 0 || activeFallback.size > 0; }
+  function isShown(el) {
+    try { return !!(el && el.isConnected && el.getClientRects().length); } catch (e) { return !!(el && el.isConnected); }
+  }
+
+  /* 첫 터치에 BGM 을 트는 _unlockAudio 는 'BGM 이 꺼져 있으면 새로 튼다' — 영상 때문에 멈춘 것을
+     사용자가 페이지를 누를 때마다 되살리지 않도록, 영상 때문에 멈추는 순간 잠가 둔다. */
+  function lockUnlock() {
+    try {
+      _unlockDone = true;
+      document.removeEventListener("touchend", _unlockAudio);
+      document.removeEventListener("click", _unlockAudio);
+    } catch (e) {}
+  }
+
+  /* ── 하단 바 안내: "🎬 영상 재생 중 · 잠시 멈춤" ── */
+  function updateNote() {
+    var note = byId("p-vidnote");
+    var holding = pausedByVideo || (hasActiveVideo() && !bgmPlaying() && !userForce);
+    var pending = resumePending && !hasActiveVideo();
+    try { document.body.classList.toggle("is-video-pause", !!(holding || pending)); } catch (e) {}
+    if (!note) return;
+    if (holding) { note.textContent = "🎬 영상 재생 중 · 잠시 멈춤"; note.hidden = false; }
+    else if (pending) { note.textContent = "▶ 탭하면 이어서 재생"; note.hidden = false; }
+    else { note.hidden = true; }
+  }
+
+  /* ── BGM 멈춤 / 재개 ── */
+  function pauseBgmForVideo() {
+    var a = bgm();
+    if (!a || !hasActiveVideo()) return false;
+    if (userForce) return false;
+    if (!bgmPlaying()) return false;      // 사용자가 직접 멈춰 둔 BGM 이면 그대로 둔다
+    lockUnlock();
+    pausedByVideo = true;
+    resumePending = false;
+    try { a.pause(); } catch (e) {}
+    setPlayerPlaying(false);
+    updateNote();
+    return true;
+  }
+
+  function tryResumeBgm() {
+    var a = bgm();
+    if (!a) return;
+    if (bgmPlaying()) { resumePending = false; setPlayerPlaying(true); updateNote(); return; }
+    if (!bgmHasSrc()) { resumePending = false; updateNote(); return; }
+    if (hubModalOpen()) { resumePending = true; updateNote(); return; }   // 광고·게이트 창이 떠 있으면 그 창을 닫을 때 이어서
+    var pr;
+    try { pr = a.play(); } catch (e) { resumePending = true; updateNote(); return; }
+    if (pr && pr.then) {
+      pr.then(function () { resumePending = false; setPlayerPlaying(true); updateNote(); })
+        .catch(function () { resumePending = true; setPlayerPlaying(false); updateNote(); });
+    } else { resumePending = false; setPlayerPlaying(true); updateNote(); }
+  }
+
+  function maybeResumeBgm() {
+    if (hasActiveVideo()) { updateNote(); return; }
+    userForce = false;
+    if (!pausedByVideo) { updateNote(); return; }
+    pausedByVideo = false;
+    updateNote();
+    tryResumeBgm();
+  }
+
+  /* ── YouTube iframe ── */
+  function isYtFrame(el) {
+    if (!el || el.tagName !== "IFRAME") return false;
+    var src = el.getAttribute("src") || "";
+    return /youtube(?:-nocookie)?\.com\/(?:embed|shorts|live|v)\//i.test(src);
+  }
+  function ensureJsApi(fr) {
+    var src = fr.getAttribute("src") || "";
+    if (!src || /[?&]enablejsapi=/i.test(src)) return;
+    var add = "enablejsapi=1";
+    if ((location.protocol === "http:" || location.protocol === "https:") && !/[?&]origin=/i.test(src)) add += "&origin=" + encodeURIComponent(location.origin);
+    var hash = "", at = src.indexOf("#");
+    if (at >= 0) { hash = src.slice(at); src = src.slice(0, at); }
+    fr.setAttribute("src", src + (src.indexOf("?") >= 0 ? "&" : "?") + add + hash);
+  }
+  function sendListening(fr) {
+    try { if (fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: fr.id, channel: "widget" }), "*"); } catch (e) {}
+  }
+  function ytCmd(fr, func, args) {
+    try { if (fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*"); } catch (e) {}
+  }
+  function pingYt(fr) {
+    sendListening(fr);
+    [200, 700, 1500, 3000, 6000].forEach(function (ms) {
+      setTimeout(function () { if (fr.isConnected && fr.__vbYt && !fr.__vbYtLive) sendListening(fr); }, ms);
+    });
+  }
+  function registerYt(fr) {
+    if (!fr || fr.__vbYt || !isYtFrame(fr)) return;
+    fr.__vbYt = true;
+    ensureJsApi(fr);
+    if (!fr.id) fr.id = "vb-yt-" + (++ytSeq);
+    fr.setAttribute("data-vb-yt", "1");
+    ytFrames.push(fr);
+    fr.addEventListener("load", function () { fr.__vbYtLive = false; pingYt(fr); });
+    pingYt(fr);
+    if (!window.__vbYtApiLoaded) loadYtApi();
+  }
+  function findYt(source) {
+    if (!source) return null;
+    for (var i = 0; i < ytFrames.length; i++) if (ytFrames[i].contentWindow === source) return ytFrames[i];
+    return null;
+  }
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d) return;
+    if (typeof d === "string") {
+      if (d.charAt(0) !== "{") return;
+      try { d = JSON.parse(d); } catch (e) { return; }
+    }
+    if (!d || typeof d !== "object") return;
+    var fr = findYt(ev.source);
+    if (!fr) return;
+    if (d.event === "onReady") { fr.__vbYtLive = true; return; }
+    var st = null;
+    if (d.event === "onStateChange" && typeof d.info === "number") st = d.info;
+    else if (d.info && typeof d.info === "object" && typeof d.info.playerState === "number") st = d.info.playerState;
+    if (st === null) return;
+    fr.__vbYtLive = true;
+    fr.__vbYtState = st;
+    activeFallback.delete(fr);
+    if (st === ST_PLAYING || st === ST_BUFFERING) {
+      if (fr.__vbHoldUntil && Date.now() < fr.__vbHoldUntil) return;        // 방금 우리가 멈춘 영상의 늦게 도착한 신호
+      if (!isShown(fr)) { activeYt.delete(fr); maybeResumeBgm(); return; }  // 다른 게시판으로 가려진 iframe 의 늦은 신호
+      activeYt.add(fr);
+      pauseBgmForVideo();
+      updateNote();
+    } else if (st === ST_PAUSED || st === ST_ENDED || st === ST_CUED) {
+      fr.__vbHoldUntil = 0;
+      activeYt.delete(fr);
+      maybeResumeBgm();
+    }
+  });
+
+  /* ── 안전망: postMessage 상태를 못 받는 환경(웹뷰 등)에서 iframe 이 포커스를 받는 순간 ── */
+  var _focusInYt = null;
+  window.addEventListener("blur", function () {
+    var ae = document.activeElement;
+    if (ae && ae.tagName === "IFRAME" && ae.__vbYt && !ae.__vbYtLive) {
+      _focusInYt = ae;
+      activeFallback.add(ae);
+      pauseBgmForVideo();
+      updateNote();
+      setTimeout(function () { if (ae.isConnected) sendListening(ae); }, 120);
+    }
+  });
+  window.addEventListener("focus", function () {
+    if (_focusInYt) {
+      activeFallback.delete(_focusInYt);
+      _focusInYt = null;
+      maybeResumeBgm();
+    }
+  });
+
+  /* ── YouTube IFrame API — 한 번만 비동기로 준비 (차단/지연돼도 허브는 그대로 동작) ── */
+  function pingAllYt() { ytFrames.forEach(function (fr) { if (fr.isConnected) sendListening(fr); }); }
+  function loadYtApi() {
+    if (window.__vbYtApiLoaded) return;
+    window.__vbYtApiLoaded = true;
+    if (window.YT && window.YT.Player) { window.__vbYtApiReady = true; pingAllYt(); return; }
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      window.__vbYtApiReady = true;
+      try { if (typeof prev === "function") prev(); } catch (e) {}
+      pingAllYt();
+    };
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.async = true;
+    s.onload = function () { pingAllYt(); };
+    s.onerror = function () { window.__vbYtApiLoaded = false; };
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* ── 네이티브 <video> — 캡처 단계라 나중에 생긴 영상도 똑같이 잡는다 ── */
+  document.addEventListener("play", function (ev) {
+    var v = ev.target;
+    if (!v || v.tagName !== "VIDEO") return;
+    activeMedia.add(v);
+    pauseBgmForVideo();
+    updateNote();
+  }, true);
+  ["pause", "ended", "emptied", "abort"].forEach(function (t) {
+    document.addEventListener(t, function (ev) {
+      var v = ev.target;
+      if (!v || v.tagName !== "VIDEO") return;
+      if (!activeMedia.has(v)) return;
+      activeMedia.delete(v);
+      maybeResumeBgm();
+    }, true);
+  });
+
+  /* ── 새로 생기거나 사라지는 영상 추적 ── */
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.tagName === "IFRAME") registerYt(root);
+    if (root.querySelectorAll) {
+      var list = root.querySelectorAll("iframe");
+      for (var i = 0; i < list.length; i++) registerYt(list[i]);
+    }
+  }
+  function prune() {
+    var changed = false;
+    [activeYt, activeMedia, activeFallback].forEach(function (set) {
+      set.forEach(function (el) { if (!el.isConnected) { set.delete(el); changed = true; } });
+    });
+    return changed;
+  }
+  var mo = new MutationObserver(function (muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var add = muts[i].addedNodes;
+      for (var j = 0; j < add.length; j++) if (add[j] && add[j].nodeType === 1) scan(add[j]);
+    }
+    if (prune()) maybeResumeBgm();
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+
+  /* ── 영상 멈추기: 게시판 이동·상세 닫기 ── */
+  function pauseFrame(fr) {
+    if (!fr) return false;
+    var on = activeYt.has(fr) || activeFallback.has(fr);
+    if (on) { ytCmd(fr, "pauseVideo", []); fr.__vbHoldUntil = Date.now() + 1800; }
+    activeYt.delete(fr);
+    activeFallback.delete(fr);
+    return on;
+  }
+  function stopVideosIn(root) {
+    var had = false;
+    if (!root || root.nodeType !== 1) return had;
+    var frs = [];
+    if (root.tagName === "IFRAME") frs.push(root);
+    if (root.querySelectorAll) frs = frs.concat([].slice.call(root.querySelectorAll("iframe")));
+    frs.forEach(function (fr) { if (fr.__vbYt && pauseFrame(fr)) had = true; });
+    var vids = [];
+    if (root.tagName === "VIDEO") vids.push(root);
+    if (root.querySelectorAll) vids = vids.concat([].slice.call(root.querySelectorAll("video")));
+    vids.forEach(function (v) {
+      if (activeMedia.has(v)) had = true;
+      activeMedia.delete(v);
+      try { if (!v.paused) v.pause(); } catch (e) {}
+    });
+    return had;
+  }
+  function stopAllVideos() {
+    var had = hasActiveVideo();
+    ytFrames.forEach(function (fr) { pauseFrame(fr); });
+    document.querySelectorAll("video").forEach(function (v) { try { if (!v.paused) v.pause(); } catch (e) {} });
+    activeMedia.clear();
+    userForce = false;
+    if (had) maybeResumeBgm(); else updateNote();
+    return had;
+  }
+
+  function hookGlobal(name, before) {
+    try {
+      var orig = window[name];
+      if (typeof orig !== "function" || orig.__vbWrapped) return false;
+      var wrapped = function () {
+        try { before.apply(this, arguments); } catch (e) {}
+        return orig.apply(this, arguments);
+      };
+      wrapped.__vbWrapped = true;
+      window[name] = wrapped;
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 다른 게시판/탭으로 이동 → 재생 중이던 영상은 멈추고, 영상 때문에 멈춘 BGM 은 이어서 재생 */
+  hookGlobal("openTab", function () { stopAllVideos(); });
+  hookGlobal("adminSiteOpen", function () { stopAllVideos(); });
+  hookGlobal("adminClose", function () { stopAllVideos(); });
+  /* 게시글 상세(모달) 닫기 → 그 안의 영상은 멈추고 BGM 재개 */
+  hookGlobal("closePost", function () {
+    var wrap = byId("pv-wrap");
+    if (wrap && stopVideosIn(wrap)) { userForce = false; maybeResumeBgm(); }
+  });
+  window.addEventListener("hashchange", function () { stopAllVideos(); });
+
+  /* 자동 재개가 막혔으면 다음 사용자 동작에서 한 번 더 시도 */
+  function retryResume(ev) {
+    if (!resumePending || hasActiveVideo() || hubModalOpen()) return;
+    var t = ev && ev.target;
+    if (t && t.closest && t.closest("#player-bar")) return;
+    tryResumeBgm();
+  }
+  document.addEventListener("click", retryResume, true);
+  document.addEventListener("touchend", retryResume, true);
+  document.addEventListener("keydown", retryResume, true);
+
+  /* 영상이 떠 있을 때 사용자가 하단 바 ▶/⏸·이전·다음 을 직접 누르면 그 의도를 우선한다 */
+  var bar = byId("player-bar");
+  if (bar) {
+    bar.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#p-play-btn") || t.closest(".p-prev") || t.closest(".p-next")) {
+        resumePending = false;
+        if (hasActiveVideo()) userForce = true;
+        pausedByVideo = false;
+        updateNote();
+      }
+    }, true);
+  }
+
+  /* 시작: 이미 그려진 영상들 */
+  function init() { scan(document.body); updateNote(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.addEventListener("load", function () { scan(document.body); });
+
+  /* 검증·디버그용 */
+  window.__klbaVideoBgm = {
+    isPausedByVideo: function () { return pausedByVideo; },
+    isResumePending: function () { return resumePending; },
+    activeCount: function () { return activeYt.size + activeMedia.size + activeFallback.size; },
+    stopAll: stopAllVideos
+  };
 })();
 
 </script>
