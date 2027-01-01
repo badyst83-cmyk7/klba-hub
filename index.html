@@ -7652,6 +7652,8 @@ body[data-panel="fanchat"] #klba-public-site .fc-shell { box-shadow: 0 10px 26px
 #klba-public-site .mr-mission.done { background: #ECFDF5; border-color: rgba(16, 185, 129, 0.25); color: #065F46; }
 #klba-public-site .mr-mission.done .mr-mc { background: #10B981; border-color: #10B981; color: #FFFFFF; }
 #klba-public-site .mr-mission small { margin-left: auto; font-size: 10px; font-weight: 800; color: var(--muted-2); }
+#klba-public-site .mr-mission .mr-mp { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: #EEF3FF; color: #1E48FF; font-size: 9.6px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; }
+#klba-public-site .mr-mission.done .mr-mp { background: #D1FAE5; color: #047857; }
 
 /* 방 헤더 */
 #klba-public-site .mr-roomhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
@@ -7762,11 +7764,25 @@ body[data-panel="fanchat"] #klba-public-site .fc-shell { box-shadow: 0 10px 26px
 #klba-public-site .mr-sheet-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink); font-size: 16px; font-weight: 900; cursor: pointer; line-height: 1; }
 #klba-public-site .mr-sp-chip { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: #FFF6E5; color: #B45309; font-size: 11.4px; font-weight: 900; white-space: nowrap; }
 
-/* 샵 */
-#klba-public-site .mr-shop-tabs { display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
-#klba-public-site .mr-shop-tabs::-webkit-scrollbar { display: none; }
-#klba-public-site .mr-stab { flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #475569; font-family: inherit; font-size: 11.6px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+/* 샵 — 🛋️ 가구 22종이 있는 탭 줄: 스크롤해도 항상 보이게 sticky + 모바일에서도 4개 탭이 한눈에 들어오는 4열 균등 그리드 */
+#klba-public-site .mr-shop-tabs {
+  position: sticky; top: 44px; z-index: 6;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  margin: 0 -2px; padding: 6px 2px 8px;
+  background: #FFFFFF;
+  box-shadow: 0 6px 10px -10px rgba(15, 23, 42, 0.35);
+}
+#klba-public-site .mr-stab {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  padding: 8px 3px; border-radius: 12px; border: 1px solid var(--line-strong);
+  background: #FFFFFF; color: #475569; font-family: inherit;
+  font-size: 10.6px; font-weight: 900; cursor: pointer; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 #klba-public-site .mr-stab.on { background: #1E48FF; border-color: #1E48FF; color: #FFFFFF; }
+@media (max-width: 379px) {
+  #klba-public-site .mr-stab { font-size: 9.8px; padding: 8px 1px; }
+}
 #klba-public-site .mr-chips { display: flex; gap: 5px; overflow-x: auto; padding: 0 0 8px; scrollbar-width: none; }
 #klba-public-site .mr-chips::-webkit-scrollbar { display: none; }
 #klba-public-site .mr-chip { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: #F8FAFD; color: #475569; font-family: inherit; font-size: 10.6px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -14132,6 +14148,16 @@ function mrFlushSave() {
       mrState.rev = d.rev;
       mrState.room = d.room;
       mrState.missions = d.missions || mrState.missions;
+      if (d.sp) mrState.sp = d.sp;
+      if (d.tutorialAwarded && d.tutorialAwarded.length) {
+        /* 🎓 첫날 튜토리얼 미션 보너스 — 서버가 실제 방 상태를 보고 지급한 만큼 토스트 */
+        var tg = 0;
+        d.tutorialAwarded.forEach(function (t) { tg += (t.points || 0); });
+        showToast("🎓 첫날 미션 완료! +" + tg + " SP · " + d.tutorialAwarded.map(function (t) { return t.label; }).join(" · "));
+      } else if (d.tutorialUnlimited && d.missions && d.missions.done && !mrState._tutChairShown) {
+        mrState._tutChairShown = true;
+        showToast("🎓 첫날 미션 완료! (👑 이사장 ∞ 무한 SP · 지급 생략)");
+      }
       mrState.save.err = ""; mrState.save.lastAt = Date.now(); mrState.save.count += 1;
       if (mrState.save.queue) { mrFlushSave(); return; }
       mrRender();
@@ -14198,20 +14224,29 @@ function mrSelBarHtml() {
 }
 function mrWelcomeHtml() {
   var total = (mrState.welcome && mrState.welcome.total) || 150;
+  var grand = (mrState.missions && mrState.missions.grandTotal) || 300;
   return '<div class="mr-card mr-welcome" id="mr-welcome"><h3>🎉 마이룸에 오신 걸 환영해요!</h3>' +
-    '<p>처음 방을 연 기념으로 <b>웰컴 스타터 +' + total + ' SP</b>를 드렸어요. SP 룸 샵에서 배경·가구·옷·밴드 피규어를 사서 내 방을 꾸며 보세요!</p>' +
+    '<p>처음 방을 연 기념으로 <b>웰컴 스타터 +' + total + ' SP</b>를 드렸어요. 🎯 첫날 미션 3개(+50 SP × 3)까지 끝내면 <b>총 ' + grand + ' SP</b>! SP 룸 샵에서 배경·가구·옷·밴드 피규어를 사서 내 방을 꾸며 보세요!</p>' +
     '<div class="mr-wb-row"><span class="mr-wb-sp">+' + total + ' SP</span><button type="button" onclick="mrDismissWelcome()">확인! 꾸미러 가기</button></div></div>';
 }
 function mrMissionHtml() {
   var m = mrState.missions || {};
-  function row(ok, txt, hint) {
-    return '<div class="mr-mission' + (ok ? " done" : "") + '"><span class="mr-mc">✓</span><span>' + txt + '</span><small>' + (ok ? "완료!" : hint) + '</small></div>';
+  var pts = m.points || { m_furn: 50, m_style: 50, m_bubble: 50 };
+  var aw = m.awarded || {};
+  var inf = (typeof mrUnlimited === "function") && mrUnlimited();
+  function row(ok, mid, txt, hint) {
+    var p = pts[mid] || 50;
+    var sm = ok ? (aw[mid] ? "+지급 완료!" : (inf ? "완료! · 👑 ∞" : "완료!")) : "+" + p + " SP · " + hint;
+    return '<div class="mr-mission' + (ok ? " done" : "") + '"><span class="mr-mc">✓</span><span>' + txt + '</span><span class="mr-mp' + (ok ? " is-ok" : "") + '">+' + p + ' SP</span><small>' + sm + '</small></div>';
   }
-  var done = !!(m.furniture && m.figure && m.bubble);
-  return '<div class="mr-card" id="mr-missions"><div class="mr-sec-h"><span class="mr-sec-t">🎯 첫날 미션 3줄</span><span class="mr-sec-tag' + (done ? "" : " is-warm") + '">' + (done ? "ALL CLEAR" : "도전 중") + '</span></div><div class="mr-missions">' +
-    row(m.furniture, "🛋️ 가구 하나 놓기", "내 아이템 트레이에서 콕!") +
-    row(m.figure, "🧸 피규어 하나 놓기", "SP 룸 샵 → 🧸 피규어") +
-    row(m.bubble, "💬 말풍선 한마디 쓰기", "아바타를 눌러 대사 쓰기") +
+  var style = !!m.style;
+  var done = !!(m.furniture && style && m.bubble);
+  var grand = m.grandTotal || 300;
+  return '<div class="mr-card" id="mr-missions"><div class="mr-sec-h"><span class="mr-sec-t">🎯 첫날 미션 3줄</span><span class="mr-sec-tag' + (done ? "" : " is-warm") + '">' + (done ? "ALL CLEAR · 총 " + grand + " SP" : "완료 시 총 " + grand + " SP!") + '</span></div>' +
+    '<div class="mr-missions">' +
+    row(m.furniture, "m_furn", "🛋️ 가구 하나 놓기", "내 아이템 트레이에서 콕!") +
+    row(style, "m_style", "👕 옷·배경 바꾸기", "옷 갈아입기 · 배경 바꾸기") +
+    row(m.bubble, "m_bubble", "💬 말풍선 한마디 쓰기", "아바타를 눌러 대사 쓰기") +
     '</div>' + (done ? '<div style="margin-top:8px;display:flex;justify-content:flex-end"><button class="mr-btn ghost" type="button" onclick="mrHideMission()">미션 카드 숨기기</button></div>' : "") + '</div>';
 }
 function mrRoomHeadHtml(r) {
@@ -14617,7 +14652,7 @@ function mrCloseSheet() {
   if (was === "bgm") mrStopBgm();
   mrRenderSheet();
 }
-function mrShopTab(t) { mrState.shopTab = t; mrState.shopFilter = "all"; mrRenderSheet(); }
+function mrShopTab(t) { mrState.shopTab = t; mrState.shopFilter = "all"; mrRenderSheet(); var sh = document.querySelector("#mr-sheet-mask .mr-sheet"); if (sh) sh.scrollTop = 0; }
 function mrShopFilterPick(f) { mrState.shopFilter = f; mrRenderSheet(); }
 function mrTrayTab(t) { mrState.trayTab = t; mrRender(); }
 
