@@ -2527,6 +2527,148 @@
   }
   .mg-foot { text-align: center; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; }
 
+  /* ══════════ 📤 미니게임 전용 공유 팝업창 (#mg-share-modal) — 모바일 바텀시트 · PC 중앙 모달 ══════════ */
+  .mgs-modal {
+    position: fixed; inset: 0; z-index: 160; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(15, 23, 42, 0.46);
+    -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25);
+    opacity: 0; visibility: hidden;
+    transition: opacity .24s ease, visibility .24s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mgs-modal.open { opacity: 1; visibility: visible; }
+  .mgs-sheet {
+    position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; box-sizing: border-box;
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 28px 28px 0 0;
+    background:
+      radial-gradient(120% 40% at 100% 0%, rgba(30, 72, 255, 0.10) 0%, rgba(30, 72, 255, 0) 62%),
+      radial-gradient(90% 34% at 0% 0%, rgba(236, 72, 153, 0.08) 0%, rgba(236, 72, 153, 0) 60%),
+      linear-gradient(180deg, #FFFFFF 0%, #F1F5FC 100%);
+    box-shadow: 0 -18px 60px -18px rgba(15, 30, 80, 0.50);
+    opacity: 0; transform: translateY(100%); outline: none;
+    transition: transform .34s cubic-bezier(0.22, 0.8, 0.28, 1), opacity .24s ease;
+  }
+  .mgs-modal.open .mgs-sheet { opacity: 1; transform: translateY(0); }
+  .mgs-handle { display: flex; justify-content: center; padding: 2px 0 8px; }
+  .mgs-handle span { display: block; width: 42px; height: 5px; border-radius: 999px; background: #C7D2E4; }
+  .mgs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px 11px; }
+  .mgs-head-t { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 900; letter-spacing: -0.02em; color: #0F172A; }
+  .mgs-head-t svg { width: 17px; height: 17px; color: #1E48FF; flex: none; }
+  .mgs-x {
+    width: 32px; height: 32px; flex: none; padding: 0; border-radius: 50%;
+    border: 1px solid rgba(15, 23, 42, 0.08); background: #FFFFFF; color: #475569;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    transition: background .16s, color .16s, transform .12s;
+  }
+  .mgs-x:hover { background: #EEF2F9; color: #0F172A; }
+  .mgs-x:active { transform: scale(0.94); }
+  .mgs-x:focus-visible { outline: 2px solid #1E48FF; outline-offset: 2px; }
+  .mgs-card {
+    display: flex; align-items: center; gap: 13px; padding: 12px; border-radius: 20px;
+    background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 14px 30px -22px rgba(15, 30, 80, 0.50), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .mgs-poster {
+    flex: none; width: 58px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #120b2e;
+    box-shadow: 0 10px 18px -10px rgba(15, 30, 80, 0.60), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+  .mgs-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mgs-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .mgs-badge {
+    display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+    background: #EEF3FF; color: #1E48FF; font-size: 9.5px; font-weight: 800; letter-spacing: 0.09em; line-height: 1.3;
+    white-space: nowrap;
+  }
+  .mgs-title { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; color: #0F172A; word-break: keep-all; overflow-wrap: anywhere; }
+  .mgs-desc {
+    margin: 0; font-size: 11.8px; line-height: 1.5; color: #64748B; word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mgs-url {
+    display: flex; align-items: center; gap: 7px; min-width: 0; margin-top: 11px; padding: 4px 4px 4px 13px;
+    border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .mgs-url-ic { flex: none; width: 14px; height: 14px; color: #94A3B8; display: inline-flex; }
+  .mgs-url-ic svg { display: block; width: 100%; height: 100%; }
+  .mgs-url input {
+    flex: 1; min-width: 0; width: 100%; padding: 5px 0; margin: 0; border: 0; outline: 0; background: transparent;
+    font-family: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; color: #475569; text-overflow: ellipsis;
+  }
+  .mgs-url input::selection { background: #DBE4FF; }
+  .mgs-url-btn {
+    flex: none; height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: #E6FAF5; color: #0D7A6B;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; white-space: nowrap;
+    transition: background .16s, color .16s, transform .12s;
+  }
+  .mgs-url-btn:hover { background: #CCFBF1; }
+  .mgs-url-btn:active { transform: scale(0.95); }
+  .mgs-url-btn.done { background: #0D9488; color: #FFFFFF; }
+  .mgs-url-btn:focus-visible { outline: 2px solid #1E48FF; outline-offset: 2px; }
+  .mgs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+  .mgs-tile {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    min-height: 80px; padding: 11px 6px 10px; border: 0; border-radius: 18px; color: #FFFFFF;
+    font-family: inherit; text-decoration: none; text-align: center; cursor: pointer; overflow: hidden; isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 12px 22px -14px rgba(15, 30, 80, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform .14s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .mgs-tile::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 80% at 18% 0%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 55%);
+  }
+  .mgs-tile:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 18px 28px -14px rgba(15, 30, 80, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+  .mgs-tile:active { transform: scale(0.96); }
+  .mgs-tile:focus-visible { outline: 2px solid #1E48FF; outline-offset: 2px; }
+  .mgs-tile.done { transform: scale(1.02); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 16px 26px -12px rgba(15, 30, 80, 0.60); }
+  .mgs-tile-ic { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
+  .mgs-tile-ic svg { display: block; width: 100%; height: 100%; }
+  .mgs-tile-lb { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16); }
+  .mgs-tile-sub { font-size: 10px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; opacity: 0.86; white-space: nowrap; }
+  .mgs-tile-app  { background: linear-gradient(140deg, #1E48FF 0%, #4F46E5 100%); }
+  .mgs-tile-copy { background: linear-gradient(140deg, #0F8F84 0%, #0B7C74 100%); }
+  .mgs-tile-sms  { background: linear-gradient(140deg, #047857 0%, #059669 100%); }
+  .mgs-tile-x    { background: linear-gradient(140deg, #0B1220 0%, #334155 100%); }
+  .mgs-tile-fb   { background: linear-gradient(140deg, #183FBF 0%, #1D5FD6 100%); }
+  .mgs-tile-open { background: linear-gradient(140deg, #DB2777 0%, #E11D48 100%); }
+  .mgs-close {
+    display: block; width: 100%; margin-top: 13px; padding: 15px 16px; border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.08); background: #FFFFFF; color: #334155;
+    font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: background .16s, color .16s, transform .12s;
+  }
+  .mgs-close:hover { background: #EEF2F9; color: #0F172A; }
+  .mgs-close:active { transform: scale(0.985); }
+  .mgs-close:focus-visible { outline: 2px solid #1E48FF; outline-offset: 2px; }
+  html.mgs-open, body.mgs-open { overflow: hidden; }
+  /* 공유 창이 열려 있는 동안에는 토스트가 시트를 가리지 않도록 화면 맨 위에 띄운다 */
+  html.mgs-open .aa-toast, body.mgs-open .aa-toast {
+    top: calc(16px + env(safe-area-inset-top)); bottom: auto; z-index: 170 !important;
+    transform: translateX(-50%) translateY(-6px);
+  }
+  html.mgs-open .aa-toast.show, body.mgs-open .aa-toast.show { transform: translateX(-50%) translateY(0); }
+  @media (min-width: 640px) {
+    .mgs-modal { align-items: center; padding: 24px; }
+    .mgs-sheet {
+      max-width: 480px; max-height: 88vh; padding: 22px 22px 20px; border-radius: 28px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), 0 34px 80px -26px rgba(15, 30, 80, 0.55);
+      opacity: 0; transform: translateY(16px) scale(0.96);
+    }
+    .mgs-modal.open .mgs-sheet { opacity: 1; transform: translateY(0) scale(1); }
+    .mgs-handle { display: none; }
+    .mgs-poster { width: 66px; }
+    .mgs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mgs-modal, .mgs-sheet, .mgs-tile, .mgs-close, .mgs-url-btn, .mgs-x { transition: none !important; }
+  }
+
   /* Comments */
   .comment-box {
     border-top: 1px solid var(--line);
@@ -17832,33 +17974,33 @@ var MINIGAMES = [
     kicker: "MINI GAME · 01",
     title: "밴드 룬: 돌아온 파이널 파이트",
     desc: "5인 출격 2.5D 격투 · 세로 모드 · 필드 기믹 3종 · 실시간 랭킹",
-    poster: "media/rune-ff-poster.jpg",
+    poster: "media/rune-ff-poster.jpg?v=20270101b",
     posterW: 720,
     posterH: 1280,
     alt: "밴드 룬: 돌아온 파이널 파이트 — 케이·석민·현민·루온·레오 5인 출격 2.5D 격투 아케이드",
-    href: "https://badyst83-cmyk7.github.io/klba-hub/rune-ff-ps5/",
+    href: "https://badyst83-cmyk7.github.io/klba-hub/rune-ff-ps5/?v=20270101b",
     cta: "▶ 게임하기"
   },
   {
     kicker: "MINI GAME · 02",
     title: "밴드 뮤움 지구를 지켜라",
     desc: "악마화한 음악 장비를 물리쳐라! 상대 드래그 · 노멀/하드 · 실시간 랭킹",
-    poster: "media/muum-game-poster.jpg",
+    poster: "media/muum-game-poster.jpg?v=20270101b",
     posterW: 1088,
     posterH: 1920,
     alt: "밴드 뮤움 지구를 지켜라 — 뮤움·모라·모쏘·미요와 악마 음악 장비들",
-    href: "https://badyst83-cmyk7.github.io/klba-hub/muum-game-ps5.html",
+    href: "https://badyst83-cmyk7.github.io/klba-hub/muum-game-ps5.html?v=20270101b",
     cta: "▶ 게임하기"
   },
   {
     kicker: "MINI GAME · 03",
     title: "밴드 하즈의 퇴마록",
     desc: "30귀신 한풀이 리듬 액션 · 이지~지옥 4모드 · 3D 춤추는 넥 · 실시간 랭킹",
-    poster: "media/hase-game-poster.jpg",
+    poster: "media/hase-game-poster.jpg?v=20270101b",
     posterW: 720,
     posterH: 1280,
     alt: "밴드 하즈의 퇴마록 — 원트·쇼미·호야와 30귀신 한풀이 공포 리듬 아케이드",
-    href: "https://badyst83-cmyk7.github.io/klba-hub/hase-exorcist-ps5.html",
+    href: "https://badyst83-cmyk7.github.io/klba-hub/hase-exorcist-ps5.html?v=20270101b",
     cta: "▶ 게임하기"
   },
   {
@@ -17869,7 +18011,7 @@ var MINIGAMES = [
     posterW: 720,
     posterH: 1280,
     alt: "어드레스의 시그널 — 밴드 어드레스 50스테이지 두더지 액션 게임",
-    href: "https://badyst83-cmyk7.github.io/klba-hub/adress-signal-ps5.html",
+    href: "https://badyst83-cmyk7.github.io/klba-hub/adress-signal-ps5.html?v=20270101b",
     cta: "▶ 게임하기"
   }
 ];
@@ -17992,29 +18134,250 @@ function mgCopyLink(btn) {
   });
 }
 
-function mgShare(btn) {
-  var g = mgByBtn(btn);
+/* ── 📤 미니게임 전용 공유 팝업창 (모바일 바텀시트 · PC 중앙 모달) ───────── */
+var _mgShareCur = null;
+var _mgSharePrevFocus = null;
+var _mgShareKeyBound = false;
+var MGS_IC = {
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.2"/><path d="M7.9 8.3 12 4.2l4.1 4.1"/><path d="M5 12.4V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.6"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 13.4a4.2 4.2 0 0 0 5.94 0l2.5-2.5a4.2 4.2 0 0 0-5.94-5.94l-1.2 1.2"/><path d="M13.4 10.6a4.2 4.2 0 0 0-5.94 0l-2.5 2.5a4.2 4.2 0 0 0 5.94 5.94l1.2-1.2"/></svg>',
+  sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 5.8A2.6 2.6 0 0 1 6.8 3.2h10.4a2.6 2.6 0 0 1 2.6 2.6v7.6a2.6 2.6 0 0 1-2.6 2.6H10l-4.5 3.9v-3.9h-.7a2.6 2.6 0 0 1-2.6-2.6z"/><path d="M8.3 8.2h7.4M8.3 11.4h4.8"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>',
+  play: '<svg viewBox="0 3.2 24 17.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="6.8" width="19.6" height="11.6" rx="4.8"/><path d="M7.7 10.6v3.6M5.9 12.4h3.6"/><circle cx="16" cy="11.2" r=".95" fill="currentColor" stroke="none"/><circle cx="17.9" cy="13.3" r=".95" fill="currentColor" stroke="none"/></svg>'
+};
+
+/* 포스터 주소에 붙은 캐시 방지 쿼리(?v=)가 막히는 곳(일부 인앱 뷰어)은 원래 파일명으로 한 번 더 시도 */
+function mgPosterFallback(img) {
+  if (!img) return;
+  var s = img.getAttribute("src") || "";
+  var q = s.indexOf("?");
+  if (q < 0) return;
+  img.setAttribute("src", s.slice(0, q));
+}
+
+function mgShareText(g) {
+  return (g.title || "KLBA 미니게임") + " — " + (g.desc || "KLBA 미니게임") + " · 바로 플레이!";
+}
+
+function mgShareIsOpen() {
+  var m = document.getElementById("mg-share-modal");
+  return !!(m && m.classList.contains("open"));
+}
+
+function mgShareModal() {
+  var m = document.getElementById("mg-share-modal");
+  if (m) return m;
+  m = document.createElement("div");
+  m.id = "mg-share-modal";
+  m.className = "mgs-modal";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.setAttribute("aria-labelledby", "mgs-title");
+  m.setAttribute("aria-hidden", "true");
+  m.innerHTML =
+    '<div class="mgs-sheet" tabindex="-1" role="document">' +
+      '<div class="mgs-handle" aria-hidden="true"><span></span></div>' +
+      '<div class="mgs-head">' +
+        '<div class="mgs-head-t">' + MGS_IC.share + '<span>게임 공유하기</span></div>' +
+        '<button type="button" class="mgs-x" onclick="mgShareClose()" aria-label="공유 창 닫기">✕</button>' +
+      '</div>' +
+      '<div class="mgs-card">' +
+        '<div class="mgs-poster"><img id="mgs-poster" alt="" decoding="async" onerror="mgPosterFallback(this)"></div>' +
+        '<div class="mgs-info">' +
+          '<span class="mgs-badge" id="mgs-badge">MINI GAME</span>' +
+          '<h3 class="mgs-title" id="mgs-title"></h3>' +
+          '<p class="mgs-desc" id="mgs-desc"></p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mgs-url">' +
+        '<span class="mgs-url-ic" aria-hidden="true">' + MGS_IC.link + '</span>' +
+        '<input id="mgs-url" type="text" readonly spellcheck="false" aria-label="게임 주소">' +
+        '<button type="button" class="mgs-url-btn" id="mgs-url-btn" onclick="mgShareCopyUrl(this)">복사</button>' +
+      '</div>' +
+      '<div class="mgs-grid">' +
+        '<button type="button" class="mgs-tile mgs-tile-app" id="mgs-app" onclick="mgShareApp(this)"><span class="mgs-tile-ic">' + MGS_IC.share + '</span><span class="mgs-tile-lb">앱 공유</span><span class="mgs-tile-sub">카톡·인스타 등</span></button>' +
+        '<button type="button" class="mgs-tile mgs-tile-copy" id="mgs-copy" onclick="mgShareCopy(this)"><span class="mgs-tile-ic">' + MGS_IC.link + '</span><span class="mgs-tile-lb">링크 복사</span><span class="mgs-tile-sub">주소만 복사</span></button>' +
+        '<a class="mgs-tile mgs-tile-sms" id="mgs-sms" href="sms:?body=" target="_self"><span class="mgs-tile-ic">' + MGS_IC.sms + '</span><span class="mgs-tile-lb">문자 보내기</span><span class="mgs-tile-sub">SMS 앱으로</span></a>' +
+        '<a class="mgs-tile mgs-tile-x" id="mgs-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"><span class="mgs-tile-ic">' + MGS_IC.x + '</span><span class="mgs-tile-lb">X 공유</span><span class="mgs-tile-sub">X에 포스트</span></a>' +
+        '<a class="mgs-tile mgs-tile-fb" id="mgs-fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener"><span class="mgs-tile-ic">' + MGS_IC.fb + '</span><span class="mgs-tile-lb">페이스북</span><span class="mgs-tile-sub">타임라인에 공유</span></a>' +
+        '<a class="mgs-tile mgs-tile-open" id="mgs-open" href="#" target="_blank" rel="noopener"><span class="mgs-tile-ic">' + MGS_IC.play + '</span><span class="mgs-tile-lb">바로 열기</span><span class="mgs-tile-sub">새 창에서 플레이</span></a>' +
+      '</div>' +
+      '<button type="button" class="mgs-close" id="mgs-close" onclick="mgShareClose()">닫기</button>' +
+    '</div>';
+  m.addEventListener("click", function (e) { if (e.target === m) mgShareClose(); });
+  document.body.appendChild(m);
+  if (!_mgShareKeyBound) {
+    _mgShareKeyBound = true;
+    document.addEventListener("keydown", function (e) {
+      if (e && (e.key === "Escape" || e.key === "Esc") && mgShareIsOpen()) mgShareClose();
+    });
+  }
+  return m;
+}
+
+function mgShareOpen(g) {
+  if (!g) return;
+  _mgShareCur = g;
+  var m = mgShareModal();
+  var url = mgShareUrl(g);
+  var text = mgShareText(g);
+  var badge = document.getElementById("mgs-badge");
+  if (badge) badge.textContent = g.kicker || "MINI GAME";
+  var ti = document.getElementById("mgs-title");
+  if (ti) ti.textContent = g.title || "";
+  var de = document.getElementById("mgs-desc");
+  if (de) de.textContent = g.desc || "KLBA 미니게임";
+  var img = document.getElementById("mgs-poster");
+  if (img) {
+    var ps = g.poster || "";
+    img.style.display = ps ? "" : "none";
+    if (ps) { img.setAttribute("src", ps); img.alt = g.alt || g.title || ""; }
+  }
+  var inp = document.getElementById("mgs-url");
+  if (inp) inp.value = url;
+  var ubtn = document.getElementById("mgs-url-btn");
+  if (ubtn) { clearTimeout(ubtn._mgT); ubtn.textContent = "복사"; ubtn.classList.remove("done"); }
+  mgShareResetTile(document.getElementById("mgs-copy"), "링크 복사");
+  mgShareResetTile(document.getElementById("mgs-app"), "앱 공유");
+  var sms = document.getElementById("mgs-sms");
+  if (sms) sms.setAttribute("href", "sms:?body=" + encodeURIComponent(text + " " + url));
+  var x = document.getElementById("mgs-x");
+  if (x) x.setAttribute("href", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url));
+  var fb = document.getElementById("mgs-fb");
+  if (fb) fb.setAttribute("href", "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url));
+  var op = document.getElementById("mgs-open");
+  if (op) op.setAttribute("href", url);
+  _mgSharePrevFocus = document.activeElement;
+  m.setAttribute("aria-hidden", "false");
+  m.classList.add("open");
+  document.documentElement.classList.add("mgs-open");
+  document.body.classList.add("mgs-open");
+  var sheet = m.querySelector(".mgs-sheet");
+  if (sheet) { try { sheet.scrollTop = 0; } catch (e) {} }
+  setTimeout(function () {
+    if (!mgShareIsOpen()) return;
+    var sh = m.querySelector(".mgs-sheet");
+    if (sh) { try { sh.focus({ preventScroll: true }); } catch (e) {} }
+  }, 120);
+}
+
+function mgShareClose() {
+  var m = document.getElementById("mg-share-modal");
+  if (!m || !m.classList.contains("open")) return;
+  m.classList.remove("open");
+  m.setAttribute("aria-hidden", "true");
+  document.documentElement.classList.remove("mgs-open");
+  document.body.classList.remove("mgs-open");
+  _mgShareCur = null;
+  var pf = _mgSharePrevFocus;
+  _mgSharePrevFocus = null;
+  try { if (pf && pf.focus) pf.focus({ preventScroll: true }); } catch (e) {}
+}
+
+function mgShareSelectUrl() {
+  var inp = document.getElementById("mgs-url");
+  if (!inp) return;
+  try {
+    inp.focus();
+    inp.select();
+    try { inp.setSelectionRange(0, inp.value.length); } catch (e) {}
+  } catch (e) {}
+}
+
+function mgShareCopyUrl(btn) {
+  var inp = document.getElementById("mgs-url");
+  var url = (inp && inp.value) || (_mgShareCur ? mgShareUrl(_mgShareCur) : "");
+  if (!url) return;
+  mgCopyText(url, function (ok) {
+    if (ok) {
+      if (btn) {
+        btn.textContent = "✓ 복사됨";
+        btn.classList.add("done");
+        clearTimeout(btn._mgT);
+        btn._mgT = setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("done"); }, 1800);
+      }
+      showToast("🔗 링크를 복사했어요");
+    } else {
+      mgShareSelectUrl();
+      showToast("복사가 막혔어요 — 주소를 길게 눌러 복사하세요");
+    }
+  });
+}
+
+function mgShareResetTile(btn, label) {
+  if (!btn) return;
+  clearTimeout(btn._mgT);
+  btn.classList.remove("done");
+  var lb = btn.querySelector(".mgs-tile-lb");
+  if (lb && label) lb.textContent = label;
+}
+
+function mgShareFlashTile(btn, label) {
+  if (!btn) return;
+  var lb = btn.querySelector(".mgs-tile-lb");
+  if (!lb) return;
+  lb.textContent = label;
+  btn.classList.add("done");
+  clearTimeout(btn._mgT);
+  btn._mgT = setTimeout(function () {
+    btn.classList.remove("done");
+    var t = btn.querySelector(".mgs-tile-lb");
+    if (t) t.textContent = btn.id === "mgs-copy" ? "링크 복사" : "앱 공유";
+  }, 1800);
+}
+
+function mgShareCopy(btn) {
+  var g = _mgShareCur;
   if (!g) return;
   var url = mgShareUrl(g);
-  var text = g.title + " — " + (g.desc || "KLBA 미니게임") + " · 바로 플레이!";
+  mgCopyText(url, function (ok) {
+    if (ok) {
+      mgShareFlashTile(btn, "✓ 복사됨!");
+      showToast("🔗 " + g.title + " 링크를 복사했어요");
+    } else {
+      mgShareSelectUrl();
+      showToast("복사가 막혔어요 — 주소를 길게 눌러 복사하세요");
+    }
+  });
+}
+
+function mgShareApp(btn) {
+  var g = _mgShareCur;
+  if (!g) return;
+  var url = mgShareUrl(g);
+  var text = mgShareText(g);
   var fallback = function () {
     mgCopyText(url, function (ok) {
-      if (ok) { mgFlashBtn(btn, "✓ 링크 복사됨"); showToast("🔗 링크를 복사했어요. 카톡·인스타에 붙여넣기 하세요"); }
-      else { mgLinkModalOpen(url); showToast("공유가 막혔어요 — 주소를 길게 눌러 복사하세요"); }
+      if (ok) {
+        mgShareFlashTile(btn, "✓ 링크 복사됨");
+        showToast("브라우저에서 지원되지 않아 링크를 복사했어요 — 카톡에 붙여넣기 하세요");
+      } else {
+        mgShareSelectUrl();
+        showToast("공유가 막혔어요 — 주소를 길게 눌러 복사하세요");
+      }
     });
   };
   if (navigator.share) {
     try {
-      navigator.share({ title: g.title, text: text, url: url }).then(function () {
-        mgFlashBtn(btn, "✓ 공유 완료");
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        fallback();
-      });
+      var p = navigator.share({ title: g.title, text: text, url: url });
+      if (p && typeof p.then === "function") {
+        p.then(function () { mgShareFlashTile(btn, "✓ 공유 완료"); }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          fallback();
+        });
+      } else { mgShareFlashTile(btn, "✓ 공유 완료"); }
       return;
     } catch (e) {}
   }
   fallback();
+}
+
+/* 카드의 [📤 공유하기] → 전용 공유 팝업창 열기 */
+function mgShare(btn) {
+  var g = mgByBtn(btn);
+  if (!g) return;
+  mgShareOpen(g);
 }
 
 function renderMinigames() {
@@ -18034,7 +18397,7 @@ function renderMinigames() {
     var fitStyle = g.posterFit === "cover" ? ' style="aspect-ratio:9/16;object-fit:cover;object-position:' + esc(g.posterPos || "50% 50%") + ';"' : '';
     return '<article class="mg-card">' +
       '<a class="mg-cover" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + esc(g.title) + ' 새 창에서 열기">' +
-        (poster ? '<img src="' + esc(poster) + '" alt="' + esc(alt) + '" width="' + (g.posterW || 720) + '" height="' + (g.posterH || 1280) + '"' + fitStyle + ' loading="lazy" decoding="async">' : '') +
+        (poster ? '<img src="' + esc(poster) + '" alt="' + esc(alt) + '" width="' + (g.posterW || 720) + '" height="' + (g.posterH || 1280) + '"' + fitStyle + ' loading="lazy" decoding="async" onerror="mgPosterFallback(this)">' : '') +
       '</a>' +
       '<div class="mg-body">' +
         '<div class="mg-kicker">' + esc(kicker) + '</div>' +
