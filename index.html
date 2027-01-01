@@ -7448,6 +7448,19 @@ body[data-nav-group="home"] #klba-public-site .home4 { display: flex; }
 #klba-public-site .home-off { display: none !important; }
 body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
 
+/* ── 💬 통합팬채팅 — 하단을 화면·내비게이션 아래 끝까지 깔끔한 흰색(#FFFFFF)으로 ──
+   활성 패널이 panel-fanchat 일 때만: 회색 여백 · 랜덤 굿즈 뽑기 배너(상·하단 슬롯) · NOTICE 푸터를 감춘다 */
+html.is-fanchat { background: #FFFFFF !important; }
+body[data-panel="fanchat"] { background: #FFFFFF !important; }
+body[data-panel="fanchat"] #klba-public-site { background: #FFFFFF !important; }
+body[data-panel="fanchat"] #klba-public-site .wrap { background: #FFFFFF !important; }
+body[data-panel="fanchat"] #klba-public-site .footer-bar,
+body[data-panel="fanchat"] #klba-public-site .footer-notice { display: none !important; }
+body[data-panel="fanchat"] #panel-fanchat > .goods-slot,
+body[data-panel="fanchat"] #panel-fanchat .goods-slot { display: none !important; }
+body[data-panel="fanchat"] #panel-fanchat { background: #FFFFFF !important; padding-bottom: 2px; }
+body[data-panel="fanchat"] #klba-public-site .fc-shell { box-shadow: 0 10px 26px -22px rgba(17, 17, 21, 0.35); }
+
 @media (min-width: 640px) {
   #klba-public-site .home4 .xh-stage { height: 300px; }
 }
@@ -7570,6 +7583,13 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
 #klba-public-site .sp-rsp.is-zero { color: var(--muted-2); }
 #klba-public-site .sp-empty { padding: 16px 10px; text-align: center; font-size: 11.6px; color: var(--muted); line-height: 1.6; border-radius: 12px; background: #F8FAFD; border: 1px dashed var(--line-strong); }
 #klba-public-site .sp-myrank { margin: 8px 0 0; font-size: 11px; font-weight: 800; color: #1E48FF; }
+#klba-public-site .sp-myrank.sp-rank-excl { padding: 8px 10px; border-radius: 11px; background: #F1F5F9; color: #475569; line-height: 1.5; }
+#klba-public-site .sp-rank-rule { margin: 8px 0 0; font-size: 10.4px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+#klba-public-site .sp-num.is-wallet.is-inf { background: linear-gradient(155deg, #0B1026 0%, #1E48FF 62%, #B8860B 100%); border-color: rgba(253, 224, 71, 0.65); }
+#klba-public-site .sp-num.is-wallet.is-inf .sp-num-k { color: #FDE68A; }
+#klba-public-site .sp-num.is-wallet.is-inf .sp-num-v { color: #FEF08A; font-size: 30px; }
+#klba-public-site .sp-num.is-wallet.is-inf .sp-num-v i { color: #FDE68A; }
+#klba-public-site .sp-num.is-wallet.is-inf .sp-num-d { color: rgba(255, 255, 255, 0.86); }
 
 #klba-public-site .sp-ledger { display: flex; flex-direction: column; gap: 2px; max-height: 320px; overflow-y: auto; }
 #klba-public-site .sp-lrow { display: flex; align-items: center; gap: 8px; padding: 7px 4px; border-bottom: 1px solid rgba(15, 23, 42, 0.05); }
@@ -7655,9 +7675,11 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
 #klba-public-site .mr-it .mr-art { display: block; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.18)); }
 #klba-public-site .mr-it .mr-art svg { display: block; width: 100%; height: auto; overflow: visible; }
 #klba-public-site .mr-it .mr-nm { position: absolute; left: 50%; bottom: -3px; transform: translate(-50%, 100%); padding: 1px 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.72); color: #FFFFFF; font-size: calc(var(--u) * 2.5); font-weight: 800; line-height: 1.45; white-space: nowrap; pointer-events: none; letter-spacing: -0.02em; }
+#klba-public-site .mr-it .mr-nm.is-above { bottom: auto; top: -3px; transform: translate(-50%, -100%); }
 #klba-public-site .mr-it.is-sel { z-index: 110 !important; }
 #klba-public-site .mr-it.is-sel .mr-art { outline: calc(var(--u) * 0.5) dashed #1E48FF; outline-offset: calc(var(--u) * 0.8); border-radius: calc(var(--u) * 2); }
-#klba-public-site .mr-av { position: absolute; left: 50%; top: 88%; transform: translate(-50%, -100%); padding: 0; border: 0; background: none; cursor: pointer; z-index: 50; line-height: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#klba-public-site .mr-av { position: absolute; left: 50%; top: 88%; transform: translate(-50%, -100%); padding: 0; border: 0; background: none; cursor: grab; z-index: 50; line-height: 0; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#klba-public-site .mr-av:active { cursor: grabbing; }
 #klba-public-site .mr-av .mr-art { display: block; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.22)); pointer-events: none; }
 #klba-public-site .mr-av { pointer-events: none; }
 #klba-public-site .mr-av .mr-art svg, #klba-public-site .mr-av .mr-art svg * { pointer-events: none; }
@@ -7680,6 +7702,7 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
 @media (min-width: 720px) { #klba-public-site .mr-actions { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 #klba-public-site .mr-act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; padding: 6px 4px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.07); background: #FFFFFF; color: #1E293B; font-family: inherit; font-size: 10.6px; font-weight: 800; line-height: 1.25; cursor: pointer; text-align: center; word-break: keep-all; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
 #klba-public-site .mr-act i { font-style: normal; font-size: 18px; line-height: 1.1; }
+#klba-public-site .mr-actions .mr-act:nth-child(9) { grid-column: span 2; }
 #klba-public-site .mr-act:active { transform: scale(0.96); background: #F5F8FF; }
 #klba-public-site .mr-act.is-primary { background: linear-gradient(150deg, #1E48FF 0%, #3B82F6 70%, #6366F1 100%); border-color: transparent; color: #FFFFFF; box-shadow: 0 10px 18px -10px rgba(30, 72, 255, 0.7); }
 
@@ -7847,6 +7870,70 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
 #klba-public-site .mr-gender-pick button .mr-gp-av svg { width: 100%; height: auto; display: block; }
 #klba-public-site .mr-gender-pick button:active { transform: scale(0.96); }
 #klba-public-site .mr-gender-pick button:hover { border-color: #1E48FF; background: #EEF3FF; }
+
+/* ══════════ 2차 (2027-01-01) — 🎸 응원 피크 · 🎤 샤라웃 · 🎫 티켓 액자 · 👣 발자국 · 🔥 ON AIR · 👑 ∞ 무한 SP ══════════ */
+#klba-public-site .mr-wallet.is-inf { background: linear-gradient(140deg, #0B1026 0%, #1E48FF 58%, #B8860B 100%); border-color: rgba(253, 224, 71, 0.65); color: #FDE68A; box-shadow: 0 8px 18px -10px rgba(30, 72, 255, 0.7); }
+#klba-public-site .mr-wallet.is-inf b { color: #FEF08A; font-size: 15px; }
+#klba-public-site .mr-inf-badge { margin-left: 2px; padding: 2px 7px; border-radius: 999px; background: rgba(253, 224, 71, 0.2); border: 1px solid rgba(253, 224, 71, 0.6); color: #FDE68A; font-size: 9.6px; font-weight: 900; }
+#klba-public-site .mr-sp-chip.is-inf { background: linear-gradient(140deg, #0B1026, #1E48FF 60%, #B8860B); color: #FDE68A; }
+#klba-public-site .mr-sec-tag.is-gold { background: #FFF3D6; color: #92400E; }
+#klba-public-site .mr-onair { display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: #DC2626; color: #FFFFFF; font-size: 9.6px; font-weight: 900; letter-spacing: 0.02em; vertical-align: middle; }
+
+/* 🎫 티켓 액자 */
+#klba-public-site .mr-tickets { display: flex; gap: 9px; overflow-x: auto; padding: 2px 1px 6px; scrollbar-width: none; }
+#klba-public-site .mr-tickets::-webkit-scrollbar { display: none; }
+#klba-public-site .mr-ticket { position: relative; flex: 0 0 auto; display: flex; align-items: stretch; width: 268px; min-height: 104px; border-radius: 14px; overflow: hidden; background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 10px 20px -14px rgba(15, 30, 80, 0.45); }
+#klba-public-site .mr-ticket .mr-tk-stub { flex: 0 0 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: linear-gradient(160deg, var(--tc, #1E48FF) 0%, #0F172A 130%); color: #FFFFFF; border-right: 2px dashed rgba(255, 255, 255, 0.55); }
+#klba-public-site .mr-ticket .mr-tk-stub i { font-style: normal; font-size: 20px; line-height: 1; }
+#klba-public-site .mr-ticket .mr-tk-stub b { font-size: 7.4px; font-weight: 900; letter-spacing: 0.1em; line-height: 1.25; text-align: center; opacity: 0.92; }
+#klba-public-site .mr-ticket .mr-tk-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 9px 10px 8px; }
+#klba-public-site .mr-ticket .mr-tk-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+#klba-public-site .mr-ticket .mr-tk-date { font-size: 13.4px; font-weight: 900; letter-spacing: -0.02em; color: var(--tc, #1E48FF); }
+#klba-public-site .mr-ticket .mr-tk-status { font-style: normal; font-size: 8.6px; font-weight: 900; padding: 1px 5px; border-radius: 999px; background: #ECFDF5; color: #047857; white-space: nowrap; }
+#klba-public-site .mr-ticket .mr-tk-title { font-size: 12.4px; font-weight: 900; letter-spacing: -0.02em; color: #0F172A; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+#klba-public-site .mr-ticket .mr-tk-opt { font-size: 10px; font-weight: 700; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#klba-public-site .mr-ticket .mr-tk-no { margin-top: auto; font-size: 9.4px; font-weight: 800; color: #94A3B8; letter-spacing: 0.02em; }
+#klba-public-site .mr-ticket-empty small { font-size: 10.6px; color: var(--muted-2); }
+
+/* 👣 오늘·누적 방문자 · 발자국(티켓 펀치) */
+#klba-public-site .mr-vstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px; }
+#klba-public-site .mr-vstat { padding: 8px 9px; border-radius: 12px; background: #F8FAFD; border: 1px solid rgba(15, 23, 42, 0.05); }
+#klba-public-site .mr-vstat span { display: block; font-size: 9.8px; font-weight: 800; color: var(--muted); }
+#klba-public-site .mr-vstat b { display: block; margin-top: 2px; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; color: #1E293B; }
+#klba-public-site .mr-vstat b i { font-style: normal; font-size: 9.8px; font-weight: 800; color: var(--muted); margin-left: 1px; }
+#klba-public-site .mr-footprints { display: flex; gap: 6px; overflow-x: auto; padding: 1px 1px 3px; scrollbar-width: none; }
+#klba-public-site .mr-footprints::-webkit-scrollbar { display: none; }
+#klba-public-site .mr-fp { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px 5px 5px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); font-size: 10.8px; font-weight: 900; color: #334155; }
+#klba-public-site .mr-fp i { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(140deg, #DBEAFE, #E0E7FF); font-style: normal; font-size: 11px; }
+#klba-public-site .mr-fp em { font-style: normal; font-size: 8.6px; font-weight: 900; padding: 1px 4px; border-radius: 999px; background: #DCFCE7; color: #047857; }
+#klba-public-site .mr-fp.is-today { border-color: rgba(30, 72, 255, 0.32); background: #EEF3FF; color: #1533C9; }
+
+/* 🎤 한 줄 샤라웃 (골드/블루 강조 카드) */
+#klba-public-site .mr-shout-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+#klba-public-site .mr-shout { position: relative; padding: 14px 15px 12px; border-radius: 18px; color: #FFFFFF; overflow: hidden;
+  background: linear-gradient(135deg, #0B1026 0%, #1638B8 48%, #B8860B 118%);
+  border: 1.5px solid rgba(253, 224, 71, 0.68); box-shadow: 0 16px 30px -18px rgba(30, 72, 255, 0.75); }
+#klba-public-site .mr-shout::after { content: ""; position: absolute; right: -26px; top: -26px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(253, 224, 71, 0.34) 0%, rgba(253, 224, 71, 0) 70%); pointer-events: none; }
+#klba-public-site .mr-shout-kicker { font-size: 9.4px; font-weight: 900; letter-spacing: 0.12em; color: #FDE68A; }
+#klba-public-site .mr-shout-from { margin-top: 5px; font-size: 11.6px; font-weight: 800; color: rgba(255, 255, 255, 0.88); }
+#klba-public-site .mr-shout-from b { font-size: 13px; font-weight: 900; color: #FEF08A; }
+#klba-public-site .mr-shout-q { margin: 6px 0 0; font-size: 16px; font-weight: 900; line-height: 1.45; letter-spacing: -0.03em; color: #FFFFFF; word-break: keep-all; }
+#klba-public-site .mr-shout-meta { margin-top: 6px; font-size: 9.6px; font-weight: 700; color: rgba(255, 255, 255, 0.62); }
+#klba-public-site .mr-shout-edit { background: linear-gradient(160deg, #FFFDF5 0%, #EEF3FF 100%); border: 1.5px solid rgba(253, 196, 71, 0.75); }
+#klba-public-site .mr-shout-input { width: 100%; min-height: 54px; border: 1px solid var(--line-strong); border-radius: 12px; background: #FFFFFF; color: var(--ink); font-family: inherit; font-size: 12.8px; font-weight: 700; padding: 10px 11px; resize: vertical; }
+#klba-public-site .mr-shout-btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 7px; flex-wrap: wrap; }
+
+/* 🎸 응원 피크 */
+#klba-public-site .mr-pickbox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 13px; margin-bottom: 10px; border-radius: 16px; background: linear-gradient(135deg, #1E48FF 0%, #3B82F6 55%, #6366F1 100%); color: #FFFFFF; box-shadow: 0 14px 26px -16px rgba(30, 72, 255, 0.8); }
+#klba-public-site .mr-pickbox .mr-pick-in { flex: 1 1 150px; min-width: 0; }
+#klba-public-site .mr-pickbox .mr-pick-in b { display: block; font-size: 14px; font-weight: 900; letter-spacing: -0.02em; }
+#klba-public-site .mr-pickbox .mr-pick-in b em { font-style: normal; color: #FEF08A; }
+#klba-public-site .mr-pickbox .mr-pick-in span { display: block; margin-top: 3px; font-size: 10.6px; font-weight: 700; color: rgba(255, 255, 255, 0.85); line-height: 1.45; }
+#klba-public-site .mr-pick-btn { flex: 0 0 auto; min-height: 44px; padding: 0 15px; border: 0; border-radius: 12px; background: #FEF08A; color: #0B1026; font-family: inherit; font-size: 12.6px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.5); }
+#klba-public-site .mr-pick-btn:active { transform: scale(0.96); }
+#klba-public-site .mr-pick-btn.is-done { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; box-shadow: none; cursor: default; }
+#klba-public-site .mr-visit-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
 /* 토스트는 허브 공용 showToast 사용 */
 @media (max-width: 420px) {
@@ -10369,6 +10456,9 @@ function openTab(tab) {
   document.querySelectorAll(".home-sec").forEach((el) => { el.style.display = isHome ? "" : "none"; });
   /* 하단 5탭 독 — 지금 탭을 금색으로 */
   document.querySelectorAll(".xh-dock button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));   /* 하단 독 삭제됨 — 남아 있으면 표시만 갱신 */
+  /* 💬 통합팬채팅 — 하단 영역을 화면 끝까지 깜끔한 흰색(#FFFFFF)으로 */
+  document.body.setAttribute("data-panel", tab);
+  document.documentElement.classList.toggle("is-fanchat", tab === "fanchat");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (typeof fcOnTab === "function") fcOnTab(tab);
 }
@@ -12535,7 +12625,7 @@ function spRenderMine(d) {
     '<div class="sp-spcards">' +
       '<div class="sp-card sp-num is-total"><span class="sp-num-k">누적 SP</span><span class="sp-num-v">' + spNum(me.totalSp) + '<i>SP</i></span><span class="sp-num-d">평생 등급·배지 기준</span></div>' +
       '<div class="sp-card sp-num is-season"><span class="sp-num-k">시즌 SP · ' + spEsc(String(d.season || "").replace("-", ".")) + '</span><span class="sp-num-v">' + spNum(me.seasonSp) + '<i>SP</i></span><span class="sp-num-d">매월 1일 리셋 · 월간 랭킹</span></div>' +
-      '<div class="sp-card sp-num is-wallet"><span class="sp-num-k">보유 SP</span><span class="sp-num-v">' + spNum(me.walletSp) + '<i>SP</i></span><span class="sp-num-d">SP 룸 샵 · 마이룸 꾸미기에 사용</span></div>' +
+      '<div class="sp-card sp-num is-wallet' + (me.isUnlimitedSp ? ' is-inf' : '') + '"><span class="sp-num-k">보유 SP' + (me.isUnlimitedSp ? ' · 👑 이사장' : '') + '</span><span class="sp-num-v">' + (me.isUnlimitedSp ? '∞' : spNum(me.walletSp)) + '<i>SP</i></span><span class="sp-num-d">' + (me.isUnlimitedSp ? '👑 이사장 ∞ 무한 SP · 모든 아이템 즉시 구매' : 'SP 룸 샵 · 마이룸 꾸미기에 사용') + '</span></div>' +
     '</div></div>';
 }
 
@@ -12610,9 +12700,11 @@ function spRenderRanking(d) {
       '<span class="sp-rsp">' + spNum(r.seasonSp) + ' SP</span></div>';
   }).join("") : '<div class="sp-empty">이번 달 랭킹이 아직 비어 있어요.<br>첫 SP의 주인공이 되어 보세요! ⭐</div>';
   var myRank = (me && d.myRank) ? '<p class="sp-myrank">내 이번 달 순위: ' + d.myRank + '위 · 시즌 ' + spNum(me.seasonSp) + ' SP</p>' : '';
+  if (me && d.rankExcluded) myRank = '<p class="sp-myrank sp-rank-excl">🏷 ' + spEsc(d.rankNotice || "랭킹 제외 · 운영진/관계자") + ' — 랭킹은 <b>일반 회원끼리만</b> 집계돼요. SP 적립·마이룸은 그대로 이용할 수 있어요.</p>';
   return '<div class="sp-card">' +
     '<div class="sp-sec-h"><span class="sp-sec-t">🏆 이번 달 전체 랭킹</span><span class="sp-sec-tag">' + spEsc(String(d.season || "").replace("-", ".")) + ' · TOP ' + rows.length + '</span></div>' +
-    '<div class="sp-rank">' + body + '</div>' + myRank + '</div>';
+    '<div class="sp-rank">' + body + '</div>' + myRank +
+    '<p class="sp-rank-rule">' + spEsc(d.rankingRule || "랭킹은 일반 회원끼리만 — 운영진·밴드·공연장 계정은 제외") + '</p></div>';
 }
 
 function spRenderTeamRanking(d) {
@@ -12631,6 +12723,7 @@ function spRenderTeamRanking(d) {
       '<span class="sp-rsp">' + spNum(r.seasonSp) + ' SP</span></div>';
   }).join("") : '<div class="sp-empty">' + (cur ? '아직 <b>' + spEsc(spTeamLabel(cur)) + '</b> 최애 서포터가 없어요.<br>이 팀을 최애로 고르고 첫 서포터가 되어 보세요!' : '팀을 골라 최애 서포터 1~3위를 확인해 보세요.') + '</div>';
   var mine = (me && d.myTeamRank && cur) ? '<p class="sp-myrank">' + spEsc(spTeamLabel(cur)) + ' 최애 서포터 내 순위: ' + d.myTeamRank.rank + '위</p>' : '';
+  if (me && d.rankExcluded) mine = '<p class="sp-myrank sp-rank-excl">🏷 ' + spEsc(d.rankNotice || "랭킹 제외 · 운영진/관계자") + ' — 팀별 최애 서포터 1~3위도 <b>일반 회원끼리만</b> 매겨요.</p>';
   return '<div class="sp-card">' +
     '<div class="sp-sec-h"><span class="sp-sec-t">💘 팀별 최애 서포터 1~3위</span><span class="sp-sec-tag">' + (cur ? spEsc(spTeamLabel(cur)) : "팀 선택") + '</span></div>' +
     '<div class="sp-team-chips" role="tablist" aria-label="팀별 최애 서포터 팀 선택">' + chips + '</div>' +
@@ -13885,11 +13978,12 @@ var mrState = {
   user: null, sp: null, room: null, owned: {}, rev: 0,
   missions: {}, welcome: null, loadedAt: 0, _tok: "",
   mode: "mine", visit: null,
+  ticketFrames: [], pick: null, storyAt: 0, lastStoryAt: 0, shoutText: "",
   sheet: "", shopTab: "backgrounds", shopFilter: "all",
   sel: null, trayTab: "furniture",
   search: { q: "", loading: false, results: null },
   busy: "", modal: "", bgmPlaying: false,
-  guestText: "", missionHide: false, _bubFocus: "",
+  guestText: "", missionHide: false, _bubFocus: "", _avHandledAt: 0,
   save: { queue: null, busy: false, timer: null, err: "", lastAt: 0, count: 0 }
 };
 
@@ -13916,6 +14010,19 @@ function mrLayer() {
 }
 function mrToast(text) { try { if (typeof showToast === "function" && text) showToast(text); } catch (e) {} }
 function mrNum(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+function mrUnlimited() { return !!(mrState.sp && mrState.sp.isUnlimitedSp); }      // 👑 이사장 ∞ 무한 SP
+function mrWalletNum() { return mrUnlimited() ? Infinity : Number((mrState.sp || {}).walletSp || 0); }
+function mrWalletInner() {
+  if (mrUnlimited()) return '👑 <b>∞</b> SP <span class="mr-inf-badge">이사장</span>';
+  return '🪙 보유 <b>' + mrNum(mrState.sp && mrState.sp.walletSp) + '</b> SP';
+}
+function mrWalletText() { return mrUnlimited() ? "∞ SP (이사장)" : (mrNum((mrState.sp || {}).walletSp) + " SP"); }
+function mrShoutoutRoleLabel(role) {
+  if (role === "팀리더" || role === "밴드") return "밴드 멤버";
+  if (role === "이사장" || role === "부이사장") return "협회 " + role;
+  if (["이사", "사외이사", "고문", "임원"].indexOf(role) >= 0) return "협회 임원";
+  return "아티스트";
+}
 function mrToSet(arr) { var o = {}; (arr || []).forEach(function (x) { o[x] = true; }); return o; }
 function mrCloneItems(items) {
   return (items || []).map(function (it) { return { itemId: it.itemId, x: it.x, y: it.y, scale: it.scale, z: it.z, bubble: it.bubble || "" }; });
@@ -13955,6 +14062,8 @@ function mrApplyMe(d) {
   mrState.missions = d.missions || {};
   mrState.user = d.user;
   mrState.welcome = d.welcome || null;
+  mrState.ticketFrames = d.ticketFrames || [];
+  mrState.pick = d.pick || null;
   mrState.loadedAt = Date.now();
   var s = mrSession();
   mrState._tok = (s && s.token) || "";
@@ -14057,18 +14166,25 @@ function mrStageHtml(room, opts) {
   var its = order.map(function (i) {
     var it = items[i]; var cat = mrCat(it.itemId); if (!cat) return "";
     var W = mrItemArtW(cat);
-    var nm = cat.kind === "figure" ? '<span class="mr-nm">' + mrEsc(cat.name) + '</span>' : "";
+    var nmCls = "mr-nm";
+    if (cat.kind === "figure") {
+      // 방 아래쪽(u)에 놓인 피규어는 이름표가 잘리지 않게 위로 올린다
+      var half = (W * 104 / 70) * (it.scale || 1) / 2;
+      if ((it.y || 0) + half > 82) nmCls += " is-above";
+    }
+    var nm = cat.kind === "figure" ? '<span class="' + nmCls + '">' + mrEsc(cat.name) + '</span>' : "";
     var bub = (it.bubble || "").trim() ? '<span class="mr-bub">' + mrEsc(it.bubble) + '</span>' : "";
     return '<button type="button" class="mr-it' + (mrState.sel === i && opts.own ? " is-sel" : "") + '" data-idx="' + i + '" style="left:' + it.x + '%;top:' + it.y + '%;transform:translate(-50%,-50%) scale(' + it.scale + ');z-index:' + (it.z || 1) + ';" aria-label="' + mrEsc(cat.name) + '">' +
       bub + '<span class="mr-art" style="width:calc(var(--u) * ' + W + ')">' + mrItemArtSvg(cat) + '</span>' + nm + '</button>';
   }).join("");
   var abub = (room.avatarBubble || "").trim();
-  var av = '<button type="button" class="mr-av" id="mr-avatar" style="left:50%;top:88%;" aria-label="아바타 말풍선 편집">' +
+  var avX = (room.avatarX != null) ? room.avatarX : 50, avY = (room.avatarY != null) ? room.avatarY : 88;
+  var av = '<button type="button" class="mr-av" id="mr-avatar" data-avx="' + avX + '" data-avy="' + avY + '" style="left:' + avX + '%;top:' + avY + '%;" aria-label="아바타 옮기기 · 말풍선 편집">' +
     '<span class="mr-bub' + (abub ? "" : " is-empty") + '">' + mrEsc(abub) + '</span>' +
     '<span class="mr-art" style="width:calc(var(--u) * 18)">' + mrAvatarSvg(room.gender, room.outfit) + '</span></button>';
   return '<div class="mr-stage" id="mr-stage">' + mrBgHtml(room.background) +
     '<div class="mr-plaque">🏠 <b>' + mrEsc(opts.ownerName || "") + '</b></div>' +
-    '<div class="mr-stage-hint">' + (opts.own ? "끌어서 옮기기 · 콕 선택" : "구경 중") + '</div>' +
+    '<div class="mr-stage-hint">' + (opts.own ? "자유 배치 · 끌어서 이동" : (room.onAir ? "🔴 ON AIR" : "구경 중")) + '</div>' +
     its + av + '</div>';
 }
 function mrSelBarHtml() {
@@ -14100,7 +14216,7 @@ function mrMissionHtml() {
 }
 function mrRoomHeadHtml(r) {
   return '<div class="mr-roomhead"><div><h3 class="mr-roomtitle" id="mr-room-title">' + mrEsc(r.title || "나의 마이룸") + '</h3><p class="mr-roombio">' + mrEsc(r.bio || "") + '</p></div>' +
-    '<div class="mr-wallet" id="mr-wallet">🪙 보유 <b>' + mrNum(mrState.sp && mrState.sp.walletSp) + '</b> SP</div></div>';
+    '<div class="mr-wallet' + (mrUnlimited() ? " is-inf" : "") + '" id="mr-wallet">' + mrWalletInner() + '</div></div>';
 }
 function mrActionsHtml() {
   return '<div class="mr-actions">' +
@@ -14112,8 +14228,87 @@ function mrActionsHtml() {
     '<button type="button" class="mr-act" onclick="mrOpenSheet(\'info\')"><i>✏️</i>방 정보</button>' +
     '<button type="button" class="mr-act" onclick="mrRandomTour()"><i>🎲</i>랜덤 투어</button>' +
     '<button type="button" class="mr-act" onclick="mrSaveImage()"><i>📸</i>이미지 저장</button>' +
+    '<button type="button" class="mr-act" onclick="mrSaveStoryImage()"><i>📱</i>스토리 카드</button>' +
     '</div>';
 }
+
+/* ── 2차: 🎫 티켓 액자 · 👣 방문자 발자국 · 🎤 샤라웃 · 🎸 응원 피크 ─────────── */
+function mrTicketFramesHtml(frames, opts) {
+  opts = opts || {};
+  var list = frames || [];
+  var head = '<div class="mr-sec-h"><span class="mr-sec-t">🎫 ' + (opts.own ? "내가 다녀온 공연 액자" : mrEsc(opts.name || "") + " 님이 다녀온 공연 액자") + '</span>' +
+    '<span class="mr-sec-tag">' + list.length + '장</span></div>';
+  if (!list.length) {
+    return '<div class="mr-card" id="mr-ticket-frames">' + head +
+      '<div class="mr-empty mr-ticket-empty">🎫 공연 예매·관람 시 티켓 액자가 자동으로 걸려요!<br><small>KLBA 쇼핑몰에서 공연을 예매하고 입금확인되면 내 마이룸 벽에 티켓이 걸려요.</small></div></div>';
+  }
+  var rows = list.map(function (f) {
+    return '<div class="mr-ticket" data-ticket="1" style="--tc:' + mrEsc(f.badge || "#1E48FF") + ';">' +
+      '<span class="mr-tk-stub"><i>🎟</i><b>ADMIT<br>ONE</b></span>' +
+      '<span class="mr-tk-main"><span class="mr-tk-top"><b class="mr-tk-date">' + mrEsc(f.date || "") + '</b><em class="mr-tk-status">✓ ' + mrEsc(f.status || "예매확정") + '</em></span>' +
+      '<b class="mr-tk-title">' + mrEsc(f.title || "공연") + '</b>' +
+      (f.option ? '<span class="mr-tk-opt">' + mrEsc(f.option) + (f.qty > 1 ? " · " + f.qty + "매" : "") + '</span>' : (f.qty > 1 ? '<span class="mr-tk-opt">' + f.qty + '매</span>' : '')) +
+      '<span class="mr-tk-no">NO. ' + mrEsc(f.orderNo || "") + '</span></span></div>';
+  }).join("");
+  return '<div class="mr-card" id="mr-ticket-frames">' + head + '<div class="mr-tickets">' + rows + '</div></div>';
+}
+
+function mrVisitorsHtml(room, opts) {
+  opts = opts || {};
+  var v = room.visitors || {};
+  var fps = v.footprints || [];
+  var fpHtml = fps.length ? '<div class="mr-footprints">' + fps.map(function (f) {
+    return '<span class="mr-fp' + (f.today ? " is-today" : "") + '" data-fp="' + mrEsc(f.userId) + '"><i>🎟</i><b>' + mrEsc(f.nickname) + '</b>' + (f.today ? '<em>오늘</em>' : '') + '</span>';
+  }).join("") + '</div>' : '<div class="mr-empty" style="padding:12px 10px;">아직 다녀간 크루가 없어요. 첫 발자국을 남겨 보세요!</div>';
+  return '<div class="mr-card" id="mr-visitors"><div class="mr-sec-h"><span class="mr-sec-t">👣 다녀간 크루 발자국</span>' +
+    '<span class="mr-sec-tag">오늘 ' + mrNum(v.todayCount || 0) + ' · 누적 ' + mrNum(v.totalCount || 0) + '</span></div>' +
+    '<div class="mr-vstats"><div class="mr-vstat"><span>오늘 방문자</span><b>' + mrNum(v.todayCount || 0) + '<i>명</i></b></div>' +
+    '<div class="mr-vstat"><span>누적 방문자</span><b>' + mrNum(v.totalCount || 0) + '<i>명</i></b></div>' +
+    '<div class="mr-vstat"><span>받은 응원 피크</span><b>🎸 ' + mrNum((room.picks || {}).count || 0) + '<i>개</i></b></div></div>' +
+    fpHtml + '</div>';
+}
+
+function mrShoutoutsHtml(room, opts) {
+  opts = opts || {};
+  var list = room.shoutouts || [];
+  if (!list.length) return "";
+  var showAll = opts.visit ? 6 : 4;
+  var cards = list.slice(0, showAll).map(function (s) {
+    var from = mrEsc(s.nickname || "아티스트") + (s.team ? "(" + mrEsc(s.team) + ")" : "");
+    return '<div class="mr-shout" data-shout="' + mrEsc(s.id) + '">' +
+      '<div class="mr-shout-kicker">🎤 ARTIST SHOUTOUT · ' + mrEsc(mrShoutoutRoleLabel(s.role)) + '</div>' +
+      '<div class="mr-shout-from"><b>' + from + '</b>님이 남긴 한 줄</div>' +
+      '<p class="mr-shout-q">“' + mrEsc(s.text) + '”</p>' +
+      '<div class="mr-shout-meta">' + mrFmtDate(s.updatedAt || s.ts) + '</div></div>';
+  }).join("");
+  return '<div class="mr-shout-wrap" id="mr-shoutouts">' + cards + '</div>';
+}
+
+function mrPickBoxHtml(v) {
+  var o = v.owner, p = v.pick, roomObj = v.room;
+  var left = p ? p.left : 0, lim = p ? p.limit : 3;
+  var picked = !!(p && p.pickedThis);
+  var disabled = picked || left <= 0;
+  var label = !v.viewerLoggedIn ? "로그인하고 응원 피크 주기" : (picked ? "✓ 오늘 피크 완료" : (left <= 0 ? "오늘 피크 3곳 모두 완료" : "🎸 응원 피크 주기 (+5 SP)"));
+  var cnt = (roomObj && roomObj.picks) ? roomObj.picks.count : 0;
+  return '<div class="mr-pickbox" id="mr-pickbox"><div class="mr-pick-in">' +
+    '<b>🎸 응원 피크 주기 <em>+5 SP</em></b><span>' + mrEsc(o.nickname) + ' 님도 +5 SP · 내 오늘 ' + left + '/' + lim + '곳 남음 · 이 방 누적 ' + cnt + '개</span></div>' +
+    '<button type="button" class="mr-pick-btn' + (disabled ? " is-done" : "") + '" id="mr-pick-btn" onclick="mrGivePick()"' + (disabled ? " disabled" : "") + '>' + label + '</button></div>';
+}
+
+function mrShoutEditorHtml(v) {
+  if (!v.viewer || !v.viewer.canShoutout) return "";
+  var mine = null, myId = String(v.viewer.userId || "");
+  (v.room.shoutouts || []).forEach(function (s) { if (String(s.writerId) === myId) mine = s; });
+  var val = mine ? mine.text : (mrState.shoutText || "");
+  return '<div class="mr-card mr-shout-edit" id="mr-shout-editor"><div class="mr-sec-h"><span class="mr-sec-t">🎤 멤버/임원 한 줄 샤라웃</span>' +
+    '<span class="mr-sec-tag is-gold">' + mrEsc(v.viewer.nickname || "") + (v.viewer.team ? "(" + mrEsc(v.viewer.team) + ")" : "") + ' · ' + mrEsc(mrShoutoutRoleLabel(v.viewer.role)) + '</span></div>' +
+    '<p class="mr-roombio" style="margin-bottom:6px;">' + (mine ? "이 방에 남긴 내 한 줄을 수정하거나 삭제할 수 있어요." : mrEsc(v.owner.nickname) + " 님 방에 한 줄 응원을 남겨 주세요. 같은 방에는 한 줄만 남아요.") + '</p>' +
+    '<textarea id="mr-shout-text" class="mr-shout-input" maxlength="100" placeholder="예) 앞열 떼창 진짜 고마워! 🎸" oninput="mrState.shoutText=this.value">' + mrEsc(val) + '</textarea>' +
+    '<div class="mr-shout-btns"><button type="button" class="mr-btn primary" id="mr-shout-save" onclick="mrSaveShoutout()">' + (mine ? "✏️ 샤라웃 수정" : "🎤 샤라웃 남기기") + '</button>' +
+    (mine ? '<button type="button" class="mr-btn danger" id="mr-shout-del" onclick="mrDeleteShoutout(\'' + mrEsc(mine.id) + '\')">🗑 삭제</button>' : '') + '</div></div>';
+}
+
 function mrTrayHtml() {
   var ownedF = mrState.catalog.furniture.filter(function (it) { return mrOwned(it.id); });
   var ownedG = mrState.catalog.figures.filter(function (it) { return mrOwned(it.id); });
@@ -14167,6 +14362,9 @@ function mrMineHtml() {
   if (r && !mrState.missionHide) h += mrMissionHtml();
   h += '<div class="mr-card" id="mr-roomcard">' + mrRoomHeadHtml(r) + mrStageHtml(r, { own: true, ownerName: (mrState.user && mrState.user.nickname) || "" }) +
     '<div id="mr-selbar-slot">' + mrSelBarHtml() + '</div>' + mrActionsHtml() + mrTrayHtml() + '</div>';
+  h += mrShoutoutsHtml(r, { visit: false });
+  h += mrTicketFramesHtml(mrState.ticketFrames || [], { own: true });
+  h += mrVisitorsHtml(r, {});
   h += mrVisitCardHtml();
   h += mrGuestbookHtml(r, { own: true });
   h += '<div class="mr-card" style="background:#F8FAFD;"><div class="mr-sec-h"><span class="mr-sec-t">ℹ️ 안내</span><span class="mr-sec-tag is-beta">KLBA MY ROOM</span></div>' +
@@ -14175,10 +14373,16 @@ function mrMineHtml() {
 }
 function mrVisitHtml() {
   var v = mrState.visit; var r = v.room;
-  return '<div class="mr-visit-banner"><div><b>🚪 ' + mrEsc(v.owner.nickname) + ' 님의 마이룸</b><br><span>' + mrEsc(r.title) + (r.bio ? " · " + mrEsc(r.bio) : "") + '</span></div>' +
+  return '<div class="mr-visit-banner"><div><b>🚪 ' + mrEsc(v.owner.nickname) + ' 님의 마이룸</b>' + (r.onAir ? ' <span class="mr-onair">🔴 ON AIR</span>' : '') + '<br><span>' + mrEsc(r.title) + (r.bio ? " · " + mrEsc(r.bio) : "") + '</span></div>' +
     '<button type="button" onclick="mrBackToMine()">🏠 내 방으로 돌아가기</button></div>' +
+    (v.isOwner ? "" : mrPickBoxHtml(v)) +
+    mrShoutoutsHtml(r, { visit: true }) +
     '<div class="mr-card">' + mrStageHtml(r, { own: false, ownerName: v.owner.nickname }) +
-    '<p class="mr-roombio" style="margin-top:8px;">' + (r.bgm ? "🎵 이 방의 BGM: " + mrEsc(mrBgTitle(r.bgm)) : "🎵 이 방은 BGM이 없어요") + '</p></div>' +
+    '<p class="mr-roombio" style="margin-top:8px;">' + (r.bgm ? "🎵 이 방의 BGM: " + mrEsc(mrBgTitle(r.bgm)) : "🎵 이 방은 BGM이 없어요") + '</p>' +
+    '<div class="mr-visit-btns"><button type="button" class="mr-btn" onclick="mrSaveImage()">📸 이미지 저장</button><button type="button" class="mr-btn" onclick="mrSaveStoryImage()">📱 9:16 스토리 카드</button></div></div>' +
+    mrShoutEditorHtml(v) +
+    mrTicketFramesHtml(v.ticketFrames || [], { own: false, name: v.owner.nickname }) +
+    mrVisitorsHtml(r, {}) +
     mrGuestbookHtml(r, { own: false }) +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="mr-btn" onclick="mrRandomTour()">🎲 다른 방 랜덤 투어</button><button type="button" class="mr-btn primary" onclick="mrBackToMine()">🏠 내 방으로 돌아가기</button></div>';
 }
@@ -14234,7 +14438,7 @@ function mrRenderSheet() {
   var name = mrState.sheet;
   if (!name) { slot.innerHTML = ""; return; }
   var title = "", inner = "", chip = "";
-  if (name === "shop") { title = "🛍️ SP 룸 샵"; inner = mrShopSheetHtml(); chip = '<span class="mr-sp-chip">🪙 보유 ' + mrNum(mrState.sp && mrState.sp.walletSp) + ' SP</span>'; }
+  if (name === "shop") { title = "🛍️ SP 룸 샵"; inner = mrShopSheetHtml(); chip = mrUnlimited() ? '<span class="mr-sp-chip is-inf">👑 ∞ SP · 이사장</span>' : '<span class="mr-sp-chip">🪙 보유 ' + mrNum(mrState.sp && mrState.sp.walletSp) + ' SP</span>'; }
   else if (name === "dress") { title = "👕 옷 갈아입기 · 아바타"; inner = mrDressSheetHtml(); }
   else if (name === "bubble") { title = "💬 말풍선 (자유 대사)"; inner = mrBubbleSheetHtml(); }
   else if (name === "bgm") { title = "🎵 방 BGM"; inner = mrBgmSheetHtml(); }
@@ -14279,7 +14483,7 @@ function mrShopChips() {
 }
 function mrShopFiltered() {
   var list = mrShopList(), f = mrState.shopFilter;
-  var wallet = (mrState.sp || {}).walletSp || 0;
+  var wallet = mrWalletNum();
   if (f === "all") return list;
   if (f === "owned") return list.filter(function (it) { return mrOwned(it.id); });
   if (f === "afford") return list.filter(function (it) { return !mrOwned(it.id) && Number(it.price || 0) <= wallet; });
@@ -14294,7 +14498,7 @@ function mrShopFiltered() {
   return list.filter(function (it) { return it.category === f; });
 }
 function mrShopCardHtml(it) {
-  var owned = mrOwned(it.id), price = Number(it.price || 0), wallet = (mrState.sp || {}).walletSp || 0;
+  var owned = mrOwned(it.id), price = Number(it.price || 0), wallet = mrWalletNum();
   var r = mrState.room || {};
   var thumb = it.kind === "background" ? '<div class="mr-thumb">' + mrBgHtml(it.id) + '</div>' : '<div class="mr-thumb is-art">' + mrItemArtSvg(it) + '</div>';
   var btn = "";
@@ -14484,6 +14688,15 @@ function mrOnStageDown(e) {
     it.x = Math.max(2, Math.min(98, Math.round((ox + dx / rect.width * 100) * 10) / 10));
     it.y = Math.max(4, Math.min(98, Math.round((oy + dy / rect.height * 100) * 10) / 10));
     el.style.left = it.x + "%"; el.style.top = it.y + "%";
+    // 피규어 이름표가 방 아래쪽에서 잘리지 않게 위/아래 자동 전환
+    if (mrState.room) {
+      var c0 = mrCat(mrState.room.items[idx] && mrState.room.items[idx].itemId);
+      if (c0 && c0.kind === "figure") {
+        var nmEl = el.querySelector(".mr-nm");
+        var half0 = (mrItemArtW(c0) * 104 / 70) * (it.scale || 1) / 2;
+        if (nmEl) nmEl.classList.toggle("is-above", (it.y + half0) > 82);
+      }
+    }
   }
   function up() {
     document.removeEventListener("pointermove", mv);
@@ -14501,7 +14714,7 @@ function mrBuy(itemId) {
   if (mrState.busy) return;
   var cat = mrCat(itemId); if (!cat) return;
   if (mrOwned(itemId)) { mrToast("이미 보유한 아이템이에요"); return; }
-  var wallet = (mrState.sp || {}).walletSp || 0;
+  var wallet = mrWalletNum();
   if (Number(cat.price) > wallet) mrToast("보유 SP가 부족해요 (필요 " + mrNum(cat.price) + " SP · 보유 " + mrNum(wallet) + " SP)");
   mrState.busy = "buy:" + itemId; mrRenderSheet();
   var rq = "mr" + Date.now().toString(36) + Math.floor(Math.random() * 1e8).toString(36);
@@ -14514,7 +14727,7 @@ function mrBuy(itemId) {
       if (d.owned) mrState.owned = mrToSet(d.owned);
       if (typeof d.rev === "number" && !mrState.save.busy && !mrState.save.queue) mrState.rev = d.rev;
       mrState.msg = ""; mrState.msgErr = false;
-      mrToast("🛍️ " + cat.name + " 구매 완료!" + (d.charged ? " -" + mrNum(d.charged) + " SP" : "") + " (보유 " + mrNum((mrState.sp || {}).walletSp) + " SP)");
+      mrToast((d.unlimited ? "👑 " : "🛍️ ") + cat.name + " 구매 완료!" + (d.unlimited ? " (이사장 ∞ 무한 SP)" : (d.charged ? " -" + mrNum(d.charged) + " SP" : "")) + " (" + (mrUnlimited() ? "∞ SP · 이사장" : "보유 " + mrNum((mrState.sp || {}).walletSp) + " SP") + ")");
       if (mrState.sheet === "shop" || mrState.sheet === "dress") mrRenderSheet();
       mrRender();
     } else {
@@ -14522,7 +14735,7 @@ function mrBuy(itemId) {
       mrState.msg = d.error || "구매하지 못했어요"; mrState.msgErr = true;
       mrToast(mrState.msg);
       if (mrState.sheet) mrRenderSheet(); else mrRender();
-      if (mrState.room) { var w = document.getElementById("mr-wallet"); if (w) w.innerHTML = "🪙 보유 <b>" + mrNum((mrState.sp || {}).walletSp) + "</b> SP"; }
+      if (mrState.room) { var w = document.getElementById("mr-wallet"); if (w) w.innerHTML = mrWalletInner(); }
     }
   }).catch(function () { mrState.busy = ""; mrToast("서버에 연결하지 못했어요"); mrRenderSheet(); });
 }
@@ -14690,13 +14903,18 @@ function mrSearchRooms() {
     mrRender();
   }).catch(function () { mrState.search.loading = false; mrToast("서버에 연결하지 못했어요"); mrRender(); });
 }
-function mrVisit(userId) {
-  mrApi("/api/klba_room/visit/" + encodeURIComponent(userId), { timeout: 10000 }).then(function (r) {
+function mrVisit(userId, tour) {
+  mrApi("/api/klba_room/visit/" + encodeURIComponent(userId), { timeout: 12000 }).then(function (r) {
     var d = r.data || {};
     if (r.status === 200 && d.ok) {
-      mrState.mode = "visit"; mrState.visit = { owner: d.owner, room: d.room };
-      mrState.sel = null; mrState.sheet = ""; mrStopBgm();
-      mrToast("🚪 " + d.owner.nickname + " 님의 마이룸에 놀러왔어요!");
+      mrState.mode = "visit";
+      mrState.visit = {
+        owner: d.owner, room: d.room, ticketFrames: d.ticketFrames || [], pick: d.pick || null,
+        viewer: d.viewer || null, viewerLoggedIn: !!d.viewerLoggedIn, isOwner: !!d.isOwner,
+        visitRecorded: !!d.visitRecorded
+      };
+      mrState.sel = null; mrState.sheet = ""; mrState.shoutText = ""; mrStopBgm();
+      mrToast(tour ? ("🎲 랜덤 투어! " + d.owner.nickname + " 님의 마이룸에 도착했어요") : ("🚪 " + d.owner.nickname + " 님의 마이룸에 놀러왔어요!"));
       mrRender();
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
     } else mrToast(d.error || "방문하지 못했어요");
@@ -14706,12 +14924,65 @@ function mrRandomTour() {
   mrApi("/api/klba_room/random", { timeout: 10000 }).then(function (r) {
     var d = r.data || {};
     if (r.status === 200 && d.ok && d.found) {
-      mrState.mode = "visit"; mrState.visit = { owner: d.owner, room: d.room };
-      mrState.sel = null; mrState.sheet = ""; mrStopBgm();
-      mrToast("🎲 랜덤 투어! " + d.owner.nickname + " 님의 마이룸에 도착했어요");
-      mrRender();
+      mrVisit(d.owner.userId, true);
     } else if (r.status === 200 && d.ok && !d.found) mrToast(d.message || "아직 방문할 다른 마이룸이 없어요");
     else mrToast(d.error || "랜덤 투어를 시작하지 못했어요");
+  }).catch(function () { mrToast("서버에 연결하지 못했어요"); });
+}
+
+/* ── 동작: 2차 — 🎸 응원 피크 · 🎤 한 줄 샤라웃 ─────────────────────────── */
+function mrGivePick() {
+  var v = mrState.visit; if (!v) return;
+  if (!v.viewerLoggedIn) {
+    mrToast("로그인하고 응원 피크를 보내요!");
+    if (typeof authOpen === "function") authOpen("login");
+    return;
+  }
+  if (mrState.busy === "pick") return;
+  mrState.busy = "pick";
+  mrApi("/api/klba_room/pick", { method: "POST", body: { ownerId: String(v.owner.userId) }, timeout: 15000 }).then(function (r) {
+    mrState.busy = "";
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      if (d.me) mrState.sp = d.me;
+      if (d.pick) { v.pick = d.pick; mrState.pick = d.pick; }
+      if (d.room) v.room = d.room;
+      mrToast("🎸 응원 피크 완료! " + v.owner.nickname + " 님도 +5 SP · 나도 +5 SP (" + (mrUnlimited() ? "∞ SP · 이사장" : "보유 " + mrNum(d.me && d.me.walletSp) + " SP") + ")");
+      mrRender();
+    } else {
+      if (d.me) mrState.sp = d.me;
+      if (d.pick) { v.pick = d.pick; mrState.pick = d.pick; }
+      mrToast(d.error || "응원 피크를 보내지 못했어요");
+      mrRender();
+    }
+  }).catch(function () { mrState.busy = ""; mrToast("서버에 연결하지 못했어요"); });
+}
+function mrSaveShoutout() {
+  var v = mrState.visit; if (!v) return;
+  var el = document.getElementById("mr-shout-text"); var text = el ? el.value.trim() : "";
+  if (!text) { mrToast("한 줄 샤라웃 내용을 적어 주세요"); return; }
+  if (mrState.busy === "shout") return;
+  mrState.busy = "shout";
+  mrApi("/api/klba_room/shoutout", { method: "POST", body: { ownerId: String(v.owner.userId), text: text }, timeout: 12000 }).then(function (r) {
+    mrState.busy = "";
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      v.room.shoutouts = d.shoutouts || [];
+      mrState.shoutText = "";
+      mrToast(d.created ? "🎤 한 줄 샤라웃을 남겼어요!" : "✏️ 한 줄 샤라웃을 수정했어요!");
+      mrRender();
+    } else mrToast(d.error || "샤라웃을 남기지 못했어요");
+  }).catch(function () { mrState.busy = ""; mrToast("서버에 연결하지 못했어요"); });
+}
+function mrDeleteShoutout(sid) {
+  var v = mrState.visit; if (!v) return;
+  mrApi("/api/klba_room/shoutout/" + encodeURIComponent(sid), { method: "DELETE", timeout: 12000 }).then(function (r) {
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      v.room.shoutouts = d.shoutouts || [];
+      mrToast("🗑 한 줄 샤라웃을 삭제했어요");
+      mrRender();
+    } else mrToast(d.error || "삭제하지 못했어요");
   }).catch(function () { mrToast("서버에 연결하지 못했어요"); });
 }
 function mrBackToMine() {
@@ -14719,7 +14990,8 @@ function mrBackToMine() {
   mrLoad(true);
 }
 
-/* ── 동작: 📸 마이룸 이미지 저장 (Canvas 1280×800 PNG) ──────────────── */
+/* ── 동작: 📸 마이룸 이미지 저장 (가로 1280×800 PNG) · 📱 9:16 인스타 스토리 카드 (1080×1920) ── */
+var MR_FONT = "Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
 function mrSvgImg(svg) {
   return new Promise(function (res, rej) {
     var img = new Image();
@@ -14748,14 +15020,26 @@ function mrArtBox(cat) {
   return { w: w, h: h };
 }
 function mrRoundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
   ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
+function mrWrapLines(ctx, text, maxW) {
+  var s = String(text || ""); var lines = [], line = "";
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i];
+    if (ch === "\n") { lines.push(line); line = ""; continue; }
+    var tst = line + ch;
+    if (ctx.measureText(tst).width > maxW && line) { lines.push(line); line = ch; } else line = tst;
+  }
+  if (line || !lines.length) lines.push(line);
+  return lines;
+}
 function mrDrawBubble(ctx, text, cx, bottomY, scale, u) {
   if (!text) return;
   var fs = Math.max(10, 2.9 * u * scale);
-  ctx.font = "800 " + fs + "px Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
+  ctx.font = "800 " + fs + "px " + MR_FONT;
   ctx.textBaseline = "middle"; ctx.textAlign = "center";
   var maxW = 44 * u * scale, words = String(text).split(/\s+/), lines = [], line = "";
   for (var i = 0; i < words.length; i++) {
@@ -14776,18 +15060,21 @@ function mrDrawBubble(ctx, text, cx, bottomY, scale, u) {
   ctx.fillStyle = "#0F172A";
   lines.forEach(function (l, li) { ctx.fillText(l, cx, y + padY + lineH * (li + 0.5)); });
 }
-function mrRenderToCanvas(room, ownerName) {
-  var W = 1280, H = 800, u = W / 100;
-  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  var ctx = cv.getContext("2d");
+
+/* 방(배경·가구·피규어·아바타·말풍선)을 지정한 사각형 (X,Y,W,H) 에 그린다 — 가로 저장·9:16 스토리 공용 */
+function mrPaintRoom(ctx, X, Y, W, H, room, opts) {
+  opts = opts || {};
+  var u = W / 100;
   var sc = (window.MR_SCENES || {})[room.background] || (window.MR_SCENES || {}).bg_basic_room;
   var svg = mrSceneSvg(room.background, sc);
+  ctx.save();
+  if (opts.radius) { mrRoundRect(ctx, X, Y, W, H, opts.radius); ctx.clip(); }
   return mrSvgImg(svg).then(function (bgImg) {
-    ctx.drawImage(bgImg, 0, 0, W, H);
+    ctx.drawImage(bgImg, X, Y, W, H);
     if (sc && sc.img) {
       return mrLoadExt((window.MR_IMG_BASE || "") + sc.img).then(function (im) {
         var r = Math.max(W / im.width, H / im.height), dw = im.width * r, dh = im.height * r;
-        ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.drawImage(im, X + (W - dw) / 2, Y + (H - dh) / 2, dw, dh);
       }).catch(function () {});
     }
   }).then(function () {
@@ -14798,41 +15085,50 @@ function mrRenderToCanvas(room, ownerName) {
         var it = o.it, cat = mrCat(it.itemId); if (!cat) return;
         var box = mrArtBox(cat);
         var aw = box.w * u * it.scale, ah = box.h * u * it.scale;
-        var cx = it.x * u, cy = it.y * (H / 100);
+        var cx = X + it.x * u, cy = Y + it.y * (H / 100);
         return mrSvgImg(mrItemArtSvg(cat)).then(function (im) {
           ctx.drawImage(im, cx - aw / 2, cy - ah / 2, aw, ah);
           if (cat.kind === "figure") {
             var fs = Math.max(10, 2.5 * u * it.scale);
-            ctx.font = "800 " + fs + "px Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
+            ctx.font = "800 " + fs + "px " + MR_FONT;
             ctx.textAlign = "center"; ctx.textBaseline = "middle";
             var tw = ctx.measureText(cat.name).width + fs * 0.9;
-            mrRoundRect(ctx, cx - tw / 2, cy + ah / 2 - fs * 0.1, tw, fs * 1.45, fs * 0.7);
+            var below = (cy + ah / 2 + fs * 1.55) <= (Y + H - 2);
+            var ny = below ? (cy + ah / 2 - fs * 0.1) : (cy - ah / 2 - fs * 1.5);
+            mrRoundRect(ctx, cx - tw / 2, ny, tw, fs * 1.45, fs * 0.7);
             ctx.fillStyle = "rgba(15,23,42,.72)"; ctx.fill();
-            ctx.fillStyle = "#FFFFFF"; ctx.fillText(cat.name, cx, cy + ah / 2 + fs * 0.62);
+            ctx.fillStyle = "#FFFFFF"; ctx.fillText(cat.name, cx, ny + fs * 0.73);
           }
           if (it.bubble) mrDrawBubble(ctx, it.bubble, cx, cy - ah / 2 - 2 * u * it.scale, it.scale, u);
         }).catch(function () {});
       });
     }, Promise.resolve());
   }).then(function () {
-    // 아바타 (top:88%, translate -50%,-100%)
+    var avX = (room.avatarX != null ? Number(room.avatarX) : 50), avY = (room.avatarY != null ? Number(room.avatarY) : 88);
     var aw = 18 * u, ah = aw * 1.5;
-    var ax = 50 * u, ay = 88 * (H / 100) - ah;
+    var ax = X + avX * u, ay = Y + avY * (H / 100) - ah;
     return mrSvgImg(mrAvatarSvg(room.gender, room.outfit)).then(function (im) {
       ctx.drawImage(im, ax - aw / 2, ay, aw, ah);
       if (room.avatarBubble) mrDrawBubble(ctx, room.avatarBubble, ax, ay - 2, 1, u);
     }).catch(function () {});
-  }).then(function () {
+  }).then(function () { ctx.restore(); });
+}
+
+function mrRenderToCanvas(room, ownerName) {
+  var W = 1280, H = 800, u = W / 100;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  return mrPaintRoom(ctx, 0, 0, W, H, room, {}).then(function () {
     // 워터마크 · 방 주인 · 방 제목
     ctx.textBaseline = "middle";
-    ctx.font = "800 26px Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
+    ctx.font = "800 26px " + MR_FONT;
     ctx.textAlign = "left";
     var label = "🏠 " + (ownerName || "KLBA") + "님의 마이룸";
     var lw = ctx.measureText(label).width + 44;
     mrRoundRect(ctx, 26, 24, lw, 50, 25); ctx.fillStyle = "rgba(15,23,42,.55)"; ctx.fill();
     ctx.fillStyle = "#FFFFFF"; ctx.fillText(label, 46, 50);
     var wm = "KLBA · 마이룸 (MY ROOM)";
-    ctx.font = "900 22px Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
+    ctx.font = "900 22px " + MR_FONT;
     ctx.textAlign = "right";
     var ww = ctx.measureText(wm).width + 40;
     mrRoundRect(ctx, W - 24 - ww, H - 24 - 46, ww, 46, 23); ctx.fillStyle = "rgba(255,255,255,.86)"; ctx.fill();
@@ -14860,17 +15156,197 @@ function mrSaveImage() {
   }).catch(function () { mrToast("이미지를 만들지 못했어요"); });
 }
 
+/* ── 📱 9:16 인스타 스토리 카드 (1080×1920) — 방 + 말풍선 + 이 방 BGM + 방 제목/닉네임 + is.gd/klbahub ── */
+function mrStoryBubble(ctx, text, cx, topY, maxW) {
+  var fs = 46, padX = 46, padY = 30, lineH = 62;
+  ctx.font = "900 " + fs + "px " + MR_FONT;
+  var lines = mrWrapLines(ctx, text, maxW - padX * 2);
+  var wmax = 0; lines.forEach(function (l) { wmax = Math.max(wmax, ctx.measureText(l).width); });
+  var bw = Math.max(420, wmax + padX * 2), bh = lines.length * lineH + padY * 2;
+  var x = cx - bw / 2, y = topY;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  mrRoundRect(ctx, x, y, bw, bh, 40); ctx.fillStyle = "#FFFFFF"; ctx.fill();
+  ctx.restore();
+  // 말꼬리
+  ctx.beginPath(); ctx.moveTo(cx - 30, y + bh - 1); ctx.lineTo(cx + 30, y + bh - 1); ctx.lineTo(cx, y + bh + 34); ctx.closePath();
+  ctx.fillStyle = "#FFFFFF"; ctx.fill();
+  ctx.fillStyle = "#0F172A"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  lines.forEach(function (l, li) { ctx.fillText(l, cx, y + padY + lineH * (li + 0.5)); });
+  return y + bh + 34;
+}
+function mrRenderStoryCanvas(room, ownerName, opts) {
+  opts = opts || {};
+  var W = 1080, H = 1920;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  // 1) 배경 그라데이션 + 글로우 + 별
+  var g = ctx.createLinearGradient(0, 0, W * 0.45, H);
+  g.addColorStop(0, "#0B1026"); g.addColorStop(0.42, "#13256B"); g.addColorStop(0.78, "#1E48FF"); g.addColorStop(1, "#0B1026");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var glow = ctx.createRadialGradient(900, 260, 10, 900, 260, 540);
+  glow.addColorStop(0, "rgba(253,224,71,.32)"); glow.addColorStop(1, "rgba(253,224,71,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  var glow2 = ctx.createRadialGradient(90, 1700, 10, 90, 1700, 600);
+  glow2.addColorStop(0, "rgba(236,72,153,.26)"); glow2.addColorStop(1, "rgba(236,72,153,0)");
+  ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  [[120, 190, 4], [255, 92, 3], [960, 118, 4], [1016, 600, 3], [66, 640, 3], [994, 930, 4], [58, 1210, 4], [1024, 1330, 3], [144, 1470, 3], [934, 1500, 4], [80, 300, 3]].forEach(function (st) {
+    ctx.beginPath(); ctx.arc(st[0], st[1], st[2], 0, Math.PI * 2); ctx.fill();
+  });
+  // 2) 상단 칩
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.font = "900 34px " + MR_FONT;
+  var topLabel = "🏠 " + (ownerName || "KLBA") + "님의 마이룸";
+  var tlw = ctx.measureText(topLabel).width + 64;
+  mrRoundRect(ctx, 60, 84, tlw, 74, 37); ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#FFFFFF"; ctx.fillText(topLabel, 92, 122);
+  ctx.textAlign = "right"; ctx.font = "900 28px " + MR_FONT; ctx.fillStyle = "#FDE68A";
+  ctx.fillText("KLBA MY ROOM", 1020, 122);
+  // 3) 방 그림 카드 (16:10)
+  var PX = 40, PY = 250, PW = 1000, PH = 625;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 44; ctx.shadowOffsetY = 18;
+  mrRoundRect(ctx, PX, PY, PW, PH, 44); ctx.fillStyle = "#0F172A"; ctx.fill();
+  ctx.restore();
+  return mrPaintRoom(ctx, PX, PY, PW, PH, room, { radius: 44 }).then(function () {
+    ctx.save();
+    mrRoundRect(ctx, PX, PY, PW, PH, 44);
+    ctx.lineWidth = 8; ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.stroke();
+    ctx.restore();
+    ctx.textBaseline = "middle";
+    // 4) 방 제목 · 한 줄 소개
+    var y = 928;
+    var title = String(room.title || "나의 마이룸");
+    var fs = 68;
+    ctx.textAlign = "left";
+    ctx.font = "900 " + fs + "px " + MR_FONT;
+    while (ctx.measureText(title).width > 950 && fs > 40) { fs -= 4; ctx.font = "900 " + fs + "px " + MR_FONT; }
+    ctx.fillStyle = "#FFFFFF";
+    var lines = mrWrapLines(ctx, title, 950);
+    if (lines.length > 2) lines = [lines[0], lines[1].slice(0, Math.max(1, lines[1].length - 1)) + "…"];
+    var lh = Math.round(fs * 1.2);
+    lines.forEach(function (l, li) { ctx.fillText(l, 64, y + lh / 2 + li * lh); });
+    y += lines.length * lh + 10;
+    if (room.bio) {
+      ctx.font = "700 32px " + MR_FONT; ctx.fillStyle = "rgba(255,255,255,.8)";
+      mrWrapLines(ctx, room.bio, 950).slice(0, 1).forEach(function (l) { ctx.fillText(l, 66, y + 22); });
+      y += 64;
+    }
+    // 5) 말풍선 (아바타 대사 우선 · 없으면 첫 아이템 말풍선)
+    var bubble = (room.avatarBubble || "").trim();
+    if (!bubble) {
+      (room.items || []).some(function (it) { if ((it.bubble || "").trim()) { bubble = it.bubble.trim(); return true; } return false; });
+    }
+    y += 14;
+    if (bubble) {
+      ctx.textAlign = "center";
+      y = mrStoryBubble(ctx, "“" + bubble + "”", 540, y, 900) + 12;
+    }
+    // 6) 이 방 BGM
+    var bgmId = room.bgm || "";
+    var track = ((mrState.catalog && mrState.catalog.bgmTracks) || []).filter(function (t) { return t.id === bgmId; })[0];
+    var bgmTxt = "🎵 이 방 BGM: " + (track ? (track.title + " · " + track.artist) : (bgmId ? mrBgTitle(bgmId) : "없음"));
+    ctx.font = "900 38px " + MR_FONT;
+    var bw = Math.min(980, ctx.measureText(bgmTxt).width + 72);
+    mrRoundRect(ctx, 540 - bw / 2, y, bw, 84, 42); ctx.fillStyle = "rgba(15,23,42,.55)"; ctx.fill();
+    ctx.save(); mrRoundRect(ctx, 540 - bw / 2, y, bw, 84, 42); ctx.lineWidth = 2.5; ctx.strokeStyle = "rgba(253,224,71,.65)"; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = "#FDE68A"; ctx.textAlign = "center"; ctx.fillText(bgmTxt, 540, y + 44);
+    // 7) 하단 CTA
+    ctx.font = "900 96px " + MR_FONT;
+    ctx.save(); ctx.shadowColor = "rgba(253,224,71,.65)"; ctx.shadowBlur = 28;
+    ctx.fillStyle = "#FDE68A"; ctx.fillText("is.gd/klbahub", 540, 1636); ctx.restore();
+    ctx.font = "900 44px " + MR_FONT; ctx.fillStyle = "#FFFFFF";
+    ctx.fillText("KLBA 마이룸 · 지금 놀러오세요!", 540, 1730);
+    var chips = [];
+    if (opts.tickets > 0) chips.push("🎫 다녀온 공연 " + opts.tickets + "장");
+    if (room.picks && room.picks.count > 0) chips.push("🎸 응원 피크 " + room.picks.count + "개");
+    if (room.shoutouts && room.shoutouts.length > 0) chips.push("🎤 아티스트 샤라웃 " + room.shoutouts.length + "개");
+    if (chips.length) {
+      var ct = chips.join("  ·  ");
+      ctx.font = "800 32px " + MR_FONT;
+      var cw = Math.min(1000, ctx.measureText(ct).width + 64);
+      mrRoundRect(ctx, 540 - cw / 2, 1772, cw, 62, 31); ctx.fillStyle = "rgba(255,255,255,.14)"; ctx.fill();
+      ctx.fillStyle = "#FDE68A"; ctx.fillText(ct, 540, 1804);
+    }
+    ctx.font = "700 28px " + MR_FONT; ctx.fillStyle = "rgba(255,255,255,.62)";
+    ctx.fillText("KLBA 대한로컬밴드협회 · klba.co.kr", 540, 1872);
+    return cv;
+  });
+}
+function mrSaveStoryImage() {
+  var room, nm, tk;
+  if (mrState.mode === "visit" && mrState.visit) {
+    room = mrState.visit.room; nm = mrState.visit.owner.nickname; tk = (mrState.visit.ticketFrames || []).length;
+  } else {
+    room = mrState.room; nm = (mrState.user && mrState.user.nickname) || "KLBA"; tk = (mrState.ticketFrames || []).length;
+  }
+  if (!room) return;
+  mrToast("📱 9:16 스토리 카드를 만드는 중…");
+  mrRenderStoryCanvas(room, nm, { tickets: tk }).then(function (cv) {
+    cv.toBlob(function (blob) {
+      if (!blob) { mrToast("이미지를 만들지 못했어요"); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "klba-myroom-story-" + nm + ".png";
+      a.setAttribute("data-mr-story-save", "1");
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 2000);
+      mrState.lastStoryAt = Date.now();
+      mrToast("📱 9:16 인스타 스토리 카드를 저장했어요! (PNG 1080×1920)");
+    }, "image/png");
+  }).catch(function () { mrToast("스토리 카드를 만들지 못했어요"); });
+}
+
 /* ── 초기화 (탭 열림 · 이벤트 위임) ───────────────────────────────────── */
+function mrOnAvatarDown(e) {
+  var r = mrState.room; if (!r) return;
+  var el = document.getElementById("mr-avatar"); var stage = document.getElementById("mr-stage");
+  if (!el || !stage) return;
+  if (e.preventDefault) e.preventDefault();
+  var rect = stage.getBoundingClientRect();
+  var sx = e.clientX, sy = e.clientY, moved = false;
+  var ox = (r.avatarX != null ? Number(r.avatarX) : 50), oy = (r.avatarY != null ? Number(r.avatarY) : 88);
+  function mv(ev) {
+    var dx = ev.clientX - sx, dy = ev.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+    if (!moved) return;
+    if (ev.preventDefault) ev.preventDefault();
+    r.avatarX = Math.max(5, Math.min(95, Math.round((ox + dx / rect.width * 100) * 10) / 10));
+    r.avatarY = Math.max(54, Math.min(100, Math.round((oy + dy / rect.height * 100) * 10) / 10));
+    el.style.left = r.avatarX + "%"; el.style.top = r.avatarY + "%";
+  }
+  function up() {
+    document.removeEventListener("pointermove", mv);
+    document.removeEventListener("pointerup", up);
+    document.removeEventListener("pointercancel", up);
+    mrState._avHandledAt = Date.now();
+    if (moved) {
+      mrToast("🕺 아바타를 옮겼어요 (" + Math.round(r.avatarX) + "%, " + Math.round(r.avatarY) + "%)");
+      mrQueueSave({ avatarX: r.avatarX, avatarY: r.avatarY }, true);
+    } else mrOpenSheet("bubble");
+  }
+  document.addEventListener("pointermove", mv);
+  document.addEventListener("pointerup", up);
+  document.addEventListener("pointercancel", up);
+}
 function mrInit() {
   document.addEventListener("pointerdown", function (e) {
     if (mrState.phase !== "ready" || mrState.mode !== "mine") return;
-    var stage = (e.target && e.target.closest) ? e.target.closest("#mr-stage") : null;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#mr-avatar")) { mrOnAvatarDown(e); return; }
+    var stage = t.closest("#mr-stage");
     if (stage) mrOnStageDown(e);
   });
   document.addEventListener("click", function (e) {
     if (mrState.phase !== "ready" || mrState.mode !== "mine") return;
     var av = (e.target && e.target.closest) ? e.target.closest("#mr-avatar") : null;
-    if (av && !mrState.modal) mrOpenSheet("bubble");
+    if (av && !mrState.modal && (Date.now() - (mrState._avHandledAt || 0)) > 400) {
+      mrState._avHandledAt = Date.now();
+      mrOpenSheet("bubble");
+    }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && mrState.sheet) mrCloseSheet();
@@ -17280,6 +17756,7 @@ function renderAuthBar() {
     html += `<span class="auth-nick" title="${esc(me.nick)} · 직책1 ${esc(role)}">${esc(me.nick)}</span>`;
     if (me.team) html += `<span class="auth-team" title="소속 팀 · ${esc(me.team)}">${esc(authTeamLabel(me.team))}</span>`;
     html += `<span class="auth-role${role === "이사장" ? " role-president" : ""}" title="직책1 · 회원등급">직책1 · ${esc(role)}</span>`;
+    if (role === "이사장") html += `<span class="auth-role auth-inf" title="👑 이사장 전용 ∞ 무한 SP · SP 룸 샵 모든 아이템 즉시 구매 · 랭킹 제외" style="background:linear-gradient(135deg,#0B1026,#1E48FF 58%,#B8860B);border-color:#D4A017;color:#FDE68A;">👑 ∞ SP (이사장)</span>`;
     if (me.title2) html += `<span class="auth-role" style="background:#0f7a45;border-color:#0f7a45;" title="직책2 · 이사장 전용 부여 직책">직책2 · ${esc(me.title2)}</span>`;
     if (role === "공연장") {
       const vname = me.venueName || ((DATA.venues || []).find(function (x) { return x.slug === me.venue; }) || {}).name || "";
@@ -18068,6 +18545,7 @@ function renderAdmHeroStats() {
 function adminSiteShow(on) {
   _klbaView = on ? "admin" : "home";
   document.body.classList.toggle("admin-site-on", on);
+  if (!on && typeof erpViewStateClear === "function") erpViewStateClear();   /* 🏠 홈페이지로 나가면 ERP 복귀 상태 즉시 해제 */
   const pub = document.getElementById("klba-public-site");
   const site = document.getElementById("klba-admin-site");
   if (pub) pub.hidden = on;
@@ -18131,8 +18609,68 @@ function adminSiteOpen(tab) {
   adminSiteShow(true);
   adminSiteEnter();
   try {
-    if (!(history.state && history.state.klbaView === "admin")) history.pushState({ klbaView: "admin", klbaRoot: true, armed: true }, "", "#admin");
+    if (!(history.state && history.state.klbaView === "admin")) history.pushState({ klbaView: "admin", klbaRoot: true, armed: true }, "", "#erp");
   } catch (e) {}
+  if (typeof erpSaveViewState === "function") erpSaveViewState();
+}
+
+/* ── 🛡️ ERP 새로고침(당겨서 새로고침 포함) 후에도 ERP 홈으로 복귀 ──────────
+   · URL 해시(#erp · #erp/<tab>) + sessionStorage/localStorage(klba_erp_view_v1)에 진입 상태를 저장
+   · 페이지 로드 시 로그인 세션·임원/이사장 권한을 확인한 뒤에만 ERP 를 다시 연다 (홈페이지로 안 떨어짐)
+   · ERP 에서 '🏠 홈페이지'(adminClose → adminSiteShow(false))로 나가면 저장 상태·#erp 해시를 즉시 지운다 */
+var ERP_RETURN_KEY = "klba_erp_view_v1";
+function erpViewStateGet() {
+  try {
+    var raw = "";
+    try { raw = sessionStorage.getItem(ERP_RETURN_KEY) || ""; } catch (e1) {}
+    if (!raw) { try { raw = localStorage.getItem(ERP_RETURN_KEY) || ""; } catch (e2) {} }
+    if (!raw) return null;
+    var st = JSON.parse(raw);
+    if (!st || typeof st !== "object") return null;
+    if (st.at && (Date.now() - st.at > 12 * 3600 * 1000)) return null;
+    return st;
+  } catch (e) { return null; }
+}
+function erpSaveViewState() {
+  try {
+    var tab = (typeof erpState !== "undefined" && erpState && erpState.tab) ? erpState.tab : "dashboard";
+    var st = { tab: tab, role: (_adminActorRole || ""), at: Date.now() };
+    try { sessionStorage.setItem(ERP_RETURN_KEY, JSON.stringify(st)); } catch (e1) {}
+    try { localStorage.setItem(ERP_RETURN_KEY, JSON.stringify(st)); } catch (e2) {}
+    if (_klbaView === "admin") {
+      var h = "#erp/" + tab;
+      if (location.hash !== h) history.replaceState(Object.assign({}, history.state || {}, { klbaView: "admin", klbaRoot: true, armed: true }), "", location.pathname + location.search + h);
+    }
+  } catch (e) {}
+}
+function erpViewStateClear() {
+  try { sessionStorage.removeItem(ERP_RETURN_KEY); } catch (e1) {}
+  try { localStorage.removeItem(ERP_RETURN_KEY); } catch (e2) {}
+  try { if ((location.hash || "").indexOf("#erp") === 0) history.replaceState(null, "", location.pathname + location.search); } catch (e3) {}
+}
+function erpRestoreOnLoad() {
+  var st = erpViewStateGet();
+  var h = String(location.hash || "");
+  var want = null;
+  if (h.indexOf("#erp") === 0) want = { tab: (h.split("/")[1] || (st && st.tab) || "dashboard") };
+  else if (st) want = st;
+  if (!want) return;
+  var me = null;
+  try { me = authMe(); } catch (e) {}
+  if (!me) { erpViewStateClear(); return; }                  /* 비로그인 → 홈페이지 */
+  var role = authRoleOf(me);
+  var canDir = (typeof CERT_REQUEST_ROLES !== "undefined" && CERT_REQUEST_ROLES.indexOf(role) >= 0);
+  var okRole = (typeof adminIsRole === "function" && adminIsRole(role)) || canDir || role === "팀리더";
+  if (!okRole) { erpViewStateClear(); return; }              /* 임원/이사장 권한 없으면 해제 후 홈페이지 */
+  var tab = String(want.tab || "dashboard");
+  try {
+    if (window.erpState) erpState.tab = tab;
+    if (role === "팀리더") { if (window.erpState) erpState.tab = "contract"; }
+  } catch (e2) {}
+  try { adminSiteOpen(); } catch (e3) {}
+  try {
+    if (role !== "팀리더" && typeof erpTabOpen === "function" && (window.erpState ? erpState.tab : "") !== tab) erpTabOpen(tab);
+  } catch (e4) {}
 }
 
 function adminOpen() { adminSiteOpen(); }
@@ -22913,6 +23451,7 @@ function erpOnEnter() {
     document.body.classList.remove("admin-site-on");
     var site = document.getElementById("klba-admin-site"); if (site) site.hidden = true;
     var pub = document.getElementById("klba-public-site"); if (pub) pub.hidden = false;
+    if (typeof erpViewStateClear === "function") { try { erpViewStateClear(); } catch (e) {} }
     showToast("관리자 ERP는 임원진(이사·사외이사·고문·부이사장·이사장)만 이용할 수 있어요");
     return;
   }
@@ -22946,6 +23485,8 @@ function erpTabOpen(tab) {
   if (tab === "sp") erpSpLoad();
   if (tab === "settings") erpRenderSettings();
   if (tab === "contract") { if (typeof ctRender === "function") ctRender(); if (erpRole() !== "팀리더") erpSyncPull(true, function (ok) { if (!ok && erpState.tab === "contract" && typeof ctRender === "function") ctRender(); }); }
+  /* 🔄 새로고침 후에도 이 ERP 탭으로 복귀 — 해시 #erp/<tab> · 저장 상태 갱신 */
+  if (_klbaView === "admin" && typeof erpSaveViewState === "function") { try { erpSaveViewState(); } catch (e) {} }
 }
 
 /* ── 공용 모달 ─────────────────────────────────────────────────────────── */
@@ -25440,6 +25981,8 @@ bkInit();
 if (typeof spInit === "function") spInit();
 if (typeof mrInit === "function") mrInit();
 initMenu5();
+/* 🛡️ ERP 새로고침 후 복귀 — 로그인·권한 확인 뒤 ERP 화면을 다시 연다 */
+if (typeof erpRestoreOnLoad === "function") { try { erpRestoreOnLoad(); } catch (e) {} }
 </script>
 <script>
 /* ── 🎮 미니게임 ↔ 허브 배경음악 연동 ──────────────────────────────────
