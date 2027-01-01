@@ -1200,14 +1200,56 @@ body.touch-device .adv-hint span{ text-align:center; }
 /* 세로(portrait) 터치 기기: '진행' 안내를 16:9 필드 아래·버튼 위 여백으로 */
 body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:auto; top:67%; transform:translateX(-50%); }
 
-</style>
-<style>
+/* ════════════════════════════════════════════════════════════════════════════
+   v12: 세로(Portrait) 모드 — 자동 비율 맞춤(상단 16:9 필드) + 하단 고정 대형 가상패드
+   · 필드: 화면 폭 100vw 에 16:9 비율 그대로 → 상단 HUD 바로 아래에 배치(잘림 0)
+   · 중단: 막 안내(#announce)·콤보·진행 안내가 필드와 패드 사이 빈 공간을 채운다
+   · 하단: 왼쪽 대형 스틱 + 오른쪽 2×3 버튼(손가락이 편한 크기)을 화면 하단에 고정
+   · 가로 모드는 위 규칙의 영향을 받지 않는다(기존 풀스크린 유지)
+   ════════════════════════════════════════════════════════════════════════════ */
+body.portrait{
+  --pt-field-top: max(102px, 12.2dvh);
+  --pt-field-h: 56.25vw;
+  --btn: clamp(56px, 20.5vw, 88px);
+  --btn-sm: calc(var(--btn) * .92);
+  --pad-gap: calc(var(--btn) * .10);
+}
+body.portrait #game{ inset:auto 0 auto 0; top:var(--pt-field-top); width:100vw; height:auto; aspect-ratio:16 / 9; }
+body.portrait .hud-tl{ left:1.4%; top:0.7%; }
+body.portrait .hud-tr{ right:1.4%; top:0.7%; }
+body.portrait .boss-bar{ top:calc(var(--pt-field-top) + 4px); width:64%; transform:translateX(-50%) scale(.84); transform-origin:top center; }
+body.portrait .hud-sys{ top:calc(var(--pt-field-top) + var(--pt-field-h) + 6px); right:3%; flex-direction:row; align-items:center; gap:6px; }
+body.portrait #announce{ top:45%; }
+body.portrait .hud-combo{ top:42.5%; right:4%; }
+body.portrait .adv-hint, body.portrait.touch-device .adv-hint{ top:auto; bottom:calc(23dvh); right:auto; left:50%; transform:translateX(-50%); align-items:center; animation:none; }
+body.portrait .adv-hint span{ text-align:center; }
+body.portrait .grab-flag{ top:41%; }
+body.portrait .hud-weapon{ bottom:auto; top:calc(var(--pt-field-top) + var(--pt-field-h) + 6px); left:4%; transform:none; }
+body.portrait #rotate-banner{ top:auto; bottom:calc(23dvh + 54px); font-size:11px; padding:4px 5px 4px 10px; }
+body.portrait #rotate-banner button{ width:20px; height:20px; }
+/* 하단 고정 대형 가상패드 — 스틱(좌) + 2×3 버튼(우) */
+body.portrait .joy-zone{ left:max(10px, env(safe-area-inset-left)); bottom:max(16px, env(safe-area-inset-bottom)); width:max(108px, calc(var(--btn) * 1.45)); height:max(108px, calc(var(--btn) * 1.45)); }
+body.portrait .joy-knob{ box-shadow:0 4px 16px rgba(0,0,0,.5), 0 0 22px rgba(80,140,255,.7); }
+body.portrait .pad-zone{ right:max(10px, env(safe-area-inset-right)); bottom:max(12px, env(safe-area-inset-bottom)); }
+body.portrait .pbtn{ font-size:calc(var(--btn) * .205); }
+body.portrait .pbtn small{ font-size:max(7px, .5em); }
+body.portrait #touch.on{ background:linear-gradient(180deg, transparent 0%, transparent 58%, rgba(5,8,22,.42) 66%, rgba(5,8,22,.72) 100%); }
+/* v12 세로 모드 보정 — 콤보·안내 위치, 도움말 화면 1열 스크롤 */
+body.portrait #announce{ top:44%; }
+body.portrait .hud-combo{ top:46.5%; }
+body.portrait #scr-help{ overflow-y:auto; justify-content:flex-start; align-items:stretch; padding:max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch; }
+body.portrait #scr-help h2{ font-size:clamp(18px, 5.6vw, 26px); margin:4px 0 10px; }
+body.portrait #scr-help .help-grid{ grid-template-columns:1fr; gap:8px; width:100%; }
+body.portrait #scr-help .help-card{ font-size:12.5px; line-height:1.55; padding:10px 12px; text-align:left; }
+body.portrait #scr-help .row{ position:sticky; bottom:0; margin-top:8px !important; padding:10px 0 4px; justify-content:center; background:linear-gradient(180deg, rgba(4,6,16,0), rgba(4,6,16,.94) 45%); }
+
 /* KLBA 실시간 서버 랭킹 배지·내 순위 (공용) */
 .klba-lb-badge{display:inline-flex; align-items:center; gap:.3em; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; border:1px solid rgba(120,220,255,.5); background:rgba(20,70,105,.35); color:#c8f0ff; letter-spacing:.02em; vertical-align:middle; white-space:nowrap; line-height:1.5;}
 .klba-lb-badge.off{border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.07); color:#cbd5e6;}
 .klba-lb-badge.wait{opacity:.8; border-style:dashed;}
 .klba-lb-me{margin-top:7px; font-size:12px; font-weight:800; color:#ffe9a8; text-align:center; line-height:1.4;}
 .klba-lb-me:empty{display:none;}
+
 </style>
 </head>
 <body>
@@ -1305,7 +1347,7 @@ body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:aut
 
     <!-- opening cutscene (opening_v2.mp4 애니메이션 동영상) -->
     <div id="scr-opening" class="screen hidden transparent">
-      <video id="open-video" class="vid-film" playsinline webkit-playsinline preload="auto" poster="./assets/opening_poster.jpg"><source src="./assets/opening.mp4" type="video/mp4" /></video>
+      <video id="open-video" class="vid-film" playsinline webkit-playsinline preload="none" data-poster="./assets/opening_poster.jpg"><source data-src="./assets/opening.mp4" type="video/mp4" /></video>
       <div class="vid-top">
         <span class="icon-btn">🎬 오프닝 시네마틱</span>
         <span class="row">
@@ -1387,7 +1429,7 @@ body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:aut
 
     <!-- ending (ending_v2.mp4 애니메이션 동영상 + 자막 → 끝나면 결과 패널) -->
     <div id="scr-ending" class="screen hidden">
-      <video id="end-video" class="vid-film" playsinline webkit-playsinline preload="auto" poster="./assets/ending_poster.jpg"><source src="./assets/ending.mp4" type="video/mp4" /></video>
+      <video id="end-video" class="vid-film" playsinline webkit-playsinline preload="none" data-poster="./assets/ending_poster.jpg"><source data-src="./assets/ending.mp4" type="video/mp4" /></video>
       <div class="end-video-shade"></div>
       <div class="vid-cap" id="end-cap"></div>
       <div class="end-top">
@@ -1413,8 +1455,8 @@ body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:aut
     <div id="scr-hof" class="screen hidden">
       <h2>🏆 HALL OF FAME</h2>
       <div class="hof-sub">명예의 전당 · TOP 20 <span id="hof-live-badge" class="klba-lb-badge wait">🔄 서버 연결 중…</span></div>
-      <div id="hof-body"></div>
       <div id="hof-me" class="klba-lb-me"></div>
+      <div id="hof-body"></div>
       <div class="row">
         <button class="btn primary sm" id="hof-png">📸 순위표 이미지 저장 (PNG)</button>
         <button class="btn sm" id="hof-share">💬 카카오톡 / 공유</button>
@@ -1435,6 +1477,7 @@ body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:aut
         <div class="help-card"><b>잡기</b> 적에게 <span class="hl">완전 밀착</span>하면 자동 GRAB! — <span class="k">J</span> 잡기 타격 연타 / <span class="k">K</span> 캐릭터별 잡기 던지기(던진 적이 다른 적을 덮치면 <span class="hl">볼링 넉백!</span>)</div>
         <div class="help-card"><b>아이템</b> 🍖 고기(+1 하트 · 체력 20% 회복) · 💉 파란 주사기(10초 파괴력 1.5배) · 💉 빨간 주사기(5초 필살기 무제한)<br/><b>보너스</b> 스테이지 클리어 시 <span class="hl">체력 20% 회복</span> (100% 풀회복 아님!) · 10의 배수 스테이지 클리어 시 <span class="hl">목숨 +1</span></div>
         <div class="help-card"><b>필드 무기</b> 🔧 쇠파이프(강력한 근접) · 🪵 각목(<span class="hl">5번 치면 부러짐</span>) · 🔫 권총(15발) · 🏹 활(20발, 관통) — 다가가면 자동 획득, <span class="hl">적에게 맞으면 무기를 떨어뜨립니다</span>(다시 주울 수 있음). <span class="hl">무기를 든 채 점프 중 발차기(K)</span>를 누르면 <span class="hl">무기 던지기!</span> 큰 피해+넉백 후 바닥에 떨어져 다시 주울 수 있습니다.</div>
+        <div class="help-card"><b>필드 기믹</b> 💥 <span class="hl">폭발 드럼통</span>(때리면 주변 적 광역 폭발 · 너무 가까이서 때리면 나도 휩쓸림 · 옆 드럼통으로 연쇄 폭발) · 📦 <span class="hl">아이템 상자</span>(부수면 고기·주사기·필드 무기 드롭) · ⚠ <span class="hl">낙하 함정</span>(다가가면 바닥 예고 원이 줄어든 뒤 철덩이 낙하 — 반경 안의 적·플레이어 모두 피해, 점프로 회피!) — 1~12막 곳곳에 배치.</div>
         <div class="help-card"><b>진행</b> 1~12막 모두 <span class="hl">오른쪽으로 걸어가며</span> 5개 웨이브를 차례로 격파 — 중간보스와 <span class="hl">대장은 맵 끝</span>에서 기다립니다. 모든 웨이브에 몹이 더 많이 몰려옵니다!</div>
         <div class="help-card"><b>컨티뉴</b> 최대 3회 · 컨티뉴 화면에서 <span class="hl">5인 멤버 중 원하는 캐릭터로 교체 출격</span> 가능! 컨티뉴 없이 끝나면… 룬 5인의 무덤이 기다립니다.</div>
       </div>
@@ -2198,7 +2241,7 @@ const G = {
   flash: 0, flashColor: '#ffffff', flashT: 0, flashLife: 0,
   dim: 0, dimColor: '#05030c',
   stageIdx: 0, score: 0, combo: 0, comboDmg: 0, comboT: 0, comboMax: 0, rank: 'D', rankPts: 0,
-  hero: null, player: null, enemies: [], projs: [], items: [], weapons: [], fx: [], pops: [], afters: [],
+  hero: null, player: null, enemies: [], projs: [], items: [], weapons: [], gims: [], fx: [], pops: [], afters: [],
   waveIdx: 0, waveState: 'idle', waveT: 0, spawnQ: [], rushQ: [], bossActive: null,
   camLock: null, waveTriggers: null, clearHeal: null,
   lives: 3, continues: 3, hearts: 3, sp: 0,
@@ -2240,19 +2283,96 @@ function loadImg(src) {
     im.src = src;
   });
 }
-async function preloadAll(onProgress) {
-  const sprites = spriteList();
-  const stages = STAGES.map((s) => s.bg);
-  const extras = ['title.webp', 'ending.webp', 'grave.webp', 'opening_poster.jpg', 'ending_poster.jpg',
-    ...HEROES.map((h) => h.img), ...MIDBOSSES.map((m) => m.img), ...BOSSES.map((b) => b.img), FINAL_BOSS.img];
-  const total = sprites.length + stages.length + extras.length;
+/* ════════════════════════════════════════════════════════════════
+   v12: 경량 진입 + 지연(백그라운드) 로딩
+   - 첫 화면(타이틀)에 필요한 것만 즉시: 5인 스프라이트 · 1막 잡몹/중간보스/대장 · 1막 배경 · 타이틀 · 5인 원화
+   - 2~12막 배경·중간보스/대장 스프라이트·원화 · 엔딩/무덤 배경은 스테이지 진입 직전 백그라운드로 미리 받는다
+   - 오프닝·엔딩 영상은 재생 직전에 소스 연결(VideoLazy) — 첫 화면에서 10MB+ 영상을 받지 않는다
+   ════════════════════════════════════════════════════════════════ */
+function _pad2(n) { return n < 10 ? '0' + n : '' + n; }
+function heroSpriteKeys() {
+  const out = [];
+  for (const h of HEROES) for (const p of ['idle', 'punch', 'kick', 'dash', 'air', 'skill', 'grab', 'walk1', 'walk2', 'walk3', 'p1', 'p2', 'p3', 'p4', 'k1', 'k2', 'k3']) out.push(`h_${h.id}_${p}`);
+  return out;
+}
+function stageSpriteKeys(i) {   /* i = 0..11 — 그 막에 등장하는 중간보스·대장(12막은 보스 러시 1~11 대장 + 최종보스) */
+  const out = []; const p4 = ['idle', 'attack', 'walk1', 'walk2'];
+  for (const p of p4) out.push(`e_m${_pad2(i + 1)}_${p}`);
+  if (i < 11) { for (const p of p4) out.push(`e_b${_pad2(i + 1)}_${p}`); }
+  else { for (const p of p4) out.push(`e_fin_${p}`); for (let k = 1; k <= 11; k++) for (const p of p4) out.push(`e_b${_pad2(k)}_${p}`); }
+  return out;
+}
+function stageArtNames(i) {     /* 컷인·대장바 원화 — 미리 받아 캐시를 데운다 */
+  const out = [MIDBOSSES[i].img];
+  if (i < 11) out.push(BOSSES[i].img);
+  else { out.push(FINAL_BOSS.img); for (const b of BOSSES) out.push(b.img); }
+  return out;
+}
+const CORE_SPRITES = (() => {
+  const l = [...heroSpriteKeys()];
+  for (const e of ['grunt', 'armed', 'brute', 'mid']) for (const p of ['idle', 'attack', 'walk1', 'walk2']) l.push(`e_${e}_${p}`);
+  l.push(...stageSpriteKeys(0));
+  for (const p of ['prop_tires', 'prop_crates', 'prop_drum', 'prop_barrier', 'prop_van', 'prop_crystal']) l.push(p);
+  return l;
+})();
+const _IMG_PROMISE = {};
+function spritePromise(k) {
+  if (!_IMG_PROMISE[k]) _IMG_PROMISE[k] = loadImg(assetUrl(k + '.webp')).then((im) => { CHARS[k] = im; IMG_COUNTS.done++; return im; });
+  return _IMG_PROMISE[k];
+}
+function bgPromise(i) {
+  const k = 'bg#' + i;
+  if (!_IMG_PROMISE[k]) _IMG_PROMISE[k] = loadImg(assetUrl(STAGES[i].bg)).then((im) => { BG[i] = im; IMG_COUNTS.done++; return im; });
+  return _IMG_PROMISE[k];
+}
+function imgPromise(name) {
+  const k = 'img#' + name;
+  if (!_IMG_PROMISE[k]) _IMG_PROMISE[k] = loadImg(assetUrl(name)).then((im) => { CHARS['x_' + name.replace(/\.\w+$/, '')] = im; IMG_COUNTS.done++; return im; });
+  return _IMG_PROMISE[k];
+}
+const _STAGE_READY = {};
+function ensureStageAssets(i) {
+  if (!_STAGE_READY[i]) {
+    const jobs = [bgPromise(i)];
+    for (const k of stageSpriteKeys(i)) jobs.push(spritePromise(k));
+    for (const n of stageArtNames(i)) jobs.push(imgPromise(n));
+    _STAGE_READY[i] = Promise.all(jobs);
+  }
+  return _STAGE_READY[i];
+}
+async function preloadCore(onProgress) {
+  const keys = CORE_SPRITES.slice();
+  const total = keys.length + 2 + 1 + HEROES.length;
   IMG_COUNTS.total = total; IMG_COUNTS.done = 0;
-  const tick = () => { IMG_COUNTS.done++; if (onProgress) onProgress(IMG_COUNTS.done / total); };
+  const tick = () => { if (onProgress) onProgress(Math.min(1, IMG_COUNTS.done / total)); };
   const jobs = [];
-  for (const k of sprites) jobs.push(loadImg(assetUrl(k + '.webp')).then((im) => { CHARS[k] = im; tick(); }));
-  STAGES.forEach((s, i) => jobs.push(loadImg(assetUrl(s.bg)).then((im) => { BG[i] = im; tick(); })));
-  for (const f of extras) jobs.push(loadImg(assetUrl(f)).then((im) => { CHARS['x_' + f.replace(/\.\w+$/, '')] = im; tick(); }));
+  for (const k of keys) jobs.push(spritePromise(k).then(tick));
+  jobs.push(bgPromise(0).then(tick));            // 1막 배경
+  jobs.push(bgPromise(9).then(tick));            // 스토리 인트로 배경(bg_10)
+  jobs.push(imgPromise('title.webp').then(tick));
+  for (const h of HEROES) jobs.push(imgPromise(h.img).then(tick));   // 캐릭터 선택 카드 5인 원화
   await Promise.all(jobs);
+  _STAGE_READY[0] = Promise.all([bgPromise(0), ...stageSpriteKeys(0).map(spritePromise), ...stageArtNames(0).map(imgPromise)]);
+  tick();
+}
+/* 백그라운드 프리페치 — 2막부터 12막까지 순서대로 미리 받아 둔다. 오프닝·엔딩 영상 재생 중에는 잠시 멈춘다. */
+let _prefetchStarted = false, _prefetchPaused = false, _prefetchDone = 0;
+function startBackgroundPrefetch() {
+  if (_prefetchStarted) return; _prefetchStarted = true;
+  const q = [];
+  for (let i = 1; i < STAGES.length; i++) q.push(() => ensureStageAssets(i));
+  q.push(() => imgPromise('ending.webp'));
+  q.push(() => imgPromise('grave.webp'));
+  q.push(() => imgPromise('ending_poster.jpg'));
+  q.push(() => imgPromise('opening_poster.jpg'));
+  let idx = 0;
+  const next = () => {
+    if (idx >= q.length) return;
+    if (_prefetchPaused) { setTimeout(next, 200); return; }
+    const job = q[idx++];
+    Promise.resolve().then(job).then(() => { _prefetchDone++; setTimeout(next, 20); }).catch(() => setTimeout(next, 20));
+  };
+  setTimeout(next, 30);
 }
 function tinted(key) {
   if (TINT[key]) return TINT[key];
@@ -3620,6 +3740,8 @@ function doPlayerHit(p, def, opts) {
     if (e.invulnT > 0 || e.state === 'down' || e.state === 'rise' || (e.state === 'air' && e.airCapped)) continue; // 무적·다운·강제 추락 중에는 맞지 않는다
     if (damageEnemy(e, def.dmg * pw, { dir: p.facing, knock: def.knock, launch: def.launch, vy: def.vy, hs: def.hs, shake: def.shake, spike: def.spike, pin: !!def.pin, crit: !!(def.launch || def.spike), fromP: p, super: !!o.super })) hitAny = true;
   }
+  /* v12: 필드 기믹(폭발 드럼통·아이템 상자)도 적과 같은 사거리로 타격 */
+  if (typeof gimHitInMelee === 'function' && gimHitInMelee(p, def, o)) hitAny = true;
   if (hitAny) {
     Sound.sfx(def.spike ? 'spike' : def.launch ? 'launch' : 'hit');
     doHitstop(hitstopFor(def)); doShake(def.shake || 3);
@@ -4140,6 +4262,8 @@ function updatePlayer(p, dt) {
           if (e.state === 'dead' || e.remove) continue;
           damageEnemy(e, tick.dmg * playerPower(p), { dir: sign(e.x - p.x) || p.facing, launch: tick.launch, vy: tick.vy, knock: 240, hs: 30, crit: true, super: true, jump: true });
         }
+        /* v12: 진초필살기도 드럼통·상자를 휩쓴다 */
+        if (G.gims && G.gims.length) for (const g of G.gims) { if (g.dead || g.type === 'trap') continue; if (Math.abs(g.x - p.x) < 280 && Math.abs(g.z - p.z) < 46) damageGim(g, tick.dmg * playerPower(p), sign(g.x - p.x) || p.facing, p); }
       }
       if (su.t >= def.dur) { p.state = 'idle'; p.sup = null; p.pose = 'idle'; }
       break;
@@ -4207,6 +4331,16 @@ function doSkillHit(p, si) {
   }
   if (st.launch) { doHitstop(hitstopFor({ hs: st.hs || 110, launch: true })); doShake(st.shake || 12); }
   if (landed) Sound.sfx(st.launch ? 'launch' : 'hit');
+  /* v12: 기술(필살기·차지 기술)도 드럼통·상자를 친다 */
+  if (typeof G.gims !== 'undefined' && G.gims.length) {
+    for (const g of G.gims) {
+      if (g.dead || g.type === 'trap') continue;
+      if (Math.abs(g.z - p.z) > dz) continue;
+      if (st.aoe) { if (Math.abs(g.x - p.x) > w / 2) continue; }
+      else { const dx = (g.x - cx) * dir; if (dx < -w / 2 - 30 || dx > w / 2 + 30) continue; }
+      damageGim(g, st.dmg * pw, dir, p);
+    }
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -4678,6 +4812,17 @@ function updateProjs(dt) {
           pr.pierce -= 1; if (pr.pierce <= 0) break;
         }
       }
+      /* v12: 던진 무기도 드럼통·상자에 맞는다 */
+      if (G.gims && G.gims.length && pr.pierce > 0) {
+        for (const g of G.gims) {
+          if (g.dead || g.type === 'trap' || pr.hitSet.has('g' + g.id)) continue;
+          if (Math.abs(pr.x - g.x) < 44 && Math.abs(pr.z - g.z) < 22 && (pr.y || 0) < 150) {
+            pr.hitSet.add('g' + g.id); damageGim(g, pr.dmg, pr.dir, p);
+            FX.burst(pr.x, pr.z, Math.max(60, pr.y), '#ffe27a', 8, { sp: 300, len: 24, life: 0.24 }); Sound.sfx('hit');
+            pr.pierce -= 1; if (pr.pierce <= 0) break;
+          }
+        }
+      }
       if (pr.pierce <= 0 || pr.t >= pr.life || Math.abs(pr.x - G.camX) > VW * 0.62) { landThrown(pr); G.projs.splice(i, 1); }
       continue;
     }
@@ -4691,6 +4836,16 @@ function updateProjs(dt) {
           FX.burst(pr.x, pr.z, pr.y, pr.kind === 'bullet' ? '#ffe27a' : '#9ff4ff', 6, { sp: 220, len: 18, life: 0.18 });
           Sound.sfx('hit'); doHitstop(0.022);
           pr.pierce -= 1; if (pr.pierce <= 0) break;
+        }
+      }
+      if (pr.pierce > 0 && G.gims && G.gims.length) {   // v12: 총·활 탄도 드럼통·상자에 맞는다
+        for (const g of G.gims) {
+          if (g.dead || g.type === 'trap' || pr.hitSet.has('g' + g.id)) continue;
+          if (Math.abs(pr.x - g.x) < 42 && Math.abs(pr.z - g.z) < 20) {
+            pr.hitSet.add('g' + g.id); damageGim(g, pr.dmg, pr.dir, p);
+            FX.burst(pr.x, pr.z, pr.y, pr.kind === 'bullet' ? '#ffe27a' : '#9ff4ff', 6, { sp: 220, len: 18, life: 0.18 });
+            pr.pierce -= 1; if (pr.pierce <= 0) break;
+          }
         }
       }
       if (pr.pierce <= 0) { G.projs.splice(i, 1); continue; }
@@ -4786,6 +4941,7 @@ function startStage(idx, keepPlayer) {
     G.weapons.push({ type: wt, x: Math.round(760 + i * spread + (idx % 3) * 60 + rnd(-40, 40)), z: clamp(35 + ((i * 17 + idx * 11) % 45), 20, 86), y: 0, vy: 0, vx: 0, t: 0, lock: 0, uses: d.uses, max: d.uses });
   });
   G.stageTime = 0; G.waveTotalKills = 0; _propsFor = -1; G.groundKey = '';
+  G.gims = (typeof makeGims === 'function') ? makeGims(idx) : [];   // v12: 드럼통 · 상자 · 낙하 함정
   G.combo = 0; G.comboDmg = 0; G.comboT = 0; G.rank = 'D'; G.rankPts = 0;
   G.camX = 600; G.camTarget = 600; G.camLock = null; G.clearHeal = null;
   // v7: 5개 웨이브 트리거 X좌표 — 맵을 오른쪽으로 걸어가며 차례로 시작한다
@@ -4951,7 +5107,7 @@ function updatePlay(dt) {
   for (const e of G.enemies) updateEnemy(e, dt);
   G.enemies = G.enemies.filter((e) => !e.remove);
   updateJuggleP(dt);
-  updateProjs(dt); updateItems(dt); updateWeapons(dt); updateFx(vdt);
+  updateProjs(dt); updateItems(dt); updateWeapons(dt); updateGims(dt); updateFx(vdt);
   updateWave(dt);
   // v11: HUD DOM 갱신은 120스텝마다가 아니라 20Hz 로 묶는다(120Hz 가 메인스레드 DOM 작업을 늘려 프레임을 깎는 것을 막는다)
   if (G.playT - (G._hudT == null ? -1 : G._hudT) >= 0.05) { G._hudT = G.playT; UI.syncHud(); }
@@ -4971,13 +5127,16 @@ function renderPlay() {
   for (const e of G.enemies) { if (e.state === 'dead') continue; drawFootRing(ctx, e.x, e.z, e.isTarget ? '#ff3b3b' : '#ff3b3b', e.isTarget ? 1 : 0.7); }
   if (p && p.state !== 'dead') drawFootRing(ctx, p.x, p.z, '#5dff6a', 1.0);
   drawBossTelegraph(ctx);   // v4: 대장 광역기 사전 경고 장판
+  drawGimGround(ctx);       // v12: 낙하 함정 예고 원(지면 레이어)
 
   // 엔티티 z 정렬 렌더
   const list = [];
   if (p) list.push(p);
   for (const e of G.enemies) list.push(e);
+  if (G.gims) for (const g of G.gims) list.push(g);
   list.sort((a, b) => a.z - b.z || a.x - b.x);
   for (const e of list) {
+    if (e.isGim) { drawGim(ctx, e); continue; }
     if (e.isPlayer) drawFighter(ctx, e);
     else {
       if (e.state === 'juggle' || e.state === 'thrown') { /* 위치는 동일 렌더 */ }
@@ -4991,6 +5150,7 @@ function renderPlay() {
     }
   }
   drawItems(ctx); drawProjs(ctx); drawFieldWeapons(ctx);
+  drawGimAir(ctx);          // v12: 낙하 함정 철덩이(공중 레이어)
   renderFx(ctx, 'air');
   drawProps(ctx, [true]);
   drawWeather(ctx);
@@ -5097,6 +5257,21 @@ const HOF = {
   },
 };
 
+/* v12: 지연 영상 로딩 — 첫 화면에서 오프닝(7.3MB)·엔딩(10.4MB) 영상을 미리 받지 않는다. 재생 직전에 소스·포스터를 연결 */
+const VideoLazy = {
+  ensure(kind) {
+    const v = document.getElementById(kind === 'open' ? 'open-video' : 'end-video'); if (!v) return null;
+    if (v.dataset.ready === '1') return v;
+    if (v.dataset.poster) { try { v.poster = v.dataset.poster; } catch (e) {} }
+    const s = v.querySelector('source');
+    if (s && s.dataset.src) s.src = s.dataset.src;
+    else if (v.dataset.src) v.src = v.dataset.src;
+    try { v.load(); } catch (e) {}
+    v.dataset.ready = '1';
+    return v;
+  },
+};
+
 const UI = {
   _annT: null, _cutT: null, _supT: null, _clear: null, _hofBack: 'title', _skyT: null,
   _story: null, _storyT: null, _storyDone: false, _continueT: null, _contChoice: 0, _contCount: 9,
@@ -5121,7 +5296,7 @@ const UI = {
     this._exitFrom = null;
     $('#scr-exit').classList.add('hidden'); $('#scr-pause').classList.add('hidden');
     G.paused2 = false; G.paused = false; G.jumpBuf = 0;
-    G.enemies = []; G.projs = []; G.items = []; G.fx = []; G.pops = []; G.afters = []; G.weapons = []; G.spawnQ = []; G.rushQ = []; G.juggleP = null; G.bossActive = null;
+    G.enemies = []; G.projs = []; G.items = []; G.gims = []; G.fx = []; G.pops = []; G.afters = []; G.weapons = []; G.spawnQ = []; G.rushQ = []; G.juggleP = null; G.bossActive = null;
     G.hitstop = 0; G.slowmo = 0; G.flash = 0;
     clearInterval(this._storyT); clearInterval(this._continueT); clearTimeout(this._clearT);
     Sound.stopGameOver(); Sound.stopBgm();
@@ -5137,6 +5312,7 @@ const UI = {
     $('#scr-title').classList.remove('hidden');
     Sound.stopGameOver();
     if (G.soundOn) Sound.playBgm(STAGES[0].bgm);
+    _prefetchPaused = false;
   },
 
   /* ── 캐릭터 선택 ── */
@@ -5146,6 +5322,7 @@ const UI = {
     $('#hud').classList.add('hidden'); $('#touch').classList.remove('on');
     if (!this._selHero) this._selHero = 0;
     this.renderSelect();
+    _prefetchPaused = false; startBackgroundPrefetch();   // 오프닝이 끝났으니 남은 무대 자산을 백그라운드로
   },
   renderSelect() {
     const wrap = $('#sel-cards'); wrap.innerHTML = '';
@@ -5197,7 +5374,6 @@ const UI = {
 
   /* ── 플레이 화면 ── */
   showPlay() {
-    tryLockLandscape();
     this.showOnly(null); $('#hud').classList.remove('hidden');
     $('#touch').classList.toggle('on', G.isTouch);
     $('#hud-face').style.backgroundImage = `url('${assetUrl(G.hero.img)}')`;
@@ -5315,7 +5491,11 @@ const UI = {
   },
   clearNext() {
     if (G.stageIdx + 1 >= STAGE_TOTAL) this.showEnding();
-    else { Sound.resumeBgm(); startStage(G.stageIdx + 1, true); }
+    else {
+      Sound.resumeBgm(); const nx = G.stageIdx + 1;
+      if (_STAGE_READY[nx]) startStage(nx, true);
+      else { this.toast('다음 무대를 준비하고 있습니다…'); ensureStageAssets(nx).then(() => { if (G.scene === 'clear') startStage(nx, true); }); }
+    }
   },
 
   /* ── 컨티뉴 (캐릭터 재선택) ── */
@@ -5390,7 +5570,7 @@ const UI = {
   playEndingVideo() {
     clearInterval(this._endT); clearTimeout(this._endT2);
     $('#end-panel').classList.add('hidden');
-    const v = $('#end-video'), cap = $('#end-cap'); if (cap) { cap.classList.remove('on'); cap.textContent = ''; }
+    const v = VideoLazy.ensure('end'), cap = $('#end-cap'); if (cap) { cap.classList.remove('on'); cap.textContent = ''; }
     if (v) {
       v.muted = !G.soundOn; try { v.currentTime = 0; } catch (e) {}
       const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
@@ -5522,7 +5702,8 @@ const UI = {
   startOpening() {
     G.scene = 'opening'; this.showOnly('scr-opening'); $('#hud').classList.add('hidden'); $('#touch').classList.remove('on');
     Sound.pauseBgm();
-    const v = $('#open-video');
+    _prefetchPaused = true;              // v12: 영상 스트리밍 중에는 백그라운드 프리페치를 잠시 멈춤
+    const v = VideoLazy.ensure('open');
     if (v) {
       v.muted = !G.soundOn; try { v.currentTime = 0; } catch (e) {}
       const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
@@ -5700,7 +5881,7 @@ function enterFullscreen() {
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen;
     if (req && !document.fullscreenElement) req.call(el).catch(() => {});
-    tryLockLandscape();
+    /* v12: 세로 모드가 정식 지원되므로 강제 가로 회전 잠금(tryLockLandscape)은 호출하지 않는다 — 사용자가 잡은 방향 그대로 플레이 */
   } catch (e) {}
 }
 
@@ -5922,8 +6103,9 @@ async function boot() {
   document.body.classList.toggle('touch-device', G.isTouch);
   bindInput(); bindUI(); initWeather(); UI.syncSoundLabels();
   const fill = $('#ld-fill'), txt = $('#ld-text');
-  await preloadAll((p) => { fill.style.width = Math.round(p * 100) + '%'; txt.textContent = `무대를 준비하고 있습니다… ${Math.round(p * 100)}%`; });
+  await preloadCore((p) => { fill.style.width = Math.round(p * 100) + '%'; txt.textContent = `무대를 준비하고 있습니다… ${Math.round(p * 100)}%`; });
   UI.showTitle();
+  try { setTimeout(() => { if (G.scene === 'title' && !_prefetchStarted) startBackgroundPrefetch(); }, 1200); } catch (e) {}
   requestAnimationFrame(frame);
 }
 
@@ -5939,7 +6121,7 @@ window.__RFF = {
   },
   skipOpening() { UI.skipOpening(); },
   selectHero(i) { UI._selHero = i; },
-  gotoPlay(stageIdx, heroIdx) { if (heroIdx != null) { UI._selHero = heroIdx; G.hero = HEROES[heroIdx]; } G.score = 0; G.continues = 3; G.hearts = 3; G.lives = 3; G.sp = 0; G.player = makePlayer(G.hero, 640, 62); G.player.hearts = 3; G.player.lives = 3; startStage(stageIdx || 0, false); },
+  gotoPlay(stageIdx, heroIdx) { if (heroIdx != null) { UI._selHero = heroIdx; G.hero = HEROES[heroIdx]; } G.score = 0; G.continues = 3; G.hearts = 3; G.lives = 3; G.sp = 0; ensureStageAssets(stageIdx || 0); G.player = makePlayer(G.hero, 640, 62); G.player.hearts = 3; G.player.lives = 3; startStage(stageIdx || 0, false); },
   startWave(i) { for (const e of G.enemies) e.remove = true; G.enemies = []; G.spawnQ = []; G.rushQ = []; G.waveState = 'idle'; startWave(i); },
   spawn(kind, typeOrIdx, x, z) { const e = makeEnemy(kind, kind === 'grunt' ? { type: typeOrIdx, x, z } : { idx: typeOrIdx, x, z }); e.state = 'chase'; e.alpha = 1; return e.id; },
   press(btn) { pressBtn(btn); }, release(btn) { releaseBtn(btn); },
@@ -6967,6 +7149,360 @@ window.addEventListener('load', () => { boot().catch((e) => { console.error('boo
     }
   } catch (e) {}
 })();
+
+/* ════════════════════════════════════════════════════════════════════════════
+   v12: 스테이지 필드 기믹 — ① 폭발 드럼통 ② 아이템 상자 ③ 낙하 함정
+   ① 드럼통: 때리면 주변 적을 광역 폭발(화염 파티클·연쇄 폭발). 플레이어도 가까우면 휩쓸린다.
+   ② 상자  : 부수면 고기(+하트) · 주사기(파랑/빨강) · 필드 무기(종류별)가 드롭된다.
+   ③ 함정  : 다가가면(또는 적이 밟으면) 바닥에 빨간 예고 원이 수축하며 표시된 뒤 철덩이가 낙하 —
+             반경 안의 적과 플레이어 모두 맞는다(점프로 회피 가능).
+   1~12막 모든 스테이지에 시드 고정 배치(makeGims) — 같은 막은 늘 같은 자리.
+   ════════════════════════════════════════════════════════════════════════════ */
+const GIM = {
+  DRUM_HP: 20, CRATE_HP: 24,
+  DRUM_R: 150, DRUM_RZ: 66,          // 드럼통 폭발 반경(월드 x / z)
+  TRAP_R: 78, TRAP_RZ: 26, TRAP_WARN: 0.95, TRAP_FALL: 0.26, TRAP_COOL: 4.6,
+};
+
+function makeGims(idx) {
+  const T = buildWaveTriggers();      // [925, 1594, 2231, 2840, 3388] — 5개 웨이브 아레나 중심
+  let sd = (7919 + idx * 104729) >>> 0;
+  const r = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+  const out = []; let id = 1;
+  const add = (type, x, z, extra) => {
+    out.push(Object.assign({
+      id: id++, isGim: true, type, x: Math.round(clamp(x, 700, WORLD_W - 660)), z: Math.round(clamp(z, 24, 86)),
+      t: 0, hitT: 0, hitFlash: 0, rockT: 0, rockDir: 1, dead: false, deadT: 0,
+    }, extra || {}));
+  };
+  const drum = (x, z) => add('drum', x, z, { hp: GIM.DRUM_HP, maxHp: GIM.DRUM_HP, fuse: 0, lit: false });
+  const crate = (x, z, w) => add('crate', x, z, { hp: GIM.CRATE_HP, maxHp: GIM.CRATE_HP, dropW: w });
+  const trap = (x, z) => add('trap', x, z, { state: 'idle', cool: 0, warnDur: GIM.TRAP_WARN, fallDur: GIM.TRAP_FALL, maxHp: 1, hp: 1 });
+  const wpool = ['pipe', 'plank', 'gun', 'bow'];
+  /* ① 폭발 드럼통 3개 — 아레나 가장자리 */
+  drum(T[0] + 250 + r() * 50, 38 + r() * 24);
+  drum(T[1] + 280 + r() * 50, 40 + r() * 26);
+  drum(T[3] + 270 + r() * 50, 36 + r() * 26);
+  /* ② 아이템 상자 3개 — 아레나 좌우 */
+  crate(T[0] - 210 - r() * 40, 62 + r() * 16, wpool[idx % 4]);
+  crate(T[2] + 320 + r() * 50, 40 + r() * 26, wpool[(idx + 1) % 4]);
+  crate(T[4] - 150 - r() * 40, 62 + r() * 14, wpool[(idx + 2) % 4]);
+  /* ③ 낙하 함정 3개 — 걸어가는 길목 + 아레나 */
+  trap(T[1] - 250 - r() * 50, 58 + r() * 12);
+  trap(T[2] - 250 - r() * 50, 60 + r() * 12);
+  trap(T[4] - 430 - r() * 50, 56 + r() * 12);
+  return out;
+}
+
+/* ── 타격: 드럼통·상자 ── */
+function damageGim(g, dmg, dir, fromP) {
+  if (!g || g.dead || g.type === 'trap') return false;
+  const d = Math.max(1, Math.round(dmg));
+  g.hp -= d; g.hitFlash = 1; g.hitT = 0.16; g.rockT = 0.22; g.rockDir = dir || 1;
+  if (g.type === 'drum') {
+    if (g.hp <= 0) { if (!g.lit) { g.lit = true; g.fuse = 0.001; } }          // 다음 틱에 폭발(연쇄 폭발 타이머와 같은 경로)
+    else FX.burst(g.x, g.z, 70, '#ffb347', 5, { sp: 180, len: 16, life: 0.16 });
+  } else if (g.type === 'crate') {
+    if (g.hp <= 0) breakCrate(g, dir);
+    else FX.burst(g.x, g.z, 62, '#e8c07a', 5, { sp: 200, len: 16, life: 0.16 });
+  }
+  if (fromP) G.totalDmg = (G.totalDmg || 0) + 0;
+  return true;
+}
+
+/* 플레이어 근접 공격(주먹·발·차지·대시·무기) — 적과 같은 사거리 판정으로 드럼통·상자를 친다 */
+function gimHitInMelee(p, def, o) {
+  if (!G.gims || !G.gims.length) return false;
+  let any = false;
+  for (const g of G.gims) {
+    if (g.dead || g.type === 'trap') continue;
+    if (Math.abs(g.z - p.z) > (def.dz || 18) + 6) continue;
+    if ((p.y || 0) > 150) continue;
+    let hit = false;
+    if (o.corridor) { const rel = (g.x - o.startX) * p.facing; hit = rel > -20 && rel < def.reach; }
+    else { const dx = (g.x - p.x) * p.facing; hit = dx > -26 && dx < def.reach + 22; }
+    if (!hit) continue;
+    damageGim(g, def.dmg * playerPower(p) * (o.powerMul || 1), p.facing, p);
+    any = true;
+  }
+  return any;
+}
+
+function explodeDrum(g) {
+  if (g.dead) return;
+  g.dead = true; g.deadT = 0; g.hp = 0; g.lit = false;
+  const R = GIM.DRUM_R, RZ = GIM.DRUM_RZ;
+  const col = '#ff8a2a', col2 = '#ffd36a', hot = '#fff2c0';
+  /* 화염 파티클 — 충격파 링 · 화구 · 불꽃 부채 · 파편 */
+  FX.shock(g.x, g.z, '#ff5a2a', R * 1.02, 0.42, 26);
+  FX.shock(g.x, g.z, col2, R * 0.78, 0.36, 16);
+  FX.ring(g.x, g.z, 70, hot, 26, R * 0.95, 0.42, 20);
+  FX.orb(g.x, g.z, 96, col, hot, 150, 0.5);
+  FX.burst(g.x, g.z, 96, col, 22, { sp: 560, len: 46, life: 0.5 });
+  FX.burst(g.x, g.z, 120, col2, 16, { sp: 420, len: 34, life: 0.46 });
+  FX.shards(g.x, g.z, 100, col, 16, 460, 0.5);
+  FX.star(g.x, g.z, 110, hot, 190, 0.22);
+  FX.flame(g.x, g.z, 1, 1.2, 190, col, hot, 0.5);
+  FX.flame(g.x, g.z, -1, 1.2, 190, col, hot, 0.5);
+  FX.dust(g.x, g.z, 12, 'rgba(60,40,30,.6)');
+  doFlash('#ffb050', 0.32, 0.24); doShake(16); doHitstop(0.045, true);
+  Sound.sfx('hitHeavy'); Sound.sfx('special');
+  popAdd(g.x, g.z, 210, '💥 드럼통 폭발!', '#ffb347', 30, { life: 0.95, crit: true });
+  /* 주변 적 광역 피해 */
+  const dmg = 62 + G.stageIdx * 6;
+  for (const e of G.enemies) {
+    if (e.remove || e.state === 'dead') continue;
+    const dx = e.x - g.x, dz = e.z - g.z;
+    if (Math.abs(dx) > R || Math.abs(dz) > RZ) continue;
+    const fall = 1 - Math.min(1, Math.max(0, (Math.abs(dx) - R * 0.45) / (R * 0.55))) * 0.35;
+    if (damageEnemy(e, Math.round(dmg * fall), { dir: sign(dx) || 1, knock: 360, launch: true, vy: 560, hs: 110, shake: 10, crit: true, fromP: G.player, spGain: 3 })) {
+      FX.burst(e.x, e.z, 110, col2, 8, { sp: 320, len: 30, life: 0.3 });
+    }
+  }
+  /* 플레이어도 휩쓸린다 — 너무 가까이서 때리면 손해 */
+  const p = G.player;
+  if (p && p.state !== 'dead' && Math.abs(p.x - g.x) <= R * 0.82 && Math.abs(p.z - g.z) <= RZ * 0.9 && (p.y || 0) < 80) {
+    damagePlayer(12 + G.stageIdx, sign(p.x - g.x) || 1, { launch: true });
+  }
+  /* 연쇄 폭발 — 근처 드럼통에 불이 옮는다 */
+  for (const o of G.gims) {
+    if (o === g || o.dead || o.type !== 'drum' || o.lit) continue;
+    if (Math.abs(o.x - g.x) <= R * 1.05 && Math.abs(o.z - g.z) <= RZ * 1.2) { o.lit = true; o.fuse = 0.16; }
+  }
+}
+
+function breakCrate(g, dir) {
+  if (g.dead) return;
+  g.dead = true; g.deadT = 0; g.hp = 0;
+  FX.burst(g.x, g.z, 70, '#e8c07a', 16, { sp: 340, len: 30, life: 0.42 });
+  FX.shards(g.x, g.z, 70, '#d9a45a', 14, 340, 0.5);
+  FX.ring(g.x, g.z, 70, '#ffd36e', 18, 120, 0.3, 10);
+  FX.star(g.x, g.z, 84, '#ffe9a8', 110, 0.2);
+  FX.dust(g.x, g.z, 8, 'rgba(210,180,120,.5)');
+  Sound.sfx('kill'); doShake(7); doHitstop(0.028);
+  popAdd(g.x, g.z, 190, '📦 상자 파괴!', '#ffd36e', 26, { life: 0.9 });
+  /* 드롭: 고기(+하트) · 주사기 · 무기 */
+  dropItem(g.x - 16, g.z, 'meat');
+  dropItem(g.x + 18, g.z, Math.random() < 0.6 ? 'blue' : 'red');
+  if (g.dropW && WEAPON_DEF[g.dropW]) {
+    const d = WEAPON_DEF[g.dropW];
+    G.weapons.push({ type: g.dropW, x: g.x, z: clamp(g.z - 4, Z_PLAY_MIN, Z_PLAY_MAX), y: 150, vy: 160, vx: (dir || 1) * 50, t: 0, lock: 0.25, uses: d.uses, max: d.uses });
+    popAdd(g.x, g.z, 218, WEAPON_ICON[g.dropW] + ' ' + d.name + ' 등장!', d.col, 22, { life: 0.9 });
+  }
+}
+
+/* ── 낙하 함정 충돌 ── */
+function trapImpact(tr) {
+  const p = G.player;
+  const R = GIM.TRAP_R, RZ = GIM.TRAP_RZ;
+  FX.shock(tr.x, tr.z, '#ff5a3a', R * 1.3, 0.4, 22);
+  FX.shock(tr.x, tr.z, '#ffd36a', R * 0.9, 0.32, 14);
+  FX.crack(tr.x, tr.z, '#ff6a4a', R * 1.1);
+  FX.dust(tr.x, tr.z, 12, 'rgba(190,170,150,.6)');
+  FX.burst(tr.x, tr.z, 60, '#ffb347', 14, { sp: 380, len: 30, life: 0.4 });
+  FX.shards(tr.x, tr.z, 70, '#b0b8c8', 12, 380, 0.46);
+  FX.star(tr.x, tr.z, 84, '#fff2c0', 130, 0.2);
+  doShake(13); doFlash('#ffb070', 0.22, 0.2); doHitstop(0.04, true); Sound.sfx('hitHeavy');
+  const dmg = 55 + G.stageIdx * 5;
+  for (const e of G.enemies) {
+    if (e.remove || e.state === 'dead') continue;
+    if (Math.abs(e.x - tr.x) <= R * 0.86 && Math.abs(e.z - tr.z) <= RZ) {
+      damageEnemy(e, dmg, { dir: sign(e.x - tr.x) || 1, knock: 300, launch: true, vy: 520, hs: 100, shake: 8, crit: true, fromP: p, spGain: 2 });
+    }
+  }
+  if (p && p.state !== 'dead' && Math.abs(p.x - tr.x) <= R * 0.72 && Math.abs(p.z - tr.z) <= RZ * 0.8 && (p.y || 0) < 56) {
+    damagePlayer(14 + Math.round(G.stageIdx * 1.1), sign(p.x - tr.x) || 1, { launch: true });
+    popAdd(p.x, p.z, 205, '낙하 함정 직격!', '#ff8a6a', 26, { life: 0.9 });
+  } else if (p && Math.abs(p.x - tr.x) <= R && Math.abs(p.z - tr.z) <= RZ) {
+    popAdd(p.x, p.z, 205, '점프 회피!', '#9fe6ff', 24, { life: 0.8 });
+  }
+}
+
+function updateGims(dt) {
+  const p = G.player;
+  if (!G.gims) return;
+  for (const g of G.gims) {
+    g.t += dt;
+    if (g.hitT > 0) g.hitT = Math.max(0, g.hitT - dt);
+    if (g.hitFlash > 0) g.hitFlash = Math.max(0, g.hitFlash - dt * 6);
+    if (g.rockT > 0) g.rockT = Math.max(0, g.rockT - dt);
+    if (g.dead) { g.deadT += dt; continue; }
+    if (g.type === 'drum') {
+      if (g.lit) { g.fuse -= dt; if (g.fuse <= 0) explodeDrum(g); }
+      continue;
+    }
+    if (g.type !== 'trap') continue;
+    if (g.state === 'idle') {
+      if (g.cool > 0) { g.cool -= dt; continue; }
+      let trig = false;
+      if (p && p.state !== 'dead' && Math.abs(p.x - g.x) <= 88 && Math.abs(p.z - g.z) <= 22) trig = true;
+      if (!trig) for (const e of G.enemies) { if (e.remove || e.state === 'dead') continue; if (Math.abs(e.x - g.x) <= 62 && Math.abs(e.z - g.z) <= 16) { trig = true; break; } }
+      if (trig) { g.state = 'warn'; g.t = 0; Sound.sfx('bossWarn'); }
+    } else if (g.state === 'warn') {
+      if (g.t >= g.warnDur) { g.state = 'fall'; g.t = 0; }
+    } else if (g.state === 'fall') {
+      if (g.t >= g.fallDur) { g.state = 'boom'; g.t = 0; trapImpact(g); }
+    } else if (g.state === 'boom') {
+      if (g.t >= 0.32) { g.state = 'idle'; g.t = 0; g.cool = GIM.TRAP_COOL; }
+    }
+  }
+}
+
+/* ── 렌더: 함정 예고 원(지면 레이어) ── */
+function drawGimGround(ctx) {
+  if (!G.gims) return;
+  for (const g of G.gims) {
+    if (g.type !== 'trap' || g.dead) continue;
+    const sx = scrX(g.x, g.z); if (sx < -180 || sx > VW + 180) continue;
+    const gy = groundY(g.z), s = scaleAt(g.z);
+    const R = GIM.TRAP_R * s, RZ = R * 0.34;
+    if (g.state === 'idle') {
+      if (g.cool > 0) continue;
+      const a = 0.32 + 0.14 * Math.sin(G.t * 4 + g.x);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * 0.6;
+      ctx.strokeStyle = '#ff5a4a'; ctx.lineWidth = 2.5 * s; ctx.setLineDash([9 * s, 7 * s]);
+      ctx.beginPath(); ctx.ellipse(sx, gy, R * 0.62, RZ * 0.62, 0, 0, 6.283); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.globalAlpha = a + 0.2; ctx.fillStyle = '#ffd36a'; ctx.font = `900 ${15 * s}px 'Pretendard','Noto Sans KR',sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('⚠', sx, gy - 1); ctx.restore();
+    } else if (g.state === 'warn') {
+      const k = clamp(g.t / g.warnDur, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 0.26 + 0.24 * k; ctx.fillStyle = '#ff2a3a';
+      ctx.beginPath(); ctx.ellipse(sx, gy, R, RZ, 0, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = '#ff5a4a'; ctx.lineWidth = 3 * s;
+      ctx.beginPath(); ctx.ellipse(sx, gy, R, RZ, 0, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = '#ffd36a'; ctx.lineWidth = 3.5 * s;
+      ctx.beginPath(); ctx.ellipse(sx, gy, Math.max(1, R * k), Math.max(1, RZ * k), 0, 0, 6.283); ctx.stroke();   // 수축 링 = 낙하 카운트다운
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.5 * (1 - k) + 0.22;
+      ctx.beginPath(); ctx.ellipse(sx, gy, R * (1 - k * 0.55), RZ * (1 - k * 0.55), 0, 0, 6.283); ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = 0.95; ctx.fillStyle = '#ffe27a'; ctx.font = `900 ${22 * s}px 'Pretendard','Noto Sans KR',sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('⚠', sx, gy - 46 * s - Math.abs(Math.sin(G.t * 18)) * 6); ctx.restore();
+    } else if (g.state === 'boom') {
+      const k = clamp(g.t / 0.32, 0, 1);
+      ctx.save(); ctx.globalAlpha = (1 - k) * 0.8; ctx.strokeStyle = '#ff6a4a'; ctx.lineWidth = 3 * s;
+      ctx.beginPath(); ctx.ellipse(sx, gy, R * (0.62 + k * 0.5), RZ * (0.62 + k * 0.5), 0, 0, 6.283); ctx.stroke(); ctx.restore();
+    }
+  }
+}
+
+/* ── 렌더: 떨어지는 철덩이(공중 레이어) ── */
+function drawGimAir(ctx) {
+  if (!G.gims) return;
+  for (const g of G.gims) {
+    if (g.type !== 'trap' || g.dead || g.state !== 'fall') continue;
+    const sx = scrX(g.x, g.z); if (sx < -180 || sx > VW + 180) continue;
+    const gy = groundY(g.z), s = scaleAt(g.z);
+    const k = clamp(g.t / g.fallDur, 0, 1);
+    const yUp = (1 - k * k) * (330 * s) + 8 * s;      // 화면 위쪽에서 보일 높이에서 떨어져 내려온다(0.26초)
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const gg = ctx.createLinearGradient(0, gy - yUp - 40 * s, 0, gy - yUp - 220 * s);
+    gg.addColorStop(0, 'rgba(255,170,90,.7)'); gg.addColorStop(1, 'rgba(255,170,90,0)');
+    ctx.fillStyle = gg; ctx.globalAlpha = 0.6; ctx.fillRect(sx - 16 * s, gy - yUp - 220 * s, 32 * s, 190 * s); ctx.restore();
+    drawFallingWeight(ctx, sx, gy - yUp - 92 * s, s * 1.05);
+  }
+}
+function drawFallingWeight(ctx, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const gr = ctx.createLinearGradient(0, -44, 0, 44); gr.addColorStop(0, '#9aa4ba'); gr.addColorStop(0.45, '#5b657e'); gr.addColorStop(1, '#2b3144');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.roundRect(-34, -42, 68, 84, 14); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#161b29'; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.rect(-34, -7, 68, 16); ctx.clip();
+  ctx.fillStyle = '#ffd23a'; ctx.fillRect(-34, -7, 68, 16);
+  ctx.fillStyle = '#1a1f2e';
+  for (let i = -4; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-34 + i * 16, 9); ctx.lineTo(-24 + i * 16, -7); ctx.lineTo(-16 + i * 16, -7); ctx.lineTo(-26 + i * 16, 9); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.roundRect(-26, -36, 12, 24, 6); ctx.fill();
+  ctx.fillStyle = '#ffe27a'; ctx.font = "900 22px 'Pretendard','Noto Sans KR',sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⚠', 0, 23);
+  ctx.restore();
+}
+
+/* ── 렌더: 드럼통·상자 (z 정렬 엔티티 레이어) ── */
+function drawGim(ctx, g) {
+  const sx = scrX(g.x, g.z); if (sx < -240 || sx > VW + 240) return;
+  const s = scaleAt(g.z), gy = groundY(g.z);
+  const col = g.type === 'drum' ? '#ff8a2a' : '#ffd36e';
+  const key = g.type === 'drum' ? 'prop_drum' : 'prop_crates';
+  const H = g.type === 'drum' ? 100 : 94;
+  if (g.dead) {
+    const k = clamp(g.deadT / 0.4, 0, 1); if (k >= 1) return;
+    ctx.save(); ctx.globalAlpha = 1 - k;
+    for (let i = 0; i < 6; i++) {
+      const a = 0.4 + i * 1.05, d = 10 + k * (40 + i * 6);
+      ctx.fillStyle = i % 2 ? '#3a3f52' : col;
+      ctx.save(); ctx.translate(sx + Math.cos(a) * d * s, gy - 8 * s - Math.sin(k * 3.1416) * (36 + i * 8) * s); ctx.rotate(k * 4 + i);
+      ctx.fillRect(-6 * s, -4 * s, 12 * s, 7 * s); ctx.restore();
+    }
+    ctx.restore(); return;
+  }
+  const im = CHARS[key];
+  const jit = g.rockT > 0 ? Math.sin(g.rockT * 90) * 3.5 * s : 0;
+  const pop = g.hitT > 0 ? 1 + 0.06 * (g.hitT / 0.16) : 1;
+  const fusePulse = g.type === 'drum' && g.lit ? 1 + 0.08 * Math.sin(G.t * 60) : 1;
+  const h = H * s * pop * fusePulse;
+  const w = im && im.naturalWidth ? (im.naturalWidth / im.naturalHeight) * h : 56 * s;
+  /* 그림자 + 상호작용 링 */
+  ctx.save(); ctx.globalAlpha = 0.45; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(sx, gy - 2 * s, w * 0.46, h * 0.10, 0, 0, 6.283); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.5 + 0.25 * Math.sin(G.t * 5 + g.x);
+  ctx.strokeStyle = col; ctx.lineWidth = 3 * s;
+  ctx.beginPath(); ctx.ellipse(sx, gy, w * 0.52, w * 0.17, 0, 0, 6.283); ctx.stroke(); ctx.restore();
+  /* 본체 — prop_drum / prop_crates 스프라이트 재사용(추가 자산 0) */
+  if (im && im.naturalWidth) {
+    ctx.save(); ctx.translate(sx + jit, gy - h * 0.88); if (g.rockT > 0) ctx.rotate(Math.sin(g.rockT * 70) * 0.05 * (g.rockDir || 1));
+    ctx.drawImage(im, -w / 2, 0, w, h * 0.92); ctx.restore();
+  } else {
+    ctx.save(); ctx.translate(sx + jit, gy - h * 0.88); ctx.fillStyle = '#6b4a2a'; ctx.fillRect(-w / 2, 0, w, h * 0.92);
+    ctx.strokeStyle = col; ctx.lineWidth = 2 * s; ctx.strokeRect(-w / 2, 0, w, h * 0.92); ctx.restore();
+  }
+  if (g.hitT > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.5 * (g.hitT / 0.16); ctx.fillStyle = '#ffd36a';
+    ctx.beginPath(); ctx.ellipse(sx, gy - h * 0.48, w * 0.5, h * 0.42, 0, 0, 6.283); ctx.fill(); ctx.restore();
+  }
+  /* 표식 — 💥(드럼통) / 📦(상자): 어두운 알약 배경 위에 또렷하게 */
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  {
+    const my = gy - h * 0.9 - 15 * s + Math.sin(G.t * 3 + g.x) * 2 * s, pw = (g.type === 'drum' ? 30 : 26) * s, ph = 23 * s;
+    ctx.globalAlpha = g.type === 'drum' && g.lit ? (Math.sin(G.t * 50) > 0 ? 1 : 0.35) : 0.92;
+    ctx.fillStyle = g.type === 'drum' ? 'rgba(64,20,4,.88)' : 'rgba(30,22,6,.86)';
+    ctx.strokeStyle = g.type === 'drum' ? (g.lit ? '#ff5a3a' : '#ffb347') : '#ffd36e'; ctx.lineWidth = 2 * s;
+    ctx.beginPath(); ctx.roundRect(sx - pw / 2, my - ph / 2, pw, ph, 8 * s); ctx.fill(); ctx.stroke();
+    /* 이모지 폰트에 기대지 않고 벡터로 그린다 — 드럼통: 폭발 별 / 상자: 상자 아이콘 */
+    if (g.type === 'drum') {
+      ctx.fillStyle = '#ffd36a'; ctx.beginPath();
+      for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 - 1.5708, rr = i % 2 === 0 ? 9.2 * s : 4.2 * s; ctx.lineTo(sx + Math.cos(a) * rr, my + Math.sin(a) * rr); }
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ff5a2a'; ctx.beginPath(); ctx.arc(sx, my, 2.6 * s, 0, 6.283); ctx.fill();
+    } else {
+      ctx.fillStyle = '#ffd36e'; ctx.fillRect(sx - 8 * s, my - 6 * s, 16 * s, 12 * s);
+      ctx.strokeStyle = '#5a3a08'; ctx.lineWidth = 1.6 * s;
+      ctx.beginPath(); ctx.moveTo(sx - 8 * s, my - 1 * s); ctx.lineTo(sx + 8 * s, my - 1 * s); ctx.moveTo(sx, my - 6 * s); ctx.lineTo(sx, my + 6 * s); ctx.stroke();
+    }
+  }
+  ctx.restore();
+  /* 체력 바 — 한 대라도 맞으면 표시 */
+  if (g.hp < g.maxHp) {
+    const bw = 46 * s, bh = 5 * s, bx = sx - bw / 2, by = gy - h * 0.9 - 30 * s;
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+    ctx.fillStyle = col; ctx.fillRect(bx, by, bw * clamp(g.hp / g.maxHp, 0, 1), bh); ctx.restore();
+  }
+}
+
+/* ── 테스트/디버그 훅 ── */
+try {
+  if (window.__RFF) {
+    const R = window.__RFF;
+    R.gims = () => (G.gims || []).map((g) => ({ id: g.id, type: g.type, x: Math.round(g.x), z: Math.round(g.z), hp: g.hp, maxHp: g.maxHp, dead: !!g.dead, lit: !!g.lit, state: g.state || '', cool: g.cool != null ? +g.cool.toFixed(2) : null, dropW: g.dropW || null }));
+    R.spawnGim = (type, x, z, extra) => {
+      const base = { id: 900 + G.gims.length, isGim: true, type, x, z, t: 0, hitT: 0, hitFlash: 0, rockT: 0, rockDir: 1, dead: false, deadT: 0 };
+      const e = type === 'drum' ? { hp: GIM.DRUM_HP, maxHp: GIM.DRUM_HP, fuse: 0, lit: false }
+        : type === 'crate' ? { hp: GIM.CRATE_HP, maxHp: GIM.CRATE_HP, dropW: 'gun' }
+        : { state: 'idle', cool: 0, warnDur: GIM.TRAP_WARN, fallDur: GIM.TRAP_FALL, hp: 1, maxHp: 1 };
+      G.gims.push(Object.assign(base, e, extra || {})); return base.id;
+    };
+    R.hitGim = (id, dmg) => { const g = G.gims.find((x) => x.id === id); if (!g) return false; return damageGim(g, dmg == null ? 999 : dmg, 1, G.player); };
+    R.triggerTrap = (id) => { const g = G.gims.find((x) => x.id === id); if (g && g.type === 'trap' && g.state === 'idle') { g.state = 'warn'; g.t = 0; return true; } return false; };
+  }
+} catch (e) {}
 
 </script>
 </body>
