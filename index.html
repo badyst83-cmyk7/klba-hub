@@ -6452,10 +6452,11 @@ body.shop-modal-open #klba-public-site #main-nav { visibility: hidden !important
 #klba-public-site .shop-callout.warn b { color: #7A4F08; }
 #klba-public-site .shop-callout.good { border-color: #BFE8D2; background: #EEF9F3; color: #175E3D; }
 #klba-public-site .shop-callout.good b { color: #175E3D; }
-#klba-public-site .shop-d-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-@media (min-width: 560px) { #klba-public-site .shop-d-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-#klba-public-site .shop-d-gallery figure { margin: 0; border-radius: 13px; overflow: hidden; border: 1px solid rgba(15, 23, 42, 0.06); background: #F4F6FB; }
-#klba-public-site .shop-d-gallery img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+/* 원본 상세페이지 — 모바일·데스크톱 모두 1컬럼 무간격 세로 이어붙이기 (쿠팡·스마트스토어 스타일) */
+#klba-public-site .shop-d-gallery { display: flex; flex-direction: column; gap: 0; width: 100%; margin: 0; padding: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(15, 23, 42, 0.07); background: #FFFFFF; }
+#klba-public-site .shop-d-gallery figure { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #FFFFFF; line-height: 0; }
+#klba-public-site .shop-d-gallery figure + figure { margin-top: 0; }
+#klba-public-site .shop-d-gallery img { display: block; width: 100%; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; cursor: zoom-in; vertical-align: top; }
 #klba-public-site .shop-done-pill { padding: 3px 9px; border-radius: 999px; background: #334155; color: #FFFFFF; font-size: 10px; font-weight: 900; }
 #klba-public-site .shop-card.is-done .shop-soldmask { background: rgba(30, 41, 59, 0.42); }
 #klba-public-site .shop-card.is-done .shop-soldmask span { background: #334155; letter-spacing: 0.04em; }
@@ -6498,6 +6499,78 @@ body.shop-modal-open #klba-public-site #main-nav { visibility: hidden !important
 #klba-public-site .shop-rv-photo { display: block; margin-top: 8px; max-width: 180px; width: 100%; border-radius: 11px; border: 1px solid rgba(15, 23, 42, 0.07); }
 #klba-public-site .shop-rv-del { margin-top: 7px; min-height: 32px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(192, 38, 26, 0.22); background: #FFF7F6; color: #B42318; font-family: inherit; font-size: 10.6px; font-weight: 800; cursor: pointer; }
 #klba-public-site .shop-rv-del[data-ask="1"] { background: #B42318; color: #FFFFFF; border-color: #B42318; }
+
+/* ── 후기 고도화 (2027-01-01) — 분포 막대 · 정렬/필터 · 인증 배지 · 수정 · 공식 답글 · 공감 · 사진 3장 · 라이트박스 ── */
+#klba-public-site .shop-rv-lead { font-size: 11.6px; font-weight: 700; color: #52607A; margin: -2px 0 8px; word-break: keep-all; }
+#klba-public-site .shop-rv-sum { display: flex; align-items: center; gap: 14px; padding: 12px 13px; border-radius: 15px; background: linear-gradient(140deg, #FFF9EC 0%, #FFFDF7 100%); border: 1px solid #F3E2B8; }
+#klba-public-site .shop-rv-sum-l { flex: 0 0 auto; min-width: 88px; text-align: center; }
+#klba-public-site .shop-rv-bars { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#klba-public-site .shop-rv-bar-row { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; color: #6B7280; line-height: 1.2; }
+#klba-public-site .shop-rv-bar-l { flex: 0 0 auto; width: 22px; text-align: right; }
+#klba-public-site .shop-rv-bar { flex: 1 1 auto; height: 7px; border-radius: 999px; background: rgba(245, 165, 36, 0.16); overflow: hidden; }
+#klba-public-site .shop-rv-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F5A524, #F9C74F); }
+#klba-public-site .shop-rv-bar-n { flex: 0 0 auto; width: 20px; color: #475569; }
+#klba-public-site .shop-rv-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+#klba-public-site .shop-rv-sorts { display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 auto; min-width: 0; }
+#klba-public-site .shop-rv-sort, #klba-public-site .shop-rv-photo-only { min-height: 38px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, 0.1); background: #FFFFFF; color: #334155; font-family: inherit; font-size: 11.2px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+#klba-public-site .shop-rv-sort.on { background: #1E48FF; border-color: transparent; color: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(30, 72, 255, 0.6); }
+#klba-public-site .shop-rv-photo-only i { font-style: normal; color: #94A3B8; font-weight: 900; }
+#klba-public-site .shop-rv-photo-only.on { background: #FFF4DC; border-color: #F1CE8A; color: #8A5606; }
+#klba-public-site .shop-rv-photo-only.on i { color: #B7791F; }
+#klba-public-site .shop-rv-badges { margin-top: 4px; }
+#klba-public-site .shop-rv-verified { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; background: #E7F6EE; border: 1px solid #B9E2CD; color: #0F7A45; font-size: 10px; font-weight: 900; white-space: nowrap; }
+#klba-public-site .shop-rv-date i { font-style: normal; color: #94A3B8; font-weight: 700; }
+#klba-public-site .shop-rv-role.t2 { background: #E7F6EE; color: #0F7A45; }
+#klba-public-site .shop-rv-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; max-width: 330px; }
+#klba-public-site .shop-rv-photos.n1 { grid-template-columns: minmax(0, 190px); }
+#klba-public-site .shop-rv-ph { position: relative; display: block; padding: 0; border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 11px; overflow: hidden; background: #F4F6FB; cursor: zoom-in; aspect-ratio: 1 / 1; }
+#klba-public-site .shop-rv-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#klba-public-site .shop-rv-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+#klba-public-site .shop-rv-spacer { flex: 1 1 auto; }
+#klba-public-site .shop-rv-help { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(15, 23, 42, 0.1); background: #FFFFFF; color: #334155; font-family: inherit; font-size: 11.2px; font-weight: 800; cursor: pointer; }
+#klba-public-site .shop-rv-help b { font-weight: 900; color: #1E48FF; }
+#klba-public-site .shop-rv-help.on { background: #EEF3FF; border-color: #B7C8FF; color: #1533C9; }
+#klba-public-site .shop-rv-edit { min-height: 36px; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(30, 72, 255, 0.25); background: #FFFFFF; color: #1E48FF; font-family: inherit; font-size: 11.2px; font-weight: 800; cursor: pointer; }
+#klba-public-site .shop-rv-acts .shop-rv-del { margin-top: 0; min-height: 36px; padding: 6px 11px; border-radius: 999px; }
+#klba-public-site .shop-rv-reply { margin-top: 9px; padding: 10px 11px; border-radius: 13px; background: #F1F4FF; border: 1px solid rgba(75, 80, 222, 0.16); }
+#klba-public-site .shop-rv-reply-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+#klba-public-site .shop-rv-reply-badge { padding: 2px 7px; border-radius: 999px; background: #4B50DE; color: #FFFFFF; font-size: 9.6px; font-weight: 900; }
+#klba-public-site .shop-rv-reply-by { font-size: 11px; font-weight: 800; color: #1D2A5C; }
+#klba-public-site .shop-rv-reply-date { margin-left: auto; font-size: 10px; color: #8896B0; font-weight: 700; }
+#klba-public-site .shop-rv-reply-date i { font-style: normal; }
+#klba-public-site .shop-rv-reply-body { margin-top: 5px; font-size: 12px; line-height: 1.6; color: #283560; white-space: pre-line; word-break: keep-all; }
+#klba-public-site .shop-rv-reply-acts { display: flex; gap: 6px; margin-top: 7px; }
+#klba-public-site .shop-rv-reply-open, #klba-public-site .shop-rv-reply-edit, #klba-public-site .shop-rv-reply-del, #klba-public-site .shop-rv-reply-save { min-height: 36px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(75, 80, 222, 0.22); background: #FFFFFF; color: #3742B8; font-family: inherit; font-size: 10.8px; font-weight: 800; cursor: pointer; }
+#klba-public-site .shop-rv-reply-del { border-color: rgba(192, 38, 26, 0.22); color: #B42318; }
+#klba-public-site .shop-rv-reply-save { background: #4B50DE; border-color: #4B50DE; color: #FFFFFF; }
+#klba-public-site .shop-rv-reply-form { margin-top: 8px; padding: 10px; border-radius: 13px; background: #FFFFFF; border: 1px solid rgba(75, 80, 222, 0.18); }
+#klba-public-site .shop-rv-reply-btns { display: flex; justify-content: flex-end; gap: 6px; margin-top: 7px; }
+#klba-public-site .shop-rv-cancel { min-height: 44px; padding: 6px 13px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); background: #F3F5FA; color: #334155; font-family: inherit; font-size: 11.6px; font-weight: 800; cursor: pointer; }
+#klba-public-site .shop-rv-form-actions { display: flex; gap: 7px; margin-top: 9px; }
+#klba-public-site .shop-rv-form-actions .shop-rv-submit { flex: 1 1 auto; margin-top: 0; }
+#klba-public-site .shop-rv-msg { margin-top: 6px; font-size: 11.4px; font-weight: 800; min-height: 1px; color: #0E9F6E; }
+#klba-public-site .shop-rv-hint { margin-top: 5px; font-size: 10.2px; color: #7C8BA1; font-weight: 700; }
+#klba-public-site .shop-rv-photo-max { display: inline-flex; align-items: center; min-height: 38px; font-size: 11px; font-weight: 800; color: #94A3B8; }
+#klba-public-site .shop-rv-photo-th { position: relative; display: inline-block; }
+#klba-public-site .shop-rv-photo-th img { display: block; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(15, 23, 42, 0.1); }
+#klba-public-site .shop-rv-photo-th button { position: absolute; right: -5px; top: -5px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #B42318; color: #FFFFFF; font-size: 10px; font-weight: 900; line-height: 1; cursor: pointer; }
+#klba-public-site .shop-rv-editing-tag { color: #B45309; font-weight: 900; }
+#klba-public-site .shop-rv-form[data-editing="1"] { border-color: #F1CE8A; background: #FFFDF7; }
+/* 후기 사진 라이트박스 — 상단 고정 풀스크린 (모달 위) */
+#klba-public-site .shop-lb { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; height: 100vh; height: 100dvh; z-index: 10050; display: none; flex-direction: column; background: rgba(6, 10, 22, 0.97); }
+#klba-public-site .shop-lb.open { display: flex; }
+#klba-public-site .shop-lb-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 14px 10px 18px; color: #E2E8F0; }
+#klba-public-site .shop-lb-count { font-size: 12.5px; font-weight: 900; letter-spacing: 0.04em; }
+#klba-public-site .shop-lb-close { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.1); color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; }
+#klba-public-site .shop-lb-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 10px calc(30px + env(safe-area-inset-bottom)); }
+#klba-public-site .shop-lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6); background: #0B1220; }
+#klba-public-site .shop-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(15, 23, 42, 0.62); color: #FFFFFF; font-size: 24px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+#klba-public-site .shop-lb-nav.prev { left: 10px; }
+#klba-public-site .shop-lb-nav.next { right: 10px; }
+#klba-public-site .shop-lb-nav:disabled { opacity: 0; pointer-events: none; }
+#klba-public-site .shop-lb-dots { position: absolute; bottom: calc(12px + env(safe-area-inset-bottom)); left: 0; right: 0; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+#klba-public-site .shop-lb-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+#klba-public-site .shop-lb-dots i.on { background: #FFFFFF; }
 
 /* ── 주문 완료 ── */
 #klba-public-site .shop-done-ic { font-size: 34px; text-align: center; line-height: 1; }
@@ -7968,6 +8041,20 @@ body[data-nav-group="home"] #klba-public-site .footer-bar { display: none; }
           <div id="shop-done-body"></div>
           <div class="shop-sheet-foot"><button class="shop-close-big" type="button" onclick="shopDoneClose()">✕ 닫기</button></div>
         </div>
+      </div>
+    </div>
+
+    <!-- 후기 사진 라이트박스 (상단 고정 풀스크린) -->
+    <div class="shop-lb" id="shop-lb" role="dialog" aria-modal="true" aria-label="후기 사진 크게 보기" aria-hidden="true">
+      <div class="shop-lb-head">
+        <span class="shop-lb-count" id="shop-lb-count">1 / 1</span>
+        <button class="shop-lb-close" type="button" onclick="shopLightboxClose()">✕ 닫기</button>
+      </div>
+      <div class="shop-lb-stage" id="shop-lb-stage">
+        <button type="button" class="shop-lb-nav prev" id="shop-lb-prev" onclick="shopLightboxGo(-1)" aria-label="이전 사진">‹</button>
+        <img class="shop-lb-img" id="shop-lb-img" src="" alt="후기 사진 크게 보기">
+        <button type="button" class="shop-lb-nav next" id="shop-lb-next" onclick="shopLightboxGo(1)" aria-label="다음 사진">›</button>
+        <div class="shop-lb-dots" id="shop-lb-dots"></div>
       </div>
     </div>
   </section>
@@ -11629,11 +11716,24 @@ function shopWhen(it) {
   if (ed === String(it.period.start).slice(0, 10).replace(/-/g, ".")) return s + " ~ " + et;
   return s + " ~ " + ed + " " + et;
 }
+function shopSyncScrollLock() {
+  /* 열린 쇼핑몰 모달이 하나도 없으면 스크롤 잠금을 반드시 풀어 준다.
+     (뒤로가기로 닫힌 경우 등 어떤 경로로 닫혀도 body.shop-modal-open 이 남지 않게) */
+  const anyOpen = !!document.querySelector(".shop-modal.open");
+  document.body.classList.toggle("shop-modal-open", anyOpen);
+  if (!anyOpen) {
+    try {
+      if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+      if (document.documentElement.style.overflow === "hidden") document.documentElement.style.overflow = "";
+      if (document.body.style.touchAction === "none") document.body.style.touchAction = "";
+    } catch (e) {}
+  }
+}
 function shopModalOpen(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.classList.add("open");
-  document.body.classList.add("shop-modal-open");
+  shopSyncScrollLock();
   /* 열 때마다 항상 맨 위에서 시작 */
   el.querySelectorAll(".shop-sheet-body").forEach(function (b) { b.scrollTop = 0; });
   el.querySelectorAll(".shop-sheet-body > div").forEach(function (b) { b.scrollTop = 0; });
@@ -11643,13 +11743,27 @@ function shopModalOpen(id) {
 function shopModalClose(id) {
   const el = document.getElementById(id);
   if (el) el.classList.remove("open");
-  if (!document.querySelector(".shop-modal.open")) document.body.classList.remove("shop-modal-open");
+  shopSyncScrollLock();
 }
 function shopBackClose() {
+  /* 1) 후기 사진 라이트박스가 열려 있으면 그것부터 닫는다 — 상세 모달·스크롤 상태 유지 */
+  const lb = document.getElementById("shop-lb");
+  if (lb && lb.classList.contains("open")) { shopLightboxClose(); return true; }
+  /* 2) 쇼핑몰 모달을 닫을 때는 반드시 shopModalClose 로 — 스크롤 잠금(body.shop-modal-open)까지 원복 */
   const ids = ["shop-done-modal", "shop-order-modal", "shop-cart-modal", "shop-detail-modal"];
   for (let i = 0; i < ids.length; i++) {
     const el = document.getElementById(ids[i]);
-    if (el && el.classList.contains("open")) { el.classList.remove("open"); return true; }
+    if (el && el.classList.contains("open")) { shopModalClose(ids[i]); return true; }
+  }
+  return false;
+}
+function shopEscKeyClose() {
+  const lb = document.getElementById("shop-lb");
+  if (lb && lb.classList.contains("open")) { shopLightboxClose(); return true; }
+  const ids = ["shop-done-modal", "shop-order-modal", "shop-cart-modal", "shop-detail-modal"];
+  for (let i = 0; i < ids.length; i++) {
+    const el = document.getElementById(ids[i]);
+    if (el && el.classList.contains("open")) { shopModalClose(ids[i]); return true; }
   }
   return false;
 }
@@ -11719,10 +11833,26 @@ function shopCartAdd(id, opt, qty) {
 /* ── 목록 화면 ───────────────────────────────────────────────────────── */
 function shopSoldWord(it) { return (it && it.group === "show") ? "완료" : "품절"; }
 function shopDetailOf(id) { return (SHOP_DETAILS && SHOP_DETAILS.items && SHOP_DETAILS.items[id]) || null; }
-/* ── 🗣️ 상품 후기 (localStorage 영구 저장 · 2027-01-01) ─────────────── */
+/* ── 🗣️ 상품 후기 — 서버 동기화 · 인증 배지 · 수정 · 공식 답글 · 공감 · 사진 3장 · 라이트박스 (2027-01-01) ── */
 var SHOP_REVIEWS_KEY = "klba_shop_reviews_v1";
+var SHOP_REVIEW_SUMS_KEY = "klba_shop_review_sums_v1";
+var SHOP_REVIEW_PHOTO_MAX_CHARS = 136000;   /* 장당 ≈100KB 이하 · 최대 3장 */
+var SHOP_REVIEW_PHOTO_MAX = 3;
 var SHOP_REVIEWS = null;
-var shopReviewDraft = { stars: 0, photo: "", photoName: "" };
+var SHOP_REVIEW_SUMS = null;
+var shopReviewsRev = 0;          /* 서버 후기 문서 rev (낙관적 충돌 체크용) */
+var shopReviewsOnline = null;    /* null=모름 · true=서버 연결 · false=오프라인(이 기기 저장) */
+var shopReviewMeInfo = null;     /* 서버가 알려 준 내 인증 상품 목록·권한 */
+var shopReviewDraft = { stars: 0, text: "", photos: [], editId: null };
+var shopReviewSort = "new";      /* new · high · low · help */
+var shopReviewPhotoOnly = false;
+var shopReviewReplyForm = null;  /* {rid, text} */
+var shopReviewBusy = false;
+var shopReviewLoadSeq = 0;
+var shopReviewItemId = "";
+var shopLbPhotos = [];
+var shopLbIdx = 0;
+
 function shopReviewsAll() {
   if (SHOP_REVIEWS) return SHOP_REVIEWS;
   try {
@@ -11731,13 +11861,60 @@ function shopReviewsAll() {
   } catch (e) { SHOP_REVIEWS = {}; }
   return SHOP_REVIEWS;
 }
+function shopReviewsSave() {
+  try { localStorage.setItem(SHOP_REVIEWS_KEY, JSON.stringify(shopReviewsAll())); return true; } catch (e) { return false; }
+}
+function shopReviewSumsAll() {
+  if (SHOP_REVIEW_SUMS) return SHOP_REVIEW_SUMS;
+  try {
+    const raw = JSON.parse(localStorage.getItem(SHOP_REVIEW_SUMS_KEY) || "{}");
+    SHOP_REVIEW_SUMS = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  } catch (e) { SHOP_REVIEW_SUMS = {}; }
+  return SHOP_REVIEW_SUMS;
+}
+function shopReviewSumsSave() {
+  try { localStorage.setItem(SHOP_REVIEW_SUMS_KEY, JSON.stringify(shopReviewSumsAll())); } catch (e) {}
+}
+function shopReviewNorm(r) {
+  if (!r || typeof r !== "object") return r;
+  if (!Array.isArray(r.photos)) r.photos = r.photo ? [r.photo] : [];
+  r.helpful_n = Number(r.helpful_n) || 0;
+  r.stars = Math.max(1, Math.min(5, Number(r.stars) || 1));
+  r.at = Number(r.at) || 0;
+  return r;
+}
 function shopReviewsOf(id) {
   const all = shopReviewsAll();
   const arr = Array.isArray(all[id]) ? all[id].slice() : [];
-  return arr.sort(function (a, b) { return Number(b.at || 0) - Number(a.at || 0); });
+  return arr.map(shopReviewNorm).sort(function (a, b) { return Number(b.at || 0) - Number(a.at || 0); });
 }
-function shopReviewsSave() {
-  try { localStorage.setItem(SHOP_REVIEWS_KEY, JSON.stringify(shopReviewsAll())); return true; } catch (e) { return false; }
+function shopReviewDist(arr) {
+  const dist = [0, 0, 0, 0, 0];
+  let sum = 0;
+  for (let i = 0; i < arr.length; i++) {
+    const s = Math.max(1, Math.min(5, Math.round(Number(arr[i].stars) || 1)));
+    dist[s - 1]++; sum += s;
+  }
+  return { dist: dist, sum: sum, n: arr.length };
+}
+function shopReviewSumSet(id, arr) {
+  const sums = shopReviewSumsAll();
+  if (!arr || !arr.length) delete sums[id];
+  else {
+    const d = shopReviewDist(arr);
+    sums[id] = { n: d.n, avg: Math.round(d.sum / d.n * 10) / 10 };
+  }
+  shopReviewSumsSave();
+}
+function shopReviewSummary(id) {
+  const sums = shopReviewSumsAll();
+  if (sums && sums[id] && Number(sums[id].n) > 0) {
+    return { n: Number(sums[id].n) || 0, avg: Number(sums[id].avg) || 0 };
+  }
+  const arr = shopReviewsOf(id);
+  if (!arr.length) return { n: 0, avg: 0 };
+  const d = shopReviewDist(arr);
+  return { n: d.n, avg: Math.round(d.sum / d.n * 10) / 10 };
 }
 function shopReviewMeta(it) {
   if (!it) return { key: "goods", title: "🎁 굿즈후기", desc: "굿즈는 어땠나요? 실물·착용감·만족도를 들려주세요.", ph: "굿즈 후기를 남겨 주세요" };
@@ -11749,11 +11926,11 @@ function shopReviewMeta(it) {
   if (it.kind_label === "CD·음반") return { key: "album", title: "💿 음반후기", desc: "음반은 어땠나요? 좋았던 트랙과 감상을 들려주세요.", ph: "좋았던 트랙과 감상을 적어 주세요" };
   return { key: "goods", title: "🎁 굿즈후기", desc: "굿즈는 어땠나요? 실물·착용감·만족도를 들려주세요.", ph: "실물·착용감·만족도를 적어 주세요" };
 }
-function shopReviewSummary(id) {
-  const arr = shopReviewsOf(id);
-  if (!arr.length) return { n: 0, avg: 0 };
-  const sum = arr.reduce(function (s, r) { return s + Number(r.stars || 0); }, 0);
-  return { n: arr.length, avg: Math.round(sum / arr.length * 10) / 10 };
+function shopReviewVerifyLabel(it) {
+  if (!it) return "구매 인증";
+  if (it.group === "class") return "수강 인증";
+  if (it.group === "goods") return "구매 인증";
+  return "관람·예매 인증";
 }
 function shopReviewStarTxt(n) { n = Math.max(0, Math.min(5, Math.round(Number(n) || 0))); return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
 function shopReviewMe() {
@@ -11769,11 +11946,132 @@ function shopReviewIsStaff(me) {
   if (!me) return false;
   let role = me.role || "";
   try { role = (typeof authRoleOf === "function") ? authRoleOf(me) : role; } catch (e) {}
-  return role === "이사장" || role === "부이사장" || role === "이사" || role === "사외이사" || role === "고문";
+  if (role === "이사장" || role === "부이사장" || role === "이사" || role === "사외이사" || role === "고문") return true;
+  return String(me.title2 || "") === "사무국장";
+}
+function shopReviewMeKey(me) {
+  if (!me) return "";
+  return String(me.klbaUid || me.id || me.loginId || me.nick || "");
+}
+function shopReviewCanServer(me) {
+  if (typeof fcHttp !== "function") return false;
+  if (typeof fcSession !== "function" || !fcSession()) return false;
+  return !!(me && me.klbaUid);
+}
+function shopReviewView(r, me) {
+  const isSrv = (typeof r.mine === "boolean") || (typeof r.can_del === "boolean");
+  if (isSrv) {
+    return { mine: !!r.mine, canEdit: !!r.can_edit, canDel: !!r.can_del, canReply: !!r.can_reply, helpfulMine: !!r.helpful_mine };
+  }
+  const mk = shopReviewMeKey(me);
+  const owner = !!me && ((mk && String(r.uid || "") === mk) || String(r.userId || "") === String(me.id || ""));
+  return { mine: owner, canEdit: owner, canDel: owner || shopReviewIsStaff(me), canReply: shopReviewIsStaff(me), helpfulMine: !!r.helpful_mine };
 }
 function shopReviewMsg(text, isErr) {
   const el = document.getElementById("sr-msg"); if (!el) return;
   el.textContent = text || ""; el.style.color = isErr ? "#C0261A" : "#0E9F6E";
+}
+function shopReviewDate(ms) {
+  const d = new Date(Number(ms || 0));
+  if (isNaN(d.getTime())) return "";
+  return d.getFullYear() + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + ("0" + d.getDate()).slice(-2);
+}
+function shopReviewDraftReset() {
+  shopReviewDraft = { stars: 0, text: "", photos: [], editId: null };
+  shopReviewReplyForm = null;
+}
+
+/* ── 후기 조회 — localStorage 즉시 표시 + 서버 최신본 동기화 ── */
+function shopReviewFetchList(itemId, quiet) {
+  if (typeof fcHttp !== "function") return Promise.resolve(false);
+  const seq = ++shopReviewLoadSeq;
+  shopReviewItemId = itemId;
+  return fcHttp("/api/klba/reviews/list?item=" + encodeURIComponent(itemId), { timeout: 12000 }).then(function (r) {
+    if (seq !== shopReviewLoadSeq) return false;
+    if (r.status !== 200 || !r.data || !r.data.ok) return false;
+    shopReviewsOnline = true;
+    if (typeof r.data.rev !== "undefined") shopReviewsRev = Number(r.data.rev) || 0;
+    const list = Array.isArray(r.data.reviews) ? r.data.reviews : [];
+    const all = shopReviewsAll();
+    const prev = Array.isArray(all[itemId]) ? all[itemId] : [];
+    /* 오프라인에서 이 기기에만 새로 쓴 후기는 서버 목록에 아직 없으니 얹어 둔다 */
+    const localOnly = prev.filter(function (x) { return x && x._local && !list.some(function (y) { return String(y.id) === String(x.id); }); });
+    const merged = list.concat(localOnly);
+    all[itemId] = merged; shopReviewsSave(); shopReviewSumSet(itemId, merged);
+    shopReviewMeInfo = r.data.my || null;
+    if (shopDetail && shopDetail.id === itemId) shopReviewRender(itemId);
+    if (typeof shopRenderGrid === "function") shopRenderGrid();
+    return true;
+  }).catch(function () {
+    if (seq !== shopReviewLoadSeq) return false;
+    shopReviewsOnline = false;
+    if (shopDetail && shopDetail.id === itemId) shopReviewRender(itemId);
+    return false;
+  });
+}
+function shopReviewFetchSummary() {
+  if (typeof fcHttp !== "function") return;
+  fcHttp("/api/klba/reviews/summary", { timeout: 10000 }).then(function (r) {
+    if (r.status === 200 && r.data && r.data.ok && r.data.sums) {
+      shopReviewsOnline = true;
+      SHOP_REVIEW_SUMS = r.data.sums || {};
+      shopReviewSumsSave();
+      if (typeof shopRenderGrid === "function") shopRenderGrid();
+    }
+  }).catch(function () { shopReviewsOnline = false; });
+}
+function shopReviewRefresh(itemId) { return shopReviewFetchList(itemId, true); }
+
+/* ── 사진 — 최대 3장 · 장당 ≈100KB 자동 리사이즈 ── */
+function shopReviewResizeFile(file, cb) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || "")) { shopReviewMsg("사진 파일만 첨부할 수 있어요.", true); return; }
+  const reader = new FileReader();
+  reader.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      let w = img.width, h = img.height;
+      const maxDim = 1280;
+      if (w > maxDim || h > maxDim) { const k = maxDim / Math.max(w, h); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k)); }
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      let q = 0.82, data = c.toDataURL("image/jpeg", q);
+      while (data.length > SHOP_REVIEW_PHOTO_MAX_CHARS && q > 0.3) { q -= 0.07; data = c.toDataURL("image/jpeg", q); }
+      while (data.length > SHOP_REVIEW_PHOTO_MAX_CHARS && w > 160) {
+        w = Math.max(1, Math.round(w * 0.8)); h = Math.max(1, Math.round(h * 0.8));
+        c.width = w; c.height = h; ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+        data = c.toDataURL("image/jpeg", 0.66);
+      }
+      cb(data);
+    };
+    img.onerror = function () { shopReviewMsg("사진을 불러오지 못했어요.", true); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function shopReviewPhotoAdd(files) {
+  const list = Array.prototype.slice.call(files || []);
+  if (!list.length) return;
+  if (!shopReviewDraft.photos) shopReviewDraft.photos = [];
+  const room = SHOP_REVIEW_PHOTO_MAX - shopReviewDraft.photos.length;
+  if (room <= 0) { shopReviewMsg("사진은 최대 3장까지 첨부할 수 있어요.", true); return; }
+  const take = list.slice(0, room);
+  const cut = list.length - take.length;
+  let i = 0;
+  const next = function () {
+    if (i >= take.length) {
+      shopReviewRender(shopReviewItemId);
+      if (cut > 0) shopReviewMsg("사진은 최대 3장까지라 " + room + "장만 첨부했어요.", false);
+      return;
+    }
+    shopReviewResizeFile(take[i++], function (data) { shopReviewDraft.photos.push(data); next(); });
+  };
+  next();
+}
+function shopReviewPhotoRemove(i) {
+  if (!shopReviewDraft.photos) return;
+  shopReviewDraft.photos.splice(i, 1);
+  shopReviewRender(shopReviewItemId);
 }
 function shopReviewStar(n) {
   shopReviewDraft.stars = Math.max(1, Math.min(5, Number(n) || 0));
@@ -11782,135 +12080,502 @@ function shopReviewStar(n) {
   });
   const t = document.getElementById("sr-star-txt"); if (t) t.textContent = shopReviewDraft.stars + "/5점";
 }
-function shopReviewPhotoRead(file) {
-  if (!file) return;
-  if (!/^image\//.test(file.type || "")) { shopReviewMsg("사진 파일만 첨부할 수 있어요.", true); return; }
-  const reader = new FileReader();
-  reader.onload = function () {
-    const img = new Image();
-    img.onload = function () {
-      let w = img.width, h = img.height;
-      const maxW = 720;
-      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      const ctx = c.getContext("2d"); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-      let q = 0.82, data = c.toDataURL("image/jpeg", q);
-      while (data.length * 0.75 > 120 * 1024 && q > 0.3) { q -= 0.08; data = c.toDataURL("image/jpeg", q); }
-      while (data.length * 0.75 > 120 * 1024 && w > 200) {
-        w = Math.round(w * 0.8); h = Math.round(h * 0.8);
-        c.width = w; c.height = h; ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-        data = c.toDataURL("image/jpeg", 0.7);
-      }
-      shopReviewDraft.photo = data; shopReviewDraft.photoName = file.name || "photo.jpg";
-      const pv = document.getElementById("sr-photo-prev");
-      if (pv) pv.innerHTML = '<img src="' + data + '" alt="첨부 사진"><button type="button" onclick="shopReviewPhotoClear()">✕ 사진 빼기</button>';
-      shopReviewMsg("", false);
-    };
-    img.onerror = function () { shopReviewMsg("사진을 불러오지 못했어요.", true); };
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(file);
+
+/* ── 작성·수정 ── */
+function shopReviewSetSubmitBusy(on) {
+  const b = document.getElementById("sr-submit");
+  if (b) { b.disabled = !!on; }
 }
-function shopReviewPhotoClear() {
-  shopReviewDraft.photo = ""; shopReviewDraft.photoName = "";
-  const pv = document.getElementById("sr-photo-prev"); if (pv) pv.innerHTML = "";
-  const fi = document.getElementById("sr-photo"); if (fi) fi.value = "";
+function shopReviewApplySaved(itemId, review, editing) {
+  const all = shopReviewsAll();
+  const arr = Array.isArray(all[itemId]) ? all[itemId].slice() : [];
+  const i = arr.findIndex(function (x) { return String(x.id) === String(review.id); });
+  if (i >= 0) arr[i] = review; else arr.unshift(review);
+  all[itemId] = arr; shopReviewsSave(); shopReviewSumSet(itemId, arr);
+  shopReviewBusy = false;
+  shopReviewDraftReset();
+  shopReviewRender(itemId);
+  if (typeof shopRenderGrid === "function") shopRenderGrid();
+  if (typeof showToast === "function") showToast(editing ? "후기를 수정했어요" : "후기를 등록했어요 · 감사합니다!");
+}
+function shopReviewLocalSave(itemId, payload, editing) {
+  const me = shopReviewMe();
+  if (!me) { shopReviewBusy = false; shopReviewSetSubmitBusy(false); return; }
+  const all = shopReviewsAll();
+  const arr = Array.isArray(all[itemId]) ? all[itemId].slice() : [];
+  const now = Date.now();
+  const mk = shopReviewMeKey(me);
+  if (editing) {
+    const t = arr.filter(function (x) { return String(x.id) === String(editing); })[0];
+    if (!t) { shopReviewBusy = false; shopReviewSetSubmitBusy(false); shopReviewMsg("수정할 후기를 찾을 수 없어요.", true); return; }
+    t.stars = payload.stars; t.text = payload.text;
+    t.photos = (payload.photos || []).slice(0, SHOP_REVIEW_PHOTO_MAX);
+    t.photo = t.photos[0] || "";
+    t.edited = true; t.edited_at = now;
+  } else {
+    arr.unshift({
+      id: "rv" + now + Math.random().toString(36).slice(2, 6), item: itemId, uid: mk, userId: String(me.id || ""),
+      nick: String(me.nick || "회원"), role: String(me.title2 || me.role || ""), title2: String(me.title2 || ""),
+      stars: payload.stars, text: payload.text, photos: (payload.photos || []).slice(0, SHOP_REVIEW_PHOTO_MAX), at: now,
+      edited: false, edited_at: 0, helpful_by: [], helpful_n: 0, helpful_mine: false, reply: null,
+      _local: true, verified: false, verify_label: ""
+    });
+  }
+  all[itemId] = arr; shopReviewsSave(); shopReviewSumSet(itemId, arr);
+  shopReviewBusy = false;
+  shopReviewDraftReset();
+  shopReviewRender(itemId);
+  shopReviewSetSubmitBusy(false);
+  if (typeof shopRenderGrid === "function") shopRenderGrid();
+  if (typeof showToast === "function") showToast("📴 오프라인 — 이 기기에만 저장했어요");
 }
 function shopReviewSubmit(itemId) {
+  if (shopReviewBusy) return;
   const me = shopReviewMe();
   if (!me) { shopReviewMsg("로그인 후 후기를 남길 수 있어요.", true); return; }
   const ta = document.getElementById("sr-text");
-  const text = ta ? String(ta.value || "").trim() : "";
-  if (!(shopReviewDraft.stars >= 1)) { shopReviewMsg("별점을 먼저 선택해 주세요.", true); return; }
+  if (ta) shopReviewDraft.text = String(ta.value || "");
+  const text = String(shopReviewDraft.text || "").trim();
+  const stars = Number(shopReviewDraft.stars) || 0;
+  const photos = (shopReviewDraft.photos || []).slice(0, SHOP_REVIEW_PHOTO_MAX);
+  const editing = shopReviewDraft.editId ? String(shopReviewDraft.editId) : "";
+  if (!(stars >= 1)) { shopReviewMsg("별점을 먼저 선택해 주세요.", true); return; }
   if (text.length < 2) { shopReviewMsg("후기 내용을 2자 이상 적어 주세요.", true); return; }
   if (text.length > 1000) { shopReviewMsg("후기는 1000자 이내로 적어 주세요.", true); return; }
-  const all = shopReviewsAll();
-  if (!Array.isArray(all[itemId])) all[itemId] = [];
-  all[itemId].push({
-    id: "rv" + Date.now() + Math.random().toString(36).slice(2, 6),
-    userId: String(me.id || me.loginId || me.nick || ""),
-    nick: String(me.nick || "회원"),
-    role: String(me.role || ""),
-    stars: shopReviewDraft.stars, text: text, photo: shopReviewDraft.photo || "",
-    at: Date.now()
-  });
-  if (!shopReviewsSave()) { shopReviewMsg("저장하지 못했어요. 이 기기의 저장 공간을 확인해 주세요.", true); return; }
-  shopReviewDraft = { stars: 0, photo: "", photoName: "" };
-  shopReviewRender(itemId);
-  if (typeof shopRenderGrid === "function") shopRenderGrid();
-  if (typeof showToast === "function") showToast("후기를 등록했어요 · 감사합니다!");
+  const payload = { stars: stars, text: text, photos: photos };
+  if (editing) payload.id = editing; else payload.item = itemId;
+  shopReviewBusy = true; shopReviewSetSubmitBusy(true);
+  shopReviewMsg("저장하는 중…", false);
+  if (shopReviewCanServer(me)) shopReviewSend(editing ? "/api/klba/reviews/update" : "/api/klba/reviews/create", payload, itemId, editing, 0);
+  else shopReviewLocalSave(itemId, payload, editing);
 }
-function shopReviewDeleteAsk(btn, itemId, rid) {
-  if (!btn) return;
-  if (btn.getAttribute("data-ask") !== "1") { btn.setAttribute("data-ask", "1"); btn.textContent = "정말 삭제할까요? (한 번 더 누르기)"; return; }
+function shopReviewSend(path, payload, itemId, editing, attempt) {
+  const body = Object.assign({}, payload);
+  if (shopReviewsRev) body.base_rev = shopReviewsRev;
+  fcHttp(path, { method: "POST", body: body, timeout: 15000 }).then(function (r) {
+    if (r.status === 409 && r.data && r.data.conflict) {
+      shopReviewsRev = Number(r.data.rev || 0);
+      return shopReviewRefresh(itemId).then(function () {
+        if (attempt < 1) {
+          shopReviewMsg("다른 사람의 변경을 반영해 다시 저장하는 중…", false);
+          shopReviewSend(path, payload, itemId, editing, attempt + 1);
+        } else {
+          shopReviewBusy = false; shopReviewSetSubmitBusy(false);
+          shopReviewMsg("다른 사람이 동시에 수정했어요. 최신 내용을 불러온 뒤 다시 시도해 주세요.", true);
+        }
+      });
+    }
+    if ((r.status === 200 || r.status === 201) && r.data && r.data.ok && r.data.review) {
+      shopReviewsRev = Number(r.data.rev || shopReviewsRev || 0);
+      shopReviewsOnline = true;
+      shopReviewApplySaved(itemId, r.data.review, editing);
+      return;
+    }
+    shopReviewBusy = false; shopReviewSetSubmitBusy(false);
+    if (r.status === 401) { shopReviewMsg((r.data && r.data.error) || "로그인이 필요해요. 다시 로그인해 주세요.", true); return; }
+    if (r.status === 404 && editing) { shopReviewMsg((r.data && r.data.error) || "후기를 찾을 수 없어요.", true); return; }
+    shopReviewMsg((r.data && r.data.error) || "후기를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.", true);
+  }).catch(function () {
+    shopReviewsOnline = false;
+    shopReviewLocalSave(itemId, payload, editing);
+  });
+}
+function shopReviewEditStart(rid) {
+  if (!shopDetail) return;
+  const arr = shopReviewsOf(shopDetail.id);
+  const r = arr.filter(function (x) { return String(x.id) === String(rid); })[0];
+  if (!r) { if (typeof showToast === "function") showToast("후기를 찾을 수 없어요"); return; }
+  shopReviewDraft = { stars: Number(r.stars) || 5, text: String(r.text || ""), photos: (r.photos || []).slice(0, SHOP_REVIEW_PHOTO_MAX), editId: String(rid) };
+  shopReviewReplyForm = null;
+  shopReviewBusy = false;
+  shopReviewRender(shopDetail.id);
+  const form = document.getElementById("sr-form");
+  if (form && form.scrollIntoView) { try { form.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }
+  shopReviewMsg("✏️ 별점·내용·사진을 고친 뒤 「수정 저장」을 눌러 주세요.", false);
+}
+function shopReviewEditCancel() {
+  shopReviewDraftReset();
+  shopReviewRender(shopDetail ? shopDetail.id : shopReviewItemId);
+}
+
+/* ── 삭제 ── */
+function shopReviewLocalDelete(itemId, rid) {
   const all = shopReviewsAll();
-  const arr = Array.isArray(all[itemId]) ? all[itemId] : [];
-  const me = shopReviewMe();
-  const target = arr.filter(function (r) { return r.id === rid; })[0];
-  if (!target) return;
-  if (!me || !(String(me.id || me.loginId || me.nick || "") === String(target.userId) || shopReviewIsStaff(me))) {
-    if (typeof showToast === "function") showToast("본인 후기 또는 관리자만 삭제할 수 있어요");
-    return;
-  }
-  all[itemId] = arr.filter(function (r) { return r.id !== rid; });
-  if (!all[itemId].length) delete all[itemId];
-  shopReviewsSave();
+  let arr = Array.isArray(all[itemId]) ? all[itemId].slice() : [];
+  arr = arr.filter(function (x) { return String(x.id) !== String(rid); });
+  if (arr.length) all[itemId] = arr; else delete all[itemId];
+  shopReviewsSave(); shopReviewSumSet(itemId, arr);
   shopReviewRender(itemId);
   if (typeof shopRenderGrid === "function") shopRenderGrid();
   if (typeof showToast === "function") showToast("후기를 삭제했어요");
 }
+function shopReviewDeleteAsk(btn, itemId, rid) {
+  if (!btn) return;
+  if (btn.getAttribute("data-ask") !== "1") { btn.setAttribute("data-ask", "1"); btn.textContent = "정말 삭제할까요? (한 번 더 누르기)"; return; }
+  const me = shopReviewMe();
+  const arr = shopReviewsOf(itemId);
+  const target = arr.filter(function (r) { return String(r.id) === String(rid); })[0];
+  if (!target) return;
+  const v = shopReviewView(target, me);
+  if (!me || !v.canDel) { if (typeof showToast === "function") showToast("본인 후기 또는 관리자만 삭제할 수 있어요"); return; }
+  if (shopReviewCanServer(me) && !target._local) { shopReviewDeleteSend(itemId, rid, 0); return; }
+  shopReviewLocalDelete(itemId, rid);
+}
+function shopReviewDeleteSend(itemId, rid, attempt) {
+  const body = { id: rid };
+  if (shopReviewsRev) body.base_rev = shopReviewsRev;
+  fcHttp("/api/klba/reviews/delete", { method: "POST", body: body, timeout: 12000 }).then(function (r) {
+    if (r.status === 409 && r.data && r.data.conflict) {
+      shopReviewsRev = Number(r.data.rev || 0);
+      return shopReviewRefresh(itemId).then(function () {
+        if (attempt < 1) shopReviewDeleteSend(itemId, rid, attempt + 1);
+        else { shopReviewRender(itemId); if (typeof showToast === "function") showToast("다른 사람이 동시에 수정했어요. 다시 시도해 주세요."); }
+      });
+    }
+    if (r.status === 200 && r.data && r.data.ok) {
+      shopReviewsRev = Number(r.data.rev || shopReviewsRev || 0);
+      shopReviewLocalDelete(itemId, rid);
+      return;
+    }
+    if (r.status === 404) { shopReviewLocalDelete(itemId, rid); return; }
+    if (typeof showToast === "function") showToast((r.data && r.data.error) || "후기를 삭제하지 못했어요");
+  }).catch(function () {
+    shopReviewsOnline = false;
+    shopReviewLocalDelete(itemId, rid);
+  });
+}
+
+/* ── 공감(도움돼요) 1인 1회 토글 ── */
+function shopReviewApplyOne(itemId, review) {
+  const all = shopReviewsAll();
+  const arr = Array.isArray(all[itemId]) ? all[itemId].slice() : [];
+  const i = arr.findIndex(function (x) { return String(x.id) === String(review.id); });
+  if (i >= 0) arr[i] = review; else arr.unshift(review);
+  all[itemId] = arr; shopReviewsSave(); shopReviewSumSet(itemId, arr);
+  if (shopDetail && shopDetail.id === itemId) shopReviewRender(itemId);
+  if (typeof shopRenderGrid === "function") shopRenderGrid();
+}
+function shopReviewLocalHelpful(itemId, rid) {
+  const all = shopReviewsAll();
+  const arr = Array.isArray(all[itemId]) ? all[itemId].slice() : [];
+  const t = arr.filter(function (x) { return String(x.id) === String(rid); })[0];
+  if (!t) return;
+  const on = !t.helpful_mine;
+  t.helpful_mine = on;
+  t.helpful_n = Math.max(0, (Number(t.helpful_n) || 0) + (on ? 1 : -1));
+  all[itemId] = arr; shopReviewsSave();
+  if (shopDetail && shopDetail.id === itemId) shopReviewRender(itemId);
+}
+function shopReviewHelpful(rid, attempt) {
+  const me = shopReviewMe();
+  const itemId = (shopDetail && shopDetail.id) || shopReviewItemId;
+  if (!me) { shopReviewMsg("로그인 후 「도움돼요」를 누를 수 있어요.", true); if (typeof showToast === "function") showToast("로그인 후 「도움돼요」를 누를 수 있어요"); return; }
+  const arr = shopReviewsOf(itemId);
+  const target = arr.filter(function (r) { return String(r.id) === String(rid); })[0];
+  if (!target) return;
+  if (!(shopReviewCanServer(me) && !target._local)) { shopReviewLocalHelpful(itemId, rid); return; }
+  const body = { id: rid };
+  if (shopReviewsRev) body.base_rev = shopReviewsRev;
+  fcHttp("/api/klba/reviews/helpful", { method: "POST", body: body, timeout: 12000 }).then(function (r) {
+    if (r.status === 409 && r.data && r.data.conflict) {
+      shopReviewsRev = Number(r.data.rev || 0);
+      return shopReviewRefresh(itemId).then(function () {
+        if ((attempt || 0) < 1) shopReviewHelpful(rid, (attempt || 0) + 1);
+        else shopReviewRender(itemId);
+      });
+    }
+    if (r.status === 200 && r.data && r.data.ok && r.data.review) {
+      shopReviewsRev = Number(r.data.rev || shopReviewsRev || 0);
+      shopReviewApplyOne(itemId, r.data.review);
+      return;
+    }
+    if (typeof showToast === "function") showToast((r.data && r.data.error) || "공감을 저장하지 못했어요");
+  }).catch(function () {
+    shopReviewsOnline = false;
+    shopReviewLocalHelpful(itemId, rid);
+  });
+}
+
+/* ── 공식 답글 (임원진 · 직책2 사무국장) ── */
+function shopReviewReplyStart(rid) {
+  shopReviewReplyForm = { rid: String(rid), text: "" };
+  shopReviewRender(shopReviewItemId || (shopDetail && shopDetail.id) || "");
+  const ta = document.getElementById("srr-text");
+  if (ta && ta.focus) { try { ta.focus(); } catch (e) {} }
+}
+function shopReviewReplyEditStart(rid) {
+  const itemId = (shopDetail && shopDetail.id) || shopReviewItemId;
+  const r = shopReviewsOf(itemId).filter(function (x) { return String(x.id) === String(rid); })[0];
+  if (!r || !r.reply) return;
+  shopReviewReplyForm = { rid: String(rid), text: String(r.reply.text || "") };
+  shopReviewRender(itemId);
+  const ta = document.getElementById("srr-text");
+  if (ta && ta.focus) { try { ta.focus(); } catch (e) {} }
+}
+function shopReviewReplyCancel() {
+  shopReviewReplyForm = null;
+  shopReviewRender((shopDetail && shopDetail.id) || shopReviewItemId);
+}
+function shopReviewReplySubmit(rid, itemId) {
+  const ta = document.getElementById("srr-text");
+  if (ta && shopReviewReplyForm) shopReviewReplyForm.text = String(ta.value || "");
+  const text = String((shopReviewReplyForm && shopReviewReplyForm.text) || "").trim();
+  if (text.length < 2) { if (typeof showToast === "function") showToast("공식 답글은 2자 이상 적어 주세요"); return; }
+  shopReviewReplySend(itemId || ((shopDetail && shopDetail.id) || shopReviewItemId), rid, text, "", 0);
+}
+function shopReviewReplyDelete(rid) {
+  shopReviewReplySend((shopDetail && shopDetail.id) || shopReviewItemId, rid, "", "delete", 0);
+}
+function shopReviewReplyLocal(itemId, rid, text, action) {
+  const me = shopReviewMe();
+  if (!me) return;
+  const all = shopReviewsAll();
+  const arr = Array.isArray(all[itemId]) ? all[itemId].slice() : [];
+  const t = arr.filter(function (x) { return String(x.id) === String(rid); })[0];
+  if (!t) return;
+  if (action === "delete" || !text) t.reply = null;
+  else t.reply = { text: text, nick: String(me.nick || "KLBA"), role: String(me.role || ""), title2: String(me.title2 || ""), at: Date.now(), edited: !!(t.reply && t.reply.text) };
+  all[itemId] = arr; shopReviewsSave();
+  shopReviewReplyForm = null;
+  shopReviewRender(itemId);
+  if (typeof showToast === "function") showToast(action === "delete" ? "공식 답글을 삭제했어요" : "공식 답글을 저장했어요");
+}
+function shopReviewReplySend(itemId, rid, text, action, attempt) {
+  const me = shopReviewMe();
+  if (!me) return;
+  if (!(shopReviewCanServer(me) && shopReviewIsStaff(me))) { shopReviewReplyLocal(itemId, rid, text, action); return; }
+  const body = { id: rid, text: text, action: action || "" };
+  if (shopReviewsRev) body.base_rev = shopReviewsRev;
+  fcHttp("/api/klba/reviews/reply", { method: "POST", body: body, timeout: 12000 }).then(function (r) {
+    if (r.status === 409 && r.data && r.data.conflict) {
+      shopReviewsRev = Number(r.data.rev || 0);
+      return shopReviewRefresh(itemId).then(function () {
+        if (attempt < 1) shopReviewReplySend(itemId, rid, text, action, attempt + 1);
+        else shopReviewRender(itemId);
+      });
+    }
+    if (r.status === 200 && r.data && r.data.ok && r.data.review) {
+      shopReviewsRev = Number(r.data.rev || shopReviewsRev || 0);
+      shopReviewReplyForm = null;
+      shopReviewApplyOne(itemId, r.data.review);
+      if (typeof showToast === "function") showToast(action === "delete" ? "공식 답글을 삭제했어요" : "공식 답글을 저장했어요");
+      return;
+    }
+    if (typeof showToast === "function") showToast((r.data && r.data.error) || "공식 답글을 저장하지 못했어요");
+  }).catch(function () {
+    shopReviewsOnline = false;
+    shopReviewReplyLocal(itemId, rid, text, action);
+  });
+}
+
+/* ── 후기 렌더 ── */
+function shopReviewPhotosHtml(r, rid) {
+  const ph = Array.isArray(r.photos) ? r.photos : [];
+  if (!ph.length) return "";
+  return '<div class="shop-rv-photos n' + ph.length + '">' + ph.slice(0, SHOP_REVIEW_PHOTO_MAX).map(function (p, i) {
+    return '<button type="button" class="shop-rv-ph" onclick="shopLightboxOpen(\'' + shopEsc(rid) + '\',' + i + ')" aria-label="후기 사진 ' + (i + 1) + ' 크게 보기">' +
+      '<img src="' + p + '" alt="후기 사진 ' + (i + 1) + '" loading="lazy"></button>';
+  }).join("") + '</div>';
+}
+function shopReviewItemHtml(r, itemId, me) {
+  const v = shopReviewView(r, me);
+  const rid = String(r.id || "");
+  const dt = shopReviewDate(r.at);
+  const role = r.role ? String(r.role) : "";
+  const title2 = r.title2 ? String(r.title2) : "";
+  let h = '<div class="shop-rv-item" data-rid="' + shopEsc(rid) + '">' +
+    '<div class="shop-rv-top"><span class="shop-rv-av">' + shopEsc(String(r.nick || "?").slice(0, 1)) + '</span>' +
+      '<span class="shop-rv-nick">' + shopEsc(r.nick || "회원") + '</span>' +
+      (role ? '<span class="shop-rv-role">' + shopEsc(role) + '</span>' : '') +
+      (title2 ? '<span class="shop-rv-role t2">직책2 · ' + shopEsc(title2) + '</span>' : '') +
+      '<span class="shop-rv-stars" title="' + r.stars + '점">' + shopReviewStarTxt(r.stars) + '</span>' +
+      '<span class="shop-rv-date">' + dt + (r.edited ? ' · <i>(수정됨)</i>' : '') + '</span></div>' +
+    (r.verified ? '<div class="shop-rv-badges"><span class="shop-rv-verified">✅ ' + shopEsc(r.verify_label || shopReviewVerifyLabel(shopById(itemId))) + '</span></div>' : '') +
+    '<div class="shop-rv-body">' + shopEsc(r.text || "") + '</div>' +
+    shopReviewPhotosHtml(r, rid) +
+    '<div class="shop-rv-acts">' +
+      '<button type="button" class="shop-rv-help' + (v.helpfulMine ? ' on' : '') + '" onclick="shopReviewHelpful(\'' + shopEsc(rid) + '\')" aria-pressed="' + (v.helpfulMine ? 'true' : 'false') + '">👍 도움돼요 <b>' + (Number(r.helpful_n) || 0) + '</b></button>' +
+      '<span class="shop-rv-spacer"></span>' +
+      (v.canEdit ? '<button type="button" class="shop-rv-edit" onclick="shopReviewEditStart(\'' + shopEsc(rid) + '\')">✏️ 수정</button>' : '') +
+      (v.canDel ? '<button type="button" class="shop-rv-del" onclick="shopReviewDeleteAsk(this, \'' + shopEsc(itemId) + '\', \'' + shopEsc(rid) + '\')">삭제</button>' : '') +
+    '</div>';
+  const rp = r.reply;
+  if (rp && rp.text) {
+    h += '<div class="shop-rv-reply">' +
+      '<div class="shop-rv-reply-top"><span class="shop-rv-reply-badge">🏛️ KLBA 공식 답글</span>' +
+      '<span class="shop-rv-reply-by">' + shopEsc(rp.nick || "KLBA") + (rp.title2 ? ' · ' + shopEsc(rp.title2) : (rp.role ? ' · ' + shopEsc(rp.role) : '')) + '</span>' +
+      '<span class="shop-rv-reply-date">' + shopReviewDate(rp.at) + (rp.edited ? ' <i>(수정됨)</i>' : '') + '</span></div>' +
+      '<div class="shop-rv-reply-body">' + shopEsc(rp.text || "") + '</div>' +
+      (v.canReply ? '<div class="shop-rv-reply-acts"><button type="button" class="shop-rv-reply-edit" onclick="shopReviewReplyEditStart(\'' + shopEsc(rid) + '\')">수정</button>' +
+        '<button type="button" class="shop-rv-reply-del" onclick="shopReviewReplyDelete(\'' + shopEsc(rid) + '\')">삭제</button></div>' : '') +
+    '</div>';
+  } else if (v.canReply && !(shopReviewReplyForm && shopReviewReplyForm.rid === rid)) {
+    h += '<div class="shop-rv-reply-acts"><button type="button" class="shop-rv-reply-open" onclick="shopReviewReplyStart(\'' + shopEsc(rid) + '\')">🏛️ 공식 답글 달기</button></div>';
+  }
+  if (shopReviewReplyForm && shopReviewReplyForm.rid === rid) {
+    h += '<div class="shop-rv-reply-form">' +
+      '<textarea class="shop-rv-input" id="srr-text" rows="2" maxlength="500" placeholder="협회·팀 공식 답글을 적어 주세요" oninput="if(shopReviewReplyForm)shopReviewReplyForm.text=this.value">' + shopEsc(shopReviewReplyForm.text || "") + '</textarea>' +
+      '<div class="shop-rv-reply-btns"><button type="button" class="shop-rv-cancel" onclick="shopReviewReplyCancel()">취소</button>' +
+      '<button type="button" class="shop-rv-reply-save" onclick="shopReviewReplySubmit(\'' + shopEsc(rid) + '\', \'' + shopEsc(itemId) + '\')">공식 답글 저장</button></div>' +
+    '</div>';
+  }
+  return h + '</div>';
+}
 function shopReviewRender(itemId) {
   const box = document.getElementById("shop-review-box"); if (!box) return;
   const it = shopById(itemId); if (!it) return;
+  shopReviewItemId = itemId;
   const meta = shopReviewMeta(it);
   const arr = shopReviewsOf(itemId);
-  const sum = shopReviewSummary(itemId);
+  const d = shopReviewDist(arr);
+  const avg = d.n ? Math.round(d.sum / d.n * 10) / 10 : 0;
   const me = shopReviewMe();
-  const mine = String(me ? (me.id || me.loginId || me.nick || "") : "");
+  const vLabel = shopReviewVerifyLabel(it);
+  const myVerified = !!(shopReviewMeInfo && Array.isArray(shopReviewMeInfo.verified_items) && shopReviewMeInfo.verified_items.indexOf(itemId) >= 0);
+
   let h = '<h4 class="shop-sec-h">' + meta.title + '</h4>' +
-    '<div style="font-size:11.6px;font-weight:700;color:#52607A;margin:-2px 0 8px;word-break:keep-all;">' + shopEsc(meta.desc) + '</div>';
+    '<div class="shop-rv-lead">' + shopEsc(meta.desc) + '</div>';
+
+  /* 평균 별점 + 5~1점 분포 막대 */
   h += '<div class="shop-rv-sum">' +
-    '<div><div class="shop-rv-avg">' + (sum.n ? sum.avg.toFixed(1) : '-') + '</div><div class="shop-rv-stars">' + shopReviewStarTxt(Math.round(sum.avg)) + '</div></div>' +
-    '<div><div style="font-size:12px;font-weight:900;color:#1F2A44;">' + (sum.n ? '평균 ' + sum.avg.toFixed(1) + '점' : '아직 후기가 없어요') + '</div>' +
-    '<div class="shop-rv-cnt">후기 ' + sum.n + '개</div></div></div>';
+    '<div class="shop-rv-sum-l">' +
+      '<div class="shop-rv-avg">' + (d.n ? avg.toFixed(1) : '-') + '</div>' +
+      '<div class="shop-rv-stars">' + shopReviewStarTxt(Math.round(avg)) + '</div>' +
+      '<div class="shop-rv-cnt">' + (d.n ? '후기 ' + d.n + '개' : '아직 후기가 없어요') + '</div>' +
+    '</div>' +
+    '<div class="shop-rv-bars" aria-label="별점 분포">' +
+      [5, 4, 3, 2, 1].map(function (s) {
+        const c = d.dist[s - 1]; const pct = d.n ? Math.round(c / d.n * 100) : 0;
+        return '<div class="shop-rv-bar-row"><span class="shop-rv-bar-l">' + s + '점</span>' +
+          '<span class="shop-rv-bar"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="shop-rv-bar-n">' + c + '</span></div>';
+      }).join('') +
+    '</div></div>';
+
+  /* 작성/수정 폼 */
   if (me) {
-    h += '<div class="shop-rv-form" id="sr-form">' +
-      '<div class="shop-rv-me"><b>' + shopEsc(me.nick || "회원") + '</b> 님' + (shopReviewIsStaff(me) ? ' · <span class="shop-rv-role">' + shopEsc(me.role || '운영진') + '</span>' : '') + '으로 작성</div>' +
+    const editing = !!shopReviewDraft.editId;
+    const ph = shopReviewDraft.photos || [];
+    h += '<div class="shop-rv-form" id="sr-form"' + (editing ? ' data-editing="1"' : '') + '>' +
+      '<div class="shop-rv-me"><b>' + shopEsc(me.nick || "회원") + '</b> 님' +
+        (shopReviewIsStaff(me) ? ' · <span class="shop-rv-role">' + shopEsc(me.title2 || me.role || '운영진') + '</span>' : '') +
+        (myVerified && !editing ? ' · <span class="shop-rv-verified">✅ ' + shopEsc(vLabel) + ' 후기로 등록</span>' : '') +
+        '으로 작성' + (editing ? ' <span class="shop-rv-editing-tag">✏️ 수정 중</span>' : '') + '</div>' +
       '<div class="shop-rv-star-row" id="sr-stars">' +
-        [1,2,3,4,5].map(function (n) { return '<button type="button" class="shop-rv-star' + (shopReviewDraft.stars >= n ? ' on' : '') + '" data-s="' + n + '" onclick="shopReviewStar(' + n + ')" aria-label="별점 ' + n + '점">★</button>'; }).join('') +
+        [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="shop-rv-star' + (shopReviewDraft.stars >= n ? ' on' : '') + '" data-s="' + n + '" onclick="shopReviewStar(' + n + ')" aria-label="별점 ' + n + '점">★</button>'; }).join('') +
         '<span class="shop-rv-star-txt" id="sr-star-txt">' + (shopReviewDraft.stars ? shopReviewDraft.stars + '/5점' : '별점 선택') + '</span></div>' +
-      '<textarea class="shop-rv-input" id="sr-text" rows="3" maxlength="1000" placeholder="' + shopEsc(meta.ph) + '"></textarea>' +
+      '<textarea class="shop-rv-input" id="sr-text" rows="3" maxlength="1000" placeholder="' + shopEsc(meta.ph) + '" oninput="shopReviewDraft.text=this.value">' + shopEsc(shopReviewDraft.text || "") + '</textarea>' +
       '<div class="shop-rv-photo-row">' +
-        '<label class="shop-rv-photo-btn">📷 사진 첨부 (선택)<input type="file" id="sr-photo" accept="image/*" onchange="shopReviewPhotoRead(this.files && this.files[0])"></label>' +
-        '<span class="shop-rv-photo-prev" id="sr-photo-prev">' + (shopReviewDraft.photo ? '<img src="' + shopReviewDraft.photo + '" alt="첨부 사진"><button type="button" onclick="shopReviewPhotoClear()">✕ 사진 빼기</button>' : '') + '</span>' +
+        (ph.length < SHOP_REVIEW_PHOTO_MAX
+          ? '<label class="shop-rv-photo-btn">📷 사진 추가 (' + ph.length + '/3)<input type="file" id="sr-photo" accept="image/*" multiple onchange="shopReviewPhotoAdd(this.files)"></label>'
+          : '<span class="shop-rv-photo-max">📷 사진 3장 꽉 찼어요</span>') +
+        '<span class="shop-rv-photo-prev" id="sr-photo-prev">' + ph.map(function (p, i) {
+          return '<span class="shop-rv-photo-th"><img src="' + p + '" alt="첨부 사진 ' + (i + 1) + '"><button type="button" onclick="shopReviewPhotoRemove(' + i + ')" aria-label="사진 ' + (i + 1) + ' 빼기">✕</button></span>';
+        }).join('') + '</span>' +
       '</div>' +
-      '<div id="sr-msg" style="margin-top:7px;font-size:11.4px;font-weight:800;min-height:1px;"></div>' +
-      '<button type="button" class="shop-rv-submit" onclick="shopReviewSubmit(\'' + shopEsc(itemId) + '\')">후기 등록하기</button>' +
+      '<div class="shop-rv-hint">사진은 최대 3장 · 장당 100KB 이하로 자동으로 줄여요. 탭하면 크게 볼 수 있어요.</div>' +
+      '<div id="sr-msg" class="shop-rv-msg"></div>' +
+      '<div class="shop-rv-form-actions">' +
+        (editing ? '<button type="button" class="shop-rv-cancel" onclick="shopReviewEditCancel()">취소</button>' : '') +
+        '<button type="button" class="shop-rv-submit" id="sr-submit" onclick="shopReviewSubmit(\'' + shopEsc(itemId) + '\')">' + (editing ? '✏️ 수정 저장' : '후기 등록하기') + '</button>' +
+      '</div>' +
     '</div>';
   } else {
     h += '<div class="shop-rv-login">🔒 로그인 후 후기를 남길 수 있어요.<br>회원으로 로그인하면 이름이 자동으로 표시됩니다.' +
       '<br><button type="button" onclick="if(typeof authOpen===\'function\')authOpen();">로그인하기</button></div>';
   }
-  if (arr.length) {
-    h += '<div class="shop-rv-list">' + arr.map(function (r) {
-      const canDel = me && (mine === String(r.userId) || shopReviewIsStaff(me));
-      const dt = new Date(Number(r.at || 0));
-      const ds = isNaN(dt.getTime()) ? "" : (dt.getFullYear() + "." + ("0" + (dt.getMonth() + 1)).slice(-2) + "." + ("0" + dt.getDate()).slice(-2));
-      return '<div class="shop-rv-item" data-rid="' + shopEsc(r.id) + '">' +
-        '<div class="shop-rv-top"><span class="shop-rv-av">' + shopEsc(String(r.nick || "?").slice(0, 1)) + '</span>' +
-        '<span class="shop-rv-nick">' + shopEsc(r.nick || "회원") + '</span>' +
-        (r.role ? '<span class="shop-rv-role">' + shopEsc(r.role) + '</span>' : '') +
-        '<span class="shop-rv-stars" style="margin-left:4px;" title="' + r.stars + '점">' + shopReviewStarTxt(r.stars) + '</span>' +
-        '<span class="shop-rv-date">' + ds + '</span></div>' +
-        '<div class="shop-rv-body">' + shopEsc(r.text || "") + '</div>' +
-        (r.photo ? '<img class="shop-rv-photo" src="' + r.photo + '" alt="후기 사진" onclick="window.open(this.src, &quot;_blank&quot;)">' : '') +
-        (canDel ? '<button type="button" class="shop-rv-del" onclick="shopReviewDeleteAsk(this, \'' + shopEsc(itemId) + '\', \'' + shopEsc(r.id) + '\')">삭제</button>' : '') +
-      '</div>';
-    }).join('') + '</div>';
+
+  /* 정렬 + 포토후기 필터 */
+  const photoN = arr.filter(function (r) { return r.photos && r.photos.length; }).length;
+  h += '<div class="shop-rv-tools">' +
+    '<div class="shop-rv-sorts" role="group" aria-label="후기 정렬">' +
+      [["new", "최신순"], ["high", "별점 높은순"], ["low", "별점 낮은순"], ["help", "도움순"]].map(function (o) {
+        return '<button type="button" class="shop-rv-sort' + (shopReviewSort === o[0] ? ' on' : '') + '" aria-pressed="' + (shopReviewSort === o[0] ? 'true' : 'false') + '" onclick="shopReviewSetSort(\'' + o[0] + '\')">' + o[1] + '</button>';
+      }).join('') +
+    '</div>' +
+    '<button type="button" class="shop-rv-photo-only' + (shopReviewPhotoOnly ? ' on' : '') + '" aria-pressed="' + (shopReviewPhotoOnly ? 'true' : 'false') + '" onclick="shopReviewTogglePhotoOnly()">📷 포토후기만 <i>' + photoN + '</i></button>' +
+  '</div>';
+
+  /* 목록 */
+  let list = arr.filter(function (r) { return !shopReviewPhotoOnly || (r.photos && r.photos.length); });
+  if (shopReviewSort === "high") list.sort(function (a, b) { return (b.stars - a.stars) || (b.at - a.at); });
+  else if (shopReviewSort === "low") list.sort(function (a, b) { return (a.stars - b.stars) || (b.at - a.at); });
+  else if (shopReviewSort === "help") list.sort(function (a, b) { return ((Number(b.helpful_n) || 0) - (Number(a.helpful_n) || 0)) || (b.at - a.at); });
+  else list.sort(function (a, b) { return b.at - a.at; });
+
+  if (arr.length && !list.length) {
+    h += '<div class="shop-rv-empty"><b>📷 포토후기만 보고 있어요.</b>아직 사진이 있는 후기가 없어요.</div>';
+  } else if (list.length) {
+    h += '<div class="shop-rv-list" id="sr-list">' + list.map(function (r) { return shopReviewItemHtml(r, itemId, me); }).join('') + '</div>';
   } else {
     h += '<div class="shop-rv-empty"><b>아직 등록된 후기가 없어요.</b>' + shopEsc(meta.desc) + '<br>첫 후기의 주인공이 되어 보세요!</div>';
   }
   box.innerHTML = h;
+}
+function shopReviewSetSort(s) {
+  shopReviewSort = (s === "high" || s === "low" || s === "help") ? s : "new";
+  shopReviewRender(shopDetail ? shopDetail.id : shopReviewItemId);
+}
+function shopReviewTogglePhotoOnly() {
+  shopReviewPhotoOnly = !shopReviewPhotoOnly;
+  shopReviewRender(shopDetail ? shopDetail.id : shopReviewItemId);
+}
+
+/* ── 후기 사진 라이트박스 — 상단 고정 풀스크린 · 좌우 넘기기 · 닫아도 모달/스크롤 그대로 ── */
+function shopLightboxOpen(rid, idx) {
+  const itemId = (shopDetail && shopDetail.id) || shopReviewItemId;
+  const r = shopReviewsOf(itemId).filter(function (x) { return String(x.id) === String(rid); })[0];
+  if (!r) return;
+  const ph = Array.isArray(r.photos) ? r.photos : [];
+  if (!ph.length) return;
+  shopLbPhotos = ph.slice(0, SHOP_REVIEW_PHOTO_MAX);
+  shopLbIdx = Math.max(0, Math.min(shopLbPhotos.length - 1, Number(idx) || 0));
+  const lb = document.getElementById("shop-lb");
+  if (!lb) return;
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  shopLightboxShow();
+}
+function shopLightboxShow() {
+  const img = document.getElementById("shop-lb-img"), cnt = document.getElementById("shop-lb-count");
+  if (img) img.src = shopLbPhotos[shopLbIdx] || "";
+  if (cnt) cnt.textContent = shopLbPhotos.length ? ((shopLbIdx + 1) + " / " + shopLbPhotos.length) : "";
+  const prev = document.getElementById("shop-lb-prev"), next = document.getElementById("shop-lb-next");
+  if (prev) prev.disabled = shopLbPhotos.length < 2;
+  if (next) next.disabled = shopLbPhotos.length < 2;
+  const dots = document.getElementById("shop-lb-dots");
+  if (dots) dots.innerHTML = shopLbPhotos.map(function (_, i) { return '<i class="' + (i === shopLbIdx ? "on" : "") + '"></i>'; }).join("");
+}
+function shopLightboxGo(d) {
+  if (!shopLbPhotos.length) return;
+  shopLbIdx = (shopLbIdx + d + shopLbPhotos.length) % shopLbPhotos.length;
+  shopLightboxShow();
+}
+function shopLightboxClose() {
+  const lb = document.getElementById("shop-lb");
+  if (!lb) return;
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  shopLbPhotos = []; shopLbIdx = 0;
+  const img = document.getElementById("shop-lb-img"); if (img) img.src = "";
+}
+function shopLightboxBind() {
+  const stage = document.getElementById("shop-lb-stage");
+  if (!stage || stage.getAttribute("data-lb-bound") === "1") return;
+  stage.setAttribute("data-lb-bound", "1");
+  let x0 = null, y0 = null;
+  stage.addEventListener("touchstart", function (e) { const t = e.touches && e.touches[0]; if (!t) return; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    const t = (e.changedTouches && e.changedTouches[0]) || null;
+    if (!t) { x0 = null; return; }
+    const dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) shopLightboxGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  stage.addEventListener("click", function (e) {
+    if (e.target === stage) shopLightboxClose();
+    else if (e.target && e.target.id === "shop-lb-img") { /* 사진 탭 = 닫기 아님 */ }
+  });
 }
 function shopRenderStats() {
   const box = document.getElementById("shop-stats"); if (!box) return;
@@ -12010,13 +12675,15 @@ function shopDetailOpen(id) {
   let defOpt = 0;
   for (let i = 0; i < opts.length; i++) { if (!opts[i].sold_out) { defOpt = i; break; } }
   shopDetail = { id: id, opt: defOpt, qty: 1 };
-  shopReviewDraft = { stars: 0, photo: "", photoName: "" };
+  shopReviewDraftReset();
+  shopReviewsRev = 0;
   const kick = document.getElementById("sd-kick"), ht = document.getElementById("sd-head-title");
   const _kick = it.group === "goods" ? "GOODS" : (it.group === "class" ? "CLASS" : "TICKET");
   if (kick) kick.textContent = _kick + " · " + (it.kind_label || "");
   if (ht) ht.textContent = it.group === "goods" ? "굿즈 상세" : (it.group === "class" ? "클래스 상세" : "공연 상세");
   shopDetailRender();
   shopModalOpen("shop-detail-modal");
+  try { shopReviewFetchList(id); } catch (e) {}
 }
 function shopDetailClose() { shopModalClose("shop-detail-modal"); }
 function shopDetailOpt(i) {
@@ -12684,6 +13351,17 @@ function shopInit() {
   shopRenderCats();
   shopRenderGrid();
   shopRenderCartBadge();
+  try { shopLightboxBind(); } catch (e) {}
+  try {
+    document.addEventListener("keydown", function (e) {
+      if (!e || (e.key !== "Escape" && e.key !== "Esc" && e.keyCode !== 27)) return;
+      const lb = document.getElementById("shop-lb");
+      const anyModal = document.querySelector(".shop-modal.open");
+      if (!(lb && lb.classList.contains("open")) && !anyModal) return;
+      if (shopEscKeyClose()) { try { e.preventDefault(); } catch (e2) {} }
+    }, false);
+  } catch (e) {}
+  try { shopReviewFetchSummary(); } catch (e) {}
 }
 
 /* ══════════ 🎤 밴드섭외 (2026-12-30) ═══════════════════════════════════════ */
