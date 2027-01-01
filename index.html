@@ -6875,7 +6875,8 @@ body.shop-modal-open #klba-public-site #main-nav { visibility: hidden !important
 /* ── 히어로: 유튜브 영상 ── */
 #klba-public-site .bkd-hero { position: relative; margin: 0 0 14px; border-radius: 18px; overflow: hidden; background: #0B1220; box-shadow: 0 14px 34px -22px rgba(15, 23, 42, 0.75); }
 #klba-public-site .bkd-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-#klba-public-site .bkd-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+#klba-public-site .bkd-vposter { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.62); }
+#klba-public-site .bkd-video iframe { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; display: block; }
 #klba-public-site .bkd-vcap { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; padding: 9px 11px 10px; background: linear-gradient(180deg, #0B1220 0%, #152344 100%); font-size: 10.8px; font-weight: 800; line-height: 1.4; color: #C7D2E6; }
 #klba-public-site .bkd-vcap b { color: #FFFFFF; font-weight: 900; word-break: keep-all; }
 #klba-public-site .bkd-vbadge { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: #FF3B30; color: #FFFFFF; font-size: 9.4px; font-weight: 900; letter-spacing: 0.02em; }
@@ -13730,8 +13731,10 @@ function bkHeroHtml(b) {
   var v = p.video;
   if (v && v.id) {
     var vsrc = "https://www.youtube.com/embed/" + encodeURIComponent(v.id) + "?rel=0&enablejsapi=1";
+    /* 영상이 뜨기 전·네트워크가 막힌 화면(피클 미니앱 웹뷰 등)에서도 검은 상자 대신 팀 공식 사진·로고가 보이게 뒤에 깐다 */
+    var vposter = (p.photos && p.photos[0] && p.photos[0].src) || b.photo || "";
     return '<div class="bkd-hero bkd-hero-video">' +
-      '<div class="bkd-video"><iframe src="' + vsrc + '" title="' + bkEsc(v.title || (b.ko + " 영상")) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<div class="bkd-video">' + (vposter ? '<img class="bkd-vposter" src="' + bkEsc(vposter) + '" alt="" aria-hidden="true">' : '') + '<iframe src="' + vsrc + '" title="' + bkEsc(v.title || (b.ko + " 영상")) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
       '<div class="bkd-vcap"><span class="bkd-vbadge">▶ ' + bkEsc(v.kind || "영상") + '</span><b>' + bkEsc(v.title || "") + '</b><a class="bkd-vlink" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>' + (v.ch ? '<span class="bkd-vch">' + bkEsc(v.ch) + '</span>' : '') + '</div>' +
     '</div>';
   }
