@@ -2330,13 +2330,13 @@ function imgPromise(name) {
   if (!_IMG_PROMISE[k]) _IMG_PROMISE[k] = loadImg(assetUrl(name)).then((im) => { CHARS['x_' + name.replace(/\.\w+$/, '')] = im; IMG_COUNTS.done++; return im; });
   return _IMG_PROMISE[k];
 }
-const _STAGE_READY = {};
+const _STAGE_READY = {}, _STAGE_DONE = {};
 function ensureStageAssets(i) {
   if (!_STAGE_READY[i]) {
     const jobs = [bgPromise(i)];
     for (const k of stageSpriteKeys(i)) jobs.push(spritePromise(k));
     for (const n of stageArtNames(i)) jobs.push(imgPromise(n));
-    _STAGE_READY[i] = Promise.all(jobs);
+    _STAGE_READY[i] = Promise.all(jobs).then(() => { _STAGE_DONE[i] = true; });
   }
   return _STAGE_READY[i];
 }
@@ -2352,7 +2352,7 @@ async function preloadCore(onProgress) {
   jobs.push(imgPromise('title.webp').then(tick));
   for (const h of HEROES) jobs.push(imgPromise(h.img).then(tick));   // 캐릭터 선택 카드 5인 원화
   await Promise.all(jobs);
-  _STAGE_READY[0] = Promise.all([bgPromise(0), ...stageSpriteKeys(0).map(spritePromise), ...stageArtNames(0).map(imgPromise)]);
+  _STAGE_READY[0] = Promise.all([bgPromise(0), ...stageSpriteKeys(0).map(spritePromise), ...stageArtNames(0).map(imgPromise)]).then(() => { _STAGE_DONE[0] = true; });
   tick();
 }
 /* 백그라운드 프리페치 — 2막부터 12막까지 순서대로 미리 받아 둔다. 오프닝·엔딩 영상 재생 중에는 잠시 멈춘다. */
@@ -5306,7 +5306,7 @@ const UI = {
 
   /* ── 타이틀 ── */
   showTitle() {
-    G.scene = 'title'; G.paused2 = false;
+    G.scene = 'title'; G.paused2 = false; this._advancing = false;
     this.showOnly('scr-title');
     $('#hud').classList.add('hidden'); $('#touch').classList.remove('on');
     $('#scr-title').classList.remove('hidden');
@@ -5476,6 +5476,7 @@ const UI = {
 
   /* ── 스테이지 클리어 ── */
   showClear(bonus) {
+    this._advancing = false;
     this.showOnly('scr-clear'); $('#hud').classList.add('hidden'); $('#touch').classList.remove('on'); this.setGrab(false);
     $('#clear-title').textContent = `STAGE ${G.stageIdx + 1} CLEAR!`;
     $('#clear-sub').textContent = STAGES[G.stageIdx].name + ' — ' + (CLEAR_VOICES[G.stageIdx % CLEAR_VOICES.length]);
@@ -5493,8 +5494,12 @@ const UI = {
     if (G.stageIdx + 1 >= STAGE_TOTAL) this.showEnding();
     else {
       Sound.resumeBgm(); const nx = G.stageIdx + 1;
-      if (_STAGE_READY[nx]) startStage(nx, true);
-      else { this.toast('다음 무대를 준비하고 있습니다…'); ensureStageAssets(nx).then(() => { if (G.scene === 'clear') startStage(nx, true); }); }
+      if (_STAGE_DONE[nx]) startStage(nx, true);
+      else {
+        if (this._advancing) return; this._advancing = true;
+        this.toast('다음 무대를 준비하고 있습니다…');
+        ensureStageAssets(nx).then(() => { this._advancing = false; if (G.scene === 'clear') startStage(nx, true); });
+      }
     }
   },
 
