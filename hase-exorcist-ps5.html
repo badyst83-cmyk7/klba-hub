@@ -1793,6 +1793,7 @@ function setDifficulty(d, opts){
   try{ S.clearedMax = parseInt(localStorage.getItem(clearedKeyFor(d))||'0',10) || 0; }catch(e){ S.clearedMax = 0; }
   if(changed){ S.overrideChart = null; S.challengeIdx = -1; }
   try{ localStorage.setItem('hase_diff', d); }catch(e){}
+  if(changed && typeof battle !== 'undefined' && battle && battle.active){ try{ stopBattle(); goTitle(); }catch(e){} }   /* 판 도중 난이도를 바꾸면 현재 판을 접고 타이틀로 (전환 중 점수 배율 혼용 방지) */
   const hb = document.getElementById('hudDiffBadge');
   if(hb){ hb.textContent = diffInfo().label; hb.dataset.d = d; }
   const rd = document.getElementById('rsDiff');
