@@ -555,6 +555,14 @@ body[data-screen="ending"] #endTitleCard:not(.hidden){display:flex !important; f
 #hofToast{border-radius:14px; border-color:rgba(255,215,140,.55); background:rgba(12,7,22,.96);}
 #flash{z-index:80;}
 </style>
+<style>
+/* KLBA 실시간 서버 랭킹 배지·내 순위 (공용) */
+.klba-lb-badge{display:inline-flex; align-items:center; gap:.3em; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; border:1px solid rgba(120,220,255,.5); background:rgba(20,70,105,.35); color:#c8f0ff; letter-spacing:.02em; vertical-align:middle; white-space:nowrap; line-height:1.5;}
+.klba-lb-badge.off{border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.07); color:#cbd5e6;}
+.klba-lb-badge.wait{opacity:.8; border-style:dashed;}
+.klba-lb-me{margin-top:7px; font-size:12px; font-weight:800; color:#ffe9a8; text-align:center; line-height:1.4;}
+.klba-lb-me:empty{display:none;}
+</style>
 
 </head>
 <body data-screen="poster">
@@ -780,7 +788,7 @@ body[data-screen="ending"] #endTitleCard:not(.hidden){display:flex !important; f
       <div class="hofTitle">🏆 명예의 전당 <span>TOP 10</span></div>
       <button id="hofClose" type="button">닫기</button>
     </div>
-    <div class="hofSub">밴드 하즈의 퇴마록 — 역대 최고 누적 스코어 TOP 10</div>
+    <div class="hofSub">밴드 하즈의 퇴마록 — 역대 최고 누적 스코어 TOP 10 <span id="hofBadge" class="klba-lb-badge wait">🔄 서버 연결 중…</span></div>
     <div id="hofBanner" class="hofBanner hidden">
       <div id="hofBannerBig" class="hofBannerBig"></div>
       <div id="hofBannerRow" class="hofBannerRow">
@@ -790,8 +798,9 @@ body[data-screen="ending"] #endTitleCard:not(.hidden){display:flex !important; f
       <div id="hofRegMsg" class="hofRegMsg"></div>
     </div>
     <div id="hofRunInfo" class="hofRunInfo hidden"></div>
+    <div id="hofMe" class="klba-lb-me"></div>
     <ol id="hofList" class="hofList"></ol>
-    <div id="hofEmpty" class="hofEmpty hidden">아직 기록이 없습니다.<br>첫 번째 전설의 주인공이 되어 보세요! 🎸</div>
+    <div id="hofEmpty" class="hofEmpty hidden">아직 등록된 기록이 없어요.<br>첫 랭커가 되어 보세요! 🎸</div>
     <div class="hofBtns">
       <button id="hofSave" type="button" class="hofBtn">📸 순위표 이미지 저장</button>
       <button id="hofShare" type="button" class="hofBtn kakao">💬 카카오톡 공유</button>
@@ -842,6 +851,100 @@ body[data-screen="ending"] #endTitleCard:not(.hidden){display:flex !important; f
 
 <div id="flash"></div>
 
+<script>
+/* ══════════ KLBA 실시간 서버 랭킹(명예의 전당) 공용 헬퍼 — vn-studio-api /api/klba_leaderboard ══════════ */
+var KLBA_LB = (function(){
+  var API = 'https://vn-studio-api.vercel.app/api/klba_leaderboard';
+  var GAME = 'hase';
+  function apiBase(){
+    try{
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        var o = new URLSearchParams(location.search).get('lbapi');
+        if (o && /^https?:\/\//.test(o)) return o;
+      }
+      if (window.KLBA_LB_API) return String(window.KLBA_LB_API);
+    }catch(e){}
+    return API;
+  }
+  function gameKey(){
+    try{
+      var q = new URLSearchParams(location.search).get('lbgame');
+      if (q && /^(rune|muum|hase|adress|qa-rune|qa-muum|qa-hase|qa-adress|test)$/.test(q)) return q;
+    }catch(e){}
+    return GAME;
+  }
+  var _pid = '';
+  function pid(){
+    if (_pid) return _pid;
+    try{
+      var v = localStorage.getItem('klba_lb_pid_v1');
+      if (!v) { v = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('klba_lb_pid_v1', v); }
+      _pid = v;
+    }catch(e){ _pid = 'p-local'; }
+    return _pid;
+  }
+  function cleanNick(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 16); }
+  function dateText(v){
+    try{
+      if (!v) return '';
+      if (typeof v === 'string') { var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + '.' + m[2] + '.' + m[3]; }
+      var d = new Date(v); if (!isFinite(d.getTime())) return '';
+      var p = function(n){ return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+    }catch(e){ return ''; }
+  }
+  function _fetched(url, opts, ms){
+    return new Promise(function(resolve){
+      var done = false;
+      var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (done) return; done = true; try{ ac && ac.abort(); }catch(e){} resolve(null); }, ms || 6000);
+      var o = {}; for (var k in (opts || {})) o[k] = opts[k];
+      if (ac) o.signal = ac.signal;
+      try{
+        fetch(url, o).then(function(r){
+          return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, status: r.status, json: j }; });
+        }).then(function(res){
+          if (done) return; done = true; clearTimeout(timer); resolve(res);
+        }).catch(function(){ if (done) return; done = true; clearTimeout(timer); resolve(null); });
+      }catch(e){ if (done) return; done = true; clearTimeout(timer); resolve(null); }
+    });
+  }
+  function list(ms){
+    var url = apiBase() + '?game=' + encodeURIComponent(gameKey()) + '&pid=' + encodeURIComponent(pid()) + '&_=' + Date.now();
+    return _fetched(url, { method: 'GET', cache: 'no-store' }, ms || 6000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function submit(entry, ms){
+    entry = entry || {};
+    var body = {
+      game: gameKey(),
+      nickname: cleanNick(entry.nickname),
+      score: Math.max(0, Math.round(Number(entry.score) || 0)),
+      stage: Math.max(1, Math.round(Number(entry.stage) || 1)),
+      cleared: !!entry.cleared,
+      character: String(entry.character || '').slice(0, 16),
+      detail: String(entry.detail || '').slice(0, 40),
+      pid: pid()
+    };
+    var url = apiBase() + '?_=' + Date.now();
+    return _fetched(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, ms || 8000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function setBadge(el, online, pending){
+    if (!el) return;
+    el.classList.add('klba-lb-badge');
+    if (pending) { el.classList.remove('off'); el.classList.add('wait'); el.textContent = '🔄 서버 연결 중…'; return; }
+    if (online) { el.classList.remove('off', 'wait'); el.textContent = '🌐 실시간'; }
+    else { el.classList.remove('wait'); el.classList.add('off'); el.textContent = '📱 기기 저장'; }
+  }
+  return { API: API, apiBase: apiBase, gameKey: gameKey, pid: pid, list: list, submit: submit, cleanNick: cleanNick, dateText: dateText, setBadge: setBadge };
+})();
+
+</script>
 <script>
 /* ════════════════════════════════════════════════════════════════════
    👻 30귀신 한풀이 공포 아케이드 — 밴드 하즈(HASE)
@@ -1553,7 +1656,7 @@ function saveProgress(){ try{ localStorage.setItem('hase_cleared_max', String(S.
 /* ════════════ 🏆 RUN 누적 스코어 · 명예의 전당 (TOP 10) ════════════ */
 const HOF_KEY = 'hase_hof_v1', HOF_MAX = 10;
 const RUN = { total:0, stage:1, cleared:0, startedAt:0, active:false, evaluated:false };
-const HOF = { list:hofLoad(), open:false, pending:null, runInfo:null, registeredId:null, lastRegistered:null, lastImage:null, lastShare:null, toastTimer:null };
+const HOF = { list:hofLoad(), open:false, pending:null, runInfo:null, registeredId:null, lastRegistered:null, lastImage:null, lastShare:null, toastTimer:null, online:false, remoteList:[], me:null, _seq:0, _pending:false };
 
 function runStart(stageNo){
   RUN.total = 0; RUN.stage = stageNo || 1; RUN.cleared = 0; RUN.startedAt = Date.now(); RUN.active = true; RUN.evaluated = false;
@@ -1610,21 +1713,65 @@ function hofToast(msg){
   clearTimeout(HOF.toastTimer);
   HOF.toastTimer = setTimeout(()=>{ t.classList.add('hidden'); }, 3600);
 }
+function hofBadge(){
+  const b = $('#hofBadge'); if(b && typeof KLBA_LB !== 'undefined' && KLBA_LB.setBadge) KLBA_LB.setBadge(b, HOF.online, HOF._pending);
+}
+function hofServerEntry(r){
+  return { id: r.id, nick: r.nickname, score: r.score, stage: r.stage, cleared: (r.cleared ? 30 : 0), detail: r.detail || '', date: r.createdAt || '', ts: r.ts || 0 };
+}
+function hofApplyRemote(res){
+  if(res && Array.isArray(res.entries)){ HOF.online = true; HOF.remoteList = res.entries.map(hofServerEntry); HOF.me = res.me || null; }
+  else { HOF.online = false; HOF.remoteList = []; HOF.me = null; }
+  HOF._pending = false; hofBadge();
+}
+function hofDisplayList(){
+  return (HOF.online ? HOF.remoteList : HOF.list).slice().sort(hofCmp).slice(0, HOF_MAX);
+}
+function hofRemoteLoad(run){
+  const seq = ++HOF._seq; HOF._pending = true; hofBadge();
+  if(typeof KLBA_LB === 'undefined'){ HOF._pending = false; hofApplyRemote(null); return; }
+  KLBA_LB.list().then(function(res){
+    if(seq !== HOF._seq) return;
+    hofApplyRemote(res);
+    if(HOF.open){ if(run && !run.registered) hofApplyPlacement(run); else hofRender(); }
+  });
+}
+function hofApplyPlacement(run){
+  const src = HOF.online ? HOF.remoteList : HOF.list;
+  const rank = hofPlacement(run, src);
+  const bm = $('#hofBanner'), big = $('#hofBannerBig'), row = $('#hofBannerRow'), msg = $('#hofRegMsg');
+  if(rank > 0){
+    HOF.pending = run;
+    big.innerHTML = '🎉 TOP 10 진입! 현재 예상 <b id="hofRank">' + rank + '</b>위!';
+    row.classList.remove('hidden'); msg.textContent = '';
+    bm.classList.remove('hidden');
+  } else {
+    HOF.pending = null;
+    big.innerHTML = '아쉽네요 — 이번 기록은 TOP 10 밖이에요';
+    row.classList.add('hidden'); msg.textContent = '다음 도전에서 TOP 10에 들어 보세요! 🎸';
+    bm.classList.remove('hidden');
+  }
+}
 function hofRender(){
-  const list = HOF.list.slice().sort(hofCmp).slice(0, HOF_MAX);
+  const online = HOF.online;
+  const list = hofDisplayList();
   const ol = $('#hofList'); if(!ol) return;
   ol.innerHTML = '';
   list.forEach((e, i) => {
     const li = document.createElement('li');
-    li.className = 'hofRow' + (i < 3 ? (' top' + (i + 1)) : '') + (e.id === HOF.registeredId ? ' isMe' : '');
+    const isMe = online ? !!(HOF.me && e.id === HOF.me.id) : (e.id === HOF.registeredId);
+    li.className = 'hofRow' + (i < 3 ? (' top' + (i + 1)) : '') + (isMe ? ' isMe' : '');
     const rk = document.createElement('span'); rk.className = 'hofRank'; rk.textContent = (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1));
     const nk = document.createElement('span'); nk.className = 'hofNick'; nk.textContent = e.nick;
-    const mt = document.createElement('span'); mt.className = 'hofMeta'; mt.textContent = hofStageText(e) + (e.date ? ' · ' + hofFmtDate(e.date) : '');
+    const mt = document.createElement('span'); mt.className = 'hofMeta'; mt.textContent = ((online && e.detail) ? e.detail : hofStageText(e)) + (e.date ? ' · ' + hofFmtDate(e.date) : '');
     const sc = document.createElement('span'); sc.className = 'hofScore'; sc.textContent = Number(e.score).toLocaleString('ko-KR') + '점';
     li.append(rk, nk, mt, sc);
     ol.appendChild(li);
   });
   const emp = $('#hofEmpty'); if(emp) emp.classList.toggle('hidden', list.length > 0);
+  const meEl = $('#hofMe');
+  if(meEl) meEl.textContent = (online && HOF.me) ? ('👤 내 최고 기록 · ' + HOF.me.rank + '위 · ' + HOF.me.nickname + ' · ' + Number(HOF.me.score).toLocaleString('ko-KR') + '점') : '';
+  hofBadge();
 }
 function hofRunEnd(reason){
   if(RUN.evaluated) return;
@@ -1636,6 +1783,7 @@ function hofRunEnd(reason){
 function openHof(run){
   HOF.list = hofLoad();
   HOF.open = true; HOF.pending = null; HOF.registeredId = null;
+  HOF.online = false; HOF.remoteList = []; HOF.me = null;
   const bm = $('#hofBanner'), big = $('#hofBannerBig'), row = $('#hofBannerRow'), msg = $('#hofRegMsg');
   const rank = run ? hofPlacement(run, HOF.list) : 0;
   HOF.runInfo = run || null;
@@ -1659,6 +1807,7 @@ function openHof(run){
   $('#hofModal').classList.remove('hidden');
   clearTimeout(HOF.toastTimer); const tt = $('#hofToast'); if(tt) tt.classList.add('hidden');
   S.paused = true;
+  hofRemoteLoad(run);
 }
 function closeHof(){
   const m = $('#hofModal'); if(m) m.classList.add('hidden');
@@ -1683,6 +1832,23 @@ function hofRegister(){
   row.classList.add('hidden'); msg.textContent = nick + ' 님, 축하합니다! 순위표가 갱신되었습니다.';
   hofRender();
   hofToast('🏆 ' + nick + ' 님, 명예의 전당 ' + rank + '위 등록!');
+  const detailTxt = (entry.stage >= 30 ? 'ST 30 완주' : ('ST ' + String(entry.stage).padStart(2, '0') + ' 도달')) + (entry.cleared ? (' · ' + entry.cleared + '성불') : '');
+  const seq = ++HOF._seq; HOF._pending = true; hofBadge();
+  if(typeof KLBA_LB !== 'undefined'){
+    KLBA_LB.submit({ nickname: nick, score: entry.score, stage: entry.stage, cleared: entry.cleared >= 30, detail: detailTxt }).then(function(res){
+      if(seq !== HOF._seq) return;
+      hofApplyRemote(res);
+      if(!HOF.open) return;
+      hofRender();
+      if(res && res.me){
+        bm.classList.remove('hidden');
+        big.innerHTML = '🏆 명예의 전당 <b id="hofRank">' + res.me.rank + '</b>위 등록 완료! <span style="font-size:11px;opacity:.85">🌐 실시간</span>';
+        row.classList.add('hidden'); msg.textContent = nick + ' 님, 축하합니다! 실시간 순위표가 갱신되었습니다.';
+      } else if(!res){
+        msg.textContent = nick + ' 님, 축하합니다! 기기에 저장됐어요 — 서버에 연결되면 다시 도전해 주세요.';
+      }
+    });
+  } else { HOF._pending = false; hofBadge(); }
 }
 /* ── 순위표 PNG 캔버스: 하즈 3인 캐리커쳐 + 원트·호야·쇼미 메달 + 1~10위 ── */
 function hofDrawCanvas(){
@@ -4809,9 +4975,12 @@ window.__hase = {
       list: HOF.list.slice().sort(hofCmp).map(e => ({ id:e.id, nick:e.nick, score:e.score, stage:e.stage, cleared:e.cleared, date:e.date })),
       pending: HOF.pending ? { score: HOF.pending.score, stage: HOF.pending.stage, cleared: HOF.pending.cleared, reason: HOF.pending.reason, rank: hofPlacement(HOF.pending, HOF.list) } : null,
       runInfo: HOF.runInfo ? { score: HOF.runInfo.score, stage: HOF.runInfo.stage, cleared: HOF.runInfo.cleared, reason: HOF.runInfo.reason, date: HOF.runInfo.date } : null,
-      lastRegistered: HOF.lastRegistered, lastImage: HOF.lastImage, lastShare: HOF.lastShare && { mode: HOF.lastShare.mode, ok: HOF.lastShare.ok, error: HOF.lastShare.error || '', at: HOF.lastShare.at } };
+      lastRegistered: HOF.lastRegistered, lastImage: HOF.lastImage, lastShare: HOF.lastShare && { mode: HOF.lastShare.mode, ok: HOF.lastShare.ok, error: HOF.lastShare.error || '', at: HOF.lastShare.at },
+      online: HOF.online, remoteCount: HOF.remoteList.length, me: HOF.me, pendingSubmit: HOF._pending };
   },
   hofRankFor(score, stage){ return hofPlacement({ score: Number(score) || 0, stage: Number(stage) || 1, ts: Date.now() }, hofLoad()); },
+  hofOpen(run){ try{ openHof(run || null); }catch(e){} },
+  hofRegister(){ try{ hofRegister(); }catch(e){} },
   get battle(){
     if(!battle.active) return null;
     const g = geo(battle.W, battle.H);

@@ -749,6 +749,14 @@ img{-webkit-user-drag:none;user-select:none;}
 .sc-title::before{left:-14%;top:-18%;width:124%;height:156%;background:radial-gradient(ellipse at 24% 50%,rgba(8,2,20,.9),rgba(8,2,20,.6) 46%,transparent 76%);}
 
 </style>
+<style>
+/* KLBA 실시간 서버 랭킹 배지·내 순위 (공용) */
+.klba-lb-badge{display:inline-flex; align-items:center; gap:.3em; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; border:1px solid rgba(120,220,255,.5); background:rgba(20,70,105,.35); color:#c8f0ff; letter-spacing:.02em; vertical-align:middle; white-space:nowrap; line-height:1.5;}
+.klba-lb-badge.off{border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.07); color:#cbd5e6;}
+.klba-lb-badge.wait{opacity:.8; border-style:dashed;}
+.klba-lb-me{margin-top:7px; font-size:12px; font-weight:800; color:#ffe9a8; text-align:center; line-height:1.4;}
+.klba-lb-me:empty{display:none;}
+</style>
 </head>
 <body>
 
@@ -808,7 +816,7 @@ img{-webkit-user-drag:none;user-select:none;}
         <button id="btnNext" class="btn ghost sm">⏭ 다음 곡</button>
       </div>
     </div>
-    <div class="t-foot"><div id="tBgmNow">♪ BGM을 켜려면 시작하기를 누르세요</div><div>기록 저장: 이 기기의 브라우저(localStorage) · PS5 EDITION</div></div>
+    <div class="t-foot"><div id="tBgmNow">♪ BGM을 켜려면 시작하기를 누르세요</div><div>기록 저장: 실시간 서버 랭킹 🌐 (오프라인 시 이 기기) · PS5 EDITION</div></div>
   </section>
 
   <!-- ══════════ 오프닝 (AI 애니메이션 영상) ══════════ -->
@@ -972,7 +980,7 @@ img{-webkit-user-drag:none;user-select:none;}
   <section id="scr-hof" class="screen hidden">
     <div class="hof-wrap">
       <div class="hof-title">🏆 명예의 전당<span>TOP 10</span></div>
-      <div class="hof-sub">《어드레스의 시그널》 PS5 EDITION · 역대 최고 점수</div>
+      <div class="hof-sub">《어드레스의 시그널》 PS5 EDITION · 역대 최고 점수 <span id="hofBadge" class="klba-lb-badge wait">🔄 서버 연결 중…</span></div>
       <div id="hofBanner" class="hof-banner hidden">
         <div id="hofBannerBig"></div>
         <div id="hofForm" class="hof-form hidden">
@@ -981,9 +989,10 @@ img{-webkit-user-drag:none;user-select:none;}
         </div>
         <div id="hofMsg"></div>
       </div>
+      <div id="hofMe" class="klba-lb-me"></div>
       <ol id="hofList"></ol>
-      <div id="hofEmpty" class="hof-empty hidden">아직 기록이 없어요.<br>첫 번째 전설이 되어 보세요! 🏆</div>
-      <div class="hof-note">※ 기록은 이 기기의 브라우저(localStorage)에 저장됩니다.<br>다른 기기에서는 보이지 않아요 · PS5 EDITION</div>
+      <div id="hofEmpty" class="hof-empty hidden">아직 등록된 기록이 없어요.<br>첫 랭커가 되어 보세요! 🏆</div>
+      <div class="hof-note">🌐 인터넷에 연결되면 실시간 서버 랭킹(TOP 20)에 올라가 모든 기기에서 보여요.<br>오프라인일 때는 이 기기에 저장되고, 서버 장애 시에도 게임은 멈추지 않아요 · PS5 EDITION</div>
       <div class="hof-btns">
         <button id="hofRetry" class="btn primary">🔄 다시 도전</button>
         <button id="hofTitle" class="btn ghost">🏠 타이틀</button>
@@ -1025,6 +1034,100 @@ img{-webkit-user-drag:none;user-select:none;}
 
 </div>
 
+<script>
+/* ══════════ KLBA 실시간 서버 랭킹(명예의 전당) 공용 헬퍼 — vn-studio-api /api/klba_leaderboard ══════════ */
+var KLBA_LB = (function(){
+  var API = 'https://vn-studio-api.vercel.app/api/klba_leaderboard';
+  var GAME = 'adress';
+  function apiBase(){
+    try{
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        var o = new URLSearchParams(location.search).get('lbapi');
+        if (o && /^https?:\/\//.test(o)) return o;
+      }
+      if (window.KLBA_LB_API) return String(window.KLBA_LB_API);
+    }catch(e){}
+    return API;
+  }
+  function gameKey(){
+    try{
+      var q = new URLSearchParams(location.search).get('lbgame');
+      if (q && /^(rune|muum|hase|adress|qa-rune|qa-muum|qa-hase|qa-adress|test)$/.test(q)) return q;
+    }catch(e){}
+    return GAME;
+  }
+  var _pid = '';
+  function pid(){
+    if (_pid) return _pid;
+    try{
+      var v = localStorage.getItem('klba_lb_pid_v1');
+      if (!v) { v = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('klba_lb_pid_v1', v); }
+      _pid = v;
+    }catch(e){ _pid = 'p-local'; }
+    return _pid;
+  }
+  function cleanNick(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 16); }
+  function dateText(v){
+    try{
+      if (!v) return '';
+      if (typeof v === 'string') { var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + '.' + m[2] + '.' + m[3]; }
+      var d = new Date(v); if (!isFinite(d.getTime())) return '';
+      var p = function(n){ return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+    }catch(e){ return ''; }
+  }
+  function _fetched(url, opts, ms){
+    return new Promise(function(resolve){
+      var done = false;
+      var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (done) return; done = true; try{ ac && ac.abort(); }catch(e){} resolve(null); }, ms || 6000);
+      var o = {}; for (var k in (opts || {})) o[k] = opts[k];
+      if (ac) o.signal = ac.signal;
+      try{
+        fetch(url, o).then(function(r){
+          return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, status: r.status, json: j }; });
+        }).then(function(res){
+          if (done) return; done = true; clearTimeout(timer); resolve(res);
+        }).catch(function(){ if (done) return; done = true; clearTimeout(timer); resolve(null); });
+      }catch(e){ if (done) return; done = true; clearTimeout(timer); resolve(null); }
+    });
+  }
+  function list(ms){
+    var url = apiBase() + '?game=' + encodeURIComponent(gameKey()) + '&pid=' + encodeURIComponent(pid()) + '&_=' + Date.now();
+    return _fetched(url, { method: 'GET', cache: 'no-store' }, ms || 6000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function submit(entry, ms){
+    entry = entry || {};
+    var body = {
+      game: gameKey(),
+      nickname: cleanNick(entry.nickname),
+      score: Math.max(0, Math.round(Number(entry.score) || 0)),
+      stage: Math.max(1, Math.round(Number(entry.stage) || 1)),
+      cleared: !!entry.cleared,
+      character: String(entry.character || '').slice(0, 16),
+      detail: String(entry.detail || '').slice(0, 40),
+      pid: pid()
+    };
+    var url = apiBase() + '?_=' + Date.now();
+    return _fetched(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, ms || 8000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function setBadge(el, online, pending){
+    if (!el) return;
+    el.classList.add('klba-lb-badge');
+    if (pending) { el.classList.remove('off'); el.classList.add('wait'); el.textContent = '🔄 서버 연결 중…'; return; }
+    if (online) { el.classList.remove('off', 'wait'); el.textContent = '🌐 실시간'; }
+    else { el.classList.remove('wait'); el.classList.add('off'); el.textContent = '📱 기기 저장'; }
+  }
+  return { API: API, apiBase: apiBase, gameKey: gameKey, pid: pid, list: list, submit: submit, cleanNick: cleanNick, dateText: dateText, setBadge: setBadge };
+})();
+
+</script>
 <script>
 /* ==========================================================================
    《어드레스의 시그널》 PS5 EDITION — 2.5D 애니메이션 아케이드 게임 로직 (단일 파일)
@@ -1712,16 +1815,16 @@ const RankStore = {
   },
   save(list) { try { localStorage.setItem(HOF_KEY, JSON.stringify(list.slice(0, HOF_MAX))); } catch (e) {} },
   async remoteSubmit(entry) {
-    if (!RANK_API) return null;
-    try { const res = await fetch(RANK_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) }); return res.ok ? await res.json() : null; } catch (e) { return null; }
+    if (typeof KLBA_LB === 'undefined') return null;
+    try { return await KLBA_LB.submit({ nickname: entry.nick, score: entry.score, stage: entry.stage, cleared: !!entry.cleared, detail: entry.detail || '' }); } catch (e) { return null; }
   },
   async remoteList() {
-    if (!RANK_API) return null;
-    try { const res = await fetch(RANK_API, { cache: 'no-store' }); if (!res.ok) return null; const j = await res.json(); return Array.isArray(j && j.list) ? j.list.map(cleanEntry).sort(hofCmp).slice(0, HOF_MAX) : null; } catch (e) { return null; }
+    if (typeof KLBA_LB === 'undefined') return null;
+    try { const j = await KLBA_LB.list(); if (!j) return null; return { entries: j.entries || [], me: j.me || null, rev: j.rev || 0 }; } catch (e) { return null; }
   }
 };
 
-const HOF = { list: [], pending: null, registeredId: null };
+const HOF = { list: [], pending: null, registeredId: null, online: false, remote: [], me: null, seq: 0, pendingSubmit: false };
 
 function hofPlacement(run, list) {
   if (!run) return 0;
@@ -1738,23 +1841,65 @@ function hofFmtDate(v) {
 }
 function hofStageText(e) { return e.cleared ? 'ST 50 완주 🎉' : ('ST ' + String(e.stage).padStart(2, '0') + ' 도달'); }
 
+function hofBadge() {
+  const b = $('#hofBadge'); if (b && typeof KLBA_LB !== 'undefined' && KLBA_LB.setBadge) KLBA_LB.setBadge(b, HOF.online, HOF.pendingSubmit);
+}
+function hofApplyRemote(res) {
+  if (res && Array.isArray(res.entries)) { HOF.online = true; HOF.remote = res.entries; HOF.me = res.me || null; }
+  else { HOF.online = false; HOF.remote = []; HOF.me = null; }
+  HOF.pendingSubmit = false; hofBadge();
+}
+function hofServerList() {
+  return HOF.remote.map(r => ({ id: r.id, nick: r.nickname, score: r.score, stage: r.stage, cleared: !!r.cleared, detail: r.detail || '', date: r.createdAt, ts: r.ts }));
+}
+async function hofRemoteRefresh(runInfo) {
+  const seq = ++HOF.seq; HOF.pendingSubmit = true; hofBadge();
+  const res = await RankStore.remoteList();
+  if (seq !== HOF.seq) return;
+  hofApplyRemote(res);
+  if (HOF.online && runInfo && !runInfo.registered) hofApplyPlacement(runInfo);
+  renderHOF();
+}
+function hofApplyPlacement(runInfo) {
+  const banner = $('#hofBanner'), big = $('#hofBannerBig'), form = $('#hofForm'), msg = $('#hofMsg');
+  const src = HOF.online ? hofServerList() : HOF.list;
+  const place = hofPlacement(runInfo, src);
+  if (place > 0) {
+    HOF.pending = runInfo;
+    big.innerHTML = '🎉 TOP 10 진입! 현재 예상 <b>' + place + '위</b>!';
+    form.classList.remove('hidden'); msg.textContent = '닉네임을 입력하고 등록하세요 (최대 12자)';
+    let prev = ''; try { prev = $('#hofNick').value || localStorage.getItem(NICK_KEY) || localStorage.getItem(NICK_KEY_OLD) || ''; } catch (e) {}
+    $('#hofNick').value = prev;
+  } else {
+    HOF.pending = null;
+    big.textContent = '아쉽네요 — 이번 기록은 TOP 10 밖이에요';
+    form.classList.add('hidden'); msg.textContent = '다음 도전을 기다립니다! (기록: ' + fmt(runInfo.score || 0) + '점 · ST ' + (runInfo.stage || 1) + ')';
+    banner.classList.add('argh');
+  }
+}
 function renderHOF() {
   const ol = $('#hofList'); if (!ol) return;
   ol.innerHTML = '';
-  const list = HOF.list.slice().sort(hofCmp).slice(0, HOF_MAX);
+  const online = HOF.online;
+  const source = online ? hofServerList() : HOF.list;
+  const list = source.slice().sort(hofCmp).slice(0, HOF_MAX);
   list.forEach((e, i) => {
     const li = document.createElement('li');
-    li.className = 'hof-row' + (i < 3 ? (' top' + (i + 1)) : '') + (e.id === HOF.registeredId ? ' me' : '');
+    const isMe = online ? !!(HOF.me && e.id === HOF.me.id) : (e.id === HOF.registeredId);
+    li.className = 'hof-row' + (i < 3 ? (' top' + (i + 1)) : '') + (isMe ? ' me' : '');
     const rk = document.createElement('span'); rk.className = 'hof-rank'; rk.textContent = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1);
     const who = document.createElement('div'); who.className = 'hof-who';
     const nb = document.createElement('b'); nb.textContent = e.nick;
-    const sm = document.createElement('small'); sm.textContent = hofStageText(e) + ' · ' + hofFmtDate(e.date);
+    const sm = document.createElement('small'); sm.textContent = ((online && e.detail) ? e.detail : hofStageText(e)) + ' · ' + hofFmtDate(e.date);
     who.append(nb, sm);
     const sc = document.createElement('span'); sc.className = 'hof-score'; sc.textContent = fmt(e.score) + '점';
     li.append(rk, who, sc);
     ol.appendChild(li);
   });
   const emp = $('#hofEmpty'); if (emp) emp.classList.toggle('hidden', list.length > 0);
+  const meEl = $('#hofMe');
+  if (meEl) meEl.textContent = (online && HOF.me) ? ('👤 내 최고 기록 · ' + HOF.me.rank + '위 · ' + HOF.me.nickname + ' · ' + fmt(HOF.me.score) + '점') : '';
+  hofBadge();
 }
 
 function openHOF(runInfo, opts = {}) {
@@ -1764,25 +1909,16 @@ function openHOF(runInfo, opts = {}) {
   HOF.registeredId = (opts.registeredId) || null;
   HOF.list = RankStore.load();
   HOF.pending = null;
+  HOF.online = false; HOF.remote = []; HOF.me = null;
+  banner.classList.remove('hidden', 'argh');
   if (runInfo && !runInfo.registered) {
-    const place = hofPlacement(runInfo, HOF.list);
-    banner.classList.remove('hidden', 'argh');
-    if (place > 0) {
-      HOF.pending = runInfo;
-      big.innerHTML = '🎉 TOP 10 진입! 현재 예상 <b>' + place + '위</b>!';
-      form.classList.remove('hidden'); msg.textContent = '닉네임을 입력하고 등록하세요 (최대 12자)';
-      let prev = ''; try { prev = localStorage.getItem(NICK_KEY) || localStorage.getItem(NICK_KEY_OLD) || ''; } catch (e) {}
-      $('#hofNick').value = prev;
-    } else {
-      big.textContent = '아쉽네요 — 이번 기록은 TOP 10 밖이에요';
-      form.classList.add('hidden'); msg.textContent = '다음 도전을 기다립니다! (기록: ' + fmt(runInfo.score || 0) + '점 · ST ' + (runInfo.stage || 1) + ')';
-      banner.classList.add('argh');
-    }
+    hofApplyPlacement(runInfo);
   } else {
     banner.classList.add('hidden');
   }
   renderHOF();
   $('#scr-hof').scrollTop = 0;
+  hofRemoteRefresh(runInfo);
 }
 
 function submitHOF() {
@@ -1799,8 +1935,20 @@ function submitHOF() {
   const place = top.findIndex(e => e.id === entry.id) + 1;
   $('#hofBannerBig').innerHTML = '✅ <b>' + escapeHtml(nick) + '</b> 님 기록 등록 완료! <b>' + place + '위</b>';
   $('#hofForm').classList.add('hidden'); $('#hofMsg').textContent = '';
-  RankStore.remoteSubmit(entry);
   SFX.clear(); renderHOF();
+  entry.detail = hofStageText(entry);
+  const seq = ++HOF.seq; HOF.pendingSubmit = true; hofBadge();
+  RankStore.remoteSubmit(entry).then(res => {
+    if (seq !== HOF.seq) return;
+    hofApplyRemote(res);
+    renderHOF();
+    if (res) {
+      const rk = res.me ? res.me.rank : res.rank;
+      $('#hofBannerBig').innerHTML = '✅ <b>' + escapeHtml(nick) + '</b> 님 기록 등록 완료! <b>' + rk + '위</b> <span style="font-size:11px;opacity:.8">🌐 실시간</span>';
+    } else {
+      $('#hofMsg').textContent = '기기에 저장됐어요 — 서버에 연결되면 실시간 순위표에 반영돼요.';
+    }
+  });
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 

@@ -635,6 +635,14 @@ body.playing{position:fixed; inset:0; width:100%; height:100dvh; overflow:hidden
 }
 
 </style>
+<style>
+/* KLBA 실시간 서버 랭킹 배지·내 순위 (공용) */
+.klba-lb-badge{display:inline-flex; align-items:center; gap:.3em; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; border:1px solid rgba(120,220,255,.5); background:rgba(20,70,105,.35); color:#c8f0ff; letter-spacing:.02em; vertical-align:middle; white-space:nowrap; line-height:1.5;}
+.klba-lb-badge.off{border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.07); color:#cbd5e6;}
+.klba-lb-badge.wait{opacity:.8; border-style:dashed;}
+.klba-lb-me{margin-top:7px; font-size:12px; font-weight:800; color:#ffe9a8; text-align:center; line-height:1.4;}
+.klba-lb-me:empty{display:none;}
+</style>
 </head>
 <body>
 
@@ -857,7 +865,8 @@ body.playing{position:fixed; inset:0; width:100%; height:100dvh; overflow:hidden
   <div class="modalCard hallCard">
     <div class="eyebrow">HALL OF FAME</div>
     <h2 class="modalTitle">🏆 명예의 전당</h2>
-    <div class="sub">밴드 뮤움 : 지구를 지켜라 최고 기록</div>
+    <div class="sub">밴드 뮤움 : 지구를 지켜라 최고 기록 <span id="hallBadge" class="klba-lb-badge wait">🔄 서버 연결 중…</span></div>
+    <div id="hallMe" class="klba-lb-me"></div>
     <div id="resultLine"></div>
     <div id="saveRow">
       <input id="nickInput" maxlength="12" placeholder="닉네임을 입력하세요" autocomplete="off" />
@@ -902,6 +911,100 @@ body.playing{position:fixed; inset:0; width:100%; height:100dvh; overflow:hidden
 
 <div id="toast"></div>
 
+<script>
+/* ══════════ KLBA 실시간 서버 랭킹(명예의 전당) 공용 헬퍼 — vn-studio-api /api/klba_leaderboard ══════════ */
+var KLBA_LB = (function(){
+  var API = 'https://vn-studio-api.vercel.app/api/klba_leaderboard';
+  var GAME = 'muum';
+  function apiBase(){
+    try{
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        var o = new URLSearchParams(location.search).get('lbapi');
+        if (o && /^https?:\/\//.test(o)) return o;
+      }
+      if (window.KLBA_LB_API) return String(window.KLBA_LB_API);
+    }catch(e){}
+    return API;
+  }
+  function gameKey(){
+    try{
+      var q = new URLSearchParams(location.search).get('lbgame');
+      if (q && /^(rune|muum|hase|adress|qa-rune|qa-muum|qa-hase|qa-adress|test)$/.test(q)) return q;
+    }catch(e){}
+    return GAME;
+  }
+  var _pid = '';
+  function pid(){
+    if (_pid) return _pid;
+    try{
+      var v = localStorage.getItem('klba_lb_pid_v1');
+      if (!v) { v = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('klba_lb_pid_v1', v); }
+      _pid = v;
+    }catch(e){ _pid = 'p-local'; }
+    return _pid;
+  }
+  function cleanNick(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 16); }
+  function dateText(v){
+    try{
+      if (!v) return '';
+      if (typeof v === 'string') { var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + '.' + m[2] + '.' + m[3]; }
+      var d = new Date(v); if (!isFinite(d.getTime())) return '';
+      var p = function(n){ return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+    }catch(e){ return ''; }
+  }
+  function _fetched(url, opts, ms){
+    return new Promise(function(resolve){
+      var done = false;
+      var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (done) return; done = true; try{ ac && ac.abort(); }catch(e){} resolve(null); }, ms || 6000);
+      var o = {}; for (var k in (opts || {})) o[k] = opts[k];
+      if (ac) o.signal = ac.signal;
+      try{
+        fetch(url, o).then(function(r){
+          return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, status: r.status, json: j }; });
+        }).then(function(res){
+          if (done) return; done = true; clearTimeout(timer); resolve(res);
+        }).catch(function(){ if (done) return; done = true; clearTimeout(timer); resolve(null); });
+      }catch(e){ if (done) return; done = true; clearTimeout(timer); resolve(null); }
+    });
+  }
+  function list(ms){
+    var url = apiBase() + '?game=' + encodeURIComponent(gameKey()) + '&pid=' + encodeURIComponent(pid()) + '&_=' + Date.now();
+    return _fetched(url, { method: 'GET', cache: 'no-store' }, ms || 6000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function submit(entry, ms){
+    entry = entry || {};
+    var body = {
+      game: gameKey(),
+      nickname: cleanNick(entry.nickname),
+      score: Math.max(0, Math.round(Number(entry.score) || 0)),
+      stage: Math.max(1, Math.round(Number(entry.stage) || 1)),
+      cleared: !!entry.cleared,
+      character: String(entry.character || '').slice(0, 16),
+      detail: String(entry.detail || '').slice(0, 40),
+      pid: pid()
+    };
+    var url = apiBase() + '?_=' + Date.now();
+    return _fetched(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, ms || 8000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function setBadge(el, online, pending){
+    if (!el) return;
+    el.classList.add('klba-lb-badge');
+    if (pending) { el.classList.remove('off'); el.classList.add('wait'); el.textContent = '🔄 서버 연결 중…'; return; }
+    if (online) { el.classList.remove('off', 'wait'); el.textContent = '🌐 실시간'; }
+    else { el.classList.remove('wait'); el.classList.add('off'); el.textContent = '📱 기기 저장'; }
+  }
+  return { API: API, apiBase: apiBase, gameKey: gameKey, pid: pid, list: list, submit: submit, cleanNick: cleanNick, dateText: dateText, setBadge: setBadge };
+})();
+
+</script>
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════════════
@@ -3580,6 +3683,7 @@ function saveCreditResult(){
   var btn = $("creditSaveBtn"); btn.disabled = true; btn.textContent = "✅ 명예의 전당 등록 완료!";
   toast("🏆 명예의 전당에 " + name + " 님의 기록을 등록했어요!");
   renderHall();
+  hallSubmit({ nickname: name, score: r.score, stage: 100, cleared: true, character: displayCharName(r.charName) });
 }
 
 /* ── 명예의 전당 ── */
@@ -3593,13 +3697,47 @@ function loadHall(){
 }
 function storeHall(a){ try { localStorage.setItem(HALL_KEY, JSON.stringify(a.slice(0, 50))); } catch(e){} }
 var lastSavedAt = 0;
+var hallOnline = false, hallRemote = [], hallMe = null, hallSeq = 0;
+function hallBadge(){
+  var b = $("hallBadge"); if (b && typeof KLBA_LB !== "undefined" && KLBA_LB.setBadge) KLBA_LB.setBadge(b, hallOnline, false);
+}
+function hallApply(res){
+  if (res && Array.isArray(res.entries)) { hallOnline = true; hallRemote = res.entries; hallMe = res.me || null; }
+  else { hallOnline = false; hallRemote = []; hallMe = null; }
+  hallBadge();
+}
+function hallLoad(){
+  var seq = ++hallSeq;
+  if (typeof KLBA_LB === "undefined") { hallOnline = false; hallBadge(); return; }
+  var b = $("hallBadge"); if (b) KLBA_LB.setBadge(b, hallOnline, true);
+  KLBA_LB.list().then(function(res){ if (seq !== hallSeq) return; hallApply(res); renderHall(); });
+}
+function hallSubmit(entry){
+  var seq = ++hallSeq;
+  if (typeof KLBA_LB === "undefined") { hallOnline = false; hallBadge(); return; }
+  var b = $("hallBadge"); if (b) KLBA_LB.setBadge(b, hallOnline, true);
+  KLBA_LB.submit(entry).then(function(res){
+    if (seq !== hallSeq) return;
+    hallApply(res); renderHall();
+    if (res) toast("🌐 실시간 랭킹 " + res.rank + "위 등록 완료!");
+  });
+}
 function renderHall(){
-  var list = loadHall().slice().sort(function(a, b){ return b.score - a.score; }).slice(0, 10);
+  var list;
+  if (hallOnline) {
+    list = hallRemote.slice(0, 10).map(function(r){ return { id: r.id, name: r.nickname, score: r.score, stage: r.stage, charName: r.character, at: r.ts || Date.parse(r.createdAt) || 0, cleared: !!r.cleared }; });
+  } else {
+    list = loadHall().slice().sort(function(a, b){ return b.score - a.score; }).slice(0, 10);
+  }
+  hallBadge();
+  var meEl = $("hallMe");
+  if (meEl) meEl.textContent = (hallOnline && hallMe) ? ("👤 내 최고 기록 · " + hallMe.rank + "위 · " + hallMe.nickname + " · " + fmtNum(hallMe.score) + "점") : "";
   var box = $("hallList"); if (!box) return;
-  if (!list.length){ box.innerHTML = '<div class="hallEmpty">아직 기록이 없어요.<br>첫 번째 전설의 주인공이 되어보세요!</div>'; return; }
+  if (!list.length){ box.innerHTML = '<div class="hallEmpty">아직 등록된 기록이 없어요.<br>첫 랭커가 되어 보세요!</div>'; return; }
   var medals = ["🥇", "🥈", "🥉"], html = "";
   list.forEach(function(r, i){
-    html += '<div class="hallRow' + (i === 0 ? " top1" : "") + (r.at === lastSavedAt ? " me" : "") + '">' +
+    var isMe = hallOnline ? !!(hallMe && r.id === hallMe.id) : (r.at === lastSavedAt);
+    html += '<div class="hallRow' + (i === 0 ? " top1" : "") + (isMe ? " me" : "") + '">' +
       '<span class="rk">' + (medals[i] || (i + 1) + "위") + "</span>" +
       '<span class="nk">' + esc(r.name || "이름없는 뮤지션") + "</span>" +
       '<span class="sc">' + fmtNum(Number(r.score) || 0) + "점</span>" +
@@ -3621,6 +3759,7 @@ function openHall(result){
   }
   renderHall();
   $("hallOverlay").classList.add("on");
+  hallLoad();
 }
 function closeHall(){ var h = $("hallOverlay"); if (h) h.classList.remove("on"); }
 function saveRecord(){
@@ -3632,6 +3771,7 @@ function saveRecord(){
   $("saveBtn").disabled = true; $("saveBtn").textContent = "저장 완료";
   renderHall();
   toast("🏆 명예의 전당에 기록을 저장했어요!");
+  hallSubmit({ nickname: name, score: pendingResult.score, stage: pendingResult.stage, cleared: !!pendingResult.cleared, character: displayCharName(pendingResult.charName) });
 }
 function downloadBlob(blob, name){
   try {

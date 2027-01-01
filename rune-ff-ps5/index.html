@@ -1201,6 +1201,14 @@ body.touch-device .adv-hint span{ text-align:center; }
 body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:auto; top:67%; transform:translateX(-50%); }
 
 </style>
+<style>
+/* KLBA 실시간 서버 랭킹 배지·내 순위 (공용) */
+.klba-lb-badge{display:inline-flex; align-items:center; gap:.3em; font-size:11px; font-weight:800; padding:2px 9px; border-radius:999px; border:1px solid rgba(120,220,255,.5); background:rgba(20,70,105,.35); color:#c8f0ff; letter-spacing:.02em; vertical-align:middle; white-space:nowrap; line-height:1.5;}
+.klba-lb-badge.off{border-color:rgba(255,255,255,.28); background:rgba(255,255,255,.07); color:#cbd5e6;}
+.klba-lb-badge.wait{opacity:.8; border-style:dashed;}
+.klba-lb-me{margin-top:7px; font-size:12px; font-weight:800; color:#ffe9a8; text-align:center; line-height:1.4;}
+.klba-lb-me:empty{display:none;}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1404,8 +1412,9 @@ body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:aut
     <!-- hall of fame -->
     <div id="scr-hof" class="screen hidden">
       <h2>🏆 HALL OF FAME</h2>
-      <div class="hof-sub">명예의 전당 · TOP 10</div>
+      <div class="hof-sub">명예의 전당 · TOP 20 <span id="hof-live-badge" class="klba-lb-badge wait">🔄 서버 연결 중…</span></div>
       <div id="hof-body"></div>
+      <div id="hof-me" class="klba-lb-me"></div>
       <div class="row">
         <button class="btn primary sm" id="hof-png">📸 순위표 이미지 저장 (PNG)</button>
         <button class="btn sm" id="hof-share">💬 카카오톡 / 공유</button>
@@ -1464,6 +1473,100 @@ body.portrait.touch-device .adv-hint{ top:auto; bottom:auto; left:50%; right:aut
   <div class="toast" id="toast"></div>
 </div>
 
+<script>
+/* ══════════ KLBA 실시간 서버 랭킹(명예의 전당) 공용 헬퍼 — vn-studio-api /api/klba_leaderboard ══════════ */
+var KLBA_LB = (function(){
+  var API = 'https://vn-studio-api.vercel.app/api/klba_leaderboard';
+  var GAME = 'rune';
+  function apiBase(){
+    try{
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        var o = new URLSearchParams(location.search).get('lbapi');
+        if (o && /^https?:\/\//.test(o)) return o;
+      }
+      if (window.KLBA_LB_API) return String(window.KLBA_LB_API);
+    }catch(e){}
+    return API;
+  }
+  function gameKey(){
+    try{
+      var q = new URLSearchParams(location.search).get('lbgame');
+      if (q && /^(rune|muum|hase|adress|qa-rune|qa-muum|qa-hase|qa-adress|test)$/.test(q)) return q;
+    }catch(e){}
+    return GAME;
+  }
+  var _pid = '';
+  function pid(){
+    if (_pid) return _pid;
+    try{
+      var v = localStorage.getItem('klba_lb_pid_v1');
+      if (!v) { v = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('klba_lb_pid_v1', v); }
+      _pid = v;
+    }catch(e){ _pid = 'p-local'; }
+    return _pid;
+  }
+  function cleanNick(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 16); }
+  function dateText(v){
+    try{
+      if (!v) return '';
+      if (typeof v === 'string') { var m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[1] + '.' + m[2] + '.' + m[3]; }
+      var d = new Date(v); if (!isFinite(d.getTime())) return '';
+      var p = function(n){ return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+    }catch(e){ return ''; }
+  }
+  function _fetched(url, opts, ms){
+    return new Promise(function(resolve){
+      var done = false;
+      var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (done) return; done = true; try{ ac && ac.abort(); }catch(e){} resolve(null); }, ms || 6000);
+      var o = {}; for (var k in (opts || {})) o[k] = opts[k];
+      if (ac) o.signal = ac.signal;
+      try{
+        fetch(url, o).then(function(r){
+          return r.json().catch(function(){ return null; }).then(function(j){ return { ok: r.ok, status: r.status, json: j }; });
+        }).then(function(res){
+          if (done) return; done = true; clearTimeout(timer); resolve(res);
+        }).catch(function(){ if (done) return; done = true; clearTimeout(timer); resolve(null); });
+      }catch(e){ if (done) return; done = true; clearTimeout(timer); resolve(null); }
+    });
+  }
+  function list(ms){
+    var url = apiBase() + '?game=' + encodeURIComponent(gameKey()) + '&pid=' + encodeURIComponent(pid()) + '&_=' + Date.now();
+    return _fetched(url, { method: 'GET', cache: 'no-store' }, ms || 6000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function submit(entry, ms){
+    entry = entry || {};
+    var body = {
+      game: gameKey(),
+      nickname: cleanNick(entry.nickname),
+      score: Math.max(0, Math.round(Number(entry.score) || 0)),
+      stage: Math.max(1, Math.round(Number(entry.stage) || 1)),
+      cleared: !!entry.cleared,
+      character: String(entry.character || '').slice(0, 16),
+      detail: String(entry.detail || '').slice(0, 40),
+      pid: pid()
+    };
+    var url = apiBase() + '?_=' + Date.now();
+    return _fetched(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, ms || 8000).then(function(r){
+      if (!r || !r.ok || !r.json || !r.json.ok || !Array.isArray(r.json.entries)) return null;
+      return r.json;
+    });
+  }
+  function setBadge(el, online, pending){
+    if (!el) return;
+    el.classList.add('klba-lb-badge');
+    if (pending) { el.classList.remove('off'); el.classList.add('wait'); el.textContent = '🔄 서버 연결 중…'; return; }
+    if (online) { el.classList.remove('off', 'wait'); el.textContent = '🌐 실시간'; }
+    else { el.classList.remove('wait'); el.classList.add('off'); el.textContent = '📱 기기 저장'; }
+  }
+  return { API: API, apiBase: apiBase, gameKey: gameKey, pid: pid, list: list, submit: submit, cleanNick: cleanNick, dateText: dateText, setBadge: setBadge };
+})();
+
+</script>
 <script>
 const ASSET = './assets/';
 /* PS5: 단일 파일(오프라인) 빌드에서는 __ASSET_MAP__[파일명] 이 data URI 로 해석된다 */
@@ -4961,12 +5064,36 @@ const HEART_SVG = '<svg viewBox="0 0 32 30"><path d="M16 28.5C16 28.5 2 19.6 2 1
 const HEART_EMPTY = '<svg viewBox="0 0 32 30"><path d="M16 28.5C16 28.5 2 19.6 2 10.3 2 5.6 5.6 2 10.2 2c2.5 0 4.7 1.2 5.8 3 1.1-1.8 3.3-3 5.8-3C26.4 2 30 5.6 30 10.3c0 9.3-14 18.2-14 18.2z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/></svg>';
 
 const HOF = {
+  online: false, remote: [], me: null, _seq: 0, _pending: false,
   list() { try { const a = JSON.parse(localStorage.getItem(HOF_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
   save(list) { try { localStorage.setItem(HOF_KEY, JSON.stringify(list.slice(0, 10))); } catch (e) {} },
   add(entry) {
     const list = this.list(); entry.date = new Date().toISOString().slice(0, 10);
     list.push(entry); list.sort((a, b) => b.score - a.score);
     const top = list.slice(0, 10); this.save(top); return top.indexOf(entry);
+  },
+  updateBadge() {
+    const b = $('#hof-live-badge'); if (!b) return;
+    if (typeof KLBA_LB !== 'undefined' && KLBA_LB.setBadge) KLBA_LB.setBadge(b, this.online, this._pending);
+  },
+  apply(res) {
+    if (res && Array.isArray(res.entries)) { this.online = true; this.remote = res.entries; this.me = res.me || null; }
+    else { this.online = false; this.remote = []; this.me = null; }
+    this._pending = false; this.updateBadge();
+  },
+  load() {
+    const seq = ++this._seq; this._pending = true; this.updateBadge();
+    if (typeof KLBA_LB === 'undefined') { this._pending = false; this.online = false; this.updateBadge(); return Promise.resolve(null); }
+    return KLBA_LB.list().then((res) => { if (seq !== this._seq) return null; this.apply(res); return res; });
+  },
+  submit(entry) {
+    const seq = ++this._seq; this._pending = true; this.updateBadge();
+    if (typeof KLBA_LB === 'undefined') { this._pending = false; this.online = false; this.updateBadge(); return Promise.resolve(null); }
+    return KLBA_LB.submit(entry).then((res) => { if (seq !== this._seq) return null; this.apply(res); return res; });
+  },
+  display() {
+    if (this.online) return this.remote.map((r) => ({ id: r.id, name: r.nickname, character: r.character || '', score: r.score, stage: r.stage, victory: !!r.cleared, detail: r.detail || '', date: r.createdAt || '' }));
+    return this.list();
   },
 };
 
@@ -5244,8 +5371,10 @@ const UI = {
   gameOverSave() {
     const name = ($('#go-name').value || '').trim() || '밴드 룬';
     try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
-    const idx = HOF.add({ name, character: G.hero ? G.hero.name : '케이', score: G.score, stage: G.stageIdx + 1, victory: false });
+    const heroName = G.hero ? G.hero.name : '케이'; const score = G.score; const stageNo = G.stageIdx + 1;
+    const idx = HOF.add({ name, character: heroName, score, stage: stageNo, victory: false });
     Sound.sfx('select'); this.showHOF('gameover', idx);
+    HOF.submit({ nickname: name, score, stage: stageNo, cleared: false, character: heroName }).then((res) => { if (G.scene === 'hof') this.renderHOF(); });
   },
 
   /* ── 엔딩 ── */
@@ -5286,22 +5415,36 @@ const UI = {
   endingSave() {
     const name = ($('#end-name').value || '').trim() || '밴드 룬';
     try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
-    const idx = HOF.add({ name, character: G.hero ? G.hero.name : '케이', score: G.score, stage: STAGE_TOTAL, victory: true });
+    const heroName = G.hero ? G.hero.name : '케이'; const score = G.score;
+    const idx = HOF.add({ name, character: heroName, score, stage: STAGE_TOTAL, victory: true });
     Sound.sfx('select'); this.showHOF('ending', idx);
+    HOF.submit({ nickname: name, score, stage: STAGE_TOTAL, cleared: true, character: heroName }).then((res) => { if (G.scene === 'hof') this.renderHOF(); });
   },
 
   /* ── 명예의 전당 ── */
   showHOF(back, idx) {
     this._hofBack = back || 'title'; G.scene = 'hof';
     this.showOnly('scr-hof'); $('#hud').classList.add('hidden'); $('#touch').classList.remove('on');
-    this._hofHighlight = idx; this.renderHOF();
+    this._hofHighlight = idx; HOF.online = false; HOF.remote = []; HOF.me = null;
+    this.renderHOF();
     $('#scr-hof').classList.remove('hidden');
+    HOF.load().then(() => { if (!$('#scr-hof').classList.contains('hidden')) UI.renderHOF(); });
   },
   renderHOF() {
-    const list = HOF.list(); const body = $('#hof-body');
-    if (!list.length) { body.innerHTML = '<div class="hof-empty">아직 기록이 없습니다 — 첫 무대의 전설이 되어 주세요!</div>'; return; }
+    const body = $('#hof-body'); const list = HOF.display();
+    HOF.updateBadge();
+    const meEl = $('#hof-me');
+    if (meEl) meEl.textContent = (HOF.online && HOF.me) ? ('👤 내 최고 기록 · ' + HOF.me.rank + '위 · ' + HOF.me.nickname + ' · ' + Number(HOF.me.score).toLocaleString() + '점') : '';
+    if (!list.length) {
+      body.innerHTML = `<div class="hof-empty">${HOF.online ? '아직 등록된 기록이 없어요. 첫 랭커가 되어 보세요!' : '아직 기록이 없습니다 — 첫 무대의 전설이 되어 주세요!'}</div>`;
+      return;
+    }
     body.innerHTML = `<table class="hof-table"><thead><tr><th>RANK</th><th>이름</th><th>캐릭터</th><th>도달</th><th style="text-align:right">SCORE</th></tr></thead><tbody>` +
-      list.map((r, i) => `<tr class="${i === this._hofHighlight ? 'me' : ''}"><td class="rk">${i + 1}</td><td>${esc(r.name)}</td><td>${esc(r.character)}</td><td>${r.victory ? '🏆 TRUE ENDING' : '제' + r.stage + '막'}</td><td class="sc">${Number(r.score).toLocaleString()}</td></tr>`).join('') + `</tbody></table>`;
+      list.map((r, i) => {
+        const isMe = HOF.online ? !!(HOF.me && r.id === HOF.me.id) : (i === this._hofHighlight);
+        const reach = r.victory ? '🏆 TRUE ENDING' : ((HOF.online && r.detail) ? esc(r.detail) : '제' + r.stage + '막');
+        return `<tr class="${isMe ? 'me' : ''}"><td class="rk">${i + 1}</td><td>${esc(r.name)}</td><td>${esc(r.character || '-')}</td><td>${reach}</td><td class="sc">${Number(r.score).toLocaleString()}</td></tr>`;
+      }).join('') + `</tbody></table>`;
   },
   makeHofCanvas() {
     const list = HOF.list(); const W = 1080, H = 1350;
