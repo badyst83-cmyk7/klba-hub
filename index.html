@@ -8259,6 +8259,132 @@ body[data-panel="fanchat"] #klba-public-site .fc-shell { box-shadow: 0 10px 26px
 #klba-public-site .mr-pick-btn.is-done { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; box-shadow: none; cursor: default; }
 #klba-public-site .mr-visit-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
+/* ══════════ 🎸 크루 (CREW · 2027-01-02) — 상호 수락 크루 · 공개 범위 · 채팅/댓글/후기 프로필 시트 ══════════ */
+#klba-public-site .mr-hbtn.crew { border-color: rgba(236, 72, 153, 0.35); background: #FFF1F7; color: #BE185D; }
+#klba-public-site .mr-hbtn.crew b { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 2px; border-radius: 999px; background: #EC4899; color: #FFFFFF; font-size: 10px; }
+#klba-public-site .cr-mine .mr-sec-t em, #klba-public-site .cr-of-card .mr-sec-t em { font-style: normal; font-size: 11px; font-weight: 900; color: #1E48FF; margin-left: 3px; }
+#klba-public-site .cr-vis-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#klba-public-site .cr-vis-label { font-size: 11.4px; font-weight: 900; color: #334155; white-space: nowrap; }
+#klba-public-site .cr-vis-pills { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: #F1F5F9; }
+#klba-public-site .cr-vis-pill { border: 0; background: transparent; color: #64748B; font-family: inherit; font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; min-height: 32px; }
+#klba-public-site .cr-vis-pill.on { background: linear-gradient(140deg, #1E48FF, #3B82F6); color: #FFFFFF; box-shadow: 0 4px 10px -6px rgba(30, 72, 255, 0.65); }
+#klba-public-site .cr-vis-pill:active { transform: scale(0.96); }
+#klba-public-site .cr-vis-desc { margin: 7px 0 0; font-size: 10.8px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+#klba-public-site .cr-vis-desc b { color: #1E48FF; font-weight: 900; }
+#klba-public-site .cr-inbox-btn { border: 0; border-radius: 999px; background: linear-gradient(135deg, #EC4899, #F472B6 70%, #FB923C); color: #FFFFFF; font-family: inherit; font-size: 10.6px; font-weight: 900; padding: 5px 10px; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(236, 72, 153, 0.8); }
+#klba-public-site .cr-inbox-btn b { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; margin-left: 2px; padding: 0 4px; border-radius: 999px; background: #FFFFFF; color: #BE185D; font-size: 9.6px; }
+#klba-public-site .cr-inbox-btn:active { transform: scale(0.96); }
+#klba-public-site .cr-sub-h { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 5px; font-size: 11px; font-weight: 900; color: #334155; }
+#klba-public-site .cr-sub-h em { font-style: normal; font-size: 10px; font-weight: 900; color: #BE185D; background: #FFF1F7; padding: 1px 6px; border-radius: 999px; }
+#klba-public-site .cr-list, #klba-public-site .cr-incoming, #klba-public-site .cr-outgoing { display: flex; flex-direction: column; gap: 6px; }
+#klba-public-site .cr-row, #klba-public-site .cr-inc-row, #klba-public-site .cr-out-row { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 13px; background: #F8FAFD; border: 1px solid rgba(15, 23, 42, 0.05); min-width: 0; }
+#klba-public-site .cr-inc-row { background: #FFF6FA; border-color: rgba(236, 72, 153, 0.22); }
+#klba-public-site .cr-out-row { justify-content: space-between; background: #F4F7FF; border-color: rgba(30, 72, 255, 0.12); }
+#klba-public-site .cr-out-tx { flex: 1 1 auto; min-width: 0; font-size: 11px; font-weight: 700; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#klba-public-site .cr-out-tx b { color: #0F172A; font-weight: 900; }
+#klba-public-site .cr-av { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; color: #FFFFFF; font-size: 14px; font-weight: 900; box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.45); }
+#klba-public-site .cr-av.sm { width: 28px; height: 28px; font-size: 12px; }
+#klba-public-site .cr-av.lg { width: 44px; height: 44px; font-size: 18px; }
+#klba-public-site .cr-row-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; }
+#klba-public-site .cr-row-mid b { font-size: 12.2px; font-weight: 900; color: #0F172A; letter-spacing: -0.02em; }
+#klba-public-site .cr-team { display: inline-block; font-size: 8.8px; font-weight: 900; padding: 1px 5px; border-radius: 999px; background: #EEF3FF; color: #1E48FF; }
+#klba-public-site .cr-onair { display: inline-block; font-size: 8.4px; font-weight: 900; padding: 1px 5px; border-radius: 999px; background: #FEE2E2; color: #DC2626; }
+#klba-public-site .cr-roomtitle { flex: 1 1 100%; font-size: 10.2px; font-weight: 700; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#klba-public-site .cr-inc-msg { flex: 1 1 100%; font-size: 11px; font-weight: 700; color: #9D174D; line-height: 1.45; word-break: keep-all; }
+#klba-public-site .cr-row-btns { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+#klba-public-site .cr-inc-row .cr-row-btns { flex-direction: row; align-items: center; }
+#klba-public-site .cr-btn { min-height: 30px; padding: 0 9px; border-radius: 9px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #334155; font-family: inherit; font-size: 10.4px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+#klba-public-site .cr-btn.primary { border-color: transparent; background: linear-gradient(140deg, #1E48FF, #3B82F6); color: #FFFFFF; }
+#klba-public-site .cr-btn.ghost { background: #F8FAFD; }
+#klba-public-site .cr-btn.danger { color: #B91C1C; border-color: rgba(220, 38, 38, 0.22); }
+#klba-public-site .cr-btn.is-ask { background: #B91C1C; color: #FFFFFF; border-color: #B91C1C; }
+#klba-public-site .cr-btn:active { transform: scale(0.96); }
+#klba-public-site .cr-empty { margin-top: 8px; }
+#klba-public-site .cr-empty small { font-size: 10.4px; color: var(--muted-2); }
+#klba-public-site .cr-hint { margin-top: 9px; font-size: 10.2px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+#klba-public-site .cr-hint b { color: #1E48FF; }
+
+/* 크루 신청 모달 — 수락 · 거절 · 닫기 */
+#klba-public-site .cr-modal { z-index: 12000; }
+#klba-public-site .cr-modal-card { max-width: 360px; }
+#klba-public-site .cr-modal-kicker { font-size: 9.6px; font-weight: 900; letter-spacing: 0.14em; color: #EC4899; margin-bottom: 10px; }
+#klba-public-site .cr-modal-kicker span { margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: #FFF1F7; color: #BE185D; letter-spacing: 0; }
+#klba-public-site .cr-modal-av { width: 58px; height: 58px; margin: 0 auto 9px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 24px; font-weight: 900; box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.55); }
+#klba-public-site .cr-modal-card h3 { margin: 0 0 3px; font-size: 16.5px; font-weight: 900; letter-spacing: -0.03em; color: #0F172A; line-height: 1.35; word-break: keep-all; }
+#klba-public-site .cr-modal-sub { margin: 0 0 9px; font-size: 11.4px; font-weight: 800; color: #64748B; }
+#klba-public-site .cr-modal-msg { margin: 0 0 9px; padding: 10px 12px; border-radius: 13px; background: #FFF6FA; border: 1px solid rgba(236, 72, 153, 0.24); font-size: 12.4px; font-weight: 800; color: #9D174D; line-height: 1.55; word-break: keep-all; }
+#klba-public-site .cr-modal-note { margin: 0 0 12px; font-size: 10.6px; line-height: 1.5; color: #64748B; word-break: keep-all; }
+#klba-public-site .cr-modal-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+#klba-public-site .cr-mb { min-height: 46px; border-radius: 13px; border: 0; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; }
+#klba-public-site .cr-mb.accept { background: linear-gradient(140deg, #1E48FF, #3B82F6); color: #FFFFFF; box-shadow: 0 8px 16px -10px rgba(30, 72, 255, 0.75); }
+#klba-public-site .cr-mb.reject { background: #FFF1F1; color: #B91C1C; border: 1px solid rgba(220, 38, 38, 0.22); }
+#klba-public-site .cr-mb.close { background: #F1F5F9; color: #334155; }
+#klba-public-site .cr-mb:active { transform: scale(0.96); }
+
+/* 방문 화면 — 관계 버튼 + 친구의 크루 목록 */
+#klba-public-site .cr-visit-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 9px 11px; margin-bottom: 10px; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(30, 72, 255, 0.16); box-shadow: 0 8px 18px -14px rgba(15, 30, 80, 0.4); }
+#klba-public-site .cr-bar-tx { flex: 1 1 130px; min-width: 0; font-size: 11.2px; font-weight: 800; color: #334155; line-height: 1.4; word-break: keep-all; }
+#klba-public-site .cr-act-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 13px; border-radius: 11px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #334155; font-family: inherit; font-size: 11.8px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+#klba-public-site .cr-act-btn.primary { border-color: transparent; background: linear-gradient(140deg, #1E48FF, #3B82F6); color: #FFFFFF; box-shadow: 0 8px 16px -10px rgba(30, 72, 255, 0.7); }
+#klba-public-site .cr-act-btn.ghost { background: #F8FAFD; }
+#klba-public-site .cr-act-btn.is-wait { border-color: rgba(245, 158, 11, 0.35); background: #FFF7E6; color: #B45309; cursor: default; }
+#klba-public-site .cr-act-btn.is-crew { border-color: transparent; background: linear-gradient(140deg, #0F172A, #1E48FF); color: #FEF08A; }
+#klba-public-site .cr-act-btn:active { transform: scale(0.96); }
+#klba-public-site .cr-of-card { padding-bottom: 12px; }
+#klba-public-site .cr-vistag { display: inline-block; font-size: 9.6px; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: #ECFDF5; color: #047857; white-space: nowrap; }
+#klba-public-site .cr-vistag.crew { background: #FFF7E6; color: #B45309; }
+#klba-public-site .cr-vistag.private { background: #F1F5F9; color: #475569; }
+#klba-public-site .cr-of-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+@media (min-width: 640px) { #klba-public-site .cr-of-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#klba-public-site .cr-of-item { display: flex; align-items: center; gap: 7px; min-width: 0; width: 100%; padding: 8px 8px; border-radius: 13px; border: 1px solid rgba(15, 23, 42, 0.07); background: #FFFFFF; text-align: left; cursor: pointer; font-family: inherit; }
+#klba-public-site .cr-of-item:active { transform: scale(0.97); background: #F5F8FF; }
+#klba-public-site .cr-of-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 4px; }
+#klba-public-site .cr-of-mid b { font-size: 11.8px; font-weight: 900; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#klba-public-site .cr-mine-mark { font-size: 8.4px; font-weight: 900; padding: 1px 5px; border-radius: 999px; background: #ECFDF5; color: #047857; }
+#klba-public-site .cr-of-go { flex: 0 0 auto; font-size: 13px; font-weight: 900; color: #1E48FF; }
+#klba-public-site .cr-lock { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border-radius: 14px; background: #F8FAFD; border: 1px dashed var(--line-strong); text-align: center; }
+#klba-public-site .cr-lock-ico { font-size: 22px; line-height: 1; }
+#klba-public-site .cr-lock b { font-size: 12.6px; font-weight: 900; color: #334155; }
+#klba-public-site .cr-lock span { font-size: 10.8px; font-weight: 700; color: #64748B; line-height: 1.45; word-break: keep-all; }
+#klba-public-site .cr-lock .cr-act-btn { margin-top: 6px; }
+
+/* 크루 신청 시트 */
+#klba-public-site .cr-req-target { display: flex; align-items: center; gap: 10px; padding: 10px 11px; margin-bottom: 10px; border-radius: 14px; background: linear-gradient(150deg, #EEF3FF, #FFFFFF 75%); border: 1px solid rgba(30, 72, 255, 0.14); }
+#klba-public-site .cr-req-target b { display: block; font-size: 13px; font-weight: 900; color: #0F172A; }
+#klba-public-site .cr-req-target span { display: block; margin-top: 2px; font-size: 10.6px; color: #64748B; line-height: 1.45; word-break: keep-all; }
+#klba-public-site .cr-info-vis { margin: 2px 0 10px; padding: 10px 11px; border-radius: 13px; background: #F8FAFD; border: 1px solid rgba(15, 23, 42, 0.05); }
+
+/* 전역 프로필 액션 시트 (통합팬채팅 · 댓글 · 후기 작성자 탭) */
+#klba-public-site .cr-sheet-mask { position: fixed; inset: 0; z-index: 12100; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px); display: flex; align-items: flex-end; justify-content: center; }
+@media (min-width: 720px) { #klba-public-site .cr-sheet-mask { align-items: center; padding: 20px; } }
+#klba-public-site .cr-sheet { width: 100%; max-width: 420px; border-radius: 22px 22px 0 0; background: #FFFFFF; box-shadow: 0 -12px 40px -12px rgba(15, 23, 42, 0.4); padding: 14px 14px calc(16px + env(safe-area-inset-bottom)); }
+@media (min-width: 720px) { #klba-public-site .cr-sheet { border-radius: 22px; } }
+#klba-public-site .cr-sheet-head { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+#klba-public-site .cr-sheet-who { flex: 1 1 auto; min-width: 0; }
+#klba-public-site .cr-sheet-who b { display: block; font-size: 14.6px; font-weight: 900; color: #0F172A; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#klba-public-site .cr-sheet-who span { display: block; font-size: 10.6px; font-weight: 700; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#klba-public-site .cr-sheet-status { flex: 0 0 auto; font-size: 9.8px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: #F1F5F9; color: #475569; white-space: nowrap; }
+#klba-public-site .cr-sheet-status.is-crew { background: #ECFDF5; color: #047857; }
+#klba-public-site .cr-sheet-status.is-in { background: #FFF1F7; color: #BE185D; }
+#klba-public-site .cr-sheet-status.is-wait { background: #FFF7E6; color: #B45309; }
+#klba-public-site .cr-sheet-x { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: #FFFFFF; color: #0F172A; font-size: 15px; font-weight: 900; cursor: pointer; line-height: 1; }
+#klba-public-site .cr-sheet-err { margin-bottom: 8px; padding: 8px 10px; border-radius: 11px; background: #FFF1F1; color: #B91C1C; font-size: 11.4px; font-weight: 800; }
+#klba-public-site .cr-sheet-actions { display: flex; flex-direction: column; gap: 7px; }
+#klba-public-site .cr-sheet-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 13px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #0F172A; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; }
+#klba-public-site .cr-sheet-btn.primary { border-color: transparent; background: linear-gradient(140deg, #1E48FF, #3B82F6); color: #FFFFFF; box-shadow: 0 8px 16px -10px rgba(30, 72, 255, 0.7); }
+#klba-public-site .cr-sheet-btn.ghost { background: #F8FAFD; color: #334155; }
+#klba-public-site .cr-sheet-btn.is-crew { border-color: transparent; background: linear-gradient(140deg, #0F172A, #1E48FF); color: #FEF08A; }
+#klba-public-site .cr-sheet-btn.is-wait { border-color: rgba(245, 158, 11, 0.35); background: #FFF7E6; color: #B45309; }
+#klba-public-site .cr-sheet-btn.is-self { border-color: transparent; background: #F1F5F9; color: #64748B; cursor: default; }
+#klba-public-site .cr-sheet-btn:active { transform: scale(0.98); }
+#klba-public-site .cr-sheet-note { margin: 9px 0 0; font-size: 10.4px; line-height: 1.5; color: #64748B; text-align: center; word-break: keep-all; }
+
+/* 작성자 닉네임·아바타 탭 가능 표시 (통합팬채팅 · 댓글 · 후기) */
+#klba-public-site .crew-tap.is-tap { cursor: pointer; }
+#klba-public-site .fc-name.crew-tap.is-tap, #klba-public-site .shop-rv-nick.crew-tap.is-tap, #klba-public-site .cmt-nick.crew-tap.is-tap { text-decoration: underline; text-decoration-color: rgba(30, 72, 255, 0.4); text-underline-offset: 3px; }
+#klba-public-site .fc-av.crew-tap.is-tap:active, #klba-public-site .shop-rv-av.crew-tap.is-tap:active { box-shadow: 0 0 0 2px rgba(30, 72, 255, 0.5); }
+#klba-public-site .cr-of-item, #klba-public-site .cr-sheet-btn { -webkit-tap-highlight-color: transparent; }
+
 /* 토스트는 허브 공용 showToast 사용 */
 @media (max-width: 420px) {
   #klba-public-site .mr-act { font-size: 9.8px; }
@@ -9272,6 +9398,7 @@ body[data-panel="fanchat"] #klba-public-site .biz-foot { display: none !importan
           <p class="mr-sub">내 방을 꾸미고, 밴드 피규어를 모으고, 다른 팬의 방으로 놀러 가요.</p>
         </div>
         <div class="mr-head-btns">
+          <button type="button" class="mr-hbtn crew" id="mr-head-crew" style="display:none" onclick="mrOpenCrewInbox()">🎸 받은 크루 신청 <b>0</b></button>
           <button type="button" class="mr-hbtn primary" onclick="mrOpenSheet('shop')">🛍️ SP 룸 샵</button>
           <button type="button" class="mr-hbtn" onclick="mrRandomTour()">🎲 랜덤 투어</button>
         </div>
@@ -11613,6 +11740,7 @@ function submitPostComment(e, id, parentIdx = null) {
   }
   const form = e.target;
   const nick = member.nick;
+  const _cUid = (typeof fcSession === "function" && fcSession() && fcSession().user && fcSession().user.id != null) ? String(fcSession().user.id) : "";
   const text = (form.querySelector(".cmt-text")?.value || "").trim();
   if (!text) return;
   const m = getPostMeta(id);
@@ -11620,10 +11748,10 @@ function submitPostComment(e, id, parentIdx = null) {
   const now = new Date();
   const ts = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
   if (parentIdx === null) {
-    m.comments.push({ nick, text, ts, likes: 0, replies: [], isMember: true });
+    m.comments.push({ nick, text, ts, likes: 0, replies: [], isMember: true, uid: _cUid });
   } else {
     m.comments[parentIdx].replies = m.comments[parentIdx].replies || [];
-    m.comments[parentIdx].replies.push({ nick, text, ts, isMember: true });
+    m.comments[parentIdx].replies.push({ nick, text, ts, isMember: true, uid: _cUid });
   }
   savePostMeta(id, m);
   renderPostDetail();
@@ -11685,7 +11813,7 @@ function renderPostDetail() {
     : cmts.map((c, ci) => `
       <div class="pv-cmt-item">
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
-          <strong style="color:var(--ink);">${c.nick}${c.isMember ? ' <span class="cmt-badge">회원</span>' : ''}</strong>
+          <strong style="color:var(--ink);"><span class="${c.isMember ? 'crew-tap is-tap cmt-nick' : ''}" data-crew-uid="${fcEsc(c.uid || '')}" data-crew-nick="${fcEsc(c.nick || '')}">${c.nick}</span>${c.isMember ? ' <span class="cmt-badge">회원</span>' : ''}</strong>
           <span>${c.ts}</span>
         </div>
         <div style="margin:6px 0 8px; font-size:14px; white-space:pre-wrap;">${c.text}</div>
@@ -11695,7 +11823,7 @@ function renderPostDetail() {
         </div>
         ${(c.replies || []).map(r => `
           <div class="pv-cmt-reply">
-            <div style="font-size:11px; color:var(--muted); margin-bottom:2px;"><strong style="color:var(--ink);">${r.nick}</strong>${r.isMember ? ' <span class="cmt-badge">회원</span>' : ''} · ${r.ts}</div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:2px;"><strong style="color:var(--ink);"><span class="${r.isMember ? 'crew-tap is-tap cmt-nick' : ''}" data-crew-uid="${fcEsc(r.uid || '')}" data-crew-nick="${fcEsc(r.nick || '')}">${r.nick}</span></strong>${r.isMember ? ' <span class="cmt-badge">회원</span>' : ''} · ${r.ts}</div>
             <div>${r.text}</div>
           </div>
         `).join("")}
@@ -12515,9 +12643,12 @@ function fcChatHtml() {
     const pillCls = "fc-pill " + fcRoleClass(m.role_name || "일반");
     const teamChip = m.team ? `<span class="fc-team" title="소속 팀 · ${fcEsc(m.team)}">${fcEsc(fcTeamLabel(m.team))}</span>` : "";
     /* 내 글(우측)도 남의 글(좌측)처럼 아바타 · 닉네임 · 팀 · 등급 배지를 모두 보여 준다 */
-    const avHtml = `<div class="fc-av" style="background:${fcAvStyle(m.nickname)}">${fcEsc(fcInitial(m.nickname))}</div>`;
+    /* 🎸 크루 — 남의 글 아바타·닉네임을 탭하면 프로필 액션 시트 (마이룸 놀러가기 · 🎸 크루 신청) */
+    const crewAttr = (!isMine && m.user_id != null) ? ` data-crew-uid="${fcEsc(String(m.user_id))}" data-crew-nick="${fcEsc(m.nickname || "")}" data-crew-team="${fcEsc(m.team || "")}"` : "";
+    const crewCls = (!isMine && m.user_id != null) ? " crew-tap is-tap" : "";
+    const avHtml = `<div class="fc-av${crewCls}"${crewAttr} style="background:${fcAvStyle(m.nickname)}">${fcEsc(fcInitial(m.nickname))}</div>`;
     const metaHtml = `<div class="fc-meta">
-            <span class="fc-name">${fcEsc(m.nickname || "팬")}</span>
+            <span class="fc-name${crewCls}"${crewAttr}>${fcEsc(m.nickname || "팬")}</span>
             ${teamChip}
             <span class="${pillCls}">${fcEsc(role)}</span>
             <span class="fc-time">${fcEsc(fcTime(m.created_at))}</span>
@@ -14529,13 +14660,21 @@ var mrState = {
   guestText: "", missionHide: false, _bubFocus: "", _avHandledAt: 0,
   save: { queue: null, busy: false, timer: null, err: "", lastAt: 0, count: 0 },
   // ⚡ 2027-01-02 로딩 속도 최적화 — SWR 캐시 · 병렬 로딩 · 60초 재진입 기준
-  _inflight: false, _meSig: "", _catAt: 0, _pendingRender: false, _revalAt: 0
+  _inflight: false, _meSig: "", _catAt: 0, _pendingRender: false, _revalAt: 0,
+  // 🎸 2027-01-02 크루 (CREW) — 상호 수락 크루 그래프 · 공개 범위 · 받은 신청
+  crew: { loaded: false, list: [], incoming: [], outgoing: [], visibility: "public", count: 0, pendingIn: 0, pendingOut: 0 },
+  crewOf: null, crewModalOpen: false, crewModalId: "", crewInboxDismissed: "", crewRemoveAsk: "",
+  _pendingVisit: "", crewReqTarget: null
 };
+
+/* 🎸 크루 — 채팅·댓글·후기 작성자 탭 → 프로필 액션 시트 (전역) */
+var crewSheet = { open: false, uid: "", nick: "", sub: "", loading: false, relation: "", requestId: "", visibility: "", busy: false, askRemove: false, err: "" };
 
 /* ⚡ 로딩 속도 최적화 상수 (2027-01-02) */
 var MR_CAT_KEY = "mr_catalog_cache_v1";        // 카탈로그 SWR 캐시 (계정 무관 · 버전 키)
 var MR_CAT_TTL = 10 * 60 * 1000;               // 카탈로그 백그라운드 재검증 주기 10분
 var MR_ME_PREFIX = "mr_me_cache_v1_";          // 내 방 스냅샷 SWR 캐시 (토큰 해시별 — 계정 간 격리)
+var MR_CREW_PREFIX = "mr_crew_cache_v1_";      // 🎸 내 크루 스냅샷 SWR 캐시 (토큰 해시별 — 계정 간 격리)
 var MR_REOPEN_RELOAD_MS = 60000;               // 탭 재진입 시 새로 불러오기 기준 60초 (기존 6초)
 
 function mrSession() {
@@ -14641,7 +14780,7 @@ function mrMeCachePayload(d) {
   return {
     ok: true, rev: d.rev, spRev: d.spRev, welcome: w, room: d.room, owned: d.owned,
     missions: d.missions, tutorial: d.tutorial, sp: d.sp, counts: d.counts,
-    ticketFrames: d.ticketFrames, pick: d.pick, user: d.user
+    ticketFrames: d.ticketFrames, pick: d.pick, user: d.user, crew: d.crew || null
   };
 }
 function mrMeCacheWrite(tok, d) {
@@ -14649,28 +14788,66 @@ function mrMeCacheWrite(tok, d) {
   mrLsSet(mrMeCacheKey(tok), { v: 1, t: Date.now(), ok: true, data: mrMeCachePayload(d) });
 }
 function mrMeCachePurge(tok) {
-  if (tok) { mrLsDel(mrMeCacheKey(tok)); return; }
+  if (tok) { mrLsDel(mrMeCacheKey(tok)); mrLsDel(mrCrewCacheKey(tok)); return; }
   try {
     var kill = [];
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
-      if (k && k.indexOf(MR_ME_PREFIX) === 0) kill.push(k);
+      if (k && (k.indexOf(MR_ME_PREFIX) === 0 || k.indexOf(MR_CREW_PREFIX) === 0)) kill.push(k);
     }
     kill.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
   } catch (e) {}
+}
+/* 🎸 크루 SWR 캐시 — 계정(토큰) 별로 격리 저장 */
+function mrCrewCacheKey(tok) { return MR_CREW_PREFIX + mrTokenKey(tok); }
+function mrCrewEmpty() { return { loaded: false, list: [], incoming: [], outgoing: [], visibility: "public", count: 0, pendingIn: 0, pendingOut: 0 }; }
+function mrCrewCacheRead(tok) {
+  if (!tok) return null;
+  var c = mrLsGet(mrCrewCacheKey(tok));
+  if (c && c.v === 1 && c.ok === true && c.data && typeof c.data === "object") return c;
+  return null;
+}
+function mrCrewCacheWrite(tok, c) {
+  if (!tok || !c || !c.loaded) return;
+  mrLsSet(mrCrewCacheKey(tok), { v: 1, t: Date.now(), ok: true, data: c });
+}
+function mrApplyCrew(d) {
+  if (!d) return;
+  if (d.ok === true) {
+    mrState.crew = { loaded: true, list: d.crew || [], incoming: d.incoming || [], outgoing: d.outgoing || [],
+                     visibility: d.visibility || "public", count: Number(d.count || 0),
+                     pendingIn: Number(d.pendingInCount || 0), pendingOut: Number(d.pendingOutCount || 0) };
+  } else if (d.loaded === true) {         // 캐시 스냅샷 재수화
+    mrState.crew = { loaded: true, list: d.list || [], incoming: d.incoming || [], outgoing: d.outgoing || [],
+                     visibility: d.visibility || "public", count: Number(d.count || 0),
+                     pendingIn: Number(d.pendingIn || 0), pendingOut: Number(d.pendingOut || 0) };
+  }
+}
+function mrCrewReload(cb) {
+  if (!mrState._tok) { if (cb) cb(); return; }
+  mrApi("/api/klba_room/crew/me", { timeout: 12000 }).then(function (r) {
+    if (r.status === 200 && r.data && r.data.ok) { mrApplyCrew(r.data); mrCrewCacheWrite(mrState._tok, mrState.crew); mrCacheSnapshot(); }
+    if (cb) cb();
+  }).catch(function () { if (cb) cb(); });
 }
 /* 현재 메모리 상태를 내 방 스냅샷으로 저장 (저장·구매·피크·응원 직후 캐시 최신화) */
 function mrCacheSnapshot() {
   if (!mrState._tok || !mrState.room) return;
   var d = { ok: true, rev: mrState.rev, sp: mrState.sp, room: mrState.room, owned: Object.keys(mrState.owned || {}),
             missions: mrState.missions, ticketFrames: mrState.ticketFrames, pick: mrState.pick, user: mrState.user,
+            crew: mrCrewBrief(),
             welcome: mrState.welcome ? { granted: false, delta: 0, total: mrState.welcome.total, seen: mrState.welcome.seen } : null };
   mrMeCacheWrite(mrState._tok, d);
+  mrCrewCacheWrite(mrState._tok, mrState.crew);
   mrState._meSig = mrMeSig(d);
+}
+function mrCrewBrief() {
+  var c = mrState.crew || {};
+  return { count: c.count || 0, visibility: c.visibility || "public", pendingInCount: c.pendingIn || 0, pendingOutCount: c.pendingOut || 0 };
 }
 function mrMeSig(d) {
   try {
-    return JSON.stringify([d.rev, d.spRev, d.room, d.owned, d.missions, d.ticketFrames, d.pick, d.sp, d.user, d.welcome && d.welcome.seen, d.welcome && d.welcome.granted]);
+    return JSON.stringify([d.rev, d.spRev, d.room, d.owned, d.missions, d.ticketFrames, d.pick, d.sp, d.user, d.welcome && d.welcome.seen, d.welcome && d.welcome.granted, d.crew]);
   } catch (e) { return ""; }
 }
 function mrApplyMe(d, fromCache) {
@@ -14683,6 +14860,11 @@ function mrApplyMe(d, fromCache) {
   mrState.welcome = d.welcome || null;
   mrState.ticketFrames = d.ticketFrames || [];
   mrState.pick = d.pick || null;
+  if (d.crew && !mrState.crew.loaded) {
+    mrState.crew.visibility = d.crew.visibility || mrState.crew.visibility || "public";
+    mrState.crew.count = Number(d.crew.count || 0);
+    mrState.crew.pendingIn = Number(d.crew.pendingInCount || 0);
+  }
   mrState.loadedAt = Date.now();
   var s = mrSession();
   mrState._tok = (s && s.token) || "";
@@ -14711,6 +14893,10 @@ function mrResetForAccount(tok) {
   mrState.sel = null; mrState.search = { q: "", loading: false, results: null };
   mrState.msg = ""; mrState.msgErr = false; mrState.modal = ""; mrState._meSig = "";
   mrState._pendingRender = false; mrState._tok = tok || "";
+  /* 🎸 크루 상태도 계정과 함께 초기화 — 이전 계정 크루가 남지 않는다 */
+  mrState.crew = mrCrewEmpty(); mrState.crewOf = null; mrState.crewModalOpen = false; mrState.crewModalId = "";
+  mrState.crewInboxDismissed = ""; mrState.crewRemoveAsk = ""; mrState._pendingVisit = ""; mrState.crewReqTarget = null;
+  if (crewSheet.open) crewSheetClose();
 }
 function mrLoad(force) {
   var s = mrSession(); var tok = (s && s.token) || "";
@@ -14734,13 +14920,15 @@ function mrLoad(force) {
   var hydrated = false;
   if (mc && !mrState.room && mc.data && mc.data.user) {
     mrApplyMe(mc.data, true);
+    var ccr = mrCrewCacheRead(tok);
+    if (ccr && ccr.data) mrApplyCrew(ccr.data);
     mrState.phase = "ready";
     hydrated = true; mrRender();                                      // 캐시 방을 바로 그린다 (첫 페인트 즉시)
   } else if (!mrState.room) {
     mrState.phase = "loading"; mrRender();
   }
 
-  /* 2) 카탈로그 · 내 방을 동시에 시작 (순차 워터폴 제거 — Promise.all) */
+  /* 2) 카탈로그 · 내 방 · 내 크루를 동시에 시작 (순차 워터폴 제거 — Promise.all) */
   var catFresh = !!mrState.catalog && (now - (mrState._catAt || 0)) <= MR_CAT_TTL;
   var catP = (force || !catFresh)
     ? mrApi("/api/klba_room/catalog", { auth: false, timeout: 12000, cache: "default" }).then(function (r) {
@@ -14754,12 +14942,29 @@ function mrLoad(force) {
   var meP = mrApi("/api/klba_room/me", { timeout: 12000 }).then(function (r) {
     return r;
   }).catch(function () { return { status: 0, data: {}, _netErr: true }; });
+  var crewP = mrApi("/api/klba_room/crew/me", { timeout: 12000 }).then(function (r) {
+    return r;
+  }).catch(function () { return { status: 0, data: {} }; });
 
-  Promise.all([catP, meP]).then(function (res) {
-    var catOk = res[0], meR = res[1] || {};
+  Promise.all([catP, meP, crewP]).then(function (res) {
+    var catOk = res[0], meR = res[1] || {}, crewR = res[2] || {};
     mrState._inflight = false; mrState._revalAt = Date.now();
     if (!catOk || !mrState.catalog) {
       mrState.phase = "error"; mrState.err = "마이룸 카탈로그를 불러오지 못했어요."; mrRender(); return;
+    }
+    var crewFresh = false;
+    if (crewR.status === 200 && crewR.data && crewR.data.ok) {
+      var prevCrew = mrState.crew && mrState.crew.loaded ? JSON.stringify([mrState.crew.count, mrState.crew.visibility, mrState.crew.pendingIn, mrState.crew.pendingOut, mrState.crew.list]) : "";
+      mrApplyCrew(crewR.data);
+      var nowCrew = JSON.stringify([mrState.crew.count, mrState.crew.visibility, mrState.crew.pendingIn, mrState.crew.pendingOut, mrState.crew.list]);
+      crewFresh = (prevCrew !== nowCrew);
+      if (mrState._tok) mrCrewCacheWrite(mrState._tok, mrState.crew);
+    } else if (crewR.status === 401) {
+      mrMeCachePurge(tok);
+      mrState._tok = ""; mrState.room = null; mrState.user = null; mrState.sp = null;
+      mrState.crew = mrCrewEmpty(); mrState.crewOf = null; mrState.crewModalOpen = false;
+      mrState.phase = "gate"; mrState.err = "";
+      mrRender(); return;
     }
     if (meR.status === 200 && meR.data && meR.data.ok) {
       var d = meR.data;
@@ -14767,31 +14972,35 @@ function mrLoad(force) {
       var newUid = d.user && String(d.user.userId);
       /* 저장·구매·피크·편집이 진행 중이면 낙관적 상태를 서버 응답으로 덮어쓰지 않는다 */
       if (curUid && newUid === curUid && (mrState.save.busy || mrState.save.queue || mrState.busy)) {
-        mrState.loadedAt = Date.now(); return;
+        mrState.loadedAt = Date.now(); mrFlushPendingVisit(); return;
       }
       if (hydrated && curUid && newUid === curUid) {
         /* 백그라운드 재검증 — 바뀐 내용이 있을 때만 조용히 다시 그린다 */
         var sig = mrMeSig(d);
-        if (sig !== mrState._meSig) {
+        if (sig !== mrState._meSig || crewFresh) {
           mrMeCacheWrite(tok, d);
           mrApplyMe(d, true);
           mrState.phase = "ready";
-          if (mrCanQuietRender()) mrRender(); else mrState._pendingRender = true;
+          if (mrCanQuietRender()) { mrRender(); mrCrewAfterOpen(); } else mrState._pendingRender = true;
         } else {
           mrMeCacheWrite(tok, d);
           mrState.loadedAt = Date.now();
         }
+        mrFlushPendingVisit();
         return;
       }
       mrMeCacheWrite(tok, d);
       mrApplyMe(d, false);
       mrState.phase = "ready";
       mrRender();
+      mrCrewAfterOpen();
+      mrFlushPendingVisit();
       return;
     }
     if (meR.status === 401) {
       mrMeCachePurge(tok);
       mrState._tok = ""; mrState.room = null; mrState.user = null; mrState.sp = null;
+      mrState.crew = mrCrewEmpty(); mrState.crewOf = null; mrState.crewModalOpen = false;
       mrState.phase = "gate"; mrState.err = "";
       mrRender(); return;
     }
@@ -14799,12 +15008,18 @@ function mrLoad(force) {
     if (hydrated || mrState.room) {
       mrState.phase = "ready"; mrState.err = "";
       mrToast("최신 정보를 다시 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+      mrFlushPendingVisit();
       return;
     }
     mrState.phase = "error";
     mrState.err = (meR.data && meR.data.error) || "마이룸을 불러오지 못했어요.";
     mrRender();
   });
+}
+function mrFlushPendingVisit() {
+  if (!mrState._pendingVisit || mrState.phase !== "ready" || !mrState.room) return;
+  var uid = mrState._pendingVisit; mrState._pendingVisit = "";
+  try { mrVisit(uid); } catch (e) {}
 }
 function mrOnOpen() {
   var s = mrSession(); var tok = (s && s.token) || "";
@@ -14819,6 +15034,21 @@ function mrOnOpen() {
   if (mrState.phase !== "ready" || mrState._tok !== tok) { mrLoad(); return; }
   if (Date.now() - mrState.loadedAt > MR_REOPEN_RELOAD_MS) { mrLoad(); return; }
   mrRender();
+  mrCrewAfterOpen();
+}
+/* 🎸 마이룸을 열면 받은 크루 신청이 있을 때 모달을 띄운다 — 닫기는 보류(pending 유지) */
+function mrCrewInboxSig() {
+  return (mrState.crew.incoming || []).map(function (x) { return x.id; }).join(",");
+}
+function mrCrewAfterOpen() {
+  if (mrState.mode !== "mine") return;
+  var sig = mrCrewInboxSig();
+  if (!sig || mrState.crew.pendingIn <= 0) { mrState.crewInboxDismissed = ""; return; }
+  if (mrState.crewInboxDismissed === sig) return;
+  if (mrState.modal === "gender") return;
+  mrState.crewModalOpen = true;
+  mrState.crewModalId = mrState.crew.incoming[0].id;
+  mrRenderModal();
 }
 
 /* ── 저장 큐 (rev = base_rev, 409 시 새로고침 후 1회 재시도) ───────────── */
@@ -15094,6 +15324,7 @@ function mrMineHtml() {
   if (r && !mrState.missionHide) h += mrMissionHtml();
   h += '<div class="mr-card" id="mr-roomcard">' + mrRoomHeadHtml(r) + mrStageHtml(r, { own: true, ownerName: (mrState.user && mrState.user.nickname) || "" }) +
     '<div id="mr-selbar-slot">' + mrSelBarHtml() + '</div>' + mrActionsHtml() + mrTrayHtml() + '</div>';
+  h += mrCrewCardHtml();
   h += mrShoutoutsHtml(r, { visit: false });
   h += mrTicketFramesHtml(mrState.ticketFrames || [], { own: true });
   h += mrVisitorsHtml(r, {});
@@ -15107,7 +15338,9 @@ function mrVisitHtml() {
   var v = mrState.visit; var r = v.room;
   return '<div class="mr-visit-banner"><div><b>🚪 ' + mrEsc(v.owner.nickname) + ' 님의 마이룸</b>' + (r.onAir ? ' <span class="mr-onair">🔴 ON AIR</span>' : '') + '<br><span>' + mrEsc(r.title) + (r.bio ? " · " + mrEsc(r.bio) : "") + '</span></div>' +
     '<button type="button" onclick="mrBackToMine()">🏠 내 방으로 돌아가기</button></div>' +
+    mrVisitCrewBarHtml(v) +
     (v.isOwner ? "" : mrPickBoxHtml(v)) +
+    mrVisitCrewSectionHtml(v) +
     mrShoutoutsHtml(r, { visit: true }) +
     '<div class="mr-card">' + mrStageHtml(r, { own: false, ownerName: v.owner.nickname }) +
     '<p class="mr-roombio" style="margin-top:8px;">' + (r.bgm ? "🎵 이 방의 BGM: " + mrEsc(mrBgTitle(r.bgm)) : "🎵 이 방은 BGM이 없어요") + '</p>' +
@@ -15140,6 +15373,12 @@ function mrAfterRender() {
         ro.observe(st); st.__mrObs = true;
       } catch (e) {}
     }
+  }
+  var hb = document.getElementById("mr-head-crew");
+  if (hb) {
+    var pn = Number((mrState.crew && mrState.crew.pendingIn) || 0);
+    hb.style.display = pn > 0 ? "" : "none";
+    var pb = hb.querySelector("b"); if (pb) pb.textContent = String(pn);
   }
 }
 function mrRender() {
@@ -15175,6 +15414,7 @@ function mrRenderSheet() {
   else if (name === "bubble") { title = "💬 말풍선 (자유 대사)"; inner = mrBubbleSheetHtml(); }
   else if (name === "bgm") { title = "🎵 방 BGM"; inner = mrBgmSheetHtml(); }
   else if (name === "info") { title = "✏️ 방 제목 · 한 줄 소개"; inner = mrInfoSheetHtml(); }
+  else if (name === "crewreq") { title = "🎸 크루 신청"; inner = mrCrewReqSheetHtml(); }
   slot.innerHTML = '<div class="mr-sheet-mask" id="mr-sheet-mask" onclick="if(event.target===this)mrCloseSheet()"><div class="mr-sheet" role="dialog" aria-modal="true" aria-label="' + mrEsc(title) + '">' +
     '<div class="mr-sheet-head"><h3 class="mr-sheet-title">' + title + '</h3>' + chip + '<button type="button" class="mr-sheet-x" onclick="mrCloseSheet()" aria-label="닫기">✕</button></div>' + inner + '</div></div>';
 }
@@ -15330,16 +15570,37 @@ function mrInfoSheetHtml() {
   var r = mrState.room;
   return '<div class="mr-slot"><div class="mr-slot-t">방 제목 <span>최대 30자</span></div><input class="mr-input" id="mr-info-title" style="width:100%" maxlength="30" value="' + mrEsc(r.title || "") + '"></div>' +
     '<div class="mr-slot"><div class="mr-slot-t">한 줄 소개 <span>최대 80자</span></div><input class="mr-input" id="mr-info-bio" style="width:100%" maxlength="80" value="' + mrEsc(r.bio || "") + '"></div>' +
+    '<div class="cr-info-vis"><div class="mr-slot-t">🎸 내 크루 목록 공개 범위 <span>방 정보에서도 언제든 바꿔요</span></div>' + mrCrewVisPillsHtml() +
+    '<p class="cr-vis-desc">' + mrCrewVisDesc(mrState.crew.visibility) + '</p></div>' +
     '<div style="display:flex;gap:6px;justify-content:flex-end;"><button type="button" class="mr-btn" onclick="mrCloseSheet()">취소</button><button type="button" class="mr-btn primary" onclick="mrSaveInfo()">저장</button></div>';
 }
 function mrRenderModal() {
   var slot = mrLayer().querySelector("#mr-modal-slot"); if (!slot) return;
-  if (mrState.modal !== "gender" || !mrState.room) { slot.innerHTML = ""; return; }
-  var gs = mrState.catalog.genders.map(function (g) {
-    return '<button type="button" data-gpick="' + g.id + '" onclick="mrPickGenderFirst(\'' + g.id + '\')"><span class="mr-gp-av">' + mrAvatarSvg(g.id, mrState.room.outfit) + '</span>' + g.name + '</button>';
-  }).join("");
-  slot.innerHTML = '<div class="mr-modal" id="mr-gender-modal"><div class="mr-modal-card"><h3>🏠 마이룸에 오신 걸 환영해요!</h3>' +
-    '<p>1초면 끝! 내 아바타의 바디를 골라 주세요.<br>나중에 옷 갈아입기에서 언제든 바꿀 수 있어요.</p><div class="mr-gender-pick">' + gs + '</div></div></div>';
+  if (mrState.modal === "gender" && mrState.room) {
+    var gs = mrState.catalog.genders.map(function (g) {
+      return '<button type="button" data-gpick="' + g.id + '" onclick="mrPickGenderFirst(\'' + g.id + '\')"><span class="mr-gp-av">' + mrAvatarSvg(g.id, mrState.room.outfit) + '</span>' + g.name + '</button>';
+    }).join("");
+    slot.innerHTML = '<div class="mr-modal" id="mr-gender-modal"><div class="mr-modal-card"><h3>🏠 마이룸에 오신 걸 환영해요!</h3>' +
+      '<p>1초면 끝! 내 아바타의 바디를 골라 주세요.<br>나중에 옷 갈아입기에서 언제든 바꿀 수 있어요.</p><div class="mr-gender-pick">' + gs + '</div></div></div>';
+    return;
+  }
+  var creq = mrCrewModalCurrent();
+  if (creq) {
+    var inc = mrState.crew.incoming || [];
+    var idx = 0; for (var i = 0; i < inc.length; i++) { if (inc[i].id === creq.id) idx = i; }
+    slot.innerHTML = '<div class="mr-modal cr-modal" id="mr-crew-modal"><div class="mr-modal-card cr-modal-card">' +
+      '<div class="cr-modal-kicker">🎸 CREW REQUEST <span>' + (idx + 1) + ' / ' + inc.length + '</span></div>' +
+      '<div class="cr-modal-av" style="background:' + mrCrewAvBg(creq.nickname) + '">' + mrEsc(mrCrewInitial(creq.nickname)) + '</div>' +
+      '<h3>' + mrEsc(creq.nickname) + ' 님이 크루 신청을 보냈어요!</h3>' +
+      '<p class="cr-modal-sub">' + mrEsc([creq.team, mrCrewRoleLabel(creq.role)].filter(Boolean).join(" · ") || "KLBA 회원") + '</p>' +
+      (creq.message ? '<div class="cr-modal-msg">“' + mrEsc(creq.message) + '”</div>' : '') +
+      '<p class="cr-modal-note">수락하면 서로의 마이룸에서 크루 목록을 볼 수 있어요.<br>닫기를 누르면 신청은 그대로 남아 있어요.</p>' +
+      '<div class="cr-modal-btns"><button type="button" class="cr-mb accept" id="cr-modal-accept" onclick="mrCrewModalAct(\'accept\')">수락</button>' +
+      '<button type="button" class="cr-mb reject" id="cr-modal-reject" onclick="mrCrewModalAct(\'reject\')">거절</button>' +
+      '<button type="button" class="cr-mb close" id="cr-modal-close" onclick="mrCrewModalClose()">닫기</button></div></div></div>';
+    return;
+  }
+  slot.innerHTML = "";
 }
 
 /* ── 동작: 시트 열기/닫기 · 탭 ───────────────────────────────────────── */
@@ -15515,6 +15776,7 @@ function mrPickGenderFirst(g) {
   mrRenderModal();
   mrRender();
   mrQueueSave({ gender: g }, true);
+  mrCrewAfterOpen();   /* 성별 선택을 닫으면 받은 크루 신청 모달이 이어서 뜬다 */
 }
 
 /* ── 동작: 웰컴 · 미션 · 방 정보 · 말풍선 ───────────────────────────── */
@@ -15646,21 +15908,56 @@ function mrSearchRooms() {
   }).catch(function () { mrState.search.loading = false; mrToast("서버에 연결하지 못했어요"); mrRender(); });
 }
 function mrVisit(userId, tour) {
-  mrApi("/api/klba_room/visit/" + encodeURIComponent(userId), { timeout: 12000 }).then(function (r) {
+  var uid = String(userId);
+  var pv = mrApi("/api/klba_room/visit/" + encodeURIComponent(uid), { timeout: 12000 }).then(function (r) { return r; })
+    .catch(function () { return { status: 0, data: {} }; });
+  var pc = mrApi("/api/klba_room/crew/of/" + encodeURIComponent(uid), { timeout: 12000 }).then(function (r) { return r; })
+    .catch(function () { return { status: 0, data: {} }; });
+  Promise.all([pv, pc]).then(function (rs) {
+    var r = rs[0] || {}, cr = rs[1] || {};
     var d = r.data || {};
     if (r.status === 200 && d.ok) {
       mrState.mode = "visit";
       mrState.visit = {
         owner: d.owner, room: d.room, ticketFrames: d.ticketFrames || [], pick: d.pick || null,
         viewer: d.viewer || null, viewerLoggedIn: !!d.viewerLoggedIn, isOwner: !!d.isOwner,
-        visitRecorded: !!d.visitRecorded
+        visitRecorded: !!d.visitRecorded, crew: d.crew || null
       };
+      var cd = (cr.status === 200 && cr.data && cr.data.ok) ? cr.data : null;
+      if (cd) {
+        mrState.crewOf = { allowed: !!cd.allowed, visibility: cd.visibility || "public", count: cd.count,
+                           list: cd.list || [], message: cd.message || "", relation: cd.relation || "none",
+                           requestId: cd.requestId || "", isOwner: !!cd.isOwner };
+      } else if (d.crew) {
+        mrState.crewOf = { allowed: !!d.crew.allowed, visibility: d.crew.visibility || "public", count: d.crew.count,
+                           list: [], message: "", relation: d.crew.relation || "none", requestId: d.crew.requestId || "",
+                           isOwner: !!d.crew.isOwner };
+      } else {
+        mrState.crewOf = { allowed: false, visibility: "public", count: 0, list: [], message: "", relation: "none", requestId: "", isOwner: !!d.isOwner };
+      }
       mrState.sel = null; mrState.sheet = ""; mrState.shoutText = ""; mrStopBgm();
+      mrState.crewRemoveAsk = "";
       mrToast(tour ? ("🎲 랜덤 투어! " + d.owner.nickname + " 님의 마이룸에 도착했어요") : ("🚪 " + d.owner.nickname + " 님의 마이룸에 놀러왔어요!"));
       mrRender();
       try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
     } else mrToast(d.error || "방문하지 못했어요");
-  }).catch(function () { mrToast("서버에 연결하지 못했어요"); });
+  });
+}
+function mrVisitCrewRefresh(uid) {
+  /* 현재 방문 중인 방의 크루 목록·관계만 조용히 다시 불러온다 */
+  mrApi("/api/klba_room/crew/of/" + encodeURIComponent(uid), { timeout: 12000 }).then(function (r) {
+    var cd = (r.status === 200 && r.data && r.data.ok) ? r.data : null;
+    if (!cd) return;
+    mrState.crewOf = { allowed: !!cd.allowed, visibility: cd.visibility || "public", count: cd.count, list: cd.list || [],
+                       message: cd.message || "", relation: cd.relation || "none", requestId: cd.requestId || "", isOwner: !!cd.isOwner };
+    if (mrState.visit) {
+      var vc = mrState.visit.crew || {};
+      vc.allowed = !!cd.allowed; vc.visibility = cd.visibility || "public"; vc.count = cd.count;
+      vc.relation = cd.relation || "none"; vc.requestId = cd.requestId || "";
+      mrState.visit.crew = vc;
+    }
+    mrRender();
+  }).catch(function () {});
 }
 function mrRandomTour() {
   mrApi("/api/klba_room/random", { timeout: 10000 }).then(function (r) {
@@ -15730,6 +16027,7 @@ function mrDeleteShoutout(sid) {
 }
 function mrBackToMine() {
   mrState.mode = "mine"; mrState.visit = null; mrState.sel = null; mrStopBgm();
+  mrState.crewOf = null; mrState.crewRemoveAsk = "";
   mrLoad(true);
 }
 
@@ -16065,6 +16363,446 @@ function mrSaveStoryImage() {
   }).catch(function () { mrToast("스토리 카드를 만들지 못했어요"); });
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   🎸 크루 (CREW · 2027-01-02) — 싸이월드 일촌을 현대식으로
+   · 내 마이룸: 내 크루 목록 · 공개 범위(전체/크루/비공개) · 받은 신청 (수락/거절/닫기)
+   · 친구 마이룸: 관계 버튼(크루 신청 · 신청 대기중 · 수락/거절 · ✓ 크루) + 친구의 크루 목록 (서버 강제 공개 범위)
+   · 전역: 통합팬채팅 · 게시물 댓글 · 쇼핑몰 후기 작성자 탭 → 프로필 액션 시트 (마이룸 놀러가기 · 🎸 크루 신청)
+   ══════════════════════════════════════════════════════════════════════════ */
+var MR_CREW_AV = ["linear-gradient(135deg,#60a5fa,#1E48FF)", "linear-gradient(135deg,#5eead4,#0d9488)",
+  "linear-gradient(135deg,#f472b6,#db2777)", "linear-gradient(135deg,#c4b5fd,#7c3aed)",
+  "linear-gradient(135deg,#fdba74,#ea580c)", "linear-gradient(135deg,#93c5fd,#4338ca)"];
+var MR_CREW_VIS = [
+  ["public", "전체 공개", "누구나 내 크루 목록을 볼 수 있어요"],
+  ["crew", "크루 공개", "수락된 크루와 나만 볼 수 있어요"],
+  ["private", "비공개", "나만 볼 수 있어요"]
+];
+function mrCrewInitial(name) { var s = String(name || "?").trim(); return s ? s.charAt(0) : "?"; }
+function mrCrewAvBg(name) {
+  var s = String(name || "KLBA"), h = 0;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return MR_CREW_AV[h % MR_CREW_AV.length];
+}
+function mrCrewRoleLabel(role) {
+  var r = String(role || "");
+  if (r === "이사장") return "협회장";
+  if (r === "부이사장") return "부이사장";
+  if (r === "이사" || r === "사외이사" || r === "고문") return "운영진";
+  if (r === "팀리더") return "팀리더";
+  if (r === "공연장") return "공연장";
+  return r === "일반" || !r ? "팬" : r;
+}
+function mrCrewVisDesc(v) {
+  if (v === "crew") return "지금은 <b>크루 공개</b> — 나와 수락된 크루만 내 크루 목록을 볼 수 있어요.";
+  if (v === "private") return "지금은 <b>비공개</b> — 내 크루 목록은 나만 볼 수 있어요.";
+  return "지금은 <b>전체 공개</b> — 마이룸에 놀러온 누구나 내 크루 목록을 볼 수 있어요.";
+}
+function mrCrewVisPillsHtml() {
+  var cur = mrState.crew.visibility || "public";
+  return '<div class="cr-vis-pills" role="group" aria-label="크루 목록 공개 범위">' + MR_CREW_VIS.map(function (x) {
+    return '<button type="button" class="cr-vis-pill' + (cur === x[0] ? " on" : "") + '" data-crew-vis="' + x[0] + '" aria-pressed="' + (cur === x[0] ? "true" : "false") + '" onclick="mrCrewSetVisibility(\'' + x[0] + '\')">' + x[1] + '</button>';
+  }).join("") + '</div>';
+}
+function mrCrewCardHtml() {
+  var c = mrState.crew;
+  var list = c.list || [], inc = c.incoming || [], out = c.outgoing || [];
+  var rows = list.length ? '<div class="cr-list">' + list.map(function (u) {
+    var uid = mrEsc(String(u.userId));
+    var asking = mrState.crewRemoveAsk === String(u.userId);
+    return '<div class="cr-row" data-crew-row="' + uid + '">' +
+      '<span class="cr-av" style="background:' + mrCrewAvBg(u.nickname) + '">' + mrEsc(mrCrewInitial(u.nickname)) + '</span>' +
+      '<span class="cr-row-mid"><b>' + mrEsc(u.nickname) + '</b>' + (u.team ? ' <span class="cr-team">' + mrEsc(u.team) + '</span>' : '') +
+      (u.onAir ? ' <span class="cr-onair">🔴 ON AIR</span>' : '') +
+      '<span class="cr-roomtitle">' + (u.hasRoom ? '🏠 ' + mrEsc(u.title || "마이룸") : "🏠 아직 마이룸 전") + '</span></span>' +
+      '<span class="cr-row-btns"><button type="button" class="cr-btn primary" data-crew-visit="' + uid + '" onclick="mrVisit(\'' + uid + '\')">놀러가기 →</button>' +
+      '<button type="button" class="cr-btn' + (asking ? " is-ask danger" : " danger") + '" data-crew-remove="' + uid + '" onclick="mrCrewRemoveAsk(\'' + uid + '\')">' + (asking ? "정말 해제?" : "해제") + '</button></span></div>';
+  }).join("") + '</div>' : '<div class="mr-empty cr-empty">아직 크루가 없어요.<br><small>다른 마이룸에 놀러 가거나 통합팬채팅 · 댓글 · 후기에서 <b>🎸 크루 신청</b>을 보내 보세요!</small></div>';
+  var incHtml = inc.length ? '<div class="cr-sub-h"><span>받은 크루 신청</span><em>' + inc.length + '건</em></div><div class="cr-incoming">' + inc.map(function (r) {
+    return '<div class="cr-inc-row" data-crew-inc="' + mrEsc(r.id) + '">' +
+      '<span class="cr-av sm" style="background:' + mrCrewAvBg(r.nickname) + '">' + mrEsc(mrCrewInitial(r.nickname)) + '</span>' +
+      '<span class="cr-row-mid"><b>' + mrEsc(r.nickname) + '</b>' + (r.team ? ' <span class="cr-team">' + mrEsc(r.team) + '</span>' : '') +
+      (r.message ? '<span class="cr-inc-msg">“' + mrEsc(r.message) + '”</span>' : '') + '</span>' +
+      '<span class="cr-row-btns"><button type="button" class="cr-btn primary" data-crew-accept="' + mrEsc(r.id) + '" onclick="mrCrewRespond(\'' + mrEsc(r.id) + '\',\'accept\')">수락</button>' +
+      '<button type="button" class="cr-btn danger" data-crew-reject="' + mrEsc(r.id) + '" onclick="mrCrewRespond(\'' + mrEsc(r.id) + '\',\'reject\')">거절</button></span></div>';
+  }).join("") + '</div>' : '';
+  var outHtml = out.length ? '<div class="cr-sub-h"><span>보낸 크루 신청</span><em>' + out.length + '건</em></div><div class="cr-outgoing">' + out.map(function (r) {
+    return '<div class="cr-out-row" data-crew-out="' + mrEsc(r.id) + '"><span class="cr-out-tx"><b>' + mrEsc(r.nickname) + '</b> 님 수락을 기다리는 중…</span>' +
+      '<button type="button" class="cr-btn ghost" onclick="mrCrewCancel(\'' + mrEsc(String(r.userId)) + '\')">신청 취소</button></div>';
+  }).join("") + '</div>' : '';
+  return '<div class="mr-card cr-mine" id="mr-crew-card">' +
+    '<div class="mr-sec-h"><span class="mr-sec-t">🎸 내 크루 <em id="mr-crew-count">' + mrNum(c.count || 0) + '명</em></span>' +
+    (inc.length ? '<button type="button" class="cr-inbox-btn" id="mr-crew-inbox-btn" onclick="mrOpenCrewInbox()">받은 신청 <b>' + inc.length + '</b></button>' : '<span class="mr-sec-tag">크루</span>') + '</div>' +
+    '<div class="cr-vis-row"><span class="cr-vis-label">내 크루 목록 공개</span>' + mrCrewVisPillsHtml() + '</div>' +
+    '<p class="cr-vis-desc">' + mrCrewVisDesc(c.visibility) + '</p>' +
+    incHtml + rows + outHtml +
+    '<div class="cr-hint">💡 채팅·댓글·후기의 닉네임이나 아바타를 탭하면 그 사람 마이룸에 놀러 가고 <b>🎸 크루 신청</b>도 보낼 수 있어요.</div></div>';
+}
+function mrCrewSetVisibility(v) {
+  if (["public", "crew", "private"].indexOf(v) < 0) return;
+  if (mrState.busy === "crewvis") return;
+  mrState.busy = "crewvis";
+  mrApi("/api/klba_room/crew/visibility", { method: "POST", body: { visibility: v }, timeout: 12000 }).then(function (r) {
+    mrState.busy = "";
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrState.crew.visibility = d.visibility || v;
+      if (mrState.crew.loaded) mrCrewCacheWrite(mrState._tok, mrState.crew);
+      mrCacheSnapshot();
+      mrToast(d.message || ("크루 공개 범위를 바꿨어요."));
+      mrRender();
+      if (mrState.sheet === "info") mrRenderSheet();
+    } else mrToast(d.error || "공개 설정을 바꾸지 못했어요");
+  }).catch(function () { mrState.busy = ""; mrToast("서버에 연결하지 못했어요"); });
+}
+function mrCrewRemoveAsk(uid) {
+  uid = String(uid);
+  if (mrState.crewRemoveAsk !== uid) { mrState.crewRemoveAsk = uid; mrRender(); return; }
+  mrState.crewRemoveAsk = "";
+  mrCrewRemove(uid);
+}
+function mrCrewRemove(uid, silentAsk) {
+  if (!uid) return;
+  mrApi("/api/klba_room/crew/remove", { method: "POST", body: { target_uid: String(uid) }, timeout: 12000 }).then(function (r) {
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrToast(d.message || "크루를 해제했어요.");
+      mrCrewReload(function () {
+        if (mrState.mode === "visit" && mrState.visit) mrVisitCrewRefresh(mrState.visit.owner.userId);
+        else mrRender();
+      });
+    } else mrToast(d.error || "크루를 해제하지 못했어요");
+  }).catch(function () { mrToast("서버에 연결하지 못했어요"); });
+}
+function mrCrewCancel(uid) { mrCrewRemove(uid); }
+function mrCrewRespond(id, action, cb) {
+  if (!id || !action) return;
+  if (mrState.busy === "crewresp") return;
+  mrState.busy = "crewresp";
+  mrApi("/api/klba_room/crew/respond", { method: "POST", body: { request_id: String(id), action: action }, timeout: 12000 }).then(function (r) {
+    mrState.busy = "";
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrToast(action === "accept" ? "🎸 크루가 됐어요!" : "크루 신청을 거절했어요.");
+      /* 받은 목록에서 즉시 제거해 다음 신청으로 넘어간다 */
+      mrState.crew.incoming = (mrState.crew.incoming || []).filter(function (x) { return x.id !== id; });
+      mrState.crew.pendingIn = mrState.crew.incoming.length;
+      if (action === "accept") {
+        mrCrewReload(function () {
+          if (mrState.mode === "visit" && mrState.visit) mrVisitCrewRefresh(mrState.visit.owner.userId);
+          else mrRender();
+          if (cb) cb(d);
+        });
+      } else {
+        mrCrewCacheWrite(mrState._tok, mrState.crew);
+        if (mrState.mode === "visit" && mrState.visit) mrVisitCrewRefresh(mrState.visit.owner.userId);
+        else mrRender();
+        if (cb) cb(d);
+      }
+    } else {
+      mrToast(d.error || "크루 신청을 처리하지 못했어요");
+      mrCrewReload(function () { mrRender(); if (cb) cb(d); });
+    }
+  }).catch(function () { mrState.busy = ""; mrToast("서버에 연결하지 못했어요"); });
+}
+
+/* ── 받은 크루 신청 모달 (수락 · 거절 · 닫기) ─────────────────────────── */
+function mrCrewModalCurrent() {
+  if (!mrState.crewModalOpen) return null;
+  var inc = mrState.crew.incoming || [];
+  if (!inc.length) { mrState.crewModalOpen = false; mrState.crewModalId = ""; return null; }
+  var hit = null;
+  inc.forEach(function (x) { if (x.id === mrState.crewModalId) hit = x; });
+  if (!hit) { hit = inc[0]; mrState.crewModalId = hit.id; }
+  return hit;
+}
+function mrOpenCrewInbox() {
+  var inc = mrState.crew.incoming || [];
+  if (!inc.length) { mrToast("받은 크루 신청이 없어요"); return; }
+  mrState.crewInboxDismissed = "";
+  mrState.crewModalOpen = true; mrState.crewModalId = inc[0].id;
+  mrRenderModal();
+}
+function mrCrewModalClose() {
+  /* 닫기 — 신청은 거절하지 않고 pending 그대로 남긴다 */
+  mrState.crewModalOpen = false;
+  mrState.crewInboxDismissed = mrCrewInboxSig();
+  mrRenderModal();
+  mrToast("받은 신청은 내 크루 카드에 그대로 남아 있어요");
+}
+function mrCrewModalAct(action) {
+  var cur = mrCrewModalCurrent(); if (!cur) return;
+  var wasId = cur.id;
+  mrCrewRespond(wasId, action, function () {
+    var inc = mrState.crew.incoming || [];
+    if (inc.length) { mrState.crewModalId = inc[0].id; mrState.crewModalOpen = true; }
+    else { mrState.crewModalOpen = false; mrState.crewModalId = ""; }
+    mrRenderModal();
+  });
+  mrState.crewModalOpen = false;   /* 응답 중 깜빡임 방지 — 응답 오면 콜백이 다시 띄운다 */
+  mrRenderModal();
+}
+
+/* ── 친구 마이룸 방문: 관계 버튼 + 친구의 크루 목록 ─────────────────────── */
+function mrVisitCrewRelation(v) {
+  var c = mrState.crewOf || v.crew || {};
+  return c.relation || (v.crew && v.crew.relation) || (v.isOwner ? "self" : "none");
+}
+function mrVisitCrewBarHtml(v) {
+  if (v.isOwner) return "";
+  var c = mrState.crewOf || v.crew || {};
+  var rel = mrVisitCrewRelation(v);
+  var uid = mrEsc(String(v.owner.userId));
+  var nick = mrEsc(v.owner.nickname);
+  var inner = "";
+  if (!v.viewerLoggedIn) {
+    inner = '<span class="cr-bar-tx">🎸 ' + nick + ' 님과 크루가 되어 보세요</span><button type="button" class="cr-act-btn primary" onclick="mrCrewLoginPrompt()">🎸 크루 신청</button>';
+  } else if (rel === "crew") {
+    inner = '<span class="cr-act-btn is-crew" onclick="mrToast(\'이미 크루예요 🎸\')">✓ 크루</span><span class="cr-bar-tx">' + nick + ' 님과 크루 — 서로의 크루 목록을 볼 수 있어요</span>';
+  } else if (rel === "pending_out") {
+    inner = '<span class="cr-act-btn is-wait">신청 대기중</span><span class="cr-bar-tx">' + nick + ' 님이 수락하면 크루가 돼요</span><button type="button" class="cr-act-btn ghost" onclick="mrCrewRemove(\'' + uid + '\')">신청 취소</button>';
+  } else if (rel === "pending_in") {
+    inner = '<span class="cr-bar-tx">' + nick + ' 님이 크루 신청을 보냈어요!</span><button type="button" class="cr-act-btn primary" onclick="mrCrewRespond(\'' + mrEsc(c.requestId || "") + '\',\'accept\')">수락</button><button type="button" class="cr-act-btn ghost" onclick="mrCrewRespond(\'' + mrEsc(c.requestId || "") + '\',\'reject\')">거절</button>';
+  } else {
+    inner = '<span class="cr-bar-tx">🎸 ' + nick + ' 님과 크루가 되어 보세요</span><button type="button" class="cr-act-btn primary" id="cr-visit-btn" onclick="mrOpenCrewReqSheet()">🎸 크루 신청</button>';
+  }
+  return '<div class="cr-visit-bar" id="cr-visit-bar">' + inner + '</div>';
+}
+function mrVisitCrewSectionHtml(v) {
+  var c = mrState.crewOf || v.crew || {};
+  var nick = mrEsc(v.owner.nickname);
+  var vis = c.visibility || "public";
+  var visTag = '<span class="cr-vistag ' + vis + '">' + (vis === "public" ? "전체 공개" : (vis === "crew" ? "크루 공개" : "비공개")) + '</span>';
+  if (c.allowed) {
+    var list = c.list || [];
+    var cards = list.length ? '<div class="cr-of-grid">' + list.map(function (u) {
+      var uid = mrEsc(String(u.userId));
+      return '<button type="button" class="cr-of-item" data-crew-of="' + uid + '" onclick="mrVisit(\'' + uid + '\')">' +
+        '<span class="cr-av" style="background:' + mrCrewAvBg(u.nickname) + '">' + mrEsc(mrCrewInitial(u.nickname)) + '</span>' +
+        '<span class="cr-of-mid"><b>' + mrEsc(u.nickname) + '</b>' + (u.team ? ' <span class="cr-team">' + mrEsc(u.team) + '</span>' : '') +
+        (u.isCrewWithViewer ? ' <span class="cr-mine-mark">✓ 내 크루</span>' : '') + (u.onAir ? ' <span class="cr-onair">🔴</span>' : '') +
+        '<span class="cr-roomtitle">' + mrEsc(u.title || "마이룸") + '</span></span><span class="cr-of-go">→</span></button>';
+    }).join("") + '</div>' : '<div class="mr-empty cr-empty">아직 크루가 없어요.</div>';
+    return '<div class="mr-card cr-of-card" id="mr-crew-of"><div class="mr-sec-h"><span class="mr-sec-t">🎸 ' + nick + '님의 크루 <em>' + mrNum(c.count == null ? list.length : c.count) + '명</em></span>' + visTag + '</div>' + cards + '</div>';
+  }
+  var lockTitle = vis === "private" ? "🔒 비공개 목록이에요" : "🔒 크루에게만 공개된 목록이에요";
+  var lockSub = vis === "private" ? (nick + ' 님만 볼 수 있는 목록이에요.')
+    : ((c.count != null ? '크루 ' + mrNum(c.count) + '명과 ' + nick + ' 님만 볼 수 있어요.' : nick + ' 님의 크루에게만 볼 수 있어요.'));
+  var rel = mrVisitCrewRelation(v);
+  var cta = (vis === "crew" && v.viewerLoggedIn && rel === "none") ? '<button type="button" class="cr-act-btn primary" onclick="mrOpenCrewReqSheet()">🎸 크루 신청하고 보기</button>' : '';
+  return '<div class="mr-card cr-of-card" id="mr-crew-of"><div class="mr-sec-h"><span class="mr-sec-t">🎸 ' + nick + '님의 크루</span>' + visTag + '</div>' +
+    '<div class="cr-lock"><span class="cr-lock-ico">🔒</span><b>' + lockTitle + '</b><span>' + lockSub + '</span>' + cta + '</div></div>';
+}
+function mrCrewLoginPrompt() {
+  mrToast("로그인하고 크루를 맺어 보세요!");
+  if (typeof authOpen === "function") authOpen("login");
+}
+
+/* ── 크루 신청 시트 (한마디 최대 60자) ─────────────────────────────── */
+function mrOpenCrewReqSheet() {
+  var v = mrState.visit; if (!v) return;
+  mrState.crewReqTarget = { uid: String(v.owner.userId), nick: v.owner.nickname };
+  if (!v.viewerLoggedIn) { mrCrewLoginPrompt(); return; }
+  mrOpenSheet("crewreq");
+}
+function mrCrewReqSheetHtml() {
+  var t = mrState.crewReqTarget || {};
+  return '<div class="cr-req-target"><span class="cr-av lg" style="background:' + mrCrewAvBg(t.nick) + '">' + mrEsc(mrCrewInitial(t.nick)) + '</span>' +
+    '<div><b>' + mrEsc(t.nick || "") + ' 님에게 크루 신청</b><span>수락되면 서로 크루가 되어 서로의 크루 목록을 볼 수 있어요.</span></div></div>' +
+    '<div class="mr-slot"><div class="mr-slot-t">한마디 <span>선택 · 최대 60자</span></div>' +
+    '<input class="mr-input" id="cr-req-msg" style="width:100%" maxlength="60" placeholder="예) 채팅에서 봤어요! 같이 크루 해요 🎸"></div>' +
+    '<div style="display:flex;gap:6px;justify-content:flex-end;"><button type="button" class="mr-btn" onclick="mrCloseSheet()">취소</button>' +
+    '<button type="button" class="mr-btn primary" id="cr-req-send" onclick="mrCrewSendRequest()">🎸 크루 신청 보내기</button></div>';
+}
+function mrCrewSendRequest() {
+  var t = mrState.crewReqTarget; if (!t || !t.uid) return;
+  var el = document.getElementById("cr-req-msg");
+  var msg = el ? String(el.value || "").trim().slice(0, 60) : "";
+  if (mrState.busy === "crewreq") return;
+  mrState.busy = "crewreq";
+  var btn = document.getElementById("cr-req-send"); if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
+  mrApi("/api/klba_room/crew/request", { method: "POST", body: { to_uid: t.uid, message: msg }, timeout: 12000 }).then(function (r) {
+    mrState.busy = "";
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrCloseSheet();
+      mrToast(d.message || "크루 신청을 보냈어요!");
+      if (mrState.crewOf) {
+        mrState.crewOf.relation = d.autoAccepted ? "crew" : "pending_out";
+        mrState.crewOf.requestId = (d.request && d.request.id) || "";
+      }
+      mrCrewReload(function () {
+        if (mrState.mode === "visit" && mrState.visit) mrVisitCrewRefresh(mrState.visit.owner.userId);
+        else mrRender();
+      });
+    } else {
+      mrToast(d.error || "크루 신청을 보내지 못했어요");
+      if (r.status === 409 || r.status === 429) {
+        mrCloseSheet();
+        if (mrState.mode === "visit" && mrState.visit) mrVisitCrewRefresh(mrState.visit.owner.userId);
+      } else if (btn) { btn.disabled = false; btn.textContent = "🎸 크루 신청 보내기"; }
+    }
+  }).catch(function () { mrState.busy = ""; mrToast("서버에 연결하지 못했어요"); if (btn) { btn.disabled = false; btn.textContent = "🎸 크루 신청 보내기"; } });
+}
+
+/* ── 전역 프로필 액션 시트 (통합팬채팅 · 댓글 · 후기 작성자 탭) ──────── */
+function crewSessionUid() {
+  try { var s = (typeof fcSession === "function") ? fcSession() : mrSession(); return (s && s.user && s.user.id != null) ? String(s.user.id) : ""; } catch (e) { return ""; }
+}
+function crewSlot() {
+  var l = mrLayer();
+  var s = document.getElementById("cr-sheet-slot");
+  if (!s) { s = document.createElement("div"); s.id = "cr-sheet-slot"; l.appendChild(s); }
+  return s;
+}
+function crewTapOpen(el) {
+  if (!el) return;
+  var s = (typeof fcSession === "function") ? fcSession() : null;
+  if (!s || !s.token) { mrToast("로그인하고 크루를 맺어 보세요!"); if (typeof authOpen === "function") authOpen("login"); return; }
+  var uid = String(el.getAttribute("data-crew-uid") || "").trim();
+  var nick = String(el.getAttribute("data-crew-nick") || "").trim();
+  var sub = String(el.getAttribute("data-crew-sub") || el.getAttribute("data-crew-team") || "").trim();
+  var me = crewSessionUid();
+  if (uid && me && uid === me) return;                 // 나 자신 → 아무 것도 하지 않는다
+  if (uid) { crewSheetOpen(uid, nick, sub); return; }
+  if (!nick) return;
+  /* 예전 댓글처럼 회원 id 가 없는 기록 — 닉네임이 정확히 1명과 일치할 때만 연다 */
+  mrToast("마이룸을 찾는 중…");
+  mrApi("/api/klba_room/search?q=" + encodeURIComponent(nick), { auth: false, timeout: 10000 }).then(function (r) {
+    var res = (r.data && r.data.results) || [];
+    var exact = res.filter(function (u) { return String(u.nickname || "").trim() === nick; });
+    if (exact.length === 1) crewSheetOpen(String(exact[0].userId), nick, sub);
+    else mrToast("이 작성자의 마이룸을 찾을 수 없어요.");
+  }).catch(function () { mrToast("서버에 연결하지 못했어요"); });
+}
+function crewSheetOpen(uid, nick, sub) {
+  if (!uid) return;
+  crewSheet.open = true; crewSheet.uid = String(uid); crewSheet.nick = nick || ""; crewSheet.sub = sub || "";
+  crewSheet.loading = true; crewSheet.relation = ""; crewSheet.requestId = ""; crewSheet.busy = false;
+  crewSheet.askRemove = false; crewSheet.err = "";
+  crewSheetRender();
+  mrApi("/api/klba_room/crew/status/" + encodeURIComponent(uid), { timeout: 10000 }).then(function (r) {
+    if (!crewSheet.open || crewSheet.uid !== String(uid)) return;
+    crewSheet.loading = false;
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      crewSheet.relation = d.status || d.relation || "none";
+      crewSheet.requestId = d.requestId || "";
+      crewSheet.visibility = d.visibility || "public";
+      if (d.target && d.target.nickname) crewSheet.nick = d.target.nickname;
+      if (d.target && d.target.team) crewSheet.sub = d.target.team + (d.target.role ? " · " + mrCrewRoleLabel(d.target.role) : "");
+    } else if (r.status === 401) {
+      crewSheet.err = "로그인이 필요해요.";
+    } else {
+      crewSheet.err = d.error || "관계를 확인하지 못했어요.";
+    }
+    crewSheetRender();
+  }).catch(function () {
+    if (!crewSheet.open) return;
+    crewSheet.loading = false; crewSheet.err = "서버에 연결하지 못했어요."; crewSheetRender();
+  });
+}
+function crewSheetClose() {
+  crewSheet.open = false; crewSheet.busy = false; crewSheet.askRemove = false;
+  var s = document.getElementById("cr-sheet-slot"); if (s) s.innerHTML = "";
+}
+function crewSheetRender() {
+  var s = crewSlot();
+  if (!crewSheet.open || !crewSheet.uid) { s.innerHTML = ""; return; }
+  var rel = crewSheet.relation;
+  var statusTxt = crewSheet.loading ? "관계 확인 중…" : (rel === "crew" ? "✓ 크루" : (rel === "pending_out" ? "신청 대기중" : (rel === "pending_in" ? "받은 신청 있음" : "아직 크루 아님")));
+  var statusCls = crewSheet.loading ? "" : (rel === "crew" ? " is-crew" : (rel === "pending_in" ? " is-in" : (rel === "pending_out" ? " is-wait" : "")));
+  var crewAct = "";
+  if (crewSheet.loading) {
+    crewAct = '<button type="button" class="cr-sheet-btn" disabled>불러오는 중…</button>';
+  } else if (rel === "crew") {
+    crewAct = '<button type="button" class="cr-sheet-btn is-crew" id="cr-sheet-crew" onclick="crewSheetAskRemove()">' + (crewSheet.askRemove ? "정말 해제할까요? (한 번 더 탭)" : "✓ 크루 · 해제" ) + '</button>';
+  } else if (rel === "pending_out") {
+    crewAct = '<button type="button" class="cr-sheet-btn is-wait" id="cr-sheet-crew" onclick="crewSheetCancel()">신청 대기중 · 탭해서 취소</button>';
+  } else if (rel === "pending_in") {
+    crewAct = '<button type="button" class="cr-sheet-btn primary" id="cr-sheet-accept" onclick="crewSheetRespond(\'accept\')">수락</button>' +
+      '<button type="button" class="cr-sheet-btn ghost" id="cr-sheet-reject" onclick="crewSheetRespond(\'reject\')">거절</button>';
+  } else if (rel === "self") {
+    crewAct = '<span class="cr-sheet-btn is-self">내 계정이에요</span>';
+  } else {
+    crewAct = '<button type="button" class="cr-sheet-btn primary" id="cr-sheet-crew" onclick="crewSheetRequest()">🎸 크루 신청</button>';
+  }
+  s.innerHTML = '<div class="cr-sheet-mask" id="cr-sheet-mask" onclick="if(event.target===this)crewSheetClose()"><div class="cr-sheet" role="dialog" aria-modal="true" aria-label="크루 프로필 액션">' +
+    '<div class="cr-sheet-head"><span class="cr-av lg" style="background:' + mrCrewAvBg(crewSheet.nick) + '">' + mrEsc(mrCrewInitial(crewSheet.nick)) + '</span>' +
+    '<div class="cr-sheet-who"><b>' + mrEsc(crewSheet.nick || "회원") + '</b><span>' + mrEsc(crewSheet.sub || "KLBA 회원") + '</span></div>' +
+    '<span class="cr-sheet-status' + statusCls + '">' + statusTxt + '</span>' +
+    '<button type="button" class="cr-sheet-x" id="cr-sheet-x" onclick="crewSheetClose()" aria-label="닫기">✕</button></div>' +
+    (crewSheet.err ? '<div class="cr-sheet-err">' + mrEsc(crewSheet.err) + '</div>' : '') +
+    '<div class="cr-sheet-actions">' +
+      '<button type="button" class="cr-sheet-btn" id="cr-sheet-visit" onclick="crewSheetVisit()">🚪 마이룸 놀러가기</button>' + crewAct +
+    '</div>' +
+    '<p class="cr-sheet-note">수락되면 서로 크루가 되어 서로의 크루 목록을 볼 수 있어요.</p></div></div>';
+}
+function crewSheetVisit() {
+  var uid = crewSheet.uid;
+  crewSheetClose();
+  try { if (typeof openTab === "function") openTab("myroom"); } catch (e) {}
+  if (!(typeof fcSession === "function" && fcSession() && fcSession().token)) { mrCrewLoginPrompt(); return; }
+  if (mrState.phase === "ready" && mrState.room) { mrVisit(uid); }
+  else { mrState._pendingVisit = uid; mrLoad(); }
+}
+function crewSheetSetRelation(rel, rid) { crewSheet.relation = rel; crewSheet.requestId = rid || ""; crewSheet.askRemove = false; crewSheetRender(); }
+function crewSheetRequest() {
+  if (crewSheet.busy) return;
+  crewSheet.busy = true;
+  mrApi("/api/klba_room/crew/request", { method: "POST", body: { to_uid: crewSheet.uid, message: "" }, timeout: 12000 }).then(function (r) {
+    crewSheet.busy = false;
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrToast(d.message || "크루 신청을 보냈어요!");
+      crewSheetSetRelation(d.autoAccepted ? "crew" : "pending_out", (d.request && d.request.id) || "");
+      if (mrState._tok) mrCrewReload(function () { if (mrState.mode === "visit" && mrState.visit && String(mrState.visit.owner.userId) === crewSheet.uid) mrVisitCrewRefresh(crewSheet.uid); });
+    } else {
+      mrToast(d.error || "크루 신청을 보내지 못했어요");
+      if (r.status === 409 && d.code === "already_crew") crewSheetSetRelation("crew");
+      else if (r.status === 409 && d.code === "duplicate") crewSheetSetRelation("pending_out", (d.request && d.request.id) || "");
+    }
+  }).catch(function () { crewSheet.busy = false; mrToast("서버에 연결하지 못했어요"); });
+}
+function crewSheetRespond(action) {
+  if (crewSheet.busy || !crewSheet.requestId) return;
+  crewSheet.busy = true;
+  mrApi("/api/klba_room/crew/respond", { method: "POST", body: { request_id: crewSheet.requestId, action: action }, timeout: 12000 }).then(function (r) {
+    crewSheet.busy = false;
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrToast(action === "accept" ? "🎸 크루가 됐어요!" : "크루 신청을 거절했어요.");
+      crewSheetSetRelation(action === "accept" ? "crew" : "none");
+      if (mrState._tok) mrCrewReload(function () { if (mrState.mode === "visit" && mrState.visit && String(mrState.visit.owner.userId) === crewSheet.uid) mrVisitCrewRefresh(crewSheet.uid); });
+    } else { mrToast(d.error || "처리하지 못했어요"); }
+  }).catch(function () { crewSheet.busy = false; mrToast("서버에 연결하지 못했어요"); });
+}
+function crewSheetAskRemove() {
+  if (!crewSheet.askRemove) { crewSheet.askRemove = true; crewSheetRender(); return; }
+  crewSheet.askRemove = false; crewSheet.busy = true;
+  mrApi("/api/klba_room/crew/remove", { method: "POST", body: { target_uid: crewSheet.uid }, timeout: 12000 }).then(function (r) {
+    crewSheet.busy = false;
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrToast(d.message || "크루를 해제했어요.");
+      crewSheetSetRelation("none");
+      mrCrewReload(function () { if (mrState.mode === "visit" && mrState.visit && String(mrState.visit.owner.userId) === crewSheet.uid) mrVisitCrewRefresh(crewSheet.uid); });
+    } else { mrToast(d.error || "해제하지 못했어요"); crewSheetRender(); }
+  }).catch(function () { crewSheet.busy = false; mrToast("서버에 연결하지 못했어요"); });
+}
+function crewSheetCancel() {
+  if (crewSheet.busy) return;
+  crewSheet.busy = true;
+  mrApi("/api/klba_room/crew/remove", { method: "POST", body: { target_uid: crewSheet.uid }, timeout: 12000 }).then(function (r) {
+    crewSheet.busy = false;
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      mrToast(d.canceled ? "보낸 크루 신청을 취소했어요." : (d.message || "취소했어요."));
+      crewSheetSetRelation("none");
+      if (mrState._tok) mrCrewReload(function () { if (mrState.mode === "visit" && mrState.visit && String(mrState.visit.owner.userId) === crewSheet.uid) mrVisitCrewRefresh(crewSheet.uid); });
+    } else { mrToast(d.error || "취소하지 못했어요"); }
+  }).catch(function () { crewSheet.busy = false; mrToast("서버에 연결하지 못했어요"); });
+}
+
 /* ── 초기화 (탭 열림 · 이벤트 위임) ───────────────────────────────────── */
 function mrOnAvatarDown(e) {
   var r = mrState.room; if (!r) return;
@@ -16115,8 +16853,19 @@ function mrInit() {
     }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && mrState.sheet) mrCloseSheet();
+    if (e.key === "Escape") {
+      if (crewSheet.open) { crewSheetClose(); return; }
+      if (mrState.sheet) mrCloseSheet();
+    }
   });
+  /* 🎸 크루 — 채팅·댓글·후기 작성자( .crew-tap ) 탭 → 프로필 액션 시트 (전역 위임) */
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest(".crew-tap") : null;
+    if (!t) return;
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    crewTapOpen(t);
+  }, true);
   window.addEventListener("resize", function () {
     var el = document.getElementById("mr-stage"); if (el) el.style.setProperty("--u", (el.clientWidth / 100) + "px");
   });
@@ -16866,9 +17615,13 @@ function shopReviewItemHtml(r, itemId, me) {
   const dt = shopReviewDate(r.at);
   const role = r.role ? String(r.role) : "";
   const title2 = r.title2 ? String(r.title2) : "";
+  /* 🎸 크루 — 후기 작성자 아바타·닉네임 탭 → 프로필 액션 시트 (내 후기는 제외) */
+  const crewUid = (!r.mine && r.author_id) ? String(r.author_id) : "";
+  const crewAttr = crewUid ? ' data-crew-uid="' + shopEsc(crewUid) + '" data-crew-nick="' + shopEsc(r.nick || "") + '" data-crew-sub="' + shopEsc([role, title2].filter(Boolean).join(" · ")) + '"' : "";
+  const crewCls = crewUid ? " crew-tap is-tap" : "";
   let h = '<div class="shop-rv-item" data-rid="' + shopEsc(rid) + '">' +
-    '<div class="shop-rv-top"><span class="shop-rv-av">' + shopEsc(String(r.nick || "?").slice(0, 1)) + '</span>' +
-      '<span class="shop-rv-nick">' + shopEsc(r.nick || "회원") + '</span>' +
+    '<div class="shop-rv-top"><span class="shop-rv-av' + crewCls + '"' + crewAttr + '>' + shopEsc(String(r.nick || "?").slice(0, 1)) + '</span>' +
+      '<span class="shop-rv-nick' + crewCls + '"' + crewAttr + '>' + shopEsc(r.nick || "회원") + '</span>' +
       (role ? '<span class="shop-rv-role">' + shopEsc(role) + '</span>' : '') +
       (title2 ? '<span class="shop-rv-role t2">직책2 · ' + shopEsc(title2) + '</span>' : '') +
       '<span class="shop-rv-stars" title="' + r.stars + '점">' + shopReviewStarTxt(r.stars) + '</span>' +
