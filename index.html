@@ -8076,6 +8076,31 @@ body[data-panel="fanchat"] #klba-public-site .fc-shell { box-shadow: 0 10px 26px
   #klba-public-site .mr-act { font-size: 9.8px; }
   #klba-public-site .mr-title { font-size: 20px; }
 }
+/* ══════════════════════════════════════════════════════════════════════════
+   공식 사업자 정보 푸터 (2027-01-02) — 상호·대표자·사업자등록번호·통신판매업신고번호·주소·연락처
+   · 홈 탭에서도 보이고, 하단 고정 5탭 바 위(body padding-bottom)로 올라오게 흐름 배치
+   ══════════════════════════════════════════════════════════════════════════ */
+#klba-public-site .biz-foot {
+  max-width: 1040px;
+  margin: 8px auto 0;
+  padding: 12px 14px 10px;
+  border-top: 1px solid var(--line);
+  color: #52607A;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-size: 10.4px; line-height: 1.62; letter-spacing: -0.01em;
+  text-align: left; background: transparent; word-break: keep-all;
+  box-sizing: border-box;
+}
+#klba-public-site .biz-foot .bf-line { margin: 0; }
+#klba-public-site .biz-foot .bf-i { display: inline-block; margin-right: 10px; vertical-align: top; }
+#klba-public-site .biz-foot .bf-i.bf-addr { display: block; margin-right: 0; }
+#klba-public-site .biz-foot .bf-i b { font-weight: 700; color: #334155; margin-right: 3px; }
+#klba-public-site .biz-foot .bf-copy { margin-top: 1px; color: #6B7A90; font-size: 9.6px; letter-spacing: 0.01em; }
+@media (min-width: 720px) {
+  #klba-public-site .biz-foot { font-size: 10.8px; padding: 12px 14px 10px; margin-top: 10px; }
+}
+/* 회원 전용 전체 흰 화면(통합팬채팅)에서는 기존 NOTICE 푸터와 함께 숨긴다 */
+body[data-panel="fanchat"] #klba-public-site .biz-foot { display: none !important; }
 </style>
 </head>
 <body>
@@ -9590,6 +9615,23 @@ body[data-panel="fanchat"] #klba-public-site .fc-shell { box-shadow: 0 10px 26px
   <div class="footer-notice" onclick="openTab('notices')" id="footer-notice"></div>
   <div style="flex:0 0 auto;">© KLBA Corp.</div>
 </footer>
+  <!-- 🏛️ 공식 사업자 정보 푸터 — PG(포트원·KG이니시스) 심사용, 정적 HTML 원문에 그대로 노출 -->
+  <footer class="biz-foot" id="biz-foot" aria-label="대한로컬밴드협회 사업자 정보">
+    <div class="bf-line">
+      <span class="bf-i"><b>상호</b> 대한로컬밴드협회 (KLBA)</span>
+      <span class="bf-i"><b>대표자</b> 김수완</span>
+      <span class="bf-i"><b>사업자등록번호</b> 801-32-01591</span>
+      <span class="bf-i"><b>통신판매업신고번호</b> 2025-대구남구-0283</span>
+    </div>
+    <div class="bf-line">
+      <span class="bf-i bf-addr"><b>사업장 주소</b> (42446) 대구광역시 남구 중앙대로22길 125, B1층 KLBA (봉덕동, 대주빌딩)</span>
+    </div>
+    <div class="bf-line">
+      <span class="bf-i"><b>고객센터</b> 010-8777-6512</span>
+      <span class="bf-i"><b>이메일</b> badyst@naver.com</span>
+    </div>
+    <div class="bf-copy">© 대한로컬밴드협회 (KLBA). All rights reserved.</div>
+  </footer>
 </div>
 </div><!-- /#klba-public-site -->
 
