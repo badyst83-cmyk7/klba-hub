@@ -11184,6 +11184,11 @@ function renderDetailVideo(item) {
   if (!v && item) {
     const _cand = instaEmbedInfo(item.url);
     if (_cand && (_cand.kind === "reel" || _cand.kind === "tv" || item.is_video)) v = String(item.url || "").trim();
+    /* 본문에만 인스타 릴스·TV 링크가 들어 있는 글도 영상으로 본다 (2027-01-02) */
+    if (!v && (item.full_body || item.body)) {
+      const _bm = String(item.full_body || item.body).match(/https?:\/\/(?:www\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(?:reels?|tv)\/[A-Za-z0-9_-]+/i);
+      if (_bm) v = _bm[0];
+    }
   }
   if (!v) return "";
   const ytId = extractYoutubeId(v);
