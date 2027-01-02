@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>KLBA · 대한로컬밴드협회</title>
+<title>KLBA 대한로컬밴드협회 — 대구·경북 로컬밴드 15팀 공연·소식·섭외</title>
+<meta name="description" content="대한로컬밴드협회(KLBA) 공식 허브. 대구·경북 로컬밴드 15팀의 공연 일정과 신곡·활동 소식, 공연장소식, 밴드섭외, 굿즈·예매를 한 곳에서. 데일리 홍보글과 지원사업 공고를 매일 업데이트합니다.">
+<meta name="keywords" content="대한로컬밴드협회, KLBA, 대구 밴드, 경북 밴드, 로컬밴드, 인디밴드, 밴드 공연, 밴드 섭외, 라이브홀 락왕, 소리바다 2027, 밴드 룬, 밴드 하즈, 원와트, 뮤움">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://badyst83-cmyk7.github.io/klba-hub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KLBA · 대한로컬밴드협회">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="KLBA 대한로컬밴드협회 — 대구·경북 로컬밴드 15팀 공연·소식·섭외">
+<meta property="og:description" content="대한로컬밴드협회(KLBA) 공식 허브. 대구·경북 로컬밴드 15팀의 공연 일정과 신곡·활동 소식, 공연장소식, 밴드섭외, 굿즈·예매를 한 곳에서. 데일리 홍보글과 지원사업 공고를 매일 업데이트합니다.">
+<meta property="og:url" content="https://badyst83-cmyk7.github.io/klba-hub/">
+<meta property="og:image" content="https://badyst83-cmyk7.github.io/klba-hub/media/chairman-kimsuwan.jpg">
+<meta property="og:image:alt" content="대한로컬밴드협회(KLBA) 협회장 김수완">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KLBA 대한로컬밴드협회 — 대구·경북 로컬밴드 15팀 공연·소식·섭외">
+<meta name="twitter:description" content="대한로컬밴드협회(KLBA) 공식 허브. 대구·경북 로컬밴드 15팀의 공연 일정과 신곡·활동 소식, 공연장소식, 밴드섭외, 굿즈·예매를 한 곳에서. 데일리 홍보글과 지원사업 공고를 매일 업데이트합니다.">
+<meta name="twitter:image" content="https://badyst83-cmyk7.github.io/klba-hub/media/chairman-kimsuwan.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://badyst83-cmyk7.github.io/klba-hub/#organization", "name": "대한로컬밴드협회", "alternateName": ["KLBA", "Korea Local Band Association", "대한로컬밴드협회(KLBA)"], "url": "https://badyst83-cmyk7.github.io/klba-hub/", "logo": "https://badyst83-cmyk7.github.io/klba-hub/icons/icon-512.png", "image": "https://badyst83-cmyk7.github.io/klba-hub/media/chairman-kimsuwan.jpg", "description": "대한로컬밴드협회(KLBA) 공식 허브. 대구·경북 로컬밴드 15팀의 공연 일정과 신곡·활동 소식, 공연장소식, 밴드섭외, 굿즈·예매를 한 곳에서. 데일리 홍보글과 지원사업 공고를 매일 업데이트합니다.", "telephone": "+82-10-8777-6512", "email": "badyst@naver.com", "taxID": "801-32-01591", "founder": {"@type": "Person", "name": "김수완"}, "address": {"@type": "PostalAddress", "streetAddress": "대구광역시 남구 중앙대로22길 125, B1층 KLBA (봉덕동, 대주빌딩)", "addressLocality": "대구광역시 남구", "addressRegion": "대구", "postalCode": "42446", "addressCountry": "KR"}, "areaServed": [{"@type": "AdministrativeArea", "name": "대구광역시"}, {"@type": "AdministrativeArea", "name": "경상북도"}], "sameAs": ["https://www.instagram.com/klba_official/", "https://youtube.com/channel/UCRewZeJ0Jbj3wA0N8-10YNQ", "https://m.blog.naver.com/badyst"]}, {"@type": "WebSite", "@id": "https://badyst83-cmyk7.github.io/klba-hub/#website", "url": "https://badyst83-cmyk7.github.io/klba-hub/", "name": "KLBA 대한로컬밴드협회", "inLanguage": "ko-KR", "publisher": {"@id": "https://badyst83-cmyk7.github.io/klba-hub/#organization"}}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EEF2F9">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26092,10 +26109,12 @@ function ctDocFile(no, i) {
 var KLBA_AUTH_CONFIG = {
   provider: "",          /* 실인증 연동 시: "portone-danal" | "nhn-kcp" | "sms-aligo" 등 */
   apiKey: "",            /* 실인증 API 키 (지금은 비어 있음 → 테스트 인증번호 단계로 진행) */
-  testMode: true
+  testMode: true,
+  smsReady: false,       /* 서버 /api/klba/auth/sms-config 가 알리고 실발송 가능(true)이라고 알려 주면 true */
+  smsChecked: false
 };
 var AUTHX_VERIFY_ROLES = ["팀리더", "공연장", "이사", "사외이사", "고문", "부이사장", "이사장"];
-var authx = { idState: "", verified: false, code: "", codeFor: "", pwScore: 0 };
+var authx = { idState: "", verified: false, code: "", codeFor: "", pwScore: 0, phone: "", token: "", cooldown: 0, cdTimer: null };
 
 function authxEl(id) { return document.getElementById(id); }
 function authxVal(id) { var e = authxEl(id); return e ? String(e.value || "") : ""; }
@@ -26158,7 +26177,10 @@ function authxInit() {
   var anchorEl = authxEl("authx-pw-hint") || pass2;
   anchorEl.insertAdjacentElement("afterend", emailF);
   emailF.insertAdjacentElement("afterend", phoneF);
-  authxEl("authx-phone").addEventListener("input", function () { this.value = authxPhone(this.value); authxHint("authx-phone-hint", "", ""); });
+  authxEl("authx-phone").addEventListener("input", function () {
+    this.value = authxPhone(this.value); authxHint("authx-phone-hint", "", "");
+    if (authx.verified || authx.token) { authx.verified = false; authx.token = ""; authxShowBadge(); authxHint("authx-verify-hint", "휴대폰번호가 바뀌었어요. 인증번호를 다시 받아 주세요.", "err"); }
+  });
   authxEl("authx-email").addEventListener("input", function () { authxHint("authx-email-hint", "", ""); });
 
   /* ④ 실명 · 소속·직함 (임원·부이사장·이사장 필수) — 회원등급(직책1)과 별개인 직책2는 회원가입에 없다 */
@@ -26215,7 +26237,7 @@ function authxInit() {
   window._authxAuthSubmit = authSubmit;
   authSubmit = function (e) { if (!authxValidate(e)) return; return window._authxAuthSubmit(e); };
   window._authxAuthMode = authMode;
-  authMode = function (m) { window._authxAuthMode(m); try { authxSync(); } catch (e) {} };
+  authMode = function (m) { window._authxAuthMode(m); try { authxSync(); authxLoadSmsConfig(); } catch (e) {} };
   window._authxFindId = authFindId;
   authFindId = function (e) { return authxFindId(e); };
   window._authxReset = authResetPassword;
@@ -26234,13 +26256,31 @@ function authxInit() {
     var t = e.target;
     if (t && t.closest && t.closest("#auth-role-pick")) setTimeout(function () { try { authxSync(); } catch (er) {} }, 30);
   });
+  try { authxLoadSmsConfig(); } catch (e) {}
   try { authxSync(); } catch (e) {}
+}
+
+/* 서버가 알리고(Aligo) 문자 발송 키를 갖고 있는지 먼저 묻는다 — 없으면 테스트 인증번호 모드로 정직하게 안내 */
+function authxLoadSmsConfig() {
+  if (KLBA_AUTH_CONFIG.smsChecked || typeof fcHttp !== "function") return;
+  KLBA_AUTH_CONFIG.smsChecked = true;
+  fcHttp("/api/klba/auth/sms-config", { auth: false, timeout: 5000 }).then(function (r) {
+    if (r.status === 200 && r.data && r.data.ok) {
+      KLBA_AUTH_CONFIG.smsReady = !!r.data.enabled;
+      KLBA_AUTH_CONFIG.provider = r.data.enabled ? "sms-aligo" : "";
+      KLBA_AUTH_CONFIG.testMode = !r.data.enabled;
+      try { authxSync(); } catch (e) {}
+    }
+  }).catch(function () { KLBA_AUTH_CONFIG.smsChecked = false; });
 }
 
 function authxExtra() {
   var email = authxVal("authx-email").trim();
   var phone = authxVal("authx-phone").replace(/\D/g, "");
-  return { email: email, phone: phone, real_name: authxVal("authx-realname").trim(), position: authxVal("authx-position").trim(), verified: authx.verified ? "test-code" : "" };
+  var smsDone = !!authx.verified && !!authx.token;
+  return { email: email, phone: phone, real_name: authxVal("authx-realname").trim(), position: authxVal("authx-position").trim(),
+    verified: authx.verified ? (KLBA_AUTH_CONFIG.smsReady ? "sms-aligo" : "test-code") : "",
+    phone_verify_token: smsDone ? authx.token : "" };
 }
 function authxNeedsVerify() { return AUTHX_VERIFY_ROLES.indexOf(authxRoleNow()) >= 0; }
 function authxIsExecRole() { var r = authxRoleNow(); return r === "이사" || r === "사외이사" || r === "고문" || r === "부이사장" || r === "이사장"; }
@@ -26253,8 +26293,9 @@ function authxSync() {
   if (v) v.style.display = needV ? "" : "none";
   var vn = authxEl("authx-verify-note");
   if (vn) vn.innerHTML = "등급 「" + authxEsc(role) + "」는 본인인증이 꼭 필요해요. " +
-    (KLBA_AUTH_CONFIG.provider ? ("인증기관(" + authxEsc(KLBA_AUTH_CONFIG.provider) + ")으로 인증합니다.") :
-      "<b>실제 본인인증 API(포트원 다날·NICE·문자 인증) 연동 준비 중</b>이라 지금은 <b>인증번호(테스트 코드) 확인</b> + <b>이사장 최종 승인</b> 절차로 진행돼요. (문자는 실제로 발송되지 않아요)");
+    (KLBA_AUTH_CONFIG.smsReady ? "가입할 <b>휴대폰번호</b>로 6자리 인증번호를 보내 드려요. (3분 안에 입력)" :
+      (KLBA_AUTH_CONFIG.provider ? ("인증기관(" + authxEsc(KLBA_AUTH_CONFIG.provider) + ")으로 인증합니다.") :
+        "지금은 실제 문자 발송(알리고) 키 연동 전이라 <b>테스트 인증번호</b> 확인 + <b>이사장 최종 승인</b> 절차로 진행돼요. (문자는 실제로 발송되지 않아요)"));
   var re = authxEl("authx-real-field"), pe = authxEl("authx-pos-field");
   var showReal = isSignup && authxIsExecRole();
   if (re) re.style.display = showReal ? "" : "none";
@@ -26269,7 +26310,7 @@ function authxSync() {
     if (pm) pm.style.display = "none";
     if (ph) ph.style.display = "none";
   } else { authxPwScore(); }
-  if (!needV) { authx.verified = false; authx.code = ""; }
+  if (!needV) { authx.verified = false; authx.code = ""; authx.token = ""; }
   authxShowBadge();
 }
 function authxShowBadge() {
@@ -26313,30 +26354,69 @@ function authxCheckId() {
     } else { authxHint("authx-id-hint", "확인하지 못했어요 — 잠시 후 다시 눌러 주세요", "err"); }
   }).catch(function () { authxHint("authx-id-hint", "서버에 연결하지 못했어요 (피클 앱 안이면 가입할 때 서버가 확인해요)", ""); });
 }
-function authxSendCode() {
-  var phone = authxVal("authx-phone").replace(/\D/g, ""), email = authxVal("authx-email").trim();
-  if (phone.length < 10 && !authxEmailOk(email)) { authxHint("authx-verify-hint", "휴대폰번호(또는 이메일)를 먼저 적어 주세요", "err"); return; }
-  authxHint("authx-verify-hint", "인증번호를 보내는 중…", "");
-  var done = function (code, notice) {
-    authx.code = code; authx.codeFor = phone || email; authx.verified = false; authxShowBadge();
-    var e = authxEl("authx-echo"); if (e) { e.style.display = ""; e.innerHTML = (notice || "실제 문자·PASS 발송 API 연동 준비 중 → 아래 <b>테스트 인증번호</b>로 확인 단계를 진행해요.") + '<br>테스트 인증번호: <b>' + authxEsc(code) + '</b>'; }
-    authxHint("authx-verify-hint", "받은 인증번호 6자리를 적고 [확인]을 눌러 주세요", "");
+function authxByPhone() { return authxVal("authx-phone").replace(/\D/g, ""); }
+function authxSetCooldown(sec, label) {
+  authx.cooldown = Math.max(0, parseInt(sec, 10) || 0);
+  if (authx.cdTimer) { clearInterval(authx.cdTimer); authx.cdTimer = null; }
+  var b = authxEl("authx-code-btn"); if (!b) return;
+  if (authx.cooldown <= 0) { b.disabled = false; b.textContent = "인증번호 받기"; return; }
+  var tick = function () {
+    if (authx.cooldown > 0) { b.disabled = true; b.textContent = (label || "재발송") + " (" + authx.cooldown + "초)"; authx.cooldown--; }
+    else { b.disabled = false; b.textContent = "인증번호 받기"; if (authx.cdTimer) { clearInterval(authx.cdTimer); authx.cdTimer = null; } }
   };
-  if (KLBA_AUTH_CONFIG.provider && KLBA_AUTH_CONFIG.apiKey) {
-    /* 실인증 연동 훅: 포트원 다날/NICE 등 SDK를 붙이면 이 자리에서 인증창을 연다 */
-    done(String(Math.floor(100000 + Math.random() * 900000)), "인증기관 연동 준비 중 — 테스트 인증번호로 진행해요.");
-    return;
-  }
-  done(String(Math.floor(100000 + Math.random() * 900000)));
+  tick();
+  authx.cdTimer = setInterval(tick, 1000);
 }
+/* 본인인증 문자 발송 — 서버 POST /api/klba/auth/send-code (6자리 난수 · 3분 만료 · 1분 재발송 제한 · 하루 5회) */
+function authxSendCode() {
+  var phone = authxByPhone();
+  if (phone.length < 10 || phone.length > 11) { authxHint("authx-verify-hint", "휴대폰번호를 먼저 정확히 적어 주세요 (인증문자를 보낼 번호)", "err"); return; }
+  if (authx.cooldown > 0) { authxHint("authx-verify-hint", "인증번호는 1분에 한 번만 보낼 수 있어요 (" + authx.cooldown + "초 남음)", "err"); return; }
+  var btn = authxEl("authx-code-btn"); if (btn) { btn.disabled = true; btn.textContent = "보내는 중…"; }
+  authxHint("authx-verify-hint", "인증번호를 요청하는 중…", "");
+  if (typeof fcHttp !== "function") { if (btn) { btn.disabled = false; btn.textContent = "인증번호 받기"; } authxHint("authx-verify-hint", "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.", "err"); return; }
+  fcHttp("/api/klba/auth/send-code", { method: "POST", auth: false, timeout: 12000, body: { phone: phone } }).then(function (r) {
+    var d = r.data || {};
+    if (r.status === 200 && d.ok) {
+      authx.phone = phone; authx.codeFor = phone; authx.verified = false; authx.token = ""; authxShowBadge();
+      var echo = authxEl("authx-echo");
+      if (d.test_mode && d.test_code) {
+        if (echo) { echo.style.display = ""; echo.innerHTML = (d.notice || "실제 문자 발송 API 연동 준비 중 → 아래 <b>테스트 인증번호</b>로 확인 단계를 진행해요.") + '<br>테스트 인증번호: <b>' + authxEsc(d.test_code) + '</b>'; }
+      } else if (echo) {
+        echo.style.display = ""; echo.innerHTML = (d.message || "인증번호를 보냈어요.") + '<br><b>' + authxEsc(d.masked_phone || phone) + '</b> 번호로 보낸 인증번호 6자리를 ' + Math.round((d.ttl || 180) / 60) + '분 안에 입력해 주세요.';
+      }
+      authxHint("authx-verify-hint", "받은 인증번호 6자리를 적고 [확인]을 눌러 주세요", "");
+      authxSetCooldown(d.resend_seconds || 60, "재발송");
+    } else {
+      if (r.status === 429 && d.retry_after) authxSetCooldown(Math.min(60, d.retry_after), "재발송");
+      if (btn) { btn.disabled = false; btn.textContent = "인증번호 받기"; }
+      authxHint("authx-verify-hint", d.error || "인증번호를 요청하지 못했어요. 잠시 후 다시 시도해 주세요.", "err");
+    }
+  }).catch(function () {
+    if (btn) { btn.disabled = false; btn.textContent = "인증번호 받기"; }
+    authxHint("authx-verify-hint", "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.", "err");
+  });
+}
+/* 인증번호 확인 — 서버 POST /api/klba/auth/verify-code → 성공 시 phone_verify_token(30분)을 받아 가입에 실어 보낸다 */
 function authxCheckCode() {
-  var inCode = authxVal("authx-code-in").trim();
-  if (!authx.code) { authxHint("authx-verify-hint", "먼저 [인증번호 받기]를 눌러 주세요", "err"); return; }
-  if (inCode !== authx.code) { authxHint("authx-verify-hint", "인증번호가 맞지 않아요", "err"); return; }
-  authx.verified = true; authxShowBadge();
-  authxHint("authx-verify-hint", "✓ 본인인증 확인 완료 — 이제 가입할 수 있어요. (이사장 최종 승인 뒤 로그인)", "ok");
-  var b = authxEl("authx-verify-badge"); if (b) { b.textContent = "인증 완료 ✓"; }
-  if (authxEl("authx-verify-note")) authxEl("authx-verify-note").innerHTML += '<div class="authx-hint ok" style="margin-top:4px;">인증 완료 ✓ · 실제 PASS 인증이 아닌 테스트 코드 확인이며, 가입 승인은 이사장이 최종 확인해요.</div>';
+  var phone = authxByPhone(), inCode = authxVal("authx-code-in").replace(/\D/g, "").slice(0, 6);
+  if (!/^\d{6}$/.test(inCode)) { authxHint("authx-verify-hint", "인증번호 6자리를 적어 주세요", "err"); return; }
+  if (!authx.codeFor) { authxHint("authx-verify-hint", "먼저 [인증번호 받기]를 눌러 주세요", "err"); return; }
+  if (authx.codeFor !== phone) { authxHint("authx-verify-hint", "휴대폰번호가 바뀌었어요. 인증번호를 다시 받아 주세요", "err"); return; }
+  authxHint("authx-verify-hint", "인증번호를 확인하는 중…", "");
+  fcHttp("/api/klba/auth/verify-code", { method: "POST", auth: false, timeout: 10000, body: { phone: phone, code: inCode } }).then(function (r) {
+    var d = r.data || {};
+    if (r.status === 200 && d.ok && d.verified) {
+      authx.verified = true; authx.token = d.token || ""; authxShowBadge();
+      var smsMode = (d.mode === "sms");
+      authxHint("authx-verify-hint", smsMode ? "✓ 본인인증 확인 완료 — 이제 가입할 수 있어요." : "✓ 인증번호 확인 완료 (테스트 모드 · 실제 문자 발송 아님) — 이제 가입할 수 있어요.", "ok");
+      var echo = authxEl("authx-echo");
+      if (echo) echo.innerHTML = authxEsc(d.message || "본인인증이 완료됐어요.") + '<div class="authx-hint ok" style="margin-top:4px;">' + (smsMode ? "휴대폰 본인인증 완료 ✓" : "테스트 인증번호 확인 ✓ · 가입 승인은 이사장이 최종 확인해요.") + '</div>';
+    } else {
+      authx.verified = false; authx.token = ""; authxShowBadge();
+      authxHint("authx-verify-hint", d.error || "인증번호가 맞지 않아요", "err");
+    }
+  }).catch(function () { authxHint("authx-verify-hint", "서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.", "err"); });
 }
 function authxTerms(kind) {
   var box = authxEl("authx-terms-box"); if (!box) return;
@@ -26363,8 +26443,8 @@ function authxValidate(e) {
   if (email && !authxEmailOk(email)) { authxSay("이메일 형식을 확인해 주세요."); return false; }
   if (phone && (phone.length < 10 || phone.length > 11)) { authxSay("휴대폰번호를 확인해 주세요."); return false; }
   if (needV) {
-    if (!authxEmailOk(email) && !phone) { authxSay("본인인증을 위해 이메일 또는 휴대폰번호를 적어 주세요."); return false; }
-    if (!authx.verified) { authxSay("본인인증(인증번호 확인)을 먼저 마쳐 주세요."); return false; }
+    if (!phone) { authxSay("본인인증을 위해 휴대폰번호를 적어 주세요."); return false; }
+    if (!authx.verified) { authxSay("본인인증(문자 인증번호 확인)을 먼저 마쳐 주세요."); return false; }
   }
   if (authxIsExecRole()) {
     if (authxVal("authx-realname").trim().length < 2) { authxSay("임원진 가입은 실명을 꼭 적어 주세요."); return false; }

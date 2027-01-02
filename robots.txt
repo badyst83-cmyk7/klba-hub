@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://badyst83-cmyk7.github.io/klba-hub/sitemap.xml
