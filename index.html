@@ -7183,8 +7183,10 @@ body.shop-modal-open #klba-public-site #main-nav { visibility: hidden !important
 #klba-admin-site .erp-cta { display: flex; gap: 6px; margin-top: 8px; }
 #klba-admin-site .erp-cta .adm-btn { flex: 1 1 0; justify-content: center; padding: 10px 8px; border-radius: 11px; font-size: 12px; }
 /* 🔒 섭외 문의 전용(이사장·부이사장) — 🔔 알림 설정 · 원클릭 공유 (2027-01-02) */
-#klba-admin-site .erp-noti-tgs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
-#klba-admin-site .erp-noti-tg { flex: 1 1 130px; display: flex; align-items: center; gap: 6px; padding: 9px 10px; border: 1px solid #d6deea; border-radius: 12px; background: #F8FAFD; font-size: 11.4px; font-weight: 900; color: #1b2432; cursor: pointer; }
+#klba-admin-site .erp-noti-tgs { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 8px 0 6px; }
+@media (min-width: 560px) { #klba-admin-site .erp-noti-tgs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#klba-admin-site .erp-noti-tg { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 9px 10px; border: 1px solid #d6deea; border-radius: 12px; background: #F8FAFD; font-size: 11.4px; font-weight: 900; color: #1b2432; cursor: pointer; }
+#klba-admin-site .erp-noti-tg span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #klba-admin-site .erp-noti-tg input { width: 18px; height: 18px; margin: 0; accent-color: #1d4ed8; flex: 0 0 auto; }
 #klba-admin-site .erp-noti-tg.on { border-color: #1d4ed8; background: #EEF3FF; box-shadow: inset 0 0 0 1px #1d4ed8; }
 #klba-admin-site .erp-noti-tg em { margin-left: auto; font-style: normal; font-size: 9.2px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: #e2e9f3; color: #5b6b83; }
