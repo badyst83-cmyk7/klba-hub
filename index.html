@@ -29,6 +29,8 @@
 <meta name="apple-mobile-web-app-title" content="KLBA">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://vn-studio-api.vercel.app" crossorigin>
+<link rel="dns-prefetch" href="https://badyst83-cmyk7.github.io">
 <meta name="google-adsense-account" content="ca-pub-4592440740305487">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4592440740305487" crossorigin="anonymous"></script>
 <style>
@@ -12339,7 +12341,7 @@ function fcHttp(path, opt) {
     method: opt.method || "GET",
     headers: headers,
     body: opt.body ? JSON.stringify(opt.body) : undefined,
-    cache: "no-store",
+    cache: opt.cache || "no-store",
     signal: ctl ? ctl.signal : undefined
   }).then(function (r) {
     clearTimeout(timer);
@@ -14481,14 +14483,16 @@ function mrFigImgUrl(fig) {
   if (window.MR_FIG_VER) u += (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(window.MR_FIG_VER);
   return u;
 }
-/* DOM 렌더용 — 피규어만 WebP(+SVG 폴백) 래퍼를 돌려주고, 나머지(가구·의상)는 mrItemArtSvg 그대로 */
-function mrItemArtHtml(item) {
+/* DOM 렌더용 — 피규어만 WebP(+SVG 폴백) 래퍼를 돌려주고, 나머지(가구·의상)는 mrItemArtSvg 그대로
+   eager=true 는 지금 화면에 보이는 무대 피규어용(즉시 로드 + fetchpriority high), 목록·샵은 기본 lazy */
+function mrItemArtHtml(item, eager) {
   if (item && item.kind === "figure") {
     var svg = mrFigureSvg(item);
     var u = mrFigImgUrl(item);
     if (!u) return svg;
     return '<span class="mr-figart">' + svg +
-      '<img class="mr-figimg" crossorigin="anonymous" loading="lazy" decoding="async" alt="" src="' + mrEsc(u) + '"' +
+      '<img class="mr-figimg" crossorigin="anonymous" loading="' + (eager ? "eager" : "lazy") + '"' +
+      (eager ? ' fetchpriority="high"' : '') + ' decoding="async" alt="" src="' + mrEsc(u) + '"' +
       ' onload="this.parentNode.classList.add(\'is-img\')" onerror="this.remove()"></span>';
   }
   return mrItemArtSvg(item);
@@ -14523,8 +14527,16 @@ var mrState = {
   search: { q: "", loading: false, results: null },
   busy: "", modal: "", bgmPlaying: false,
   guestText: "", missionHide: false, _bubFocus: "", _avHandledAt: 0,
-  save: { queue: null, busy: false, timer: null, err: "", lastAt: 0, count: 0 }
+  save: { queue: null, busy: false, timer: null, err: "", lastAt: 0, count: 0 },
+  // ⚡ 2027-01-02 로딩 속도 최적화 — SWR 캐시 · 병렬 로딩 · 60초 재진입 기준
+  _inflight: false, _meSig: "", _catAt: 0, _pendingRender: false, _revalAt: 0
 };
+
+/* ⚡ 로딩 속도 최적화 상수 (2027-01-02) */
+var MR_CAT_KEY = "mr_catalog_cache_v1";        // 카탈로그 SWR 캐시 (계정 무관 · 버전 키)
+var MR_CAT_TTL = 10 * 60 * 1000;               // 카탈로그 백그라운드 재검증 주기 10분
+var MR_ME_PREFIX = "mr_me_cache_v1_";          // 내 방 스냅샷 SWR 캐시 (토큰 해시별 — 계정 간 격리)
+var MR_REOPEN_RELOAD_MS = 60000;               // 탭 재진입 시 새로 불러오기 기준 60초 (기존 6초)
 
 function mrSession() {
   try { return (typeof fcSession === "function") ? fcSession() : null; } catch (e) { return null; }
@@ -14535,7 +14547,7 @@ function mrApi(path, opt) {
   var h = { "Content-Type": "application/json" };
   var s = mrSession();
   if (opt.auth !== false && s && s.token) h["Authorization"] = "Bearer " + s.token;
-  return fetch(MR_API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, cache: "no-store" })
+  return fetch(MR_API + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, cache: opt.cache || "no-store" })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d || {} }; }); });
 }
 function mrLayer() {
@@ -14593,7 +14605,75 @@ function mrSetCatalog(cat) {
   });
   mrState.cat = map;
 }
-function mrApplyMe(d) {
+/* ── ⚡ SWR localStorage 캐시 (2027-01-02) — 용량 초과·차단 환경에서도 조용히 무시 ── */
+function mrLsGet(key) { try { var raw = localStorage.getItem(key); if (!raw) return null; var o = JSON.parse(raw); return (o && typeof o === "object") ? o : null; } catch (e) { return null; } }
+function mrLsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+function mrLsDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
+/* 토큰 → 짧은 해시 키 (토큰 원문을 키에 쓰지 않고 계정마다 다른 키로 격리) */
+function mrTokenKey(tok) {
+  var s = String(tok || ""), h1 = 5381, h2 = 2166136261;
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    h1 = (((h1 << 5) + h1) ^ c) >>> 0;
+    h2 = ((h2 ^ c) * 16777619) >>> 0;
+  }
+  return h1.toString(36) + h2.toString(36) + "x" + s.length.toString(36);
+}
+function mrMeCacheKey(tok) { return MR_ME_PREFIX + mrTokenKey(tok); }
+function mrCatalogCacheRead() {
+  var c = mrLsGet(MR_CAT_KEY);
+  if (c && c.v === 1 && c.ok === true && c.catalog && c.catalog.ok === true && c.catalog.backgrounds) return c;
+  return null;
+}
+function mrCatalogCacheWrite(cat) {
+  if (!cat || !cat.ok) return;
+  mrLsSet(MR_CAT_KEY, { v: 1, t: Date.now(), ok: true, catalog: cat });
+}
+function mrMeCacheRead(tok) {
+  if (!tok) return null;
+  var c = mrLsGet(mrMeCacheKey(tok));
+  if (c && c.v === 1 && c.ok === true && c.data && c.data.ok === true) return c;
+  return null;
+}
+function mrMeCachePayload(d) {
+  // 캐시 재수화 때 웰컴 토스트가 다시 뜨지 않도록 granted 는 내려 저장
+  var w = d.welcome ? { granted: false, delta: 0, total: d.welcome.total, seen: d.welcome.seen } : null;
+  return {
+    ok: true, rev: d.rev, spRev: d.spRev, welcome: w, room: d.room, owned: d.owned,
+    missions: d.missions, tutorial: d.tutorial, sp: d.sp, counts: d.counts,
+    ticketFrames: d.ticketFrames, pick: d.pick, user: d.user
+  };
+}
+function mrMeCacheWrite(tok, d) {
+  if (!tok || !d || !d.ok || !d.user) return;
+  mrLsSet(mrMeCacheKey(tok), { v: 1, t: Date.now(), ok: true, data: mrMeCachePayload(d) });
+}
+function mrMeCachePurge(tok) {
+  if (tok) { mrLsDel(mrMeCacheKey(tok)); return; }
+  try {
+    var kill = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(MR_ME_PREFIX) === 0) kill.push(k);
+    }
+    kill.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+  } catch (e) {}
+}
+/* 현재 메모리 상태를 내 방 스냅샷으로 저장 (저장·구매·피크·응원 직후 캐시 최신화) */
+function mrCacheSnapshot() {
+  if (!mrState._tok || !mrState.room) return;
+  var d = { ok: true, rev: mrState.rev, sp: mrState.sp, room: mrState.room, owned: Object.keys(mrState.owned || {}),
+            missions: mrState.missions, ticketFrames: mrState.ticketFrames, pick: mrState.pick, user: mrState.user,
+            welcome: mrState.welcome ? { granted: false, delta: 0, total: mrState.welcome.total, seen: mrState.welcome.seen } : null };
+  mrMeCacheWrite(mrState._tok, d);
+  mrState._meSig = mrMeSig(d);
+}
+function mrMeSig(d) {
+  try {
+    return JSON.stringify([d.rev, d.spRev, d.room, d.owned, d.missions, d.ticketFrames, d.pick, d.sp, d.user, d.welcome && d.welcome.seen, d.welcome && d.welcome.granted]);
+  } catch (e) { return ""; }
+}
+function mrApplyMe(d, fromCache) {
   mrState.sp = d.sp;
   mrState.room = d.room;
   mrState.owned = mrToSet(d.owned);
@@ -14606,45 +14686,138 @@ function mrApplyMe(d) {
   mrState.loadedAt = Date.now();
   var s = mrSession();
   mrState._tok = (s && s.token) || "";
+  mrState._meSig = mrMeSig(d);
   try { mrState.missionHide = localStorage.getItem("mr_mission_hide_v1") === "1"; } catch (e) {}
-  if (d.welcome && d.welcome.granted) {
+  if (d.welcome && d.welcome.granted && !fromCache) {
     mrToast("🎁 마이룸 첫 오픈! 웰컴 +" + (d.welcome.delta || 150) + " SP 지급!");
   }
   if (d.room && !d.room.gender) mrState.modal = "gender";
+  else if (mrState.modal === "gender") mrState.modal = "";
+}
+/* 백그라운드 갱신을 화면에 반영해도 되는지 — 시트/입력/저장 중이면 건드리지 않는다 */
+function mrCanQuietRender() {
+  if (mrState.mode !== "mine") return false;
+  if (mrState.sheet) return false;
+  if (mrState.save.busy || mrState.save.queue || mrState.busy) return false;
+  var ae = document.activeElement;
+  if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT")) return false;
+  return true;
+}
+function mrResetForAccount(tok) {
+  if (mrState._tok && mrState._tok !== tok) mrMeCachePurge(mrState._tok);   // 계정 전환 — 이전 계정 스냅샷 제거
+  mrState.room = null; mrState.user = null; mrState.sp = null; mrState.owned = {};
+  mrState.rev = 0; mrState.missions = {}; mrState.welcome = null; mrState.ticketFrames = [];
+  mrState.pick = null; mrState.mode = "mine"; mrState.visit = null; mrState.sheet = "";
+  mrState.sel = null; mrState.search = { q: "", loading: false, results: null };
+  mrState.msg = ""; mrState.msgErr = false; mrState.modal = ""; mrState._meSig = "";
+  mrState._pendingRender = false; mrState._tok = tok || "";
 }
 function mrLoad(force) {
-  if (!mrSession()) { mrState.phase = "gate"; mrRender(); return; }
-  if (mrState.phase === "loading") return;
-  mrState.phase = "loading"; mrState.err = "";
-  if (!mrState.room) mrRender();
-  var catP = mrState.catalog ? Promise.resolve(true) : mrApi("/api/klba_room/catalog", { auth: false, timeout: 12000 }).then(function (r) {
-    if (r.status === 200 && r.data && r.data.ok) { mrSetCatalog(r.data); return true; }
-    return false;
-  });
-  catP.then(function (ok) {
-    if (!ok || !mrState.catalog) { mrState.phase = "error"; mrState.err = "마이룸 카탈로그를 불러오지 못했어요."; mrRender(); return; }
-    return mrApi("/api/klba_room/me", { timeout: 12000 }).then(function (r) {
-      if (r.status === 200 && r.data && r.data.ok) {
-        mrApplyMe(r.data);
-        mrState.phase = "ready";
-      } else if (r.status === 401) {
-        mrState.phase = "gate"; mrState.err = "";
-      } else {
-        mrState.phase = "error"; mrState.err = (r.data && r.data.error) || "마이룸을 불러오지 못했어요.";
+  var s = mrSession(); var tok = (s && s.token) || "";
+  if (!tok) {
+    if (mrState._tok) mrResetForAccount("");
+    mrMeCachePurge(null);
+    mrState._inflight = false; mrState.phase = "gate"; mrState.err = "";
+    mrRender(); return;
+  }
+  if (mrState._inflight) return;
+  if (mrState._tok && mrState._tok !== tok) mrResetForAccount(tok);     // 다른 계정으로 로그인됨 → 이전 방 비움
+  mrState._inflight = true; mrState.err = ""; mrState._tok = tok;
+
+  /* 1) 캐시 즉시 수화 (SWR) — 카탈로그(계정 무관) + 계정별 내 방 스냅샷 */
+  var now = Date.now();
+  if (!mrState.catalog) {
+    var cc = mrCatalogCacheRead();
+    if (cc) { mrSetCatalog(cc.catalog); mrState._catAt = Number(cc.t) || 0; }
+  }
+  var mc = mrMeCacheRead(tok);
+  var hydrated = false;
+  if (mc && !mrState.room && mc.data && mc.data.user) {
+    mrApplyMe(mc.data, true);
+    mrState.phase = "ready";
+    hydrated = true; mrRender();                                      // 캐시 방을 바로 그린다 (첫 페인트 즉시)
+  } else if (!mrState.room) {
+    mrState.phase = "loading"; mrRender();
+  }
+
+  /* 2) 카탈로그 · 내 방을 동시에 시작 (순차 워터폴 제거 — Promise.all) */
+  var catFresh = !!mrState.catalog && (now - (mrState._catAt || 0)) <= MR_CAT_TTL;
+  var catP = (force || !catFresh)
+    ? mrApi("/api/klba_room/catalog", { auth: false, timeout: 12000, cache: "default" }).then(function (r) {
+        if (r.status === 200 && r.data && r.data.ok && r.data.backgrounds) {
+          mrSetCatalog(r.data); mrState._catAt = Date.now(); mrCatalogCacheWrite(r.data);
+          return true;
+        }
+        return !!mrState.catalog;
+      }).catch(function () { return !!mrState.catalog; })
+    : Promise.resolve(true);
+  var meP = mrApi("/api/klba_room/me", { timeout: 12000 }).then(function (r) {
+    return r;
+  }).catch(function () { return { status: 0, data: {}, _netErr: true }; });
+
+  Promise.all([catP, meP]).then(function (res) {
+    var catOk = res[0], meR = res[1] || {};
+    mrState._inflight = false; mrState._revalAt = Date.now();
+    if (!catOk || !mrState.catalog) {
+      mrState.phase = "error"; mrState.err = "마이룸 카탈로그를 불러오지 못했어요."; mrRender(); return;
+    }
+    if (meR.status === 200 && meR.data && meR.data.ok) {
+      var d = meR.data;
+      var curUid = mrState.user && String(mrState.user.userId);
+      var newUid = d.user && String(d.user.userId);
+      /* 저장·구매·피크·편집이 진행 중이면 낙관적 상태를 서버 응답으로 덮어쓰지 않는다 */
+      if (curUid && newUid === curUid && (mrState.save.busy || mrState.save.queue || mrState.busy)) {
+        mrState.loadedAt = Date.now(); return;
       }
+      if (hydrated && curUid && newUid === curUid) {
+        /* 백그라운드 재검증 — 바뀐 내용이 있을 때만 조용히 다시 그린다 */
+        var sig = mrMeSig(d);
+        if (sig !== mrState._meSig) {
+          mrMeCacheWrite(tok, d);
+          mrApplyMe(d, true);
+          mrState.phase = "ready";
+          if (mrCanQuietRender()) mrRender(); else mrState._pendingRender = true;
+        } else {
+          mrMeCacheWrite(tok, d);
+          mrState.loadedAt = Date.now();
+        }
+        return;
+      }
+      mrMeCacheWrite(tok, d);
+      mrApplyMe(d, false);
+      mrState.phase = "ready";
       mrRender();
-    });
-  }).catch(function () {
-    mrState.phase = "error"; mrState.err = "마이룸 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.";
+      return;
+    }
+    if (meR.status === 401) {
+      mrMeCachePurge(tok);
+      mrState._tok = ""; mrState.room = null; mrState.user = null; mrState.sp = null;
+      mrState.phase = "gate"; mrState.err = "";
+      mrRender(); return;
+    }
+    /* 네트워크·서버 오류 — 캐시로 방을 보고 있으면 화면을 유지한다 */
+    if (hydrated || mrState.room) {
+      mrState.phase = "ready"; mrState.err = "";
+      mrToast("최신 정보를 다시 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+    mrState.phase = "error";
+    mrState.err = (meR.data && meR.data.error) || "마이룸을 불러오지 못했어요.";
     mrRender();
   });
 }
 function mrOnOpen() {
   var s = mrSession(); var tok = (s && s.token) || "";
-  if (mrState.phase === "gate" && tok) { mrLoad(); return; }
+  if (!tok) {
+    if (mrState._tok) mrResetForAccount("");
+    mrMeCachePurge(null);
+    mrState.phase = "gate"; mrState.err = "";
+    mrRender(); return;
+  }
+  if (mrState.phase === "gate") { mrLoad(); return; }
   if (mrState.mode === "visit") { mrRender(); return; }
   if (mrState.phase !== "ready" || mrState._tok !== tok) { mrLoad(); return; }
-  if (Date.now() - mrState.loadedAt > 6000) { mrLoad(); return; }
+  if (Date.now() - mrState.loadedAt > MR_REOPEN_RELOAD_MS) { mrLoad(); return; }
   mrRender();
 }
 
@@ -14682,6 +14855,7 @@ function mrFlushSave() {
         showToast("🎓 첫날 미션 완료! (👑 이사장 ∞ 무한 SP · 지급 생략)");
       }
       mrState.save.err = ""; mrState.save.lastAt = Date.now(); mrState.save.count += 1;
+      mrCacheSnapshot();
       if (mrState.save.queue) { mrFlushSave(); return; }
       mrRender();
     } else if (r.status === 409) {
@@ -14724,7 +14898,7 @@ function mrStageHtml(room, opts) {
     var nm = cat.kind === "figure" ? '<span class="' + nmCls + '">' + mrEsc(cat.name) + '</span>' : "";
     var bub = (it.bubble || "").trim() ? '<span class="mr-bub">' + mrEsc(it.bubble) + '</span>' : "";
     return '<button type="button" class="mr-it' + (mrState.sel === i && opts.own ? " is-sel" : "") + '" data-idx="' + i + '" style="left:' + it.x + '%;top:' + it.y + '%;transform:translate(-50%,-50%) scale(' + it.scale + ');z-index:' + (it.z || 1) + ';" aria-label="' + mrEsc(cat.name) + '">' +
-      bub + '<span class="mr-art" style="width:calc(var(--u) * ' + W + ')">' + mrItemArtHtml(cat) + '</span>' + nm + '</button>';
+      bub + '<span class="mr-art" style="width:calc(var(--u) * ' + W + ')">' + mrItemArtHtml(cat, true) + '</span>' + nm + '</button>';
   }).join("");
   var abub = (room.avatarBubble || "").trim();
   var avX = (room.avatarX != null) ? room.avatarX : 50, avY = (room.avatarY != null) ? room.avatarY : 88;
@@ -15180,6 +15354,7 @@ function mrCloseSheet() {
   var was = mrState.sheet; mrState.sheet = "";
   if (was === "bgm") mrStopBgm();
   mrRenderSheet();
+  if (mrState._pendingRender) { mrState._pendingRender = false; mrRender(); }
 }
 function mrShopTab(t) { mrState.shopTab = t; mrState.shopFilter = "all"; mrRenderSheet(); var sh = document.querySelector("#mr-sheet-mask .mr-sheet"); if (sh) sh.scrollTop = 0; }
 function mrShopFilterPick(f) { mrState.shopFilter = f; mrRenderSheet(); }
@@ -15291,6 +15466,7 @@ function mrBuy(itemId) {
       if (d.owned) mrState.owned = mrToSet(d.owned);
       if (typeof d.rev === "number" && !mrState.save.busy && !mrState.save.queue) mrState.rev = d.rev;
       mrState.msg = ""; mrState.msgErr = false;
+      mrCacheSnapshot();
       mrToast((d.unlimited ? "👑 " : "🛍️ ") + cat.name + " 구매 완료!" + (d.unlimited ? " (이사장 ∞ 무한 SP)" : (d.charged ? " -" + mrNum(d.charged) + " SP" : "")) + " (" + (mrUnlimited() ? "∞ SP · 이사장" : "보유 " + mrNum((mrState.sp || {}).walletSp) + " SP") + ")");
       if (mrState.sheet === "shop" || mrState.sheet === "dress") mrRenderSheet();
       mrRender();
@@ -15437,6 +15613,7 @@ function mrWriteGuestbook() {
       if (mrState.mode === "visit" && mrState.visit) mrState.visit.room.guestbook = d.guestbook || [];
       else if (mrState.room) mrState.room.guestbook = d.guestbook || [];
       mrState.guestText = "";
+      if (mrState.mode !== "visit") mrCacheSnapshot();
       mrToast("💌 응원 메시지를 남겼어요!");
       mrRender();
     } else mrToast(d.error || "응원 메시지를 남기지 못했어요");
@@ -15448,6 +15625,7 @@ function mrDeleteGuestbook(id) {
     if (r.status === 200 && d.ok) {
       if (mrState.mode === "visit" && mrState.visit) mrState.visit.room.guestbook = d.guestbook || [];
       else if (mrState.room) mrState.room.guestbook = d.guestbook || [];
+      if (mrState.mode !== "visit") mrCacheSnapshot();
       mrToast("응원 메시지를 삭제했어요");
       mrRender();
     } else mrToast(d.error || "삭제하지 못했어요");
@@ -15511,6 +15689,7 @@ function mrGivePick() {
       if (d.me) mrState.sp = d.me;
       if (d.pick) { v.pick = d.pick; mrState.pick = d.pick; }
       if (d.room) v.room = d.room;
+      mrCacheSnapshot();
       mrToast("🎸 응원 피크 완료! " + v.owner.nickname + " 님도 +5 SP · 나도 +5 SP (" + (mrUnlimited() ? "∞ SP · 이사장" : "보유 " + mrNum(d.me && d.me.walletSp) + " SP") + ")");
       mrRender();
     } else {
